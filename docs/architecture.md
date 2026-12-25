@@ -2,10 +2,10 @@
 
 ## MISSASI ownership boundaries
 
-MISSASI is the product and operating-system identity. Godwit is the vendored
-Linux/Automotive Grade Linux foundation and remains traceable to upstream.
-Kenpi is the headless Python service and camera/vehicle gateway. Kenpi-owned
-code stays outside `missasi/godwit/`.
+MISSASI is the complete custom TrailCurrent Raspberry Pi OS head unit. Godwit
+is the vendored Linux/Automotive Grade Linux foundation and remains traceable to
+upstream. Kenpi runs inside MISSASI as the headless Python backend service and
+camera/vehicle gateway. Kenpi-owned code stays outside `missasi/godwit/`.
 
 Essential automotive functions use deterministic service contracts. Audio,
 radio, navigation, projection, camera, vehicle observation, physical controls,
@@ -39,35 +39,25 @@ device integrations:
   lifecycle state machine with explicit recovery and shutdown transitions.
 - `kenpi.video` and `kenpi.media`: transport-independent interfaces for live
   frames and camera files/playback.
-- `kenpi.vehicle`: framed UART messages with length bounds, CRC-16, incremental
-  parsing, and modular sequence/replay checks.
 - `kenpi.services`: serialized startup and reverse-order shutdown for managed
   services, including partial startup, cancellation-safe cleanup, and preserved
   startup/rollback failures. The CLI uses this coordinator.
-- `kenpi.api` and `kenpi.ui`: a loopback-only read-only HTTP API and a touch-oriented,
-  five-screen (Main, Camera, Media, System, Vehicle) dashboard that displays
-  service-reported states without mock data, clears values after failed
-  refreshes, and flags stale data when no successful refresh has landed within
-  2.5x the refresh interval. IPv4 and IPv6 loopback are supported; request
+- `kenpi.api` and `kenpi.ui`: a loopback-only read-only HTTP API and a dashboard
+  that displays service-reported states without mock data, clears values after
+  failed refreshes, and flags stale data when no successful refresh has landed
+  within 2.5x the refresh interval. IPv4 and IPv6 loopback are supported; request
   concurrency and socket waits are bounded. The dashboard is plain HTML/CSS/JS
-  intended to run on any HDMI+touch display; it does not assume or claim
-  physical display and touch compatibility, which remains unverified.
-- `kenpi.services.health`: best-effort Linux memory, storage, thermal, and
-  non-loopback network interface (link state, byte counters) readings;
-  unavailable host readings are returned as null, not fabricated. Network
-  hardware (MAC) addresses are never read or exposed.
-- `kenpi.hardware`: concrete read-only device-tree/kernel platform observation
-  for Pi 4B and Pi 5, integrated with health collection. It does not authorize
-  GPIO operations or assign unverified board pins.
-- `android`: optional diagnostic/control companion, not the primary MISSASI display client.
-  Polling stops when its activity stops, and obsolete snapshots are discarded.
+  intended to run on any HDMI+touch display; it does not assume or claim physical
+  head-unit compatibility, which remains unverified.
+- `android`: optional diagnostic/control companion. Polling stops when its
+  activity stops, and obsolete snapshots are discarded.
 
 The camera lifecycle state machine only records caller-reported phases; it does
 not discover, connect to, authenticate with, retry, or shut down a camera
 transport. These are real interfaces and safety checks, not implementations of
 the camera's undocumented protocol, a video decoder, physical UART, full camera
-control UI, or display transport. Camera and hardware features remain
-disabled/not verified.
+control UI, or display transport. Camera and hardware features remain disabled/not
+verified.
 
 ## Intended data flow
 
@@ -88,19 +78,17 @@ The host-only implementation uses Python's standard library at runtime. Python
 also compiles the package and runs `unittest` on Python 3.11 and 3.12. The
 read-only status server/UI and supervised installation resources are implemented.
 Camera operations, ESP32 firmware, and physical display integration remain
-externally blocked. The Android toolchain is pinned, but full Android compilation
-requires reachable Google Maven artifacts; see the companion document.
+unverified.
 
 ## Fault isolation
 
 Services have explicit asynchronous start/stop contracts. The coordinator stops
 partially started and fully started services in reverse order when startup fails.
 Stop operations finish even if their caller is cancelled; errors retain both
-startup and cleanup causes. Transport requests
-are bounded by explicit timeouts. Device-specific services must report failure
-without converting a generic response into an acknowledged or verified state.
-The Pi, app, and ESP32 are not permitted to become prerequisites for
-normal dashcam recording.
+startup and cleanup causes. Transport requests are bounded by explicit timeouts.
+Device-specific services must report failure without converting a generic
+response into an acknowledged or verified state. The Pi, app, and ESP32 are not
+permitted to become prerequisites for normal dashcam recording.
 
 ## Baseline comparison
 

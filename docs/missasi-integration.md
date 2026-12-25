@@ -1,16 +1,14 @@
-# MISSASI integration and resource packs
+# MISSASI product boundary
 
-## Product and service boundary
-
-MISSASI is the visible operating-system and automotive product identity. The
-complete vendored Godwit foundation is under `missasi/godwit/`. Its HMI, board
-layers, dial firmware, radio tools, CAD, and image features remain traceable to
+MISSASI is the custom TrailCurrent Raspberry Pi OS head unit. The complete
+vendored Godwit foundation is under `missasi/godwit/`. Its HMI, board layers,
+dial firmware, radio tools, CAD, and image features remain traceable to
 upstream Godwit.
 
 Kenpi remains the Python backend, package, CLI, and systemd service name. Kenpi
-is integrated into MISSASI as a headless service. Kenpi-owned code must stay
-outside `missasi/godwit/`; changes to the vendored tree must retain upstream
-attribution and license records.
+runs inside MISSASI as a headless service. Kenpi-owned code must stay outside
+`missasi/godwit/`; changes to the vendored tree must retain upstream attribution
+and license records.
 
 The default Kenpi service is loopback-only and read-only for status. Godwit HMI,
 display, touch, dials, radio, voice, navigation, gateway, pairing, remote
@@ -18,8 +16,7 @@ access, assistant, diagnostics, camera, and vehicle transports are optional
 clients or features. None is enabled by the default status installation.
 
 Android is an optional diagnostic/control companion for the authenticated
-gateway. It is not the primary MISSASI display client and does not establish a
-physical display or touch path.
+gateway.
 
 ## Runtime capability boundary
 
@@ -69,20 +66,12 @@ It creates the pack deterministically from the repository's visual contract.
 
 A replacement pack or asset must:
 
-1. Keep each manifest path within the declared safe asset directories.
-2. Preserve every declared width and height.
-3. Preserve animation names, frame ordering, and frame metadata.
-4. Keep semantic labels, accessibility text, and state meaning in HTML rather
-   than encoding required text only in pixels.
-5. Avoid secrets, credentials, private media, packet captures, or other
-   sensitive material.
+1. Keep each manifest path within the declared safe asset prefix.
+2. Preserve manifest-defined element names, dimensions, and animation metadata.
+3. Remain visual/UI-only; it must not encode camera protocol, hardware transport,
+   GPIO/UART access, vehicle control, or recording control.
 
-The PNG files control the dashboard's visual skin, icons, panels, capability
-states, navigation surfaces, and animation frames. The pack is visual/UI-only.
-It does not implement a camera protocol, hardware transport, GPIO/UART access,
-vehicle control, physical display integration, or recording control.
-
-## Packaging and API delivery
+### Packaging and API delivery
 
 `pyproject.toml` includes `resource-packs/*.zip` as `kenpi.ui` package data. A
 built wheel therefore carries `missasi-default.zip`. The loopback API serves
@@ -112,6 +101,6 @@ diagnostics, and hardware integrations remain optional or off by default.
 
 Camera recording must remain independent of Kenpi failure, reboot, disconnect,
 or power loss. No A810 Lite transport, authentication, command, file-transfer,
-stream, physical display/touch path, Raspberry Pi deployment,
-ESP32 board behavior, or camera/vehicle transport is verified by this resource
-pack or by host-only tests. The overall project remains **NOT PRODUCTION READY**.
+stream, physical Raspberry Pi deployment, ESP32 board behavior, or camera/vehicle
+transport is verified by this resource pack or by host-only tests. The overall
+project remains **NOT PRODUCTION READY**.

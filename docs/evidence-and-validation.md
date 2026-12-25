@@ -22,7 +22,7 @@ wheel-content evidence only; they do not satisfy any hardware gate.
 |---|---|---|
 | Camera control | NOT VERIFIED | No actual setting changed, read back, and restored |
 | Live preview | NOT VERIFIED | No actual camera stream received or decoded |
-| Physical presentation/display | NOT VERIFIED | No physical display or touch validation; the PNG pack is not hardware evidence |
+| Physical MISSASI display | NOT VERIFIED | No physical display or touch validation; the PNG pack is not hardware evidence |
 
 ## Host-only checks
 
@@ -68,7 +68,7 @@ For hardware evidence, retain a reviewed record containing:
   acknowledgement, independent read-back, restoration, and restored read-back.
 - Gate 2: actual received/decoded frame, codec/resolution, measured delivered
   FPS and latency with measurement method, and interruption/recovery trace.
-- Gate 3: physical head-unit display and touch action correlated with a real
+- Gate 3: physical MISSASI display and touch action correlated with a real
   camera command/read-back and preview update.
 - Vehicle integration: verified schematic/pinout/protection, ignition
   debounce, startup and delayed shutdown traces, link-loss/watchdog/brownout
@@ -99,7 +99,7 @@ tasks remain blocked by Google Maven DNS.
 
 Browser integration verified real loopback health/capability responses, platform
 and collection diagnostics, removal of previous data after disconnection, and
-poll recovery after service restart. No camera or physical head unit was used.
+poll recovery after service restart. No camera or physical MISSASI unit was used.
 
 A read-only implementation review found and prompted fixes for misplaced Android
 lifecycle overrides and privileged installer trust-boundary flaws. Root-owned

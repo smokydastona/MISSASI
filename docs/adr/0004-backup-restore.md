@@ -7,7 +7,7 @@ Backups are versioned, integrity-checked archives. Restore is a transaction.
 This is a separate recovery subsystem, not part of the camera or API services.
 
 ## Contents
-Include: configuration, head-unit profiles, protocol evidence and fixtures,
+Include: configuration, protocol evidence and fixtures,
 application database, media index/metadata, user configuration, deployment
 configuration, firmware source/config. Optional (separately selected):
 original camera media. Exclude by default: device credentials, private keys,

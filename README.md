@@ -2,25 +2,25 @@
 
 **A safety-first automotive operating system foundation with the Kenpi service.**
 
-MISSASI vendors the Godwit Linux/Automotive Grade Linux foundation under
-[`missasi/godwit/`](missasi/godwit/). Kenpi remains the Python backend, package,
-CLI, and systemd service name for compatibility. MISSASI does not change the
-Kenpi service boundary: the default service is headless, loopback-only, and
-read-only for status.
+MISSASI is the complete custom TrailCurrent Raspberry Pi OS head unit. It vendors
+the TrailCurrent Godwit foundation under [`missasi/godwit/`](missasi/godwit/) for
+the Linux/Automotive Grade Linux OS, deployment, HMI, board layers, dial firmware,
+radio tools, CAD, and image integration. Kenpi remains the Python backend,
+package, CLI, and systemd service name integrated into the MISSASI image.
 
 ## Product boundary
 
-MISSASI/Godwit provides an optional operating-system, deployment, HMI, board,
-dial, radio, voice, and navigation foundation. Kenpi is a separate headless
-service integrated into that foundation. Kenpi-owned code stays outside the
-vendored `missasi/godwit/` tree.
+MISSASI/Godwit provides an operating-system, deployment, HMI, board, dial, radio,
+voice, and navigation foundation. Kenpi is a separate headless service integrated
+into that foundation. Kenpi-owned code stays outside the vendored
+`missasi/godwit/` tree.
 
-The shipped dashboard and resource pack provide visual/UI assets only. They do
-not establish compatibility with a camera, vehicle, display, touch panel, GPIO,
+The shipped dashboard and resource pack provide visual/UI assets only. They do not
+establish compatibility with a camera, vehicle, display, touch panel, GPIO,
 UART, or any other hardware.
 
 The optional Android application is a diagnostic and control companion for the
-authenticated gateway. It is not the MISSASI primary display or touch path.
+authenticated gateway.
 
 ## Current status
 
@@ -54,16 +54,9 @@ acceptance.
 
 The shipped visual pack is
 [`kenpi/ui/resource-packs/missasi-default.zip`](kenpi/ui/resource-packs/missasi-default.zip).
-It contains 60 PNG files: 30 visual dashboard elements and 30 animation frames,
-plus `manifest.toml` and replacement guidance. The manifest defines safe asset
-paths, declared dimensions, element names, and animation frame metadata.
-
-The pack is packaged in the Python wheel and is served by the local API at
-`/static/missasi-default.zip`. Replacement assets must preserve the manifest
-paths and dimensions. Semantic and accessibility text remains HTML; the PNG
-pack controls the visual skin, icons, panels, states, and animation frames.
-This is a visual/UI-only contract, not a hardware compatibility claim. See
-[`docs/missasi-integration.md`](docs/missasi-integration.md).
+It is a UI-only archive with 30 PNG elements, 30 animation frames, and
+`manifest.toml`. It is packaged in the wheel and served at
+`/static/missasi-default.zip`. It does not implement any hardware path.
 
 ## Development
 
@@ -98,19 +91,19 @@ It has no default GPIO assignments; see [`firmware/README.md`](firmware/README.m
 - [API](docs/api.md)
 - [Deployment](docs/deployment.md)
 - [Evidence and validation](docs/evidence-and-validation.md)
-- [Testing](docs/testing.md)
 - [Security](docs/security.md)
 - [Android companion](docs/android-companion.md)
+- [Testing](docs/testing.md)
 
 ## CI and evidence
 
 CI runs Python checks, builds the wheel, verifies package contents including the
 resource pack, checks deployment files, runs firmware host tests, and runs the
 Android JVM/gateway-interoperability checks where configured. These jobs do not
-build or run against real camera, Raspberry Pi, vehicle, or ESP32
-hardware. Physical acceptance gates remain unverified.
+build or run against real camera, Raspberry Pi, vehicle, or ESP32 hardware.
+Physical acceptance gates remain unverified.
 
 ## Project principle
 
-**MISSASI provides the foundation. Kenpi adds headless status, optional control,
-and visibility. The camera records independently.**
+**MISSASI is the head unit. Kenpi adds headless backend services inside MISSASI.
+The camera records independently.**

@@ -1,8 +1,8 @@
-# MISSASI integration
+# MISSASI product root
 
 This directory vendors the complete TrailCurrent Godwit source tree used as the
-Linux and Automotive Grade Linux foundation for MISSASI, running Kenpi as a
-headless service.
+Linux and Automotive Grade Linux foundation for MISSASI. Kenpi runs inside
+MISSASI as a headless Python backend service.
 
 ## Upstream snapshot
 
@@ -13,7 +13,7 @@ headless service.
   `godwit/THIRD_PARTY_LICENSES.md`
 
 The vendored tree is intentionally kept under `missasi/godwit/` so its HMI,
-board layers, dial firmware, radio tools, CAD and documentation remain
+board layers, dial firmware, radio tools, CAD, and image features remain
 traceable to upstream. Kenpi-owned service code must not be added inside that
 tree.
 
@@ -30,3 +30,18 @@ camera recording or local diagnostics.
 Review the upstream commit and its license changes before updating this copy.
 Record the new commit here, update the repository's dependency and attribution
 records, then run the headless Kenpi test and image-layer checks.
+
+## Product boundary
+
+MISSASI is the custom TrailCurrent Raspberry Pi OS head unit. Kenpi runs inside
+MISSASI as a headless service. Kenpi-owned code must stay outside
+`missasi/godwit/`; changes to the vendored tree must retain upstream attribution
+and license records.
+
+The default Kenpi service is loopback-only and read-only for status. Godwit HMI,
+display, touch, dials, radio, voice, navigation, gateway, pairing, remote
+access, assistant, diagnostics, camera, and vehicle transports are optional
+clients or features. None is enabled by the default status installation.
+
+Android is an optional diagnostic/control companion for the authenticated
+gateway.

@@ -12,7 +12,7 @@ is rejected).
 2. Kenpi creates a random single-use challenge, valid 5 minutes.
 3. QR carries pairing address, TLS certificate fingerprint and challenge. No permanent credential.
 4. Android creates a key pair in Android Keystore, submits public key and enrolment proof.
-5. Administrator explicitly approves on the Pi/head unit.
+5. Administrator explicitly approves on the MISSASI unit.
 6. Kenpi issues a device credential; the challenge is invalidated.
 
 ## Credentials
