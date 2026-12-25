@@ -12,7 +12,9 @@
 | E5 | Operation and resulting camera state independently verified |
 
 No A810 Lite or physical vehicle evidence was available during this implementation.
-No other-model research is presented as proof of A810 Lite compatibility.
+No other-model research is presented as proof of A810 Lite compatibility. The
+MISSASI PNG resource pack and its packaging tests provide visual-contract and
+wheel-content evidence only; they do not satisfy any hardware gate.
 
 ## Mandatory gates
 
@@ -20,7 +22,7 @@ No other-model research is presented as proof of A810 Lite compatibility.
 |---|---|---|
 | Camera control | NOT VERIFIED | No actual setting changed, read back, and restored |
 | Live preview | NOT VERIFIED | No actual camera stream received or decoded |
-| Kenwood touchscreen | NOT VERIFIED | No physical display/touch validation |
+| Physical presentation/display | NOT VERIFIED | No physical display or touch validation; the PNG pack is not hardware evidence |
 
 ## Host-only checks
 

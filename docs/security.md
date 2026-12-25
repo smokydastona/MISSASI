@@ -3,8 +3,10 @@
 The sample configuration contains no credentials. The implemented HTTP API
 binds to loopback in every environment and exposes only health, declared
 capabilities, and static dashboard assets. It has no TLS, authentication,
-camera commands, media routes, or WebSocket endpoint. Camera authentication is
-externally blocked by missing A810 Lite protocol evidence.
+camera commands. The loopback API has no WebSocket endpoint; authenticated
+WebSocket support exists only in the optional gateway. Camera authentication is
+externally blocked by missing A810 Lite protocol evidence. The packaged MISSASI
+PNG archive is static visual/UI data and does not grant hardware access.
 
 The server bounds concurrent request handlers to 16 and client socket waits to
 five seconds. Excess connections are closed rather than queued without a bound.

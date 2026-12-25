@@ -35,7 +35,7 @@ device integrations:
 - `kenpi.hardware`: concrete read-only device-tree/kernel platform observation
   for Pi 4B and Pi 5, integrated with health collection. It does not authorize
   GPIO operations or assign unverified board pins.
-- `android`: optional read-only diagnostic client, not a Kenwood display adapter.
+- `android`: optional diagnostic/control companion, not a Kenwood display adapter.
   Polling stops when its activity stops, and obsolete snapshots are discarded.
 
 The camera lifecycle state machine only records caller-reported phases; it does
@@ -55,6 +55,9 @@ over UART and coordinates Pi availability only. No path in the current software
 can switch camera power.
 
 ## Runtime and dependencies
+
+MISSASI packages the visual dashboard contract through `kenpi.ui.resource-packs/`; the
+PNG pack is UI-only and does not implement a hardware path.
 
 The host-only implementation uses Python's standard library at runtime. Python
 3.11+ is required. The development extra pins Ruff for formatting/linting; CI
