@@ -27,3 +27,4 @@ include = ["kenpi*"]
 
 [tool.setuptools.package-data]
 "kenpi.ui" = ["*.html", "*.css", "*.js"]
+"kenpi.ui.themes.default" = ["*.toml"]

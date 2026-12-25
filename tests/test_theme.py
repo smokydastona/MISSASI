@@ -1,0 +1,99 @@
+import asyncio
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from urllib.request import urlopen
+
+from kenpi.api.app import KenpiApiService
+from kenpi.core.config import KenpiConfig
+from kenpi.core.errors import ConfigurationError
+from kenpi.ui.theme import ThemeError, load_theme, validate_theme_id
+
+
+THEME = """schema_version = 1
+id = \"forest-night\"
+name = \"Forest Night\"
+version = \"1.0.0\"
+
+[colors]
+surface = \"#102018\"
+accent = \"#8ee3a1\"
+
+[typography]
+font_family = \"system-ui, sans-serif\"
+base_size_px = 20
+line_height = 1.4
+
+[shape]
+radius_rem = 1
+border_width_px = 2
+
+[spacing]
+page_rem = 1.25
+gap_rem = 0.75
+card_padding_rem = 1
+"""
+
+
+class ThemeLoaderTests(unittest.TestCase):
+    def test_loads_user_theme_and_generates_css_variables(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "forest-night"
+            path.mkdir()
+            (path / "theme.toml").write_text(THEME, encoding="utf-8")
+            theme = load_theme("forest-night", directory)
+        self.assertEqual(theme.id, "forest-night")
+        self.assertEqual(theme.source, "user")
+        self.assertIn("--kenpi-color-surface: #102018", theme.css())
+        self.assertIn("--kenpi-font-size: 20px", theme.css())
+
+    def test_invalid_theme_falls_back_to_packaged_default(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad"
+            path.mkdir()
+            (path / "theme.toml").write_text(
+                'schema_version = 1\nid = "bad"\nname = "Bad"\nversion = "1"\n\n[colors]\nsurface = "url(x)"\n',
+                encoding="utf-8",
+            )
+            theme = load_theme("bad", directory)
+        self.assertEqual(theme.id, "default")
+        self.assertEqual(theme.source, "packaged-default")
+
+    def test_rejects_unsafe_theme_id(self) -> None:
+        with self.assertRaises(ThemeError):
+            validate_theme_id("../escape")
+
+    def test_config_rejects_unsafe_theme_directory(self) -> None:
+        with self.assertRaises(ConfigurationError):
+            KenpiConfig(theme_directory="/var/lib/kenpi/../escape")
+
+
+class ThemeApiTests(unittest.IsolatedAsyncioTestCase):
+    async def test_theme_metadata_and_css_routes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "forest-night"
+            path.mkdir()
+            (path / "theme.toml").write_text(THEME, encoding="utf-8")
+            service = KenpiApiService(
+                port=0, theme="forest-night", theme_directory=directory
+            )
+            await service.start()
+            try:
+                metadata = await asyncio.to_thread(
+                    lambda: json.loads(
+                        urlopen(
+                            f"http://127.0.0.1:{service.bound_port}/api/v1/theme"
+                        ).read()
+                    )
+                )
+                css = await asyncio.to_thread(
+                    lambda: urlopen(
+                        f"http://127.0.0.1:{service.bound_port}/static/theme.css"
+                    ).read()
+                )
+            finally:
+                await service.stop()
+        self.assertEqual(metadata["id"], "forest-night")
+        self.assertEqual(metadata["source"], "user")
+        self.assertIn(b"--kenpi-color-surface: #102018", css)

@@ -21,3 +21,6 @@ vehicle_heartbeat_timeout_seconds = 5.0
 # gateway_hosts = ["192.168.1.50"]
 # gateway_port = 8443
 # state_directory = "/var/lib/kenpi"
+# User themes are loaded from theme_directory/<theme>/theme.toml.
+theme = "default"
+theme_directory = "/var/lib/kenpi/themes"

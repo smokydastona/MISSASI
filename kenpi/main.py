@@ -172,6 +172,8 @@ async def _serve(config_path: Path, safe_mode: bool = False) -> None:
         vehicle_provider=(lambda: link.snapshot().describe()) if link else None,
         features_provider=features.describe,
         assistant=assistant,
+        theme=config.theme,
+        theme_directory=config.theme_directory,
     )
     services: list = [link] if link else []
     services.append(service)

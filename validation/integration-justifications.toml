@@ -26,9 +26,6 @@ reason = "blocked:kenwood_touchscreen Display/touch path unverified on DMX5710S"
 [module."kenpi.kenwood.adapter"]
 reason = "blocked:kenwood_touchscreen Touch return path unverified"
 
-[module."kenpi.ui"]
-reason = "blocked:kenwood_touchscreen UI shell awaits the verified display path"
-
 [module."kenpi.video"]
 reason = "blocked:live_preview No verified camera stream source"
 
@@ -97,3 +94,9 @@ reason = "MQTT boundary awaiting an explicitly configured broker client"
 
 [module."kenpi.trailcurrent.signals"]
 reason = "transport-neutral signal schema used by optional TrailCurrent adapters"
+
+[module."kenpi.ui.themes"]
+reason = "packaged resource-pack namespace; themes are loaded through the validated loader"
+
+[module."kenpi.ui.themes.default"]
+reason = "packaged default theme data used as the safe fallback"

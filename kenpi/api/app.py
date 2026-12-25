@@ -21,6 +21,7 @@ from kenpi.core.events import EventBus
 from kenpi.headunit.profiles import list_profiles
 from kenpi.media.library import LocalMediaLibrary, MediaError
 from kenpi.services.health import collect_host_health
+from kenpi.ui.theme import load_theme
 
 logger = logging.getLogger(__name__)
 
@@ -101,6 +102,8 @@ class KenpiApiService:
         events: EventBus | None = None,
         features_provider: Callable[[], dict[str, object]] | None = None,
         assistant: object | None = None,
+        theme: str = "default",
+        theme_directory: str = "/var/lib/kenpi/themes",
     ) -> None:
         try:
             address = ipaddress.ip_address(host)
@@ -122,6 +125,8 @@ class KenpiApiService:
         self._events = events
         self._features_provider = features_provider
         self._assistant = assistant
+        self._theme_id = theme
+        self._theme_directory = theme_directory
         self._server: ThreadingHTTPServer | None = None
         self._server_task: asyncio.Task[None] | None = None
 
@@ -145,6 +150,7 @@ class KenpiApiService:
         events = self._events
         features_provider = self._features_provider
         assistant = self._assistant
+        theme = load_theme(self._theme_id, self._theme_directory)
         limiter = _TokenBucket(rate_per_second=50.0, burst=100)
         started_at_monotonic = time.monotonic()
         started_at_iso = datetime.now(timezone.utc).isoformat()
@@ -191,6 +197,13 @@ class KenpiApiService:
                     self._send_json(429, {"error": "rate_limited"})
                     return
                 path = self.path.split("?", 1)[0]
+                if path == "/static/theme.css":
+                    self._send(
+                        200,
+                        theme.css().encode("utf-8"),
+                        "text/css; charset=utf-8",
+                    )
+                    return
                 if path.startswith("/api/v1/media/") and len(path) > 14:
                     self._send_media(path[len("/api/v1/media/") :])
                     return
@@ -207,6 +220,8 @@ class KenpiApiService:
                         self._send_json(503, {"application_status": "degraded"})
                     else:
                         self._send(200, body, "application/json; charset=utf-8")
+                elif self.path == "/api/v1/theme":
+                    self._send_json(200, theme.describe())
                 elif self.path == "/api/v1/capabilities":
                     self._send_json(200, capability_payload(capabilities))
                 elif self.path == "/api/v1/head-units":
@@ -263,6 +278,7 @@ class KenpiApiService:
                             "version": _KENPI_VERSION,
                             "head_unit": selected_head_unit,
                             "presentation": presentation,
+                            "theme": theme.describe(),
                             "safe_mode": safe_mode,
                             "capability_states": {
                                 c.name: c.state.value for c in capabilities

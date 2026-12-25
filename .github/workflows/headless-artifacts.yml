@@ -30,11 +30,11 @@ jobs:
         run: python -m compileall -q kenpi
       - name: Verify the vendored Godwit snapshot
         run: |
-          test -f trailcurrent/README.md
-          test -f trailcurrent/godwit/README.md
-          test -f trailcurrent/godwit/LICENSE
-          test -f trailcurrent/godwit/THIRD_PARTY_LICENSES.md
-          test "$(find trailcurrent/godwit -type f | wc -l)" -ge 1900
+          test -f missasi/README.md
+          test -f missasi/godwit/README.md
+          test -f missasi/godwit/LICENSE
+          test -f missasi/godwit/THIRD_PARTY_LICENSES.md
+          test "$(find missasi/godwit -type f | wc -l)" -ge 1900
       - name: Build headless Python wheel
         run: python -m pip wheel --no-deps --wheel-dir out .
       - name: Build source artifact

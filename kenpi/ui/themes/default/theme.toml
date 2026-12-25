@@ -1,0 +1,33 @@
+schema_version = 1
+id = "default"
+name = "MISSASI Default"
+version = "1.0.0"
+author = "MISSASI"
+
+[colors]
+surface = "#101820"
+surface_raised = "#16202a"
+surface_active = "#253542"
+text = "#eef4f7"
+text_muted = "#b7c8d1"
+border = "#536775"
+accent = "#9bd5ff"
+warning = "#ffbf69"
+attention = "#ffd166"
+success = "#8ee3a1"
+link = "#9bd5ff"
+focus = "#9bd5ff"
+
+[typography]
+font_family = "system-ui, sans-serif"
+base_size_px = 18
+line_height = 1.5
+
+[shape]
+radius_rem = 0.75
+border_width_px = 1
+
+[spacing]
+page_rem = 1
+gap_rem = 0.75
+card_padding_rem = 1

@@ -1,7 +1,8 @@
-# TrailCurrent integration
+# MISSASI integration
 
 This directory vendors the complete TrailCurrent Godwit source tree used as the
-Linux and Automotive Grade Linux foundation for Kenpi.
+Linux and Automotive Grade Linux foundation for MISSASI, running Kenpi as a
+headless service.
 
 ## Upstream snapshot
 
@@ -11,17 +12,18 @@ Linux and Automotive Grade Linux foundation for Kenpi.
 - Upstream license: MIT, with additional third-party licenses documented in
   `godwit/THIRD_PARTY_LICENSES.md`
 
-The vendored tree is intentionally kept under `trailcurrent/godwit/` so its
-HMI, board layers, dial firmware, radio tools, CAD and documentation remain
+The vendored tree is intentionally kept under `missasi/godwit/` so its HMI,
+board layers, dial firmware, radio tools, CAD and documentation remain
 traceable to upstream. Kenpi-owned service code must not be added inside that
 tree.
 
 ## Kenpi boundary
 
-Kenpi uses Godwit as an operating-system, deployment and hardware-integration
-foundation. Kenpi itself is a headless systemd service. The Qt HMI, display,
-touch, dials, radio, voice and navigation components remain optional clients or
-image features and are not required for camera recording or local diagnostics.
+MISSASI uses Godwit as its operating-system, deployment and hardware-integration
+foundation. Kenpi itself is a headless systemd service integrated into the
+MISSASI image. The Qt HMI, display, touch, dials, radio, voice and navigation
+components remain optional clients or image features and are not required for
+camera recording or local diagnostics.
 
 ## Updating the snapshot
 

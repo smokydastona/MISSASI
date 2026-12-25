@@ -152,7 +152,7 @@ jobs:
           cp deploy/install-status.sh deploy/rollback-status.sh deploy/kenpi-status.service deploy/status.toml artifacts/deploy/
           cp config/kenpi.example.toml artifacts/deploy/
           cp README.md LICENSE artifacts/deploy/
-          cp -a trailcurrent artifacts/
+          cp -a missasi artifacts/
       - name: Assemble single bundle
         id: assemble
         run: |

@@ -33,6 +33,8 @@ class KenpiConfig:
     wireguard_port: int = 51820
     notify_ntfy_url: str = ""
     notify_webhook_url: str = ""
+    theme: str = "default"
+    theme_directory: str = "/var/lib/kenpi/themes"
 
     def _validate_vehicle_link(self) -> None:
         _validate_vehicle_link_fields(self)
@@ -85,6 +87,17 @@ class KenpiConfig:
             )
         ):
             raise ConfigurationError("media_directory must be an absolute path")
+        from kenpi.ui.theme import validate_theme_id
+
+        try:
+            validate_theme_id(self.theme)
+        except ValueError as exc:
+            raise ConfigurationError(str(exc)) from exc
+        if not isinstance(self.theme_directory, str) or (
+            not self.theme_directory.startswith("/")
+            or ".." in Path(self.theme_directory).parts
+        ):
+            raise ConfigurationError("theme_directory must be an absolute safe path")
         _validate_gateway(self)
         _validate_notify(self)
         if not address.is_loopback:
