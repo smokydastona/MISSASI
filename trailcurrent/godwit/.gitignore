@@ -1,0 +1,86 @@
+# AGL source checkout (fetched by os/scripts/setup.sh with repo)
+/os/agl/
+/os/tools/
+# Per-user build settings (see os/scripts/dev.env.example)
+/os/scripts/dev.env
+/os/setup.log
+/os/build-*.log
+
+# Yocto build output, in case a build directory or cache lands outside agl/
+/os/build*/
+sstate-cache/
+downloads/
+tmp/
+*.wic
+*.wic.zst
+*.wic.bmap
+
+# Desktop builds of the HMI
+/build/
+
+# Python bytecode from the build tools
+__pycache__/
+*.pyc
+
+# ESP-IDF builds of the dial firmware (sdkconfig is generated from
+# sdkconfig.defaults and must never be edited or committed)
+/dial-*/build/
+/dial-*/sdkconfig
+/dial-*/sdkconfig.old
+/dial-*/dependencies.lock
+/dial-*/managed_components/
+
+# Staged images and flashing tools (Dragon Q6A: Firehose loader and edl-ng)
+/os/boards/*/flash/
+
+# FreeCAD backups
+*.FCBak
+
+# Manufacturers' 3D models of the board, displays and encoders, used to fit
+# the enclosure. They come with no license to redistribute them, so each
+# developer downloads them (see THIRD_PARTY_LICENSES.md).
+/CAD/reference/
+/CAD/UC-595 7in Display Model.step
+
+# KiCad per-user view state, caches, locks and backups
+/EDA/**/*.kicad_prl
+/EDA/**/*-backups/
+/EDA/**/fp-info-cache
+/EDA/**/~*.lck
+/EDA/**/#auto_saved_files#
+/EDA/**/_autosave-*
+
+# Editor settings and tool logs, which hold per-machine paths
+.vscode/
+aqtinstall.log
+
+# AI agent configuration (local only — never commit)
+.claude
+.claude/
+.claude.md
+CLAUDE.md
+CLAUDE.MD
+.cursorrules
+.cursor/
+.github/copilot*
+.aider*
+.continue/
+.codeium/
+.tabnine*
+.sourcery.yaml
+
+# Voice and microphone recordings (wake word tests, dictation, training
+# clips) are people's voices and never belong in the repository. Music for
+# the demo library lives on the head unit, not here.
+*.wav
+*.raw
+*.pcm
+*.flac
+*.mp3
+*.ogg
+*.opus
+*.m4a
+*.aac
+*.aup3
+/recordings/
+**/recordings/

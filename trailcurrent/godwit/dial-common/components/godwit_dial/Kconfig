@@ -1,0 +1,38 @@
+menu "Godwit dial"
+
+choice GODWIT_DIAL_SIDE
+    prompt "Which dial this firmware is for"
+    default GODWIT_DIAL_SIDE_LEFT
+    help
+      Set by the dial-left and dial-right projects in their
+      sdkconfig.defaults. The head unit reads it from the dial's
+      DIAL_FEATURE_INFO report to tell the two apart, and it is in the USB
+      product name ("Godwit Dial Left" / "Godwit Dial Right").
+
+config GODWIT_DIAL_SIDE_LEFT
+    bool "Left"
+
+config GODWIT_DIAL_SIDE_RIGHT
+    bool "Right"
+
+endchoice
+
+config GODWIT_DIAL_HOST_TIMEOUT_MS
+    int "Standby after this long without a ring frame (ms)"
+    range 200 10000
+    default 1500
+    help
+      The head unit sends ~30 ring frames a second. When none arrives for
+      this long the dial shows its own standby face until they resume.
+
+config GODWIT_DIAL_HAPTIC_WINDOW_MS
+    int "Play a haptic tick only this soon after the knob moved (ms)"
+    range 50 1000
+    default 200
+    help
+      The head unit answers each turn with a DIAL_OUT_HAPTIC tick. One that
+      arrives later than this after the knob's last detent is dropped, so
+      the motor never runs once the knob is still, even if the head unit
+      was slow to answer.
+
+endmenu
