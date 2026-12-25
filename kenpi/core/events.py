@@ -32,6 +32,8 @@ class EventType(str, Enum):
     POWER_STATE_CHANGED = "vehicle.power_state_changed"
     ASSISTANT_REQUEST = "assistant.request_handled"
     ASSISTANT_DIAGNOSTICS = "assistant.diagnostics_run"
+    TRAILCURRENT_SIGNAL = "trailcurrent.signal"
+    TRAILCURRENT_FAULT = "trailcurrent.fault"
 
 
 @dataclass(frozen=True, slots=True)
