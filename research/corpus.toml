@@ -414,3 +414,63 @@ slug = "Biohub/octopi"
 category = "integration"
 role = "Unrelated: protein coordinate search in cryo-ET tomograms"
 kenpi_use = "Reviewed and rejected: name collision with OctoPi/OctoPrint, no automotive, Pi or camera relevance"
+
+[[project]]
+slug = "f-io/LIVI"
+category = "headunit"
+role = "Linux in-vehicle infotainment reference"
+kenpi_use = "Phase 0 comparative source audit target; no compatibility or adoption claim"
+
+[[project]]
+slug = "mrmees/openauto-prodigy"
+category = "headunit"
+role = "Qt/QML Android Auto and infotainment reference"
+kenpi_use = "Phase 0 comparative source audit target; no compatibility or adoption claim"
+
+[[project]]
+slug = "trailcurrentoss/TrailCurrentGodwit"
+category = "headunit"
+role = "TrailCurrent Godwit upstream foundation"
+kenpi_use = "Pinned vendored snapshot is under missasi/godwit; audit upstream changes before updates"
+
+[[project]]
+slug = "RobDeGeorge/OCTAVE"
+category = "headunit"
+role = "Automotive telemetry and dashboard reference"
+kenpi_use = "Phase 0 comparative source audit target; design reference until reviewed"
+
+[[project]]
+slug = "BoostedMoose/v-link"
+category = "integration"
+role = "Vehicle-data and OEM-style integration reference"
+kenpi_use = "Phase 0 comparative source audit target; read-only vehicle boundary required"
+
+[[project]]
+slug = "pipewire/pipewire"
+category = "media"
+role = "Central Linux audio and media graph"
+kenpi_use = "Phase 0 comparative source audit target; platform dependency candidate"
+
+[[project]]
+slug = "pipewire/wireplumber"
+category = "media"
+role = "PipeWire session and policy manager"
+kenpi_use = "Phase 0 comparative source audit target; platform dependency candidate"
+
+[[project]]
+slug = "eclipse-kuksa/kuksa-databroker"
+category = "integration"
+role = "Vehicle signal data broker"
+kenpi_use = "Phase 0 comparative source audit target; typed read-only signal boundary required"
+
+[[project]]
+slug = "COVESA/vehicle_signal_specification"
+category = "integration"
+role = "Standard vehicle signal schema"
+kenpi_use = "Phase 0 comparative source audit target; schema/reference candidate"
+
+[[project]]
+slug = "rauc/rauc"
+category = "quality"
+role = "Signed embedded Linux update and rollback system"
+kenpi_use = "Phase 0 comparative source audit target; platform dependency candidate"

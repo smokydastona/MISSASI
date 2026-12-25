@@ -46,26 +46,33 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [meshtastic/firmware](https://github.com/meshtastic/firmware) | GPL-3.0 | 2026-11-07 | reference-only (copyleft) | ESP32 + SX1262 LoRa firmware: Board-support reference for SX1262; GPL; not vehicle power firmware |
 | [platformio/platformio-core](https://github.com/platformio/platformio-core) | Apache-2.0 | 2026-10-16 | may-depend (permissive; confirm per component) | Embedded build/test: Already used (firmware/platformio.ini) |
 
-## infotainment
+## headunit
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
 | [Mauznemo/SmartifyOS](https://github.com/Mauznemo/SmartifyOS) | NOASSERTION | 2025-11-13 | reference-only (license unclear) | Custom infotainment GUI: Reference; license is non-standard, review before any reuse |
 | [PiDashLab/EMU-PiDashboard](https://github.com/PiDashLab/EMU-PiDashboard) | GPL-3.0 | 2025-12-08 | reference-only (copyleft) | Qt/QML Pi dashboard with SocketCAN: UI/kiosk reference; GPL |
+| [RobDeGeorge/OCTAVE](https://github.com/RobDeGeorge/OCTAVE) | none/unknown | unknown | reference-only (license unclear) | Automotive telemetry and dashboard reference: Phase 0 comparative source audit target; design reference until reviewed |
 | [aa-proxy/aa-proxy-rs](https://github.com/aa-proxy/aa-proxy-rs) | GPL-2.0 | 2026-11-05 | reference-only (copyleft) | Android Auto protocol proxy (Rust): Protocol reference only; Kenpi is not an Android Auto receiver |
+| [f-io/LIVI](https://github.com/f-io/LIVI) | none/unknown | unknown | reference-only (license unclear) | Linux in-vehicle infotainment reference: Phase 0 comparative source audit target; no compatibility or adoption claim |
 | [f1xpl/openauto](https://github.com/f1xpl/openauto) | none/unknown | 2024-12-12 | reference-only (license unclear) | Original OpenAuto: Upstream of OpenCarDev fork; no license declared |
+| [mrmees/openauto-prodigy](https://github.com/mrmees/openauto-prodigy) | none/unknown | unknown | reference-only (license unclear) | Qt/QML Android Auto and infotainment reference: Phase 0 comparative source audit target; no compatibility or adoption claim |
 | [nisargjhaveri/WirelessAndroidAutoDongle](https://github.com/nisargjhaveri/WirelessAndroidAutoDongle) | MIT | 2025-07-27 | may-depend (permissive; confirm per component) | Pi wireless Android Auto dongle: Reference for Pi USB gadget/Bluetooth handoff |
 | [openDsh/dash](https://github.com/openDsh/dash) | GPL-3.0 | 2024-10-25 | reference-only (copyleft) | Qt/QML Android Auto + vehicle dashboard: Reference for touchscreen navigation and camera/media tabs; GPL, do not copy code |
 | [opencardev/crankshaft](https://github.com/opencardev/crankshaft) | GPL-3.0 | 2026-10-04 | reference-only (copyleft) | Pi Android Auto distribution: Reference for Pi image/boot/kiosk integration |
 | [opencardev/openauto](https://github.com/opencardev/openauto) | GPL-3.0 | 2026-02-10 | reference-only (copyleft) | Android Auto head unit (Qt): Reference only; needs phone projection, not a Pi-as-source path |
+| [trailcurrentoss/TrailCurrentGodwit](https://github.com/trailcurrentoss/TrailCurrentGodwit) | none/unknown | unknown | reference-only (license unclear) | TrailCurrent Godwit upstream foundation: Pinned vendored snapshot is under missasi/godwit; audit upstream changes before updates |
 
 ## integration
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
 | [Biohub/octopi](https://github.com/Biohub/octopi) | NOASSERTION | 2026-10-07 | reference-only (license unclear) | Unrelated: protein coordinate search in cryo-ET tomograms: Reviewed and rejected: name collision with OctoPi/OctoPrint, no automotive, Pi or camera relevance |
+| [BoostedMoose/v-link](https://github.com/BoostedMoose/v-link) | none/unknown | unknown | reference-only (license unclear) | Vehicle-data and OEM-style integration reference: Phase 0 comparative source audit target; read-only vehicle boundary required |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | none/unknown | unknown | reference-only (license unclear) | Standard vehicle signal schema: Phase 0 comparative source audit target; schema/reference candidate |
 | [OctoPrint/OctoPrint](https://github.com/OctoPrint/OctoPrint) | AGPL-3.0 | 2026-10-30 | reference-only (copyleft) | 3D-printer web interface (AGPL-3.0 Python): Reviewed design, code not copied (AGPL). Ideas reimplemented independently: start-once safe mode that skips optional services. Studied and not adopted: plugin hook system, event bus and app-key approval workflow, because Kenpi has no consumers for them yet |
 | [bq/OctoPrint-AppCompanion](https://github.com/bq/OctoPrint-AppCompanion) | none/unknown | 2015-10-06 | reference-only (license unclear) | 2015 OctoPrint plugin whitelisting one Android app key (source header says AGPLv3; GitHub shows no license): Reference only. Shows pre-shared app-key identity for an Android companion; Kenpi's companion has no remote command path, so nothing to adopt |
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | none/unknown | unknown | reference-only (license unclear) | Vehicle signal data broker: Phase 0 comparative source audit target; typed read-only signal boundary required |
 | [eclipse-mosquitto/mosquitto](https://github.com/eclipse-mosquitto/mosquitto) | NOASSERTION | 2026-11-06 | reference-only (license unclear) | MQTT broker: Optional internal bus; not adopted (single-process design) |
 | [eclipse-paho/paho.mqtt.python](https://github.com/eclipse-paho/paho.mqtt.python) | NOASSERTION | 2026-11-04 | reference-only (license unclear) | MQTT client: Optional; not adopted |
 | [home-assistant/core](https://github.com/home-assistant/core) | Apache-2.0 | 2026-11-07 | may-depend (permissive; confirm per component) | Integration/state architecture: Design reference for coordinator/entity pattern |
@@ -80,6 +87,8 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [GStreamer/gstreamer](https://github.com/GStreamer/gstreamer) | NOASSERTION | 2026-11-06 | reference-only (license unclear) | Media pipeline framework: Candidate RTSP/H.264 decode path on Pi (hardware decode) |
 | [bluenviron/mediamtx](https://github.com/bluenviron/mediamtx) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | RTSP/WebRTC/HLS server: Candidate bridge: camera RTSP to browser-friendly stream |
 | [mpv-player/mpv](https://github.com/mpv-player/mpv) | NOASSERTION | 2026-11-07 | reference-only (license unclear) | Media player: Candidate local playback of downloaded clips |
+| [pipewire/pipewire](https://github.com/pipewire/pipewire) | none/unknown | unknown | reference-only (license unclear) | Central Linux audio and media graph: Phase 0 comparative source audit target; platform dependency candidate |
+| [pipewire/wireplumber](https://github.com/pipewire/wireplumber) | none/unknown | unknown | reference-only (license unclear) | PipeWire session and policy manager: Phase 0 comparative source audit target; platform dependency candidate |
 
 ## pi
 
@@ -100,6 +109,7 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [PyCQA/bandit](https://github.com/PyCQA/bandit) | Apache-2.0 | 2026-11-02 | may-depend (permissive; confirm per component) | Python security lint: Candidate CI job |
 | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | Apache-2.0 | 2026-11-06 | may-depend (permissive; confirm per component) | Vulnerability scanning: Candidate for OS image/deps |
 | [astral-sh/ruff](https://github.com/astral-sh/ruff) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | Lint/format: Already used (pinned) |
+| [rauc/rauc](https://github.com/rauc/rauc) | none/unknown | unknown | reference-only (license unclear) | Signed embedded Linux update and rollback system: Phase 0 comparative source audit target; platform dependency candidate |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | LGPL-2.1 | 2026-11-06 | reference-only (copyleft) | Static analysis: Candidate CI job |
 
 ## reveng
