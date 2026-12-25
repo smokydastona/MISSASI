@@ -1,5 +1,28 @@
 # Architecture status
 
+## MISSASI ownership boundaries
+
+MISSASI is the product and operating-system identity. Godwit is the vendored
+Linux/Automotive Grade Linux foundation and remains traceable to upstream.
+Kenpi is the headless Python service and camera/vehicle gateway. Kenpi-owned
+code stays outside `missasi/godwit/`.
+
+Essential automotive functions use deterministic service contracts. Audio,
+radio, navigation, projection, camera, vehicle observation, physical controls,
+power supervision, and update handling must report typed state and explicit
+failure. They must not require an AI model, a network service, or the Android
+companion to operate.
+
+The optional AI computer uses a separate authenticated local intent boundary.
+It can request declared actions such as selecting a source or destination, but
+it cannot call internal transports directly or issue arbitrary vehicle writes.
+The dashcam recording path and reverse-camera safety path remain independent of
+Kenpi, MISSASI UI failure, and AI availability.
+
+The machine-readable capability and evidence register is
+`validation/register.toml`. It records implementation status separately from
+physical evidence. Host tests cannot promote a hardware capability beyond E0.
+
 ## Current implementation
 
 The Python package uses replaceable interfaces and separates core policy from

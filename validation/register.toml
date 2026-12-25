@@ -46,6 +46,94 @@ tests = ["tests/test_vehicle_link.py", "tests/test_vehicle_protocol.py"]
 missing = "Verified ESP32-S3 board revision, pinout and bench electrical test"
 
 [[capability]]
+id = "audio_routing"
+implementation = "blocked"
+hardware = false
+evidence = "E0"
+tests = ["tests/test_capability_register.py"]
+missing = "Deterministic audio service contract and PipeWire integration"
+
+[[capability]]
+id = "terrestrial_radio"
+implementation = "blocked"
+hardware = true
+evidence = "E0"
+tests = ["tests/test_capability_register.py"]
+missing = "SI4735 controller selection, tuner wiring, and bench reception test"
+
+[[capability]]
+id = "offline_navigation"
+implementation = "blocked"
+hardware = true
+evidence = "E0"
+tests = ["tests/test_capability_register.py"]
+missing = "Map renderer, routing engine, GPS receiver, and offline map validation"
+
+[[capability]]
+id = "phone_projection"
+implementation = "blocked"
+hardware = true
+evidence = "E0"
+tests = ["tests/test_capability_register.py"]
+missing = "Actual Android Auto and CarPlay transport and phone compatibility test"
+
+[[capability]]
+id = "parking_camera"
+implementation = "blocked"
+hardware = true
+evidence = "E0"
+tests = ["tests/test_capability_register.py", "tests/test_api_routes.py"]
+missing = "Verified camera input, reverse trigger, low-latency path, and stale-frame handling"
+
+[[capability]]
+id = "surround_view"
+implementation = "blocked"
+hardware = true
+evidence = "E0"
+tests = ["tests/test_capability_register.py"]
+missing = "Four-camera calibration, synchronization, stitching, and performance validation"
+
+[[capability]]
+id = "vehicle_observation"
+implementation = "partial"
+hardware = true
+evidence = "E0"
+tests = ["tests/test_vehicle_link.py", "tests/test_vehicle_protocol.py"]
+missing = "Bench validation of passive OBD-II/CAN observation and vehicle-specific decoding"
+
+[[capability]]
+id = "physical_controls"
+implementation = "blocked"
+hardware = true
+evidence = "E0"
+tests = ["tests/test_capability_register.py"]
+missing = "Rotary-control firmware, steering-wheel input path, and physical input test"
+
+[[capability]]
+id = "power_supervision"
+implementation = "partial"
+hardware = true
+evidence = "E0"
+tests = ["tests/test_vehicle_link.py", "tests/test_vehicle_protocol.py"]
+missing = "Verified board revision, protected ignition sensing, brownout, watchdog, and shutdown test"
+
+[[capability]]
+id = "update_rollback"
+implementation = "blocked"
+hardware = false
+evidence = "E0"
+tests = ["tests/test_capability_register.py"]
+missing = "Selected image update system with signed artifacts and interrupted-update rollback test"
+
+[[capability]]
+id = "ai_intent_gateway"
+implementation = "partial"
+hardware = false
+evidence = "E0"
+tests = ["tests/test_capability_register.py", "tests/test_approvals.py"]
+missing = "Typed local intent API that remains unavailable without the AI computer and cannot issue arbitrary vehicle writes"
+
+[[capability]]
 id = "head_unit_registry"
 implementation = "complete"
 hardware = false

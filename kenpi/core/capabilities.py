@@ -52,4 +52,52 @@ INITIAL_CAPABILITIES = (
         EvidenceLevel.E0,
         "No ESP32 hardware or firmware validation",
     ),
+    Capability(
+        "terrestrial_radio",
+        CapabilityState.NOT_VERIFIED,
+        EvidenceLevel.E0,
+        "No tuner hardware or reception validation",
+    ),
+    Capability(
+        "offline_navigation",
+        CapabilityState.NOT_VERIFIED,
+        EvidenceLevel.E0,
+        "No GPS, renderer, routing, or offline map validation",
+    ),
+    Capability(
+        "phone_projection",
+        CapabilityState.NOT_VERIFIED,
+        EvidenceLevel.E0,
+        "No phone projection transport or device validation",
+    ),
+    Capability(
+        "parking_camera",
+        CapabilityState.BLOCKED,
+        EvidenceLevel.E0,
+        "No verified parking-camera input or reverse-trigger path",
+    ),
+    Capability(
+        "surround_view",
+        CapabilityState.BLOCKED,
+        EvidenceLevel.E0,
+        "No calibrated synchronized four-camera system",
+    ),
+    Capability(
+        "vehicle_observation",
+        CapabilityState.NOT_VERIFIED,
+        EvidenceLevel.E0,
+        "Vehicle link exists but physical passive observation is unverified",
+    ),
+    Capability(
+        "physical_controls",
+        CapabilityState.NOT_VERIFIED,
+        EvidenceLevel.E0,
+        "No physical rotary or steering-wheel input validation",
+    ),
+    Capability(
+        "power_supervision",
+        CapabilityState.NOT_VERIFIED,
+        EvidenceLevel.E0,
+        "Power state machine exists but electrical behavior is unverified",
+    ),
 )

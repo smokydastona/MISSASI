@@ -21,6 +21,31 @@ Android is an optional diagnostic/control companion for the authenticated
 gateway. It is not a Kenwood display adapter and does not establish a physical
 Kenwood display or touch path.
 
+## Runtime capability boundary
+
+MISSASI capabilities are registered independently from their eventual hardware
+implementations. A capability may be declared as `blocked`, `not_verified`, or
+`partial` without enabling a transport. The register in
+`validation/register.toml` is the source of truth for implementation status,
+hardware dependence, evidence level, tests, and remaining validation work.
+
+The platform is divided into these ownership domains:
+
+- Godwit owns the upstream HMI, board layers, dial firmware, radio tools, CAD,
+  and image integration.
+- Kenpi owns headless service contracts, deterministic state, camera gateway
+  policy, vehicle observation, diagnostics, and the local API.
+- Platform service adapters will own audio, radio, navigation, phone projection,
+  parking cameras, and physical controls without placing vendor protocols in
+  core policy.
+- The optional AI computer may submit typed intents through an authenticated
+  local gateway. It is never a prerequisite for radio, navigation, camera,
+  audio, power, or vehicle status operation.
+
+The reverse-camera and dashcam paths remain independent of Kenpi and AI failure.
+No capability is promoted to hardware-verified from host tests, documentation,
+or a visual resource pack.
+
 ## Default PNG resource pack
 
 The shipped pack is:

@@ -31,6 +31,17 @@ HARDWARE-VERIFIED (never reached, nothing is above E0), BLOCKED (needs evidence)
 | media_access | partial | yes | E0 | Camera file listing/download protocol; local library is implemented |
 | kenwood_touchscreen | blocked | yes | E0 | Physical DMX5710S display and touch-return validation |
 | vehicle_power_coordination | partial | yes | E0 | Verified ESP32-S3 board revision, pinout and bench electrical test |
+| audio_routing | blocked | no | E0 | Deterministic audio service contract and PipeWire integration |
+| terrestrial_radio | blocked | yes | E0 | SI4735 controller selection, tuner wiring, and bench reception test |
+| offline_navigation | blocked | yes | E0 | Map renderer, routing engine, GPS receiver, and offline map validation |
+| phone_projection | blocked | yes | E0 | Actual Android Auto and CarPlay transport and phone compatibility test |
+| parking_camera | blocked | yes | E0 | Verified camera input, reverse trigger, low-latency path, and stale-frame handling |
+| surround_view | blocked | yes | E0 | Four-camera calibration, synchronization, stitching, and performance validation |
+| vehicle_observation | partial | yes | E0 | Bench validation of passive OBD-II/CAN observation and vehicle-specific decoding |
+| physical_controls | blocked | yes | E0 | Rotary-control firmware, steering-wheel input path, and physical input test |
+| power_supervision | partial | yes | E0 | Verified board revision, protected ignition sensing, brownout, watchdog, and shutdown test |
+| update_rollback | blocked | no | E0 | Selected image update system with signed artifacts and interrupted-update rollback test |
+| ai_intent_gateway | partial | no | E0 | Typed local intent API that remains unavailable without the AI computer and cannot issue arbitrary vehicle writes |
 | head_unit_registry | complete | no | E0 | - |
 | read_only_api | complete | no | E0 | - |
 | research_corpus | complete | no | E0 | - |
