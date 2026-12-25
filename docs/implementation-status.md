@@ -31,7 +31,8 @@ HARDWARE-VERIFIED (never reached, nothing is above E0), BLOCKED (needs evidence)
 | media_access | partial | yes | E0 | Camera file listing/download protocol; local library is implemented |
 | kenwood_touchscreen | blocked | yes | E0 | Physical DMX5710S display and touch-return validation |
 | vehicle_power_coordination | partial | yes | E0 | Verified ESP32-S3 board revision, pinout and bench electrical test |
-| audio_routing | blocked | no | E0 | Deterministic audio service contract and PipeWire integration |
+| audio_routing | partial | no | E0 | Concrete audio adapter, PipeWire integration, and hardware output validation |
+| platform_state_contracts | complete | no | E0 | - |
 | terrestrial_radio | blocked | yes | E0 | SI4735 controller selection, tuner wiring, and bench reception test |
 | offline_navigation | blocked | yes | E0 | Map renderer, routing engine, GPS receiver, and offline map validation |
 | phone_projection | blocked | yes | E0 | Actual Android Auto and CarPlay transport and phone compatibility test |

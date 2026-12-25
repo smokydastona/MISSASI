@@ -31,6 +31,7 @@ device integrations:
 - `kenpi.core`: strict TOML configuration, evidence/capability models, errors,
   and operation results that distinguish transmission, response, acknowledgement,
   and independent verification.
+- `kenpi.platform`: deterministic service lifecycle and typed state contracts for audio, radio, navigation, camera, vehicle observation, and power supervision. These contracts report state only and do not open hardware transports.
 - `kenpi.camera`: transport and codec protocols, explicit command classification,
   session-provider contract, an orchestration service that rejects unknown
   commands, requires E4 evidence and payload validation, serializes requests,

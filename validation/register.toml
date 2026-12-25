@@ -47,11 +47,19 @@ missing = "Verified ESP32-S3 board revision, pinout and bench electrical test"
 
 [[capability]]
 id = "audio_routing"
-implementation = "blocked"
+implementation = "partial"
 hardware = false
 evidence = "E0"
-tests = ["tests/test_capability_register.py"]
-missing = "Deterministic audio service contract and PipeWire integration"
+tests = ["tests/test_capability_register.py", "tests/test_platform_contracts.py"]
+missing = "Concrete audio adapter, PipeWire integration, and hardware output validation"
+
+[[capability]]
+id = "platform_state_contracts"
+implementation = "complete"
+hardware = false
+evidence = "E0"
+tests = ["tests/test_platform_contracts.py"]
+missing = ""
 
 [[capability]]
 id = "terrestrial_radio"
