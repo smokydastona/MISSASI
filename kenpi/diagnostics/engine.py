@@ -8,6 +8,7 @@ from typing import Any
 from kenpi.diagnostics.checks import CheckRegistry, default_registry
 from kenpi.diagnostics.faults import detect_faults
 from kenpi.diagnostics.history import DiagnosticHistory
+from kenpi.diagnostics.incidents import IncidentTimeline
 from kenpi.diagnostics.issues import IssueDatabase, required_permission_for_step
 from kenpi.diagnostics.logs import LogAnalysis, analyze
 from kenpi.diagnostics.models import (
@@ -27,6 +28,7 @@ class Report:
     results: tuple[CheckResult, ...]
     causes: tuple[Cause, ...]
     log_summary: dict[str, Any] | None
+    incidents: tuple[dict[str, Any], ...] = ()
 
     @property
     def subsystem_status(self) -> dict[str, str]:
@@ -53,6 +55,7 @@ class Report:
             "checks": [r.describe() for r in self.results],
             "causes": [c.describe() for c in self.causes],
             "logs": self.log_summary,
+            "incidents": list(self.incidents),
         }
 
     def render_text(self) -> str:
@@ -82,12 +85,14 @@ class DiagnosticsEngine:
         issues: IssueDatabase | None = None,
         remediation: RemediationRegistry | None = None,
         history: DiagnosticHistory | None = None,
+        incidents: IncidentTimeline | None = None,
     ) -> None:
         self._context = context
         self._registry = registry or default_registry()
         self.issues = issues or IssueDatabase()
         self.remediation = remediation or RemediationRegistry()
         self.history = history or DiagnosticHistory()
+        self.incidents = incidents or IncidentTimeline()
 
     def run(self) -> Report:
         results = self._registry.run(self._context)
@@ -107,7 +112,13 @@ class DiagnosticsEngine:
             if analysis
             else None
         )
-        report = Report(self._context.clock(), tuple(results), tuple(causes), summary)
+        report = Report(
+            self._context.clock(),
+            tuple(results),
+            tuple(causes),
+            summary,
+            tuple(item.describe() for item in self.incidents.incidents()),
+        )
         self.history.record(
             "report",
             report.generated_at,
