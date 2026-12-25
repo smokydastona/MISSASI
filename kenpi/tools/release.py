@@ -14,6 +14,7 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE_RE = re.compile(r"^\d+\.\d+$")
@@ -129,6 +130,31 @@ def missing(manifest: dict) -> list[str]:
     ]
 
 
+def verify_bundle(bundle_path: Path, expected_commit: str | None = None) -> dict[str, Any]:
+    """Verify bundle paths, manifest hashes, and an optional immutable commit."""
+    with zipfile.ZipFile(bundle_path) as bundle:
+        names = set(bundle.namelist())
+        if "manifest.json" not in names or "SHA256SUMS" not in names:
+            raise ValueError("bundle is missing manifest.json or SHA256SUMS")
+        manifest = json.loads(bundle.read("manifest.json"))
+        if expected_commit is not None and manifest.get("commit") != expected_commit:
+            raise ValueError("bundle commit does not match expected commit")
+        entries = {
+            entry["path"]: entry["sha256"]
+            for component in manifest.get("components", {}).values()
+            for entry in component.get("files", [])
+        }
+        if set(entries) - names:
+            raise ValueError("manifest references a file absent from the bundle")
+        if any(Path(name).is_absolute() or ".." in Path(name).parts for name in entries):
+            raise ValueError("manifest contains an unsafe path")
+        for name, expected_hash in entries.items():
+            actual_hash = hashlib.sha256(bundle.read(name)).hexdigest()
+            if actual_hash != expected_hash:
+                raise ValueError(f"checksum mismatch: {name}")
+        return manifest
+
+
 def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "version":
         print(compute_version(read_base(), int(argv[1])))
@@ -143,9 +169,13 @@ def main(argv: list[str]) -> int:
             print(f"bundle incomplete, missing: {', '.join(gaps)}", file=sys.stderr)
             return 1
         return 0
+    if len(argv) in {2, 3} and argv[0] == "verify":
+        verify_bundle(Path(argv[1]), argv[2] if len(argv) == 3 else None)
+        print("bundle verified")
+        return 0
     print(
         "usage: release version <count> | stamp <version> | "
-        "assemble <artifacts> <zip> <version> <commit>",
+        "assemble <artifacts> <zip> <version> <commit> | verify <zip> [commit]",
         file=sys.stderr,
     )
     return 2

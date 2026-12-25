@@ -56,6 +56,37 @@ class ReleaseTests(unittest.TestCase):
                 loaded = json.loads(bundle.read("manifest.json"))
             self.assertEqual(loaded["version"], "0.2.3")
 
+    def test_verify_bundle_checks_manifest_hashes_and_commit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for component in release.COMPONENTS:
+                (tmp / "a" / component).mkdir(parents=True)
+                (tmp / "a" / component / "file.bin").write_bytes(component.encode())
+            bundle_path = tmp / "out.zip"
+            release.assemble(tmp / "a", bundle_path, "0.2.3", "abc")
+            manifest = release.verify_bundle(bundle_path, "abc")
+            self.assertEqual(manifest["commit"], "abc")
+            with self.assertRaises(ValueError):
+                release.verify_bundle(bundle_path, "different")
+
+    def test_verify_bundle_rejects_tampered_member(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            for component in release.COMPONENTS:
+                (tmp / "a" / component).mkdir(parents=True)
+                (tmp / "a" / component / "file.bin").write_bytes(component.encode())
+            bundle_path = tmp / "out.zip"
+            release.assemble(tmp / "a", bundle_path, "0.2.3", "abc")
+            rewritten = tmp / "tampered.zip"
+            with zipfile.ZipFile(bundle_path) as source, zipfile.ZipFile(rewritten, "w") as target:
+                for item in source.infolist():
+                    data = source.read(item.filename)
+                    if item.filename == "python/file.bin":
+                        data = b"tampered"
+                    target.writestr(item, data)
+            with self.assertRaisesRegex(ValueError, "checksum mismatch"):
+                release.verify_bundle(rewritten)
+
     def test_missing_component_is_reported_not_hidden(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)

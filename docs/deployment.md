@@ -117,6 +117,17 @@ same status service on a fresh Raspberry Pi OS Lite (64-bit) image is in
 | `deploy/` | install/rollback scripts, systemd unit, example config |
 | `manifest.json`, `SHA256SUMS` | versions, commit, per-file checksums |
 
+Verify a downloaded bundle before handing it to an installer:
+
+```sh
+python -m kenpi.tools.release verify kenpi-<version>.zip FULL_COMMIT_SHA
+```
+
+Verification rejects missing manifests, unsafe member paths, absent manifest members,
+checksum mismatches, and an unexpected immutable commit. It does not replace release
+signing or hardware acceptance; signature verification remains a release-engineering
+requirement before production deployment.
+
 The version is `VERSION` (MAJOR.MINOR, edit to bump a release line) plus the
 commit count, e.g. `0.2.57`, so every commit gets a higher number with no manual
 edits. The same number is stamped into the wheel and the APK (`versionName`,
