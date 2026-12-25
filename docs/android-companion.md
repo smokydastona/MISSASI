@@ -1,8 +1,8 @@
 # Android companion
 
 Native Kotlin app in `android/`. It talks to the authenticated Kenpi gateway (HTTPS and
-`/ws`), not the loopback API. It is a diagnostic/status companion, not the Kenwood interface
-(no DMX5710S display/touch pathway exists).
+`/ws`), not the loopback API. It is an optional MISSASI diagnostic/control companion,
+not a Kenwood display adapter (no DMX5710S display/touch pathway exists).
 
 ## Layout
 

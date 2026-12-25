@@ -2,13 +2,15 @@
 
 | ADR | Decision | Implementation |
 | --- | --- | --- |
-| [0001](0001-websocket-push.md) | Authenticated WebSocket event channel | NOT IMPLEMENTED |
-| [0002](0002-android-pairing.md) | QR enrolment, per-device revocable credentials | NOT IMPLEMENTED |
-| [0003](0003-remote-gateway.md) | Local-first, WireGuard remote access | NOT IMPLEMENTED |
-| [0004](0004-backup-restore.md) | Versioned backups, transactional restore | NOT IMPLEMENTED |
+| [0001](0001-websocket-push.md) | Authenticated WebSocket event channel | Server-side implemented and tested; field/client integration unverified |
+| [0002](0002-android-pairing.md) | QR enrolment, per-device revocable credentials | Implemented and CI interop verified; no device run |
+| [0003](0003-remote-gateway.md) | Local-first, WireGuard remote access | CI integration verified; no phone/WAN/field validation |
+| [0004](0004-backup-restore.md) | Versioned backups, transactional restore | Integration tested; Pi restore and live SFTP remain unverified |
 
-Status is "Accepted" for the design only. A record's feature is complete only
-with integration evidence and failure-path tests, not interfaces or mocks.
+Status is "Accepted" for the design. Implementation notes above distinguish
+server-side code and CI integration from field validation. A record's feature is
+complete only with integration evidence and failure-path tests, not interfaces
+or mocks.
 
 Shared rules (mandatory for all four):
 

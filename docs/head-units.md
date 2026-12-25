@@ -2,7 +2,9 @@
 
 ## Status: NOT VERIFIED (no head unit has been tested)
 
-Kenpi is head-unit agnostic and runs headlessly by default. Set `head_unit` in
+MISSASI and Kenpi are head-unit agnostic and run headlessly by default. Head-unit
+profiles are optional legacy presentation targets, not the default MISSASI
+interface. Set `head_unit` in
 `[kenpi]` only when an optional presentation client is being described; the
 registry is in `kenpi/headunit/profiles.py` and is listed read-only at
 `GET /api/v1/head-units`. `DisplayAdapter` and

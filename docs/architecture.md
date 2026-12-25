@@ -93,4 +93,4 @@ See also [research corpus](research-corpus.md).
 
 ## Decision records
 
-See [docs/adr/](adr/README.md) for the accepted designs for WebSocket push, Android pairing, the WireGuard remote gateway and backup/restore. They are design only; none is implemented.
+See [docs/adr/](adr/README.md) for the accepted designs and current implementation status for WebSocket push, Android pairing, the WireGuard remote gateway, and backup/restore. Server-side and CI-tested portions remain distinct from field validation. The MISSASI resource pack is a packaged visual/UI layer, not a hardware integration.

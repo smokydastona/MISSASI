@@ -11,6 +11,12 @@ routes. Do not enable a hardware service based solely on the interfaces in this
 package. Installation never enables GPIO, UART, camera access, or camera power
 control.
 
+The MISSASI default visual resource pack is package data in
+`kenpi/ui/resource-packs/missasi-default.zip`. A wheel carries the archive and
+the loopback API serves it at `/static/missasi-default.zip`. This is a visual/UI
+asset contract only; installing it does not enable hardware access or establish
+compatibility with a camera, vehicle, display, or touch panel.
+
 ## Clean installation
 
 Use a supported Linux system with Python 3.11+, `python3-venv`, Git, Bash,
