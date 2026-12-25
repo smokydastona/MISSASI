@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 # Kenpi is vendored as a Python package in the repository root. Yocto fetches
 # it by commit from the MISSASI repository.
-SRCREV = "760c05d9f1d1ab13198b20c076c616539eb9f1cc"
+SRCREV = "4c3ab94e398bc13af4ac6130989c97d885cb471e"
 PV = "0.1.0+git${SRCPV}"
 
 SRC_URI = "git://github.com/smokydastona/Kenpi.git;branch=main \
