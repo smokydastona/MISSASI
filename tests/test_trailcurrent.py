@@ -22,7 +22,9 @@ class TrailCurrentTests(unittest.IsolatedAsyncioTestCase):
         result = await bus.publish(_signal())
         transport.publish.assert_awaited_once_with(result)
         replay = events.events_after()
-        self.assertEqual(replay["events"][0]["type"], EventType.TRAILCURRENT_SIGNAL.value)
+        self.assertEqual(
+            replay["events"][0]["type"], EventType.TRAILCURRENT_SIGNAL.value
+        )
         self.assertEqual(result.describe()["name"], "camera.recording.status")
 
     async def test_mqtt_requires_connection_and_uses_qos_one(self) -> None:
@@ -33,7 +35,10 @@ class TrailCurrentTests(unittest.IsolatedAsyncioTestCase):
         adapter.mark_connected()
         await adapter.publish(TrailCurrentEvent(_signal(), "event-2"))
         client.publish.assert_awaited_once()
-        self.assertEqual(client.publish.await_args.args[0], "trailcurrent/vehicle-1/camera.recording.status")
+        self.assertEqual(
+            client.publish.await_args.args[0],
+            "trailcurrent/vehicle-1/camera.recording.status",
+        )
         self.assertEqual(client.publish.await_args.kwargs["qos"], 1)
 
     async def test_can_adapter_stays_blocked_until_mapping_exists(self) -> None:

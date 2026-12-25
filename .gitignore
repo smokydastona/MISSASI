@@ -16,3 +16,4 @@ config/kenpi.yaml
 os-image/.pi-gen/
 firmware/.native-build/
 .zipmem/
+.harness/

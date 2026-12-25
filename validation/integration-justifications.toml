@@ -79,3 +79,21 @@ reason = "operator tool run with python -m; not imported by the service"
 
 [module."kenpi.tools.research_corpus"]
 reason = "operator tool run with python -m; not imported by the service"
+
+[module."kenpi.trailcurrent"]
+reason = "headless integration package; composed only when a TrailCurrent transport is configured"
+
+[module."kenpi.trailcurrent.bus"]
+reason = "transport-neutral publisher boundary; no default transport is enabled"
+
+[module."kenpi.trailcurrent.can"]
+reason = "SocketCAN boundary awaiting vehicle-specific signal mappings and bench evidence"
+
+[module."kenpi.trailcurrent.events"]
+reason = "versioned event serialization used by optional TrailCurrent transports"
+
+[module."kenpi.trailcurrent.mqtt"]
+reason = "MQTT boundary awaiting an explicitly configured broker client"
+
+[module."kenpi.trailcurrent.signals"]
+reason = "transport-neutral signal schema used by optional TrailCurrent adapters"

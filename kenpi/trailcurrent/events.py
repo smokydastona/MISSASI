@@ -21,11 +21,17 @@ class TrailCurrentEvent:
         return {"event_id": self.event_id, **self.signal.describe()}
 
     def encode(self) -> bytes:
-        return json.dumps(self.describe(), separators=(",", ":"), sort_keys=True).encode()
+        return json.dumps(
+            self.describe(), separators=(",", ":"), sort_keys=True
+        ).encode()
 
     @classmethod
     def decode(cls, payload: bytes) -> dict[str, object]:
         value = json.loads(payload)
-        if not isinstance(value, dict) or "event_id" not in value or "name" not in value:
+        if (
+            not isinstance(value, dict)
+            or "event_id" not in value
+            or "name" not in value
+        ):
             raise ValueError("invalid TrailCurrent event")
         return value
