@@ -26,5 +26,5 @@ dev = ["ruff==0.11.2"]
 include = ["kenpi*"]
 
 [tool.setuptools.package-data]
-"kenpi.ui" = ["*.html", "*.css", "*.js"]
+"kenpi.ui" = ["*.html", "*.css", "*.js", "resource-packs/*.zip"]
 "kenpi.ui.themes.default" = ["*.toml"]

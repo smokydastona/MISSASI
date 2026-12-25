@@ -1,0 +1,229 @@
+"""Build the deterministic default MISSASI PNG resource pack."""
+
+from __future__ import annotations
+
+import argparse
+import struct
+import tempfile
+import zlib
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+WIDTH = 64
+HEIGHT = 64
+BG = (16, 24, 32, 255)
+SURFACE = (22, 32, 42, 255)
+ACTIVE = (37, 53, 66, 255)
+BORDER = (83, 103, 117, 255)
+ACCENT = (155, 213, 255, 255)
+WARNING = (255, 191, 105, 255)
+ATTENTION = (255, 209, 102, 255)
+SUCCESS = (142, 227, 161, 255)
+TEXT = (238, 244, 247, 255)
+
+ELEMENTS: dict[str, tuple[int, int, str]] = {
+    "brand-mark": (256, 96, "brand"),
+    "header": (960, 128, "header"),
+    "footer": (960, 72, "footer"),
+    "status-banner": (960, 80, "status"),
+    "screen-main": (960, 540, "screen"),
+    "screen-camera": (960, 540, "screen"),
+    "screen-media": (960, 540, "screen"),
+    "screen-system": (960, 540, "screen"),
+    "screen-vehicle": (960, 540, "screen"),
+    "screen-assistant": (960, 540, "screen"),
+    "capability-card": (320, 180, "card"),
+    "preview-frame": (640, 360, "preview"),
+    "navigation-bar": (960, 96, "nav"),
+    "tab": (160, 96, "tab"),
+    "tab-active": (160, 96, "tab-active"),
+    "tab-focus": (160, 96, "tab-focus"),
+    "button": (192, 64, "button"),
+    "link": (192, 48, "link"),
+    "panel": (640, 360, "panel"),
+    "divider": (640, 8, "divider"),
+    "state-blocked": (256, 64, "blocked"),
+    "state-unsupported": (256, 64, "blocked"),
+    "state-not-verified": (256, 64, "attention"),
+    "state-available": (256, 64, "success"),
+    "icon-main": (64, 64, "icon-main"),
+    "icon-camera": (64, 64, "icon-camera"),
+    "icon-media": (64, 64, "icon-media"),
+    "icon-system": (64, 64, "icon-system"),
+    "icon-vehicle": (64, 64, "icon-vehicle"),
+    "icon-assistant": (64, 64, "icon-assistant"),
+}
+ANIMATIONS: dict[str, tuple[int, bool, int]] = {
+    "status-pulse": (6, True, 8),
+    "loading-spinner": (12, True, 12),
+    "stale-pulse": (6, True, 8),
+    "tab-glow": (6, True, 8),
+}
+
+
+def _chunk(kind: bytes, data: bytes) -> bytes:
+    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+
+
+def png(width: int, height: int, pixels: list[tuple[int, int, int, int]]) -> bytes:
+    raw = b"".join(
+        b"\x00" + b"".join(bytes(pixel) for pixel in pixels[row * width : (row + 1) * width])
+        for row in range(height)
+    )
+    header = b"\x89PNG\r\n\x1a\n"
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
+    return header + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(raw, 9)) + _chunk(b"IEND", b"")
+
+
+def canvas(width: int, height: int, color: tuple[int, int, int, int] = BG) -> list[tuple[int, int, int, int]]:
+    return [color] * (width * height)
+
+
+def rect(pixels: list[tuple[int, int, int, int]], width: int, height: int, x: int, y: int, w: int, h: int, color: tuple[int, int, int, int]) -> None:
+    for yy in range(max(0, y), min(height, y + h)):
+        start = yy * width + max(0, x)
+        end = yy * width + min(width, x + w)
+        pixels[start:end] = [color] * max(0, end - start)
+
+
+def circle(pixels: list[tuple[int, int, int, int]], width: int, height: int, cx: int, cy: int, radius: int, color: tuple[int, int, int, int]) -> None:
+    r2 = radius * radius
+    for y in range(max(0, cy - radius), min(height, cy + radius + 1)):
+        for x in range(max(0, cx - radius), min(width, cx + radius + 1)):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= r2:
+                pixels[y * width + x] = color
+
+
+def ring(pixels: list[tuple[int, int, int, int]], width: int, height: int, cx: int, cy: int, radius: int, thickness: int, color: tuple[int, int, int, int]) -> None:
+    outer = radius * radius
+    inner = max(0, radius - thickness) ** 2
+    for y in range(max(0, cy - radius), min(height, cy + radius + 1)):
+        for x in range(max(0, cx - radius), min(width, cx + radius + 1)):
+            distance = (x - cx) ** 2 + (y - cy) ** 2
+            if inner <= distance <= outer:
+                pixels[y * width + x] = color
+
+
+def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
+    pixels = canvas(width, height)
+    if kind in {"header", "footer", "nav", "panel", "screen"}:
+        rect(pixels, width, height, 0, 0, width, height, SURFACE)
+        rect(pixels, width, height, 0, 0, width, max(2, height // 32), BORDER)
+    elif kind in {"card", "preview", "button", "tab", "tab-active", "tab-focus"}:
+        rect(pixels, width, height, 0, 0, width, height, SURFACE)
+        rect(pixels, width, height, 0, 0, width, 3, ACCENT if kind != "card" else BORDER)
+        rect(pixels, width, height, 0, height - 3, width, 3, BORDER)
+    elif kind == "status":
+        rect(pixels, width, height, 0, 0, width, height, ACTIVE)
+        ring(pixels, width, height, 24, height // 2, 16, 4, WARNING)
+        if frame:
+            ring(pixels, width, height, 24, height // 2, 20, 2, WARNING)
+    elif kind == "divider":
+        rect(pixels, width, height, 0, 0, width, height, BORDER)
+    elif kind == "brand":
+        rect(pixels, width, height, 0, 0, width, height, BG)
+        ring(pixels, width, height, height // 2, height // 2, height // 3, 5, ACCENT)
+        circle(pixels, width, height, height // 2, height // 2, height // 8, SUCCESS)
+    elif kind in {"blocked", "attention", "success"}:
+        color = WARNING if kind == "blocked" else ATTENTION if kind == "attention" else SUCCESS
+        rect(pixels, width, height, 0, 0, width, height, color)
+        rect(pixels, width, height, 4, 4, width - 8, height - 8, BG)
+        circle(pixels, width, height, 24, height // 2, 12, color)
+    elif kind == "link":
+        rect(pixels, width, height, 0, height - 5, width, 3, ACCENT)
+    elif kind.startswith("icon-"):
+        circle(pixels, width, height, width // 2, height // 2, 24, ACCENT)
+        if kind == "icon-camera":
+            rect(pixels, width, height, 18, 24, 28, 18, BG)
+            circle(pixels, width, height, 32, 33, 7, ACCENT)
+        elif kind == "icon-media":
+            rect(pixels, width, height, 19, 20, 26, 25, BG)
+            circle(pixels, width, height, 32, 32, 8, ACCENT)
+        elif kind == "icon-system":
+            ring(pixels, width, height, 32, 32, 12, 4, BG)
+        elif kind == "icon-vehicle":
+            rect(pixels, width, height, 16, 30, 32, 12, BG)
+            circle(pixels, width, height, 22, 44, 5, BG)
+            circle(pixels, width, height, 42, 44, 5, BG)
+        elif kind == "icon-assistant":
+            circle(pixels, width, height, 32, 32, 10, BG)
+            ring(pixels, width, height, 32, 32, 20, 3, BG)
+        else:
+            rect(pixels, width, height, 20, 20, 24, 24, BG)
+    else:
+        rect(pixels, width, height, 0, 0, width, height, SURFACE)
+    return png(width, height, pixels)
+
+
+def manifest() -> str:
+    lines = [
+        "schema_version = 1",
+        "id = \"missasi-default\"",
+        "name = \"MISSASI Default PNG Resource Pack\"",
+        "version = \"1.0.0\"",
+        "author = \"MISSASI\"",
+        "license = \"MIT\"",
+        "",
+        "[pack]",
+        "description = \"Complete visual dashboard skin with PNG elements and animation frames.\"",
+        "text_policy = \"Semantic labels remain HTML for accessibility; visual surfaces are replaceable PNG assets.\"",
+        "",
+    ]
+    for name, (width, height, _) in ELEMENTS.items():
+        lines.extend([
+            f'[elements."{name}"]',
+            f'path = "elements/{name}.png"',
+            f"width = {width}",
+            f"height = {height}",
+            "format = \"png\"",
+            "",
+        ])
+    for name, (count, loop, fps) in ANIMATIONS.items():
+        lines.extend([
+            f'[animations."{name}"]',
+            f"loop = {str(loop).lower()}",
+            f"fps = {fps}",
+            "format = \"png-sequence\"",
+            "frames = [",
+            *[f'  "animations/{name}/frame-{index:02d}.png",' for index in range(count)],
+            "]",
+            "",
+        ])
+    return "\n".join(lines)
+
+
+def build(output: Path) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        (root / "elements").mkdir()
+        for name, (width, height, kind) in ELEMENTS.items():
+            (root / "elements" / f"{name}.png").write_bytes(draw(width, height, kind))
+        for name, (count, _, _) in ANIMATIONS.items():
+            directory = root / "animations" / name
+            directory.mkdir(parents=True)
+            for frame in range(count):
+                directory.joinpath(f"frame-{frame:02d}.png").write_bytes(draw(WIDTH, HEIGHT, name, frame))
+        (root / "manifest.toml").write_text(manifest(), encoding="utf-8")
+        (root / "README.md").write_text(
+            "# MISSASI Default PNG Resource Pack\n\n"
+            "Replace any PNG while preserving the manifest path and dimensions.\n"
+            "Animation frames are ordered lexically and played at the manifest FPS.\n"
+            "Keep semantic text in the dashboard HTML for accessibility.\n",
+            encoding="utf-8",
+        )
+        with ZipFile(output, "w", ZIP_DEFLATED, compresslevel=9) as archive:
+            for path in sorted(root.rglob("*")):
+                if path.is_file():
+                    archive.write(path, path.relative_to(root).as_posix())
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    build(args.output)
+
+
+if __name__ == "__main__":
+    main()

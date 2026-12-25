@@ -25,7 +25,7 @@ jobs:
         run: python -m pip install '.[dev]'
       - name: Test headless service and TrailCurrent boundaries
         run: |
-          python -m unittest tests.test_headunit tests.test_main tests.test_trailcurrent -v
+          python -m unittest tests.test_headunit tests.test_main tests.test_trailcurrent tests.test_resource_pack -v
       - name: Compile service
         run: python -m compileall -q kenpi
       - name: Verify the vendored Godwit snapshot
@@ -36,7 +36,15 @@ jobs:
           test -f missasi/godwit/THIRD_PARTY_LICENSES.md
           test "$(find missasi/godwit -type f | wc -l)" -ge 1900
       - name: Build headless Python wheel
-        run: python -m pip wheel --no-deps --wheel-dir out .
+        run: |
+          python -m pip wheel --no-deps --wheel-dir out .
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel = next(Path('out').glob('*.whl'))
+          with ZipFile(wheel) as archive:
+              assert 'kenpi/ui/resource-packs/missasi-default.zip' in archive.namelist()
+          PY
       - name: Build source artifact
         run: |
           mkdir -p out/source

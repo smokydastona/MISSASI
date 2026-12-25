@@ -174,6 +174,10 @@ class KenpiApiService:
             "/": ("index.html", "text/html; charset=utf-8"),
             "/static/dashboard.css": ("dashboard.css", "text/css; charset=utf-8"),
             "/static/dashboard.js": ("dashboard.js", "text/javascript; charset=utf-8"),
+            "/static/missasi-default.zip": (
+                "resource-packs/missasi-default.zip",
+                "application/zip",
+            ),
         }
 
         def disabled(name: str) -> dict[str, object]:
