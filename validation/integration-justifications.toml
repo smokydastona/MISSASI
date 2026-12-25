@@ -38,6 +38,15 @@ reason = "blocked:live_preview No verified camera stream source"
 [module."kenpi.vehicle.kline_session"]
 reason = "blocked:vehicle_power_coordination Simulated-ECU only; no verified vehicle interface"
 
+[module."kenpi.vehicle.simulation"]
+reason = "test-only deterministic controller stream; not imported by the production service"
+
+[module."kenpi.platform"]
+reason = "deterministic service contracts are staged for explicit composition; no default adapter is enabled"
+
+[module."kenpi.platform.contracts"]
+reason = "deterministic service state models are consumed by future platform adapters; no default adapter is enabled"
+
 [module."kenpi.voice.chatterbox_backend"]
 reason = "isolated inference process: launched by the GPU-host pipeline server, never imported by the gateway"
 
@@ -76,6 +85,9 @@ reason = "operator tool run with python -m; not imported by the service"
 
 [module."kenpi.tools.research_corpus"]
 reason = "operator tool run with python -m; not imported by the service"
+
+[module."kenpi.tools.resource_pack"]
+reason = "operator asset generator run with python -m; packaged data is served without importing the generator"
 
 [module."kenpi.trailcurrent"]
 reason = "headless integration package; composed only when a TrailCurrent transport is configured"
