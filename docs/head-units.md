@@ -2,9 +2,10 @@
 
 ## Status: NOT VERIFIED (no head unit has been tested)
 
-Kenpi is head-unit agnostic. Select a profile with `head_unit` in `[kenpi]`
-(default `kenwood-dmx5710s`); the registry is in `kenpi/headunit/profiles.py`
-and is listed read-only at `GET /api/v1/head-units`. `DisplayAdapter` and
+Kenpi is head-unit agnostic and runs headlessly by default. Set `head_unit` in
+`[kenpi]` only when an optional presentation client is being described; the
+registry is in `kenpi/headunit/profiles.py` and is listed read-only at
+`GET /api/v1/head-units`. `DisplayAdapter` and
 `TouchAdapter` (`kenpi/kenwood/adapter.py`) isolate the UI from the transport.
 Registry profiles are capped below E4: promoting one requires a physical
 end-to-end record (see `docs/evidence-and-validation.md`).
@@ -14,8 +15,9 @@ end-to-end record (see `docs/evidence-and-validation.md`).
 - Backup camera: head unit's dedicated rear-camera input, driven by the reverse
   trigger wire, so it works with the Pi off or booting.
 - Front camera: head unit's second camera / AV input (model dependent).
-- The Pi only renders the Kenpi UI and talks to the 70mai A810 Lite. Kenpi is
-  never on the reverse-camera path.
+- The Pi may render an optional Kenpi UI and talks to the 70mai A810 Lite. The
+  head unit is not required for the service to start, record or report status.
+  Kenpi is never on the reverse-camera path.
 
 ```
 [A810 Lite] --(WiFi/USB)--> [Raspberry Pi 5] --(HDMI)--> [Head unit]

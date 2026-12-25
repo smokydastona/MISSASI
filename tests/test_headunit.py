@@ -11,10 +11,10 @@ from kenpi.headunit import PROFILES, HeadUnitProfile, TouchPath, get_profile
 
 
 class HeadUnitProfileTests(unittest.TestCase):
-    def test_default_config_selects_known_profile(self) -> None:
-        self.assertIn(KenpiConfig().head_unit, PROFILES)
+    def test_default_config_is_headless(self) -> None:
+        self.assertEqual(KenpiConfig().head_unit, "")
 
-    def test_unknown_head_unit_is_rejected(self) -> None:
+    def test_unknown_optional_head_unit_is_rejected(self) -> None:
         with self.assertRaises(ConfigurationError):
             KenpiConfig(head_unit="nope")
 
@@ -36,6 +36,19 @@ class HeadUnitProfileTests(unittest.TestCase):
 
 
 class HeadUnitApiTests(unittest.IsolatedAsyncioTestCase):
+    async def test_default_api_reports_headless_presentation(self) -> None:
+        service = KenpiApiService(port=0)
+        await service.start()
+        try:
+            response = await asyncio.to_thread(
+                urlopen, f"http://127.0.0.1:{service.bound_port}/api/v1/diagnostics"
+            )
+            payload = json.loads(response.read())
+        finally:
+            await service.stop()
+        self.assertIsNone(payload["head_unit"])
+        self.assertEqual(payload["presentation"], "headless")
+
     async def test_head_units_route_lists_profiles(self) -> None:
         service = KenpiApiService(port=0, head_unit="pioneer-dmh-w4660nex")
         await service.start()

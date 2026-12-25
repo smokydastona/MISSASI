@@ -94,7 +94,7 @@ class KenpiApiService:
         capabilities: tuple[Capability, ...] = INITIAL_CAPABILITIES,
         health_check: Callable[[], dict[str, object]] | None = None,
         status_provider: Callable[[], dict[str, object]] | None = None,
-        head_unit: str = "kenwood-dmx5710s",
+        head_unit: str | None = None,
         vehicle_provider: Callable[[], dict[str, object]] | None = None,
         media_library: LocalMediaLibrary | None = None,
         safe_mode: bool = False,
@@ -138,6 +138,7 @@ class KenpiApiService:
         health_check = self._health_check
         status_provider = self._status_provider
         selected_head_unit = self._head_unit
+        presentation = selected_head_unit or "headless"
         vehicle_provider = self._vehicle_provider
         media_library = self._media_library
         safe_mode = self._safe_mode
@@ -211,7 +212,11 @@ class KenpiApiService:
                 elif self.path == "/api/v1/head-units":
                     self._send_json(
                         200,
-                        {"selected": selected_head_unit, "head_units": list_profiles()},
+                        {
+                            "selected": selected_head_unit,
+                            "presentation": presentation,
+                            "head_units": list_profiles(),
+                        },
                     )
                 elif self.path == "/api/v1/camera":
                     self._send_json(200, disabled("camera_control"))
@@ -257,6 +262,7 @@ class KenpiApiService:
                         {
                             "version": _KENPI_VERSION,
                             "head_unit": selected_head_unit,
+                            "presentation": presentation,
                             "safe_mode": safe_mode,
                             "capability_states": {
                                 c.name: c.state.value for c in capabilities
