@@ -94,7 +94,7 @@ dashboard values rather than leaving an old successful snapshot.
 The Android companion additionally needs a separately provisioned private HTTPS
 gateway; the installer does not expose the unauthenticated API to Wi-Fi. Camera
 credentials, protocol drivers, preview, ESP32 power coordination, and physical
-Kenwood integration are not supplied by this status installer.
+display integration are not supplied by this status installer.
 
 ## Pi OS image (optional)
 

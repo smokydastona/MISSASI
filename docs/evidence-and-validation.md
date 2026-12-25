@@ -36,8 +36,8 @@ results do not count as hardware acceptance.
 For camera control, retain the original value, request and response evidence,
 independently read back the changed value, restore it, and verify restoration.
 For preview, record the observed codec, transport, resolution, FPS, latency,
-decoded-frame evidence, and reconnect behavior. For the Kenwood gate, capture
-the actual head-unit display and verify physical touch input controls the running
+decoded-frame evidence, and reconnect behavior. For the physical display gate, capture
+the actual display and verify physical touch input controls the running
 application. Store only sanitized, consented captures; never commit credentials,
 private media, or location-bearing data.
 
@@ -75,7 +75,7 @@ For hardware evidence, retain a reviewed record containing:
   behavior, and proof that dashcam recording continues independently.
 
 All three gates remain NOT VERIFIED. No hardware was available, no camera
-adapter/stream protocol or Kenwood touch path was established, and no firmware
+adapter/stream protocol or physical touch path was established, and no firmware
 pin map was verified. These are implementation prerequisites, not merely tests
 that can be replaced by simulation.
 

@@ -304,7 +304,7 @@ def check_vehicle(context: DiagnosticContext) -> list[CheckResult]:
 
 
 def check_capabilities(context: DiagnosticContext) -> list[CheckResult]:
-    """Camera and head-unit state comes only from recorded evidence; never inferred."""
+    """Camera state comes only from recorded evidence; never inferred."""
     if context.capabilities is None:
         return [
             _unknown(
@@ -317,7 +317,6 @@ def check_capabilities(context: DiagnosticContext) -> list[CheckResult]:
         "camera_control": Subsystem.CAMERA,
         "live_preview": Subsystem.CAMERA,
         "media_access": Subsystem.CAMERA,
-        "kenwood_touchscreen": Subsystem.HEADUNIT,
     }
     for name, subsystem in mapping.items():
         item = caps.get(name)

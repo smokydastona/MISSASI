@@ -2,7 +2,7 @@
 
 Native Kotlin app in `android/`. It talks to the authenticated Kenpi gateway (HTTPS and
 `/ws`), not the loopback API. It is an optional MISSASI diagnostic/control companion,
-not a Kenwood display adapter (no DMX5710S display/touch pathway exists).
+not the primary MISSASI display or touch client.
 
 ## Layout
 

@@ -1,4 +1,4 @@
-// Kenpi touchscreen dashboard. Every screen renders only data returned by
+// MISSASI dashboard. Every screen renders only data returned by
 // the running loopback API. Capabilities that are BLOCKED or NOT_VERIFIED
 // are shown as explicit "unavailable" states, never as disabled controls
 // that imply hidden functionality, and never as fabricated readings.
@@ -7,7 +7,6 @@ const CAPABILITY_LABELS = {
   camera_control: "Camera control",
   live_preview: "Live preview",
   media_access: "Camera media",
-  kenwood_touchscreen: "Kenwood touchscreen",
   vehicle_power_coordination: "Vehicle coordination",
 };
 

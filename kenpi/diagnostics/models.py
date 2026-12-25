@@ -19,7 +19,6 @@ class Subsystem(str, Enum):
     HOST = "host"
     CAMERA = "camera"
     VEHICLE = "vehicle"
-    HEADUNIT = "headunit"
     NETWORK = "network"
     SERVICES = "services"
     VOICE = "voice"

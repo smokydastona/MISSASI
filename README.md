@@ -20,8 +20,7 @@ not establish compatibility with a camera, vehicle, display, touch panel, GPIO,
 UART, or any other hardware.
 
 The optional Android application is a diagnostic and control companion for the
-authenticated gateway. It is not a Kenwood display adapter and does not create
-a physical display or touch path.
+authenticated gateway. It is not the MISSASI primary display or touch path.
 
 ## Current status
 
@@ -101,7 +100,6 @@ It has no default GPIO assignments; see [`firmware/README.md`](firmware/README.m
 - [Evidence and validation](docs/evidence-and-validation.md)
 - [Testing](docs/testing.md)
 - [Security](docs/security.md)
-- [Head-unit profiles](docs/head-units.md)
 - [Android companion](docs/android-companion.md)
 
 ## CI and evidence
@@ -109,7 +107,7 @@ It has no default GPIO assignments; see [`firmware/README.md`](firmware/README.m
 CI runs Python checks, builds the wheel, verifies package contents including the
 resource pack, checks deployment files, runs firmware host tests, and runs the
 Android JVM/gateway-interoperability checks where configured. These jobs do not
-build or run against real camera, Kenwood, Raspberry Pi, vehicle, or ESP32
+build or run against real camera, Raspberry Pi, vehicle, or ESP32
 hardware. Physical acceptance gates remain unverified.
 
 ## Project principle

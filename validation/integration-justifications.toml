@@ -20,12 +20,6 @@ reason = "blocked:camera_control Records caller-reported phases; no device to re
 [module."kenpi.camera.session"]
 reason = "blocked:camera_control Session/auth procedure unknown"
 
-[module."kenpi.kenwood"]
-reason = "blocked:kenwood_touchscreen Display/touch path unverified on DMX5710S"
-
-[module."kenpi.kenwood.adapter"]
-reason = "blocked:kenwood_touchscreen Touch return path unverified"
-
 [module."kenpi.video"]
 reason = "blocked:live_preview No verified camera stream source"
 

@@ -37,11 +37,11 @@ class RegisterTests(unittest.TestCase):
 
     def entry(self, **over):
         base = {
-            "id": "head_unit_registry",
+            "id": "read_only_api",
             "implementation": "complete",
             "hardware": False,
             "evidence": "E0",
-            "tests": ["tests/test_headunit.py"],
+            "tests": ["tests/test_api_routes.py"],
             "missing": "",
         }
         base.update(over)

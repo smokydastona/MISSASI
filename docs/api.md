@@ -12,7 +12,6 @@ and sockets time out after 10 s. A disabled capability returns a structured
 | `/api/v1/status` | Version, uptime, coordinator state. |
 | `/api/v1/events?after=<seq>&limit=<1-500>` | Replay of the in-process event ring (`events`, `latest_seq`, `oldest_seq`, `gap`). Poll with the last seen `seq`; `gap: true` means older events were evicted. 503 if no bus. |
 | `/api/v1/diagnostics` | Version, selected head unit, `safe_mode`, capability states, status. |
-| `/api/v1/head-units` | Head-unit profiles (all unverified) and the selected key. |
 | `/api/v1/camera` | Disabled: no verified A810 Lite protocol. |
 | `/api/v1/preview` | Disabled: no verified A810 Lite stream. |
 | `/api/v1/vehicle` | `enabled: false` unless `vehicle_uart_enabled`; otherwise live link snapshot (link state, power state, ignition, heartbeat age, shutdown request/ack, rejected/replayed frame counts). |

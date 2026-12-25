@@ -30,14 +30,6 @@ tests = ["tests/test_media_library.py"]
 missing = "Camera file listing/download protocol; local library is implemented"
 
 [[capability]]
-id = "kenwood_touchscreen"
-implementation = "blocked"
-hardware = true
-evidence = "E0"
-tests = ["tests/test_headunit.py"]
-missing = "Physical DMX5710S display and touch-return validation"
-
-[[capability]]
 id = "vehicle_power_coordination"
 implementation = "partial"
 hardware = true
@@ -140,14 +132,6 @@ hardware = false
 evidence = "E0"
 tests = ["tests/test_capability_register.py", "tests/test_approvals.py"]
 missing = "Typed local intent API that remains unavailable without the AI computer and cannot issue arbitrary vehicle writes"
-
-[[capability]]
-id = "head_unit_registry"
-implementation = "complete"
-hardware = false
-evidence = "E0"
-tests = ["tests/test_headunit.py"]
-missing = ""
 
 [[capability]]
 id = "read_only_api"

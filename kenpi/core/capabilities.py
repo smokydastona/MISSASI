@@ -41,12 +41,6 @@ INITIAL_CAPABILITIES = (
         "No A810 Lite file access evidence",
     ),
     Capability(
-        "kenwood_touchscreen",
-        CapabilityState.BLOCKED,
-        EvidenceLevel.E0,
-        "Physical integration is unverified",
-    ),
-    Capability(
         "vehicle_power_coordination",
         CapabilityState.NOT_VERIFIED,
         EvidenceLevel.E0,

@@ -19,8 +19,6 @@ class KenpiConfig:
     camera_enabled: bool = False
     camera_request_timeout_seconds: float = 3.0
     vehicle_uart_enabled: bool = False
-    # Optional presentation client. Empty means the service is headless.
-    head_unit: str = ""
     vehicle_uart_device: str = ""
     vehicle_uart_baud: int = 0
     vehicle_heartbeat_timeout_seconds: float = 5.0
@@ -40,15 +38,6 @@ class KenpiConfig:
         _validate_vehicle_link_fields(self)
 
     def __post_init__(self) -> None:
-        if not isinstance(self.head_unit, str):
-            raise ConfigurationError("head_unit must be a string")
-        if self.head_unit:
-            from kenpi.headunit.profiles import get_profile
-
-            try:
-                get_profile(self.head_unit)
-            except ValueError as exc:
-                raise ConfigurationError(str(exc)) from exc
         if not isinstance(self.environment, str):
             raise ConfigurationError("environment must be a string")
         if self.environment not in {"production", "development", "test"}:

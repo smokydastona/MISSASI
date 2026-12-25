@@ -37,8 +37,8 @@ device integrations:
   commands, requires E4 evidence and payload validation, serializes requests,
   checks optional session snapshots, requires user initiation for writes, and a transport-independent
   lifecycle state machine with explicit recovery and shutdown transitions.
-- `kenpi.video`, `kenpi.media`, `kenpi.kenwood`: transport-independent interfaces
-  for live frames, camera files/playback, display, and touch.
+- `kenpi.video` and `kenpi.media`: transport-independent interfaces for live
+  frames and camera files/playback.
 - `kenpi.vehicle`: framed UART messages with length bounds, CRC-16, incremental
   parsing, and modular sequence/replay checks.
 - `kenpi.services`: serialized startup and reverse-order shutdown for managed
@@ -51,7 +51,7 @@ device integrations:
   2.5x the refresh interval. IPv4 and IPv6 loopback are supported; request
   concurrency and socket waits are bounded. The dashboard is plain HTML/CSS/JS
   intended to run on any HDMI+touch display; it does not assume or claim
-  physical Kenwood DMX5710S compatibility, which remains unverified.
+  physical display and touch compatibility, which remains unverified.
 - `kenpi.services.health`: best-effort Linux memory, storage, thermal, and
   non-loopback network interface (link state, byte counters) readings;
   unavailable host readings are returned as null, not fabricated. Network
@@ -59,14 +59,14 @@ device integrations:
 - `kenpi.hardware`: concrete read-only device-tree/kernel platform observation
   for Pi 4B and Pi 5, integrated with health collection. It does not authorize
   GPIO operations or assign unverified board pins.
-- `android`: optional diagnostic/control companion, not a Kenwood display adapter.
+- `android`: optional diagnostic/control companion, not the primary MISSASI display client.
   Polling stops when its activity stops, and obsolete snapshots are discarded.
 
 The camera lifecycle state machine only records caller-reported phases; it does
 not discover, connect to, authenticate with, retry, or shut down a camera
 transport. These are real interfaces and safety checks, not implementations of
 the camera's undocumented protocol, a video decoder, physical UART, full camera
-control UI, or Kenwood display transport. Camera and hardware features remain
+control UI, or display transport. Camera and hardware features remain
 disabled/not verified.
 
 ## Intended data flow
@@ -99,7 +99,7 @@ Stop operations finish even if their caller is cancelled; errors retain both
 startup and cleanup causes. Transport requests
 are bounded by explicit timeouts. Device-specific services must report failure
 without converting a generic response into an acknowledged or verified state.
-The Pi, app, Kenwood, and ESP32 are not permitted to become prerequisites for
+The Pi, app, and ESP32 are not permitted to become prerequisites for
 normal dashcam recording.
 
 ## Baseline comparison

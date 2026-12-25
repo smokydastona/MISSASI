@@ -68,7 +68,7 @@ fault rules; and ranks causes by evidence and corroboration. Missing evidence is
 never `ok`. `kenpi-assist fix <action> --approve` runs a registered remediation and re-runs the
 checks to record whether the fault cleared. History is bounded and stored best-effort.
 
-Not implemented: ESP32 firmware checks beyond the controller link, Kenwood touch/audio checks,
+Not implemented: ESP32 firmware checks beyond the controller link, display/audio checks,
 journal ingestion (only in-process logs), a dashboard or Android UI.
 
 `kenpi-assist` runs as a standalone process with host evidence only; live vehicle and

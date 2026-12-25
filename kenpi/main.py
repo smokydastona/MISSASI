@@ -164,7 +164,6 @@ async def _serve(config_path: Path, safe_mode: bool = False) -> None:
     service = KenpiApiService(
         config.api_host,
         config.api_port,
-        head_unit=config.head_unit or None,
         safe_mode=safe_mode,
         events=events,
         status_provider=lambda: coordinator_ref[0].describe(),

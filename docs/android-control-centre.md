@@ -1,7 +1,7 @@
 # Android control centre: requirements versus code
 
 The phone is an optional MISSASI diagnostic/control companion, not the default
-interface or a Kenwood display adapter. This file records what exists on this
+interface or the primary display client. This file records what exists on this
 branch, not what is planned. Status words: IMPLEMENTED (code + automated tests),
 UNVERIFIED (code exists, never run on a device), NOT BUILT, BLOCKED.
 

@@ -9,7 +9,6 @@ HARDWARE-VERIFIED (never reached, nothing is above E0), BLOCKED (needs evidence)
 | Safe mode | IMPLEMENTED, INTEGRATED |
 | Vehicle framing/link | IMPLEMENTED, INTEGRATED; hardware BLOCKED (ESP32 revision and pins) |
 | Local media library and routes | IMPLEMENTED, INTEGRATED |
-| Head-unit registry | IMPLEMENTED, INTEGRATED |
 | Release bundle, OS image | Built in CI; not booted on hardware |
 | Camera transport, session, commands | Safety gate only; BLOCKED (no A810 Lite evidence) |
 | Live preview | Buffer only; BLOCKED |
@@ -19,7 +18,6 @@ HARDWARE-VERIFIED (never reached, nothing is above E0), BLOCKED (needs evidence)
 | Backup/restore | INTEGRATION_VERIFIED (local USB; SFTP against a real OpenSSH server on loopback only); scheduled via `kenpi-backup.timer` (ADR 0004) |
 | Android companion app (Keystore key, QR/paste pairing, pinned TLS, token refresh, WebSocket resume, Compose UI) | IMPLEMENTED; `:core` INTEGRATION_VERIFIED against the real gateway; app UI compiles in CI but has no emulator/device run, so not HARDWARE_VERIFIED |
 | MISSASI PNG resource pack | IMPLEMENTED, packaged in wheel and served at `/static/missasi-default.zip`; visual/UI-only, no hardware evidence |
-| Kenwood DMX5710S display/touch | BLOCKED, unverified; optional legacy presentation target, not the MISSASI default interface |
 
 ## Register (generated from `validation/register.toml`)
 
@@ -29,7 +27,6 @@ HARDWARE-VERIFIED (never reached, nothing is above E0), BLOCKED (needs evidence)
 | camera_control | blocked | yes | E0 | A810 Lite transport, pairing/auth, and command evidence (E3 capture) |
 | live_preview | blocked | yes | E0 | Observed A810 Lite stream URL, codec and auth; buffer and metrics are implemented |
 | media_access | partial | yes | E0 | Camera file listing/download protocol; local library is implemented |
-| kenwood_touchscreen | blocked | yes | E0 | Physical DMX5710S display and touch-return validation |
 | vehicle_power_coordination | partial | yes | E0 | Verified ESP32-S3 board revision, pinout and bench electrical test |
 | audio_routing | partial | no | E0 | Concrete audio adapter, PipeWire integration, and hardware output validation |
 | platform_state_contracts | complete | no | E0 | - |
@@ -43,7 +40,6 @@ HARDWARE-VERIFIED (never reached, nothing is above E0), BLOCKED (needs evidence)
 | power_supervision | partial | yes | E0 | Verified board revision, protected ignition sensing, brownout, watchdog, and shutdown test |
 | update_rollback | blocked | no | E0 | Selected image update system with signed artifacts and interrupted-update rollback test |
 | ai_intent_gateway | partial | no | E0 | Typed local intent API that remains unavailable without the AI computer and cannot issue arbitrary vehicle writes |
-| head_unit_registry | complete | no | E0 | - |
 | read_only_api | complete | no | E0 | - |
 | research_corpus | complete | no | E0 | - |
 <!-- register:end -->

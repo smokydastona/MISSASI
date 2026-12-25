@@ -18,8 +18,8 @@ access, assistant, diagnostics, camera, and vehicle transports are optional
 clients or features. None is enabled by the default status installation.
 
 Android is an optional diagnostic/control companion for the authenticated
-gateway. It is not a Kenwood display adapter and does not establish a physical
-Kenwood display or touch path.
+gateway. It is not the primary MISSASI display client and does not establish a
+physical display or touch path.
 
 ## Runtime capability boundary
 
@@ -80,7 +80,7 @@ A replacement pack or asset must:
 The PNG files control the dashboard's visual skin, icons, panels, capability
 states, navigation surfaces, and animation frames. The pack is visual/UI-only.
 It does not implement a camera protocol, hardware transport, GPIO/UART access,
-vehicle control, Kenwood display integration, or recording control.
+vehicle control, physical display integration, or recording control.
 
 ## Packaging and API delivery
 
@@ -112,6 +112,6 @@ diagnostics, and hardware integrations remain optional or off by default.
 
 Camera recording must remain independent of Kenpi failure, reboot, disconnect,
 or power loss. No A810 Lite transport, authentication, command, file-transfer,
-stream, physical Kenwood DMX5710S display/touch path, Raspberry Pi deployment,
+stream, physical display/touch path, Raspberry Pi deployment,
 ESP32 board behavior, or camera/vehicle transport is verified by this resource
 pack or by host-only tests. The overall project remains **NOT PRODUCTION READY**.

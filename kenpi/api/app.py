@@ -18,7 +18,6 @@ from urllib.parse import parse_qs
 
 from kenpi.core.capabilities import Capability, INITIAL_CAPABILITIES
 from kenpi.core.events import EventBus
-from kenpi.headunit.profiles import list_profiles
 from kenpi.media.library import LocalMediaLibrary, MediaError
 from kenpi.services.health import collect_host_health
 from kenpi.ui.theme import load_theme
@@ -95,7 +94,6 @@ class KenpiApiService:
         capabilities: tuple[Capability, ...] = INITIAL_CAPABILITIES,
         health_check: Callable[[], dict[str, object]] | None = None,
         status_provider: Callable[[], dict[str, object]] | None = None,
-        head_unit: str | None = None,
         vehicle_provider: Callable[[], dict[str, object]] | None = None,
         media_library: LocalMediaLibrary | None = None,
         safe_mode: bool = False,
@@ -118,7 +116,6 @@ class KenpiApiService:
         self._capabilities = capabilities
         self._health_check = health_check or collect_host_health
         self._status_provider = status_provider
-        self._head_unit = head_unit
         self._vehicle_provider = vehicle_provider
         self._media_library = media_library
         self._safe_mode = safe_mode
@@ -142,8 +139,6 @@ class KenpiApiService:
         capabilities = self._capabilities
         health_check = self._health_check
         status_provider = self._status_provider
-        selected_head_unit = self._head_unit
-        presentation = selected_head_unit or "headless"
         vehicle_provider = self._vehicle_provider
         media_library = self._media_library
         safe_mode = self._safe_mode
@@ -228,15 +223,6 @@ class KenpiApiService:
                     self._send_json(200, theme.describe())
                 elif self.path == "/api/v1/capabilities":
                     self._send_json(200, capability_payload(capabilities))
-                elif self.path == "/api/v1/head-units":
-                    self._send_json(
-                        200,
-                        {
-                            "selected": selected_head_unit,
-                            "presentation": presentation,
-                            "head_units": list_profiles(),
-                        },
-                    )
                 elif self.path == "/api/v1/camera":
                     self._send_json(200, disabled("camera_control"))
                 elif self.path == "/api/v1/preview":
@@ -280,8 +266,6 @@ class KenpiApiService:
                         200,
                         {
                             "version": _KENPI_VERSION,
-                            "head_unit": selected_head_unit,
-                            "presentation": presentation,
                             "theme": theme.describe(),
                             "safe_mode": safe_mode,
                             "capability_states": {
