@@ -106,7 +106,7 @@ id = "vehicle_observation"
 implementation = "partial"
 hardware = true
 evidence = "E0"
-tests = ["tests/test_vehicle_link.py", "tests/test_vehicle_protocol.py"]
+tests = ["tests/test_vehicle_link.py", "tests/test_vehicle_protocol.py", "tests/test_simulated_vehicle.py"]
 missing = "Bench validation of passive OBD-II/CAN observation and vehicle-specific decoding"
 
 [[capability]]
@@ -122,7 +122,7 @@ id = "power_supervision"
 implementation = "partial"
 hardware = true
 evidence = "E0"
-tests = ["tests/test_vehicle_link.py", "tests/test_vehicle_protocol.py"]
+tests = ["tests/test_vehicle_link.py", "tests/test_vehicle_protocol.py", "tests/test_simulated_vehicle.py"]
 missing = "Verified board revision, protected ignition sensing, brownout, watchdog, and shutdown test"
 
 [[capability]]

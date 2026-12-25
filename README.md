@@ -99,6 +99,7 @@ It has no default GPIO assignments; see [`firmware/README.md`](firmware/README.m
 - [API](docs/api.md)
 - [Deployment](docs/deployment.md)
 - [Evidence and validation](docs/evidence-and-validation.md)
+- [Testing](docs/testing.md)
 - [Security](docs/security.md)
 - [Head-unit profiles](docs/head-units.md)
 - [Android companion](docs/android-companion.md)
