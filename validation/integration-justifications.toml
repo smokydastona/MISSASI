@@ -106,3 +106,36 @@ reason = "packaged resource-pack namespace; themes are loaded through the valida
 
 [module."kenpi.ui.themes.default"]
 reason = "packaged default theme data used as the safe fallback"
+
+[module."kenpi.audio"]
+reason = "audio_routing policy package is staged for explicit composition; PipeWire adapter is not attached"
+
+[module."kenpi.audio.service"]
+reason = "audio_routing focus policy is unit-tested but remains disconnected until a backend adapter is selected"
+
+[module."kenpi.camera.parking"]
+reason = "blocked:parking_camera Independent reverse-camera policy awaits physical input and signal validation"
+
+[module."kenpi.camera.surround"]
+reason = "blocked:surround_view Calibration and synchronization validator awaits four-camera hardware evidence"
+
+[module."kenpi.intelligence.intents"]
+reason = "ai_intent_gateway typed validation boundary is staged for authenticated optional-computer composition"
+
+[module."kenpi.navigation"]
+reason = "blocked:offline_navigation Offline navigation package awaits selected map, routing, and GNSS adapters"
+
+[module."kenpi.navigation.service"]
+reason = "blocked:offline_navigation GNSS freshness and route policy are contracts until a native adapter is selected"
+
+[module."kenpi.platform.hmi"]
+reason = "blocked:physical_controls HMI commands and debounce policy await physical input integration"
+
+[module."kenpi.platform.projection"]
+reason = "blocked:phone_projection Projection and telephony state models await vendor transport selection"
+
+[module."kenpi.vehicle.diagnostics"]
+reason = "blocked:vehicle_observation Read-only diagnostic models await vehicle-specific decoding and bench evidence"
+
+[module."kenpi.vehicle.power"]
+reason = "blocked:power_supervision Power policy awaits ESP32 firmware, protected circuitry, and bench evidence"
