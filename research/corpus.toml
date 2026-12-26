@@ -1243,3 +1243,255 @@ slug = "nats-io/nats-server"
 category = "api"
 role = "NATS messaging server"
 kenpi_use = "Reference: lightweight messaging and queue reference"
+
+[[project]]
+slug = "OpenVoiceOS"
+category = "voice"
+role = "Open source voice operating system"
+kenpi_use = "Reference: voice assistant and skill platform reference"
+
+[[project]]
+slug = "leon-ai/leon"
+category = "voice"
+role = "Personal AI assistant"
+kenpi_use = "Reference: assistant orchestration and intent handling reference"
+
+[[project]]
+slug = "dscripka/openWakeWord"
+category = "voice"
+role = "Wake word detection"
+kenpi_use = "Reference: offline wake word detection reference"
+
+[[project]]
+slug = "ggml-org/whisper.cpp"
+category = "voice"
+role = "Speech recognition"
+kenpi_use = "Reference: local speech-to-text reference"
+
+[[project]]
+slug = "SYSTRAN/faster-whisper"
+category = "voice"
+role = "Faster Whisper inference"
+kenpi_use = "Reference: fast speech-to-text reference"
+
+[[project]]
+slug = "alphacep/vosk-api"
+category = "voice"
+role = "Offline speech recognition"
+kenpi_use = "Reference: lightweight offline speech recognition reference"
+
+[[project]]
+slug = "k2-fsa/sherpa-onnx"
+category = "voice"
+role = "ONNX speech and keyword tools"
+kenpi_use = "Reference: on-device speech recognition and TTS reference"
+
+[[project]]
+slug = "OHF-Voice/piper1-gpl"
+category = "voice"
+role = "Text-to-speech engine"
+kenpi_use = "Reference: local text-to-speech reference"
+
+[[project]]
+slug = "ggml-org/llama.cpp"
+category = "voice"
+role = "Local LLM inference"
+kenpi_use = "Reference: local language model inference reference"
+
+[[project]]
+slug = "microsoft/onnxruntime"
+category = "voice"
+role = "ONNX runtime"
+kenpi_use = "Reference: cross-platform model inference reference"
+
+[[project]]
+slug = "rhasspy/wyoming"
+category = "voice"
+role = "Voice protocol"
+kenpi_use = "Reference: voice protocol and service integration reference"
+
+[[project]]
+slug = "ollama/ollama"
+category = "voice"
+role = "Local language model runner"
+kenpi_use = "Reference: local model serving reference"
+
+[[project]]
+slug = "systemd/systemd"
+category = "quality"
+role = "System and service manager"
+kenpi_use = "Reference: service supervision and startup ordering reference"
+
+[[project]]
+slug = "sbabic/swupdate"
+category = "quality"
+role = "Software update framework"
+kenpi_use = "Reference: firmware update and rollback reference"
+
+[[project]]
+slug = "mendersoftware/mender"
+category = "quality"
+role = "Device update and inventory platform"
+kenpi_use = "Reference: fleet update and remote management reference"
+
+[[project]]
+slug = "u-boot/u-boot"
+category = "os"
+role = "Bootloader"
+kenpi_use = "Reference: bootloader and boot flow reference"
+
+[[project]]
+slug = "memfault/memfault-firmware-sdk"
+category = "quality"
+role = "Firmware observability SDK"
+kenpi_use = "Reference: crash and telemetry collection reference"
+
+[[project]]
+slug = "open-telemetry/opentelemetry-collector"
+category = "api"
+role = "Telemetry collector"
+kenpi_use = "Reference: telemetry collection and export reference"
+
+[[project]]
+slug = "prometheus/prometheus"
+category = "quality"
+role = "Metrics and alerting"
+kenpi_use = "Reference: metrics and alerting reference"
+
+[[project]]
+slug = "grafana/grafana"
+category = "quality"
+role = "Dashboard and observability"
+kenpi_use = "Reference: dashboards and observability reference"
+
+[[project]]
+slug = "grafana/loki"
+category = "quality"
+role = "Log aggregation"
+kenpi_use = "Reference: centralized log aggregation reference"
+
+[[project]]
+slug = "google/perfetto"
+category = "quality"
+role = "Performance tracing"
+kenpi_use = "Reference: system and app tracing reference"
+
+[[project]]
+slug = "bpftrace/bpftrace"
+category = "quality"
+role = "eBPF tracing"
+kenpi_use = "Reference: kernel and runtime tracing reference"
+
+[[project]]
+slug = "iovisor/bcc"
+category = "quality"
+role = "eBPF toolset"
+kenpi_use = "Reference: kernel and performance tooling reference"
+
+[[project]]
+slug = "strace/strace"
+category = "quality"
+role = "System call tracer"
+kenpi_use = "Reference: syscall and behavior tracing reference"
+
+[[project]]
+slug = "ColinIanKing/stress-ng"
+category = "quality"
+role = "Stress testing tool"
+kenpi_use = "Reference: stress and stability testing reference"
+
+[[project]]
+slug = "axboe/fio"
+category = "quality"
+role = "Storage benchmarking"
+kenpi_use = "Reference: storage performance benchmarking reference"
+
+[[project]]
+slug = "Shopify/toxiproxy"
+category = "quality"
+role = "Network fault simulation"
+kenpi_use = "Reference: fault injection and resilience testing reference"
+
+[[project]]
+slug = "AFLplusplus/AFLplusplus"
+category = "test"
+role = "Fuzzing"
+kenpi_use = "Reference: coverage-guided fuzzing reference"
+
+[[project]]
+slug = "getsentry/sentry-native"
+category = "quality"
+role = "Crash and error reporting"
+kenpi_use = "Reference: crash reporting and diagnostics reference"
+
+[[project]]
+slug = "gitleaks/gitleaks"
+category = "quality"
+role = "Secret scanning"
+kenpi_use = "Reference: secret scanning and credential hygiene reference"
+
+[[project]]
+slug = "anchore/syft"
+category = "quality"
+role = "SBOM generation"
+kenpi_use = "Reference: software bill of materials generation reference"
+
+[[project]]
+slug = "anchore/grype"
+category = "quality"
+role = "Vulnerability scanning"
+kenpi_use = "Reference: vulnerability scanning reference"
+
+[[project]]
+slug = "gitlab.com/kicad/code/kicad"
+category = "hardware"
+role = "Electronics design suite"
+kenpi_use = "Reference: schematic and PCB design reference"
+
+[[project]]
+slug = "FreeCAD/FreeCAD"
+category = "hardware"
+role = "Parametric CAD"
+kenpi_use = "Reference: mechanical modeling and enclosure design reference"
+
+[[project]]
+slug = "openscad/openscad"
+category = "hardware"
+role = "Scripted 3D modeling"
+kenpi_use = "Reference: parametric enclosure and bracket design reference"
+
+[[project]]
+slug = "raspberrypi/rpi-eeprom"
+category = "hardware"
+role = "Raspberry Pi boot EEPROM tooling"
+kenpi_use = "Reference: boot EEPROM and boot configuration reference"
+
+[[project]]
+slug = "networkupstools/nut"
+category = "hardware"
+role = "UPS management"
+kenpi_use = "Reference: uninterruptible power supply management reference"
+
+[[project]]
+slug = "PiSupply/PiJuice"
+category = "hardware"
+role = "Raspberry Pi power management"
+kenpi_use = "Reference: battery and power management reference"
+
+[[project]]
+slug = "SpellFoundry/Sleepy-Pi-2"
+category = "hardware"
+role = "Low-power Raspberry Pi platform"
+kenpi_use = "Reference: low-power and wake architecture reference"
+
+[[project]]
+slug = "zephyrproject-rtos/zephyr"
+category = "hardware"
+role = "Real-time operating system"
+kenpi_use = "Reference: RTOS, drivers and firmware platform reference"
+
+[[project]]
+slug = "FreeRTOS/FreeRTOS"
+category = "hardware"
+role = "Real-time operating system"
+kenpi_use = "Reference: RTOS kernel and scheduling reference"

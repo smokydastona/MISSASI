@@ -17,6 +17,7 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [grpc/grpc](https://github.com/grpc/grpc) | none/unknown | unknown | reference-only (license unclear) | RPC framework: Reference: RPC and streaming API reference |
 | [hoppscotch/hoppscotch](https://github.com/hoppscotch/hoppscotch) | MIT | 2026-11-05 | may-depend (permissive; confirm per component) | API client: Alternative |
 | [nats-io/nats-server](https://github.com/nats-io/nats-server) | none/unknown | unknown | reference-only (license unclear) | NATS messaging server: Reference: lightweight messaging and queue reference |
+| [open-telemetry/opentelemetry-collector](https://github.com/open-telemetry/opentelemetry-collector) | none/unknown | unknown | reference-only (license unclear) | Telemetry collector: Reference: telemetry collection and export reference |
 | [protocolbuffers/protobuf](https://github.com/protocolbuffers/protobuf) | none/unknown | unknown | reference-only (license unclear) | Protocol buffers: Reference: serialization and schema reference |
 | [socketio/socket.io](https://github.com/socketio/socket.io) | none/unknown | unknown | reference-only (license unclear) | WebSocket real-time library: Reference: real-time client/server transport reference |
 | [usebruno/bruno](https://github.com/usebruno/bruno) | MIT | 2026-11-06 | may-depend (permissive; confirm per component) | API client: Capture/replay collections for the camera contract |
@@ -93,6 +94,20 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [meshtastic/firmware](https://github.com/meshtastic/firmware) | GPL-3.0 | 2026-11-07 | reference-only (copyleft) | ESP32 + SX1262 LoRa firmware: Board-support reference for SX1262; GPL; not vehicle power firmware |
 | [platformio/platformio-core](https://github.com/platformio/platformio-core) | Apache-2.0 | 2026-10-16 | may-depend (permissive; confirm per component) | Embedded build/test: Already used (firmware/platformio.ini) |
 | [scottbez1/smartknob](https://github.com/scottbez1/smartknob) | none/unknown | unknown | reference-only (license unclear) | Smart rotary knob project: Reference: rotary encoder and haptic UI reference |
+
+## hardware
+
+| Project | License | Last push | Reuse policy | Role / Kenpi use |
+|---|---|---|---|---|
+| [FreeCAD/FreeCAD](https://github.com/FreeCAD/FreeCAD) | none/unknown | unknown | reference-only (license unclear) | Parametric CAD: Reference: mechanical modeling and enclosure design reference |
+| [FreeRTOS/FreeRTOS](https://github.com/FreeRTOS/FreeRTOS) | none/unknown | unknown | reference-only (license unclear) | Real-time operating system: Reference: RTOS kernel and scheduling reference |
+| [PiSupply/PiJuice](https://github.com/PiSupply/PiJuice) | none/unknown | unknown | reference-only (license unclear) | Raspberry Pi power management: Reference: battery and power management reference |
+| [SpellFoundry/Sleepy-Pi-2](https://github.com/SpellFoundry/Sleepy-Pi-2) | none/unknown | unknown | reference-only (license unclear) | Low-power Raspberry Pi platform: Reference: low-power and wake architecture reference |
+| [gitlab.com/kicad/code/kicad](https://github.com/gitlab.com/kicad/code/kicad) | none/unknown | unknown | reference-only (license unclear) | Electronics design suite: Reference: schematic and PCB design reference |
+| [networkupstools/nut](https://github.com/networkupstools/nut) | none/unknown | unknown | reference-only (license unclear) | UPS management: Reference: uninterruptible power supply management reference |
+| [openscad/openscad](https://github.com/openscad/openscad) | none/unknown | unknown | reference-only (license unclear) | Scripted 3D modeling: Reference: parametric enclosure and bracket design reference |
+| [raspberrypi/rpi-eeprom](https://github.com/raspberrypi/rpi-eeprom) | none/unknown | unknown | reference-only (license unclear) | Raspberry Pi boot EEPROM tooling: Reference: boot EEPROM and boot configuration reference |
+| [zephyrproject-rtos/zephyr](https://github.com/zephyrproject-rtos/zephyr) | none/unknown | unknown | reference-only (license unclear) | Real-time operating system: Reference: RTOS, drivers and firmware platform reference |
 
 ## headunit
 
@@ -215,6 +230,7 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [lvgl/lvgl](https://github.com/lvgl/lvgl) | none/unknown | unknown | reference-only (license unclear) | Embedded GUI library: Candidate lightweight HMI rendering reference |
 | [qt/qtbase](https://github.com/qt/qtbase) | none/unknown | unknown | reference-only (license unclear) | Qt core library: Reference: Qt GUI, rendering and platform integration |
 | [qt/qtdeclarative](https://github.com/qt/qtdeclarative) | none/unknown | unknown | reference-only (license unclear) | Qt QML declarative UI: Reference: QML UI reference for the head unit dashboard |
+| [u-boot/u-boot](https://github.com/u-boot/u-boot) | none/unknown | unknown | reference-only (license unclear) | Bootloader: Reference: bootloader and boot flow reference |
 | [yoctoproject/poky](https://github.com/yoctoproject/poky) | none/unknown | unknown | reference-only (license unclear) | Yocto reference distribution: Reference: embedded Linux build and BSP layout |
 
 ## phone
@@ -249,11 +265,29 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [ColinIanKing/stress-ng](https://github.com/ColinIanKing/stress-ng) | none/unknown | unknown | reference-only (license unclear) | Stress testing tool: Reference: stress and stability testing reference |
 | [PyCQA/bandit](https://github.com/PyCQA/bandit) | Apache-2.0 | 2026-11-02 | may-depend (permissive; confirm per component) | Python security lint: Candidate CI job |
+| [Shopify/toxiproxy](https://github.com/Shopify/toxiproxy) | none/unknown | unknown | reference-only (license unclear) | Network fault simulation: Reference: fault injection and resilience testing reference |
+| [anchore/grype](https://github.com/anchore/grype) | none/unknown | unknown | reference-only (license unclear) | Vulnerability scanning: Reference: vulnerability scanning reference |
+| [anchore/syft](https://github.com/anchore/syft) | none/unknown | unknown | reference-only (license unclear) | SBOM generation: Reference: software bill of materials generation reference |
 | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | Apache-2.0 | 2026-11-06 | may-depend (permissive; confirm per component) | Vulnerability scanning: Candidate for OS image/deps |
 | [astral-sh/ruff](https://github.com/astral-sh/ruff) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | Lint/format: Already used (pinned) |
+| [axboe/fio](https://github.com/axboe/fio) | none/unknown | unknown | reference-only (license unclear) | Storage benchmarking: Reference: storage performance benchmarking reference |
+| [bpftrace/bpftrace](https://github.com/bpftrace/bpftrace) | none/unknown | unknown | reference-only (license unclear) | eBPF tracing: Reference: kernel and runtime tracing reference |
+| [getsentry/sentry-native](https://github.com/getsentry/sentry-native) | none/unknown | unknown | reference-only (license unclear) | Crash and error reporting: Reference: crash reporting and diagnostics reference |
+| [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) | none/unknown | unknown | reference-only (license unclear) | Secret scanning: Reference: secret scanning and credential hygiene reference |
+| [google/perfetto](https://github.com/google/perfetto) | none/unknown | unknown | reference-only (license unclear) | Performance tracing: Reference: system and app tracing reference |
+| [grafana/grafana](https://github.com/grafana/grafana) | none/unknown | unknown | reference-only (license unclear) | Dashboard and observability: Reference: dashboards and observability reference |
+| [grafana/loki](https://github.com/grafana/loki) | none/unknown | unknown | reference-only (license unclear) | Log aggregation: Reference: centralized log aggregation reference |
+| [iovisor/bcc](https://github.com/iovisor/bcc) | none/unknown | unknown | reference-only (license unclear) | eBPF toolset: Reference: kernel and performance tooling reference |
+| [memfault/memfault-firmware-sdk](https://github.com/memfault/memfault-firmware-sdk) | none/unknown | unknown | reference-only (license unclear) | Firmware observability SDK: Reference: crash and telemetry collection reference |
+| [mendersoftware/mender](https://github.com/mendersoftware/mender) | none/unknown | unknown | reference-only (license unclear) | Device update and inventory platform: Reference: fleet update and remote management reference |
+| [prometheus/prometheus](https://github.com/prometheus/prometheus) | none/unknown | unknown | reference-only (license unclear) | Metrics and alerting: Reference: metrics and alerting reference |
 | [rauc/rauc](https://github.com/rauc/rauc) | none/unknown | unknown | reference-only (license unclear) | Signed embedded Linux update and rollback system: Phase 0 comparative source audit target; platform dependency candidate |
+| [sbabic/swupdate](https://github.com/sbabic/swupdate) | none/unknown | unknown | reference-only (license unclear) | Software update framework: Reference: firmware update and rollback reference |
 | [semgrep/semgrep](https://github.com/semgrep/semgrep) | LGPL-2.1 | 2026-11-06 | reference-only (copyleft) | Static analysis: Candidate CI job |
+| [strace/strace](https://github.com/strace/strace) | none/unknown | unknown | reference-only (license unclear) | System call tracer: Reference: syscall and behavior tracing reference |
+| [systemd/systemd](https://github.com/systemd/systemd) | none/unknown | unknown | reference-only (license unclear) | System and service manager: Reference: service supervision and startup ordering reference |
 
 ## reveng
 
@@ -273,6 +307,7 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [AFLplusplus/AFLplusplus](https://github.com/AFLplusplus/AFLplusplus) | none/unknown | unknown | reference-only (license unclear) | Fuzzing: Reference: coverage-guided fuzzing reference |
 | [HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis) | NOASSERTION | 2026-11-06 | reference-only (license unclear) | Property tests: Candidate for protocol decoder fuzzing |
 | [ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity) | MIT | 2026-10-31 | may-depend (permissive; confirm per component) | Embedded C tests: Already referenced in platformio.ini |
 | [catchorg/Catch2](https://github.com/catchorg/Catch2) | none/unknown | unknown | reference-only (license unclear) | C++ unit tests: Candidate C++ test framework for firmware |
@@ -289,6 +324,18 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl) | none/unknown | unknown | reference-only (license unclear) | Text-to-speech engine: Reference: local text-to-speech reference |
+| [OpenVoiceOS](https://github.com/OpenVoiceOS) | none/unknown | unknown | reference-only (license unclear) | Open source voice operating system: Reference: voice assistant and skill platform reference |
+| [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | none/unknown | unknown | reference-only (license unclear) | Faster Whisper inference: Reference: fast speech-to-text reference |
+| [alphacep/vosk-api](https://github.com/alphacep/vosk-api) | none/unknown | unknown | reference-only (license unclear) | Offline speech recognition: Reference: lightweight offline speech recognition reference |
+| [dscripka/openWakeWord](https://github.com/dscripka/openWakeWord) | none/unknown | unknown | reference-only (license unclear) | Wake word detection: Reference: offline wake word detection reference |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | none/unknown | unknown | reference-only (license unclear) | Local LLM inference: Reference: local language model inference reference |
+| [ggml-org/whisper.cpp](https://github.com/ggml-org/whisper.cpp) | none/unknown | unknown | reference-only (license unclear) | Speech recognition: Reference: local speech-to-text reference |
+| [k2-fsa/sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | none/unknown | unknown | reference-only (license unclear) | ONNX speech and keyword tools: Reference: on-device speech recognition and TTS reference |
+| [leon-ai/leon](https://github.com/leon-ai/leon) | none/unknown | unknown | reference-only (license unclear) | Personal AI assistant: Reference: assistant orchestration and intent handling reference |
+| [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) | none/unknown | unknown | reference-only (license unclear) | ONNX runtime: Reference: cross-platform model inference reference |
+| [ollama/ollama](https://github.com/ollama/ollama) | none/unknown | unknown | reference-only (license unclear) | Local language model runner: Reference: local model serving reference |
+| [rhasspy/wyoming](https://github.com/rhasspy/wyoming) | none/unknown | unknown | reference-only (license unclear) | Voice protocol: Reference: voice protocol and service integration reference |
 | [snakers4/silero-vad](https://github.com/snakers4/silero-vad) | none/unknown | unknown | reference-only (license unclear) | Voice activity detection: Candidate offline voice activity detection |
 
 ## web

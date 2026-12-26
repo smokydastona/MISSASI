@@ -36,6 +36,7 @@ CATEGORIES = frozenset(
         "web",
         "voice",
         "phone",
+        "hardware",
     }
 )
 # Licenses whose code must not be copied into this MIT project.
