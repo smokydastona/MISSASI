@@ -339,6 +339,44 @@ function renderVehicleScreen(capabilities, vehicle) {
   status.replaceChildren(...cards);
 }
 
+function renderDiagnosticsScreen(health, serviceStatus, events) {
+  const overview = document.querySelector("#diagnostics-overview");
+  const healthData = health && typeof health === "object" ? health : {};
+  const system = healthData.system && typeof healthData.system === "object" ? healthData.system : {};
+  renderDl(overview, [
+    ["Application", healthData.application_status],
+    ["Collection", healthData.collection_status],
+    ["CPU load (1 min)", system.load_1m],
+    ["CPU count", system.cpu_count],
+    ["Swap used (bytes)", system.swap_used_bytes],
+    ["Throttled flags", system.throttled_flags],
+    ["Service state", serviceStatus && serviceStatus.service_state],
+  ]);
+
+  const eventContainer = document.querySelector("#diagnostics-events");
+  const eventList = Array.isArray(events?.events) ? events.events : [];
+  if (eventList.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "subtle";
+    empty.textContent = "No retained events are available.";
+    eventContainer.replaceChildren(empty);
+  } else {
+    const list = document.createElement("ul");
+    list.replaceChildren(...eventList.map((event) => {
+      const item = document.createElement("li");
+      item.textContent = `${event.type || "event"} · ${event.source || "unknown source"} · ${new Date((event.timestamp || 0) * 1000).toLocaleString()}`;
+      return item;
+    }));
+    eventContainer.replaceChildren(list);
+  }
+
+  const tools = document.querySelector("#diagnostics-tools");
+  const note = document.createElement("p");
+  note.className = "subtle";
+  note.textContent = "Expensive tracing, hardware inventory, and performance tools are exposed only when their real adapters are available. No synthetic readings are shown.";
+  tools.replaceChildren(note);
+}
+
 // The assistant is an optional feature: when its API is disabled (404) the tab stays hidden.
 function renderAssistantScreen(characters, voice, report) {
   const tab = document.querySelector("#tab-assistant");
@@ -445,10 +483,11 @@ async function refresh() {
         return null;
       }
     };
-    const [vehicle, media, characters] = await Promise.all([
+    const [vehicle, media, characters, events] = await Promise.all([
       optional("/api/v1/vehicle"),
       optional("/api/v1/media"),
       optional("/api/v1/voice/characters"),
+      optional("/api/v1/events?after=0&limit=50"),
     ]);
     const [voice, report] = characters
       ? await Promise.all([
@@ -460,6 +499,7 @@ async function refresh() {
     renderCameraScreen(capabilities);
     renderMediaScreen(capabilities, media);
     renderSystemScreen(health, serviceStatus);
+    renderDiagnosticsScreen(health, serviceStatus, events);
     renderVehicleScreen(capabilities, vehicle);
     renderAssistantScreen(characters, voice, report);
     lastSuccessAt = Date.now();

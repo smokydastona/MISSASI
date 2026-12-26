@@ -36,6 +36,15 @@
       <div id="media-status" class="card-grid"></div>
     </section>
 
+    <section id="screen-diagnostics" class="screen" data-screen="diagnostics" hidden aria-labelledby="diagnostics-title">
+      <h2 id="diagnostics-title">Diagnostic Centre</h2>
+      <div id="diagnostics-overview" class="card-grid"></div>
+      <h3>Event timeline</h3>
+      <div id="diagnostics-events" class="card-grid"></div>
+      <h3>Advanced tooling</h3>
+      <div id="diagnostics-tools" class="card-grid"></div>
+    </section>
+
     <section id="screen-system" class="screen" data-screen="system" hidden aria-labelledby="system-title">
       <h2 id="system-title">System</h2>
       <h3>Raspberry Pi health</h3>
@@ -69,6 +78,7 @@
     <button type="button" data-target="camera" class="tab">Camera</button>
     <button type="button" data-target="media" class="tab">Media</button>
     <button type="button" data-target="system" class="tab">System</button>
+    <button type="button" data-target="diagnostics" class="tab">Diagnostics</button>
     <button type="button" data-target="vehicle" class="tab">Vehicle</button>
     <button type="button" data-target="assistant" class="tab" id="tab-assistant" hidden>Assistant</button>
   </nav>

@@ -69,9 +69,7 @@ completed_tasks = [
   "Added tests for logging, CLI exit codes, health output, and export",
 ]
 remaining_tasks = [
-  "Add live Diagnostic Centre UI screens",
-  "Add service health and event-stream integration",
-  "Add controlled trace activation",
+  "Add controlled trace activation and measured performance adapters",
 ]
 changed_files = [
   "kenpi/diagnostics/structured.py",
@@ -80,6 +78,8 @@ changed_files = [
   "kenpi/main.py",
   "pyproject.toml",
   "tests/test_diagnostics_cli.py",
+  "kenpi/ui/index.html",
+  "kenpi/ui/dashboard.js",
 ]
 tests_added = ["tests/test_diagnostics_cli.py"]
 tests_executed = [
