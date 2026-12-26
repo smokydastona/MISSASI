@@ -9,16 +9,32 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [avahi/avahi](https://github.com/avahi/avahi) | none/unknown | unknown | reference-only (license unclear) | mDNS and DNS-SD: Reference: service discovery reference |
+| [fastapi/fastapi](https://github.com/fastapi/fastapi) | none/unknown | unknown | reference-only (license unclear) | Python web framework: Reference: HTTP API and validation reference |
+| [git.kernel.org/pub/scm/network/ofono/ofono.git/](https://github.com/git.kernel.org/pub/scm/network/ofono/ofono.git/) | none/unknown | unknown | reference-only (license unclear) | Telephony and modem stack: Reference: telephony and modem control reference |
+| [gitlab.freedesktop.org/NetworkManager/NetworkManager](https://github.com/gitlab.freedesktop.org/NetworkManager/NetworkManager) | none/unknown | unknown | reference-only (license unclear) | Network manager: Reference: network configuration and connectivity reference |
+| [gitlab.freedesktop.org/mobile-broadband/ModemManager](https://github.com/gitlab.freedesktop.org/mobile-broadband/ModemManager) | none/unknown | unknown | reference-only (license unclear) | Mobile broadband manager: Reference: modem and mobile broadband management reference |
+| [grpc/grpc](https://github.com/grpc/grpc) | none/unknown | unknown | reference-only (license unclear) | RPC framework: Reference: RPC and streaming API reference |
 | [hoppscotch/hoppscotch](https://github.com/hoppscotch/hoppscotch) | MIT | 2026-11-05 | may-depend (permissive; confirm per component) | API client: Alternative |
+| [nats-io/nats-server](https://github.com/nats-io/nats-server) | none/unknown | unknown | reference-only (license unclear) | NATS messaging server: Reference: lightweight messaging and queue reference |
+| [protocolbuffers/protobuf](https://github.com/protocolbuffers/protobuf) | none/unknown | unknown | reference-only (license unclear) | Protocol buffers: Reference: serialization and schema reference |
+| [socketio/socket.io](https://github.com/socketio/socket.io) | none/unknown | unknown | reference-only (license unclear) | WebSocket real-time library: Reference: real-time client/server transport reference |
 | [usebruno/bruno](https://github.com/usebruno/bruno) | MIT | 2026-11-06 | may-depend (permissive; confirm per component) | API client: Capture/replay collections for the camera contract |
+| [zeromq/libzmq](https://github.com/zeromq/libzmq) | none/unknown | unknown | reference-only (license unclear) | ZeroMQ messaging library: Reference: lightweight messaging reference |
 
 ## camera
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [AprilRobotics/apriltag](https://github.com/AprilRobotics/apriltag) | none/unknown | unknown | reference-only (license unclear) | AprilTag detection: Reference: fiducial marker detection reference |
+| [Motion-Project/motion](https://github.com/Motion-Project/motion) | none/unknown | unknown | reference-only (license unclear) | Motion detection and capture: Reference: motion detection and capture pipeline reference |
+| [blakeblackshear/frigate](https://github.com/blakeblackshear/frigate) | none/unknown | unknown | reference-only (license unclear) | NVR with AI object detection: Reference: camera recording and detection reference |
+| [ethz-asl/kalibr](https://github.com/ethz-asl/kalibr) | none/unknown | unknown | reference-only (license unclear) | Camera and stereo calibration: Reference: camera calibration and extrinsics reference |
+| [github.com/v4l2loopback/v4l2loopback](https://github.com/github.com/v4l2loopback/v4l2loopback) | none/unknown | unknown | reference-only (license unclear) | Virtual video device: Reference: virtual camera and source compositing reference |
 | [libcamera-org/libcamera](https://github.com/libcamera-org/libcamera) | none/unknown | unknown | reference-only (license unclear) | Linux camera interfaces: Candidate camera interface abstraction |
 | [neozhaoliang/surround-view-system-introduction](https://github.com/neozhaoliang/surround-view-system-introduction) | none/unknown | unknown | reference-only (license unclear) | Surround view research candidate: Surround view design reference; URL needs verification |
 | [opencv/opencv](https://github.com/opencv/opencv) | none/unknown | unknown | reference-only (license unclear) | Image processing and calibration: Candidate camera calibration and image processing library |
+| [pikvm/ustreamer](https://github.com/pikvm/ustreamer) | none/unknown | unknown | reference-only (license unclear) | IP camera streaming server: Reference: camera streaming and web control reference |
 | [raspberrypi/picamera2](https://github.com/raspberrypi/picamera2) | none/unknown | unknown | reference-only (license unclear) | Raspberry Pi camera support: Candidate Pi camera driver integration |
 
 ## can
@@ -26,21 +42,26 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
 | [AKJ7/CANExplorer](https://github.com/AKJ7/CANExplorer) | none/unknown | unknown | reference-only (license unclear) | CAN traffic analyzer: Diagnostic tooling; reference only |
+| [CaringCaribou/caringcaribou](https://github.com/CaringCaribou/caringcaribou) | none/unknown | unknown | reference-only (license unclear) | CAN security tooling: Reference: CAN fuzzing and security testing reference |
 | [GENIVI/CANdevStudio](https://github.com/GENIVI/CANdevStudio) | none/unknown | unknown | reference-only (license unclear) | CAN development tool: Candidate diagnostic tooling; reference only |
 | [Ircama/ELM327-emulator](https://github.com/Ircama/ELM327-emulator) | none/unknown | unknown | reference-only (license unclear) | ELM327 simulation: Simulation target for OBD-II development without a vehicle |
 | [PiCCANTE](https://github.com/PiCCANTE) | none/unknown | unknown | reference-only (license unclear) | Pi CAN development board reference: Hardware interface reference |
 | [bgunson/onboardpi](https://github.com/bgunson/onboardpi) | none/unknown | unknown | reference-only (license unclear) | Pi CAN vehicle interface reference: Hardware wiring reference for Pi-to-vehicle boundary |
 | [brendan-w/python-OBD](https://github.com/brendan-w/python-OBD) | none/unknown | unknown | reference-only (license unclear) | Generic OBD-II Python library: Candidate OBD-II decoder for read-only observation |
 | [cantools/cantools](https://github.com/cantools/cantools) | MIT | 2026-11-04 | may-depend (permissive; confirm per component) | CAN DBC codec: Only if CAN is added |
+| [collin80/ESP32RET](https://github.com/collin80/ESP32RET) | none/unknown | unknown | reference-only (license unclear) | ESP32 CAN analysis tools: Reference: ESP32 CAN capture reference |
 | [collin80/SavvyCAN](https://github.com/collin80/SavvyCAN) | MIT | 2026-11-04 | may-depend (permissive; confirm per component) | CAN analyzer: Diagnostic tooling |
 | [commaai/opendbc](https://github.com/commaai/opendbc) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | CAN databases: Reference; vehicle-specific |
 | [commaai/openpilot](https://github.com/commaai/openpilot) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | Vehicle integration stack: Architecture reference only; out of scope |
+| [commaai/panda](https://github.com/commaai/panda) | none/unknown | unknown | reference-only (license unclear) | CAN hardware interface: Reference: CAN hardware interface and bridge reference |
 | [danielhrisca/asammdf](https://github.com/danielhrisca/asammdf) | none/unknown | unknown | reference-only (license unclear) | Measurement data recording: Candidate trip telemetry recording format |
 | [hardbyte/python-can](https://github.com/hardbyte/python-can) | LGPL-3.0 | 2026-07-01 | reference-only (copyleft) | CAN interface library: Only if vehicle CAN access is added; LGPL |
 | [iDoka/awesome-canbus](https://github.com/iDoka/awesome-canbus) | none/unknown | unknown | reference-only (license unclear) | CAN ecosystem catalog: Reference for CAN tools and license review |
 | [keatsane/can-logger](https://github.com/keatsane/can-logger) | none/unknown | unknown | reference-only (license unclear) | CAN logging: Candidate passive CAN capture tool |
 | [linux-can/can-utils](https://github.com/linux-can/can-utils) | none/unknown | 2026-10-14 | reference-only (license unclear) | SocketCAN tools: Diagnostic tooling |
+| [macchina/m2-hardware](https://github.com/macchina/m2-hardware) | none/unknown | unknown | reference-only (license unclear) | Vehicle interface hardware: Reference: vehicle-to-computer hardware reference |
 | [openvehicles/Open-Vehicle-Monitoring-System-3](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) | NOASSERTION | 2026-11-01 | reference-only (license unclear) | Vehicle monitoring firmware: Reference for ignition/12V monitoring design |
+| [pylessard/python-can-isotp](https://github.com/pylessard/python-can-isotp) | none/unknown | unknown | reference-only (license unclear) | CAN ISO-TP implementation: Reference: ISO-TP segmentation and reassembly reference |
 | [pylessard/python-udsoncan](https://github.com/pylessard/python-udsoncan) | none/unknown | unknown | reference-only (license unclear) | UDS diagnostic transport: Candidate ISO-14229/UDS transport for diagnostic sessions |
 
 ## dashcam
@@ -58,12 +79,20 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [Bodmer/TFT_eSPI](https://github.com/Bodmer/TFT_eSPI) | none/unknown | unknown | reference-only (license unclear) | TFT display library: Reference: display driver and UI rendering reference |
+| [Elecrow-RD](https://github.com/Elecrow-RD) | none/unknown | unknown | reference-only (license unclear) | Elecrow hardware reference: Reference: ESP32 and companion board reference |
+| [HelTecAutomation/Heltec_ESP32](https://github.com/HelTecAutomation/Heltec_ESP32) | none/unknown | unknown | reference-only (license unclear) | Heltec ESP32 board support: Reference: board support and LED/OLED integration reference |
+| [LovyanGFX](https://github.com/LovyanGFX) | none/unknown | unknown | reference-only (license unclear) | Embedded graphics library: Reference: display driver and graphics rendering reference |
+| [PaulStoffregen/Encoder](https://github.com/PaulStoffregen/Encoder) | none/unknown | unknown | reference-only (license unclear) | Rotary encoder library: Reference: encoder input and debouncing reference |
+| [bxparks/AceButton](https://github.com/bxparks/AceButton) | none/unknown | unknown | reference-only (license unclear) | Button handling library: Reference: button input and long-press reference |
 | [esphome/esphome](https://github.com/esphome/esphome) | NOASSERTION | 2026-11-07 | reference-only (license unclear) | Device firmware/integration: Design reference only |
 | [espressif/arduino-esp32](https://github.com/espressif/arduino-esp32) | LGPL-2.1 | 2026-11-07 | reference-only (copyleft) | Arduino core for ESP32: Current firmware framework |
 | [espressif/esp-idf](https://github.com/espressif/esp-idf) | Apache-2.0 | 2026-11-06 | may-depend (permissive; confirm per component) | Official ESP32-S3 framework: Target for a future production firmware build (currently Arduino) |
+| [hathach/tinyusb](https://github.com/hathach/tinyusb) | none/unknown | unknown | reference-only (license unclear) | USB device and host stack: Reference: USB peripheral and host reference |
 | [jgromes/RadioLib](https://github.com/jgromes/RadioLib) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | Radio abstraction (SX126x): Candidate dependency if the LoRa radio is ever used; MIT |
 | [meshtastic/firmware](https://github.com/meshtastic/firmware) | GPL-3.0 | 2026-11-07 | reference-only (copyleft) | ESP32 + SX1262 LoRa firmware: Board-support reference for SX1262; GPL; not vehicle power firmware |
 | [platformio/platformio-core](https://github.com/platformio/platformio-core) | Apache-2.0 | 2026-10-16 | may-depend (permissive; confirm per component) | Embedded build/test: Already used (firmware/platformio.ini) |
+| [scottbez1/smartknob](https://github.com/scottbez1/smartknob) | none/unknown | unknown | reference-only (license unclear) | Smart rotary knob project: Reference: rotary encoder and haptic UI reference |
 
 ## headunit
 

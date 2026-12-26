@@ -1069,3 +1069,177 @@ slug = "www.openstreetmap.org/"
 category = "navigation"
 role = "OpenStreetMap map data"
 kenpi_use = "Reference: map data and tile provenance reference"
+
+[[project]]
+slug = "github.com/v4l2loopback/v4l2loopback"
+category = "camera"
+role = "Virtual video device"
+kenpi_use = "Reference: virtual camera and source compositing reference"
+
+[[project]]
+slug = "pikvm/ustreamer"
+category = "camera"
+role = "IP camera streaming server"
+kenpi_use = "Reference: camera streaming and web control reference"
+
+[[project]]
+slug = "Motion-Project/motion"
+category = "camera"
+role = "Motion detection and capture"
+kenpi_use = "Reference: motion detection and capture pipeline reference"
+
+[[project]]
+slug = "blakeblackshear/frigate"
+category = "camera"
+role = "NVR with AI object detection"
+kenpi_use = "Reference: camera recording and detection reference"
+
+[[project]]
+slug = "ethz-asl/kalibr"
+category = "camera"
+role = "Camera and stereo calibration"
+kenpi_use = "Reference: camera calibration and extrinsics reference"
+
+[[project]]
+slug = "AprilRobotics/apriltag"
+category = "camera"
+role = "AprilTag detection"
+kenpi_use = "Reference: fiducial marker detection reference"
+
+[[project]]
+slug = "commaai/panda"
+category = "can"
+role = "CAN hardware interface"
+kenpi_use = "Reference: CAN hardware interface and bridge reference"
+
+[[project]]
+slug = "macchina/m2-hardware"
+category = "can"
+role = "Vehicle interface hardware"
+kenpi_use = "Reference: vehicle-to-computer hardware reference"
+
+[[project]]
+slug = "collin80/ESP32RET"
+category = "can"
+role = "ESP32 CAN analysis tools"
+kenpi_use = "Reference: ESP32 CAN capture reference"
+
+[[project]]
+slug = "pylessard/python-can-isotp"
+category = "can"
+role = "CAN ISO-TP implementation"
+kenpi_use = "Reference: ISO-TP segmentation and reassembly reference"
+
+[[project]]
+slug = "CaringCaribou/caringcaribou"
+category = "can"
+role = "CAN security tooling"
+kenpi_use = "Reference: CAN fuzzing and security testing reference"
+
+[[project]]
+slug = "Elecrow-RD"
+category = "esp32"
+role = "Elecrow hardware reference"
+kenpi_use = "Reference: ESP32 and companion board reference"
+
+[[project]]
+slug = "scottbez1/smartknob"
+category = "esp32"
+role = "Smart rotary knob project"
+kenpi_use = "Reference: rotary encoder and haptic UI reference"
+
+[[project]]
+slug = "LovyanGFX"
+category = "esp32"
+role = "Embedded graphics library"
+kenpi_use = "Reference: display driver and graphics rendering reference"
+
+[[project]]
+slug = "Bodmer/TFT_eSPI"
+category = "esp32"
+role = "TFT display library"
+kenpi_use = "Reference: display driver and UI rendering reference"
+
+[[project]]
+slug = "hathach/tinyusb"
+category = "esp32"
+role = "USB device and host stack"
+kenpi_use = "Reference: USB peripheral and host reference"
+
+[[project]]
+slug = "PaulStoffregen/Encoder"
+category = "esp32"
+role = "Rotary encoder library"
+kenpi_use = "Reference: encoder input and debouncing reference"
+
+[[project]]
+slug = "bxparks/AceButton"
+category = "esp32"
+role = "Button handling library"
+kenpi_use = "Reference: button input and long-press reference"
+
+[[project]]
+slug = "HelTecAutomation/Heltec_ESP32"
+category = "esp32"
+role = "Heltec ESP32 board support"
+kenpi_use = "Reference: board support and LED/OLED integration reference"
+
+[[project]]
+slug = "git.kernel.org/pub/scm/network/ofono/ofono.git/"
+category = "api"
+role = "Telephony and modem stack"
+kenpi_use = "Reference: telephony and modem control reference"
+
+[[project]]
+slug = "gitlab.freedesktop.org/mobile-broadband/ModemManager"
+category = "api"
+role = "Mobile broadband manager"
+kenpi_use = "Reference: modem and mobile broadband management reference"
+
+[[project]]
+slug = "gitlab.freedesktop.org/NetworkManager/NetworkManager"
+category = "api"
+role = "Network manager"
+kenpi_use = "Reference: network configuration and connectivity reference"
+
+[[project]]
+slug = "zeromq/libzmq"
+category = "api"
+role = "ZeroMQ messaging library"
+kenpi_use = "Reference: lightweight messaging reference"
+
+[[project]]
+slug = "grpc/grpc"
+category = "api"
+role = "RPC framework"
+kenpi_use = "Reference: RPC and streaming API reference"
+
+[[project]]
+slug = "protocolbuffers/protobuf"
+category = "api"
+role = "Protocol buffers"
+kenpi_use = "Reference: serialization and schema reference"
+
+[[project]]
+slug = "avahi/avahi"
+category = "api"
+role = "mDNS and DNS-SD"
+kenpi_use = "Reference: service discovery reference"
+
+[[project]]
+slug = "socketio/socket.io"
+category = "api"
+role = "WebSocket real-time library"
+kenpi_use = "Reference: real-time client/server transport reference"
+
+[[project]]
+slug = "fastapi/fastapi"
+category = "api"
+role = "Python web framework"
+kenpi_use = "Reference: HTTP API and validation reference"
+
+[[project]]
+slug = "nats-io/nats-server"
+category = "api"
+role = "NATS messaging server"
+kenpi_use = "Reference: lightweight messaging and queue reference"
