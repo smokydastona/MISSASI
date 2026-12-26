@@ -757,3 +757,105 @@ slug = "f1xpl/aasdk"
 category = "phone"
 role = "Android Auto protocol infrastructure"
 kenpi_use = "Candidate Android Auto protocol infrastructure"
+
+[[project]]
+slug = "smokydastona/MISSASI"
+category = "headunit"
+role = "MISSASI host head unit distribution"
+kenpi_use = "Reference: host distribution Kenpi runs in; Android companion pairing target"
+
+[[project]]
+slug = "smokydastona/Mordecai-AI-Android"
+category = "headunit"
+role = "Android AI assistant companion app"
+kenpi_use = "Reference: Android companion architecture, pairing and device model"
+
+[[project]]
+slug = "trailcurrentoss/TrailCurrentPeregrine"
+category = "headunit"
+role = "TrailCurrent Peregrine upstream"
+kenpi_use = "Reference: upstream foundation alongside Godwit; audit before any update"
+
+[[project]]
+slug = "RPi-Distro/pi-gen"
+category = "os"
+role = "Raspberry Pi image builder"
+kenpi_use = "Reference: Pi image, boot and first-boot customization for deployment"
+
+[[project]]
+slug = "yoctoproject/poky"
+category = "os"
+role = "Yocto reference distribution"
+kenpi_use = "Reference: embedded Linux build and BSP layout"
+
+[[project]]
+slug = "qt/qtbase"
+category = "os"
+role = "Qt core library"
+kenpi_use = "Reference: Qt GUI, rendering and platform integration"
+
+[[project]]
+slug = "qt/qtdeclarative"
+category = "os"
+role = "Qt QML declarative UI"
+kenpi_use = "Reference: QML UI reference for the head unit dashboard"
+
+[[project]]
+slug = "gitlab.freedesktop.org/wayland/weston"
+category = "os"
+role = "Wayland compositor"
+kenpi_use = "Reference: display server and kiosk compositor reference"
+
+[[project]]
+slug = "rhysmorgan134/node-CarPlay"
+category = "phone"
+role = "CarPlay server in Node.js"
+kenpi_use = "Reference: CarPlay protocol and headless server integration"
+
+[[project]]
+slug = "FD-/RPiPlay"
+category = "phone"
+role = "AirPlay receiver"
+kenpi_use = "Reference: AirPlay screen mirroring reference"
+
+[[project]]
+slug = "FDH2/UxPlay"
+category = "phone"
+role = "AirPlay receiver implementation"
+kenpi_use = "Reference: AirPlay playback and mirroring implementation"
+
+[[project]]
+slug = "mikebrady/shairport-sync"
+category = "phone"
+role = "AirPlay audio receiver"
+kenpi_use = "Reference: AirPlay audio sink reference"
+
+[[project]]
+slug = "Genymobile/scrcpy"
+category = "phone"
+role = "Android screen mirroring and device control"
+kenpi_use = "Reference: phone projection and device control reference"
+
+[[project]]
+slug = "KDE/kdeconnect-kde"
+category = "phone"
+role = "KDE Connect integration"
+kenpi_use = "Reference: phone-to-host integration reference"
+
+[[project]]
+slug = "libimobiledevice/libimobiledevice"
+category = "phone"
+role = "iOS device access library"
+kenpi_use = "Reference: iOS device communication and provisioning reference"
+
+[[project]]
+slug = "libimobiledevice/usbmuxd"
+category = "phone"
+role = "iOS USB multiplexer"
+kenpi_use = "Reference: iOS USB transport reference"
+
+[[project]]
+slug = "android.googlesource.com/platform/packages/modules/adb/"
+category = "phone"
+role = "Android Debug Bridge"
+kenpi_use = "Reference: Android device tooling and device-control reference"

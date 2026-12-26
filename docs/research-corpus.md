@@ -84,7 +84,10 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [opencardev/crankshaft](https://github.com/opencardev/crankshaft) | GPL-3.0 | 2026-10-04 | reference-only (copyleft) | Pi Android Auto distribution: Reference for Pi image/boot/kiosk integration |
 | [opencardev/openauto](https://github.com/opencardev/openauto) | GPL-3.0 | 2026-02-10 | reference-only (copyleft) | Android Auto head unit (Qt): Reference only; needs phone projection, not a Pi-as-source path |
 | [rish3119/Vehicle-Infotainment-System](https://github.com/rish3119/Vehicle-Infotainment-System) | none/unknown | unknown | reference-only (license unclear) | Vehicle infotainment dashboard reference: UI/reference only |
+| [smokydastona/MISSASI](https://github.com/smokydastona/MISSASI) | none/unknown | unknown | reference-only (license unclear) | MISSASI host head unit distribution: Reference: host distribution Kenpi runs in; Android companion pairing target |
+| [smokydastona/Mordecai-AI-Android](https://github.com/smokydastona/Mordecai-AI-Android) | none/unknown | unknown | reference-only (license unclear) | Android AI assistant companion app: Reference: Android companion architecture, pairing and device model |
 | [trailcurrentoss/TrailCurrentGodwit](https://github.com/trailcurrentoss/TrailCurrentGodwit) | none/unknown | unknown | reference-only (license unclear) | TrailCurrent Godwit upstream foundation: Pinned vendored snapshot is under missasi/godwit; audit upstream changes before updates |
+| [trailcurrentoss/TrailCurrentPeregrine](https://github.com/trailcurrentoss/TrailCurrentPeregrine) | none/unknown | unknown | reference-only (license unclear) | TrailCurrent Peregrine upstream: Reference: upstream foundation alongside Godwit; audit before any update |
 | [viktorgino/headunit-desktop](https://github.com/viktorgino/headunit-desktop) | none/unknown | unknown | reference-only (license unclear) | Raspberry Pi headunit desktop reference: UI/kiosk reference only |
 
 ## integration
@@ -139,17 +142,31 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [RPi-Distro/pi-gen](https://github.com/RPi-Distro/pi-gen) | none/unknown | unknown | reference-only (license unclear) | Raspberry Pi image builder: Reference: Pi image, boot and first-boot customization for deployment |
 | [candle-usb/candleLight_fw](https://github.com/candle-usb/candleLight_fw) | none/unknown | unknown | reference-only (license unclear) | ESP32 USB-CAN firmware reference: Firmware transport reference for ESP32-CAN boundary |
 | [github.com/buildroot/buildroot](https://github.com/github.com/buildroot/buildroot) | none/unknown | unknown | reference-only (license unclear) | Embedded Linux build system: Candidate image build system reference |
 | [github.com/openembedded/openembedded-core](https://github.com/github.com/openembedded/openembedded-core) | none/unknown | unknown | reference-only (license unclear) | Embedded Linux build system: Candidate AGL-derived build reference |
+| [gitlab.freedesktop.org/wayland/weston](https://github.com/gitlab.freedesktop.org/wayland/weston) | none/unknown | unknown | reference-only (license unclear) | Wayland compositor: Reference: display server and kiosk compositor reference |
 | [https://www.automotivelinux.org/](https://github.com/https://www.automotivelinux.org/) | none/unknown | unknown | reference-only (license unclear) | Automotive Grade Linux project: AGL design reference; Raspberry Pi OS remains the deployment target |
 | [lvgl/lvgl](https://github.com/lvgl/lvgl) | none/unknown | unknown | reference-only (license unclear) | Embedded GUI library: Candidate lightweight HMI rendering reference |
+| [qt/qtbase](https://github.com/qt/qtbase) | none/unknown | unknown | reference-only (license unclear) | Qt core library: Reference: Qt GUI, rendering and platform integration |
+| [qt/qtdeclarative](https://github.com/qt/qtdeclarative) | none/unknown | unknown | reference-only (license unclear) | Qt QML declarative UI: Reference: QML UI reference for the head unit dashboard |
+| [yoctoproject/poky](https://github.com/yoctoproject/poky) | none/unknown | unknown | reference-only (license unclear) | Yocto reference distribution: Reference: embedded Linux build and BSP layout |
 
 ## phone
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [FD-/RPiPlay](https://github.com/FD-/RPiPlay) | none/unknown | unknown | reference-only (license unclear) | AirPlay receiver: Reference: AirPlay screen mirroring reference |
+| [FDH2/UxPlay](https://github.com/FDH2/UxPlay) | none/unknown | unknown | reference-only (license unclear) | AirPlay receiver implementation: Reference: AirPlay playback and mirroring implementation |
+| [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | none/unknown | unknown | reference-only (license unclear) | Android screen mirroring and device control: Reference: phone projection and device control reference |
+| [KDE/kdeconnect-kde](https://github.com/KDE/kdeconnect-kde) | none/unknown | unknown | reference-only (license unclear) | KDE Connect integration: Reference: phone-to-host integration reference |
+| [android.googlesource.com/platform/packages/modules/adb/](https://github.com/android.googlesource.com/platform/packages/modules/adb/) | none/unknown | unknown | reference-only (license unclear) | Android Debug Bridge: Reference: Android device tooling and device-control reference |
 | [f1xpl/aasdk](https://github.com/f1xpl/aasdk) | none/unknown | unknown | reference-only (license unclear) | Android Auto protocol infrastructure: Candidate Android Auto protocol infrastructure |
+| [libimobiledevice/libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) | none/unknown | unknown | reference-only (license unclear) | iOS device access library: Reference: iOS device communication and provisioning reference |
+| [libimobiledevice/usbmuxd](https://github.com/libimobiledevice/usbmuxd) | none/unknown | unknown | reference-only (license unclear) | iOS USB multiplexer: Reference: iOS USB transport reference |
+| [mikebrady/shairport-sync](https://github.com/mikebrady/shairport-sync) | none/unknown | unknown | reference-only (license unclear) | AirPlay audio receiver: Reference: AirPlay audio sink reference |
+| [rhysmorgan134/node-CarPlay](https://github.com/rhysmorgan134/node-CarPlay) | none/unknown | unknown | reference-only (license unclear) | CarPlay server in Node.js: Reference: CarPlay protocol and headless server integration |
 | [rhysmorgan134/react-carplay](https://github.com/rhysmorgan134/react-carplay) | none/unknown | unknown | reference-only (license unclear) | CarPlay integration reference: Candidate CarPlay integration architecture |
 
 ## pi
