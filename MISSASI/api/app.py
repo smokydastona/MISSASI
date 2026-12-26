@@ -102,6 +102,8 @@ class MISSASIApiService:
         assistant: object | None = None,
         theme: str = "default",
         theme_directory: str = "/var/lib/MISSASI/themes",
+        rate_per_second: float = 50.0,
+        burst: int = 100,
     ) -> None:
         try:
             address = ipaddress.ip_address(host)
@@ -124,6 +126,8 @@ class MISSASIApiService:
         self._assistant = assistant
         self._theme_id = theme
         self._theme_directory = theme_directory
+        self._rate_per_second = rate_per_second
+        self._burst = burst
         self._server: ThreadingHTTPServer | None = None
         self._server_task: asyncio.Task[None] | None = None
 
@@ -146,7 +150,7 @@ class MISSASIApiService:
         features_provider = self._features_provider
         assistant = self._assistant
         theme = load_theme(self._theme_id, self._theme_directory)
-        limiter = _TokenBucket(rate_per_second=50.0, burst=100)
+        limiter = _TokenBucket(rate_per_second=self._rate_per_second, burst=self._burst)
         started_at_monotonic = time.monotonic()
         started_at_iso = datetime.now(timezone.utc).isoformat()
 
@@ -398,13 +402,32 @@ class MISSASIApiService:
                 self, request: socket.socket, client_address: object
             ) -> None:
                 try:
+                    # Proactively detect clients that disconnected before the
+                    # handler thread started. Release the slot immediately
+                    # instead of waiting for a socket read timeout, so idle
+                    # slots recover promptly for new clients.
+                    try:
+                        peek = request.recv(
+                            1, socket.MSG_PEEK | socket.MSG_DONTWAIT
+                        )
+                        if not peek:
+                            request.close()
+                            return
+                    except BlockingIOError:
+                        pass  # No data available yet; proceed normally
+                    except (ConnectionError, OSError):
+                        request.close()
+                        return
                     super().process_request_thread(request, client_address)
+                except (ConnectionError, BrokenPipeError, OSError):
+                    # Client disconnected while processing; release slot promptly.
+                    pass
                 finally:
                     self._slots.release()
 
             def get_request(self) -> tuple[object, object]:
                 request, client_address = super().get_request()
-                request.settimeout(5.0)
+                request.settimeout(0.5)
                 with self._requests_lock:
                     self._requests.add(request)
                 return request, client_address

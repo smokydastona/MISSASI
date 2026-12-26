@@ -31,6 +31,7 @@ class RouteTests(unittest.IsolatedAsyncioTestCase):
             port=0,
             media_library=LocalMediaLibrary(self.root, 0),
             vehicle_provider=lambda: {"link_state": "no_data"},
+            burst=10,
         )
         await self.service.start()
         self.addAsyncCleanup(self.service.stop)
