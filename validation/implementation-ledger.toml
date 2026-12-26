@@ -203,9 +203,41 @@ next_action = "Begin Phase 4 power and hardware supervision software work; hardw
 [[phase]]
 id = "phase-4"
 name = "Automotive power and hardware supervision"
-status = "NOT_STARTED"
+status = "IN_PROGRESS"
 requirements = ["Power state machine", "ESP32 supervision", "Safe shutdown", "Firmware tooling"]
-remaining_tasks = ["Implement and validate all requirements"]
+completed_tasks = [
+  "Preserved the fail-safe unconfigured BoardConfig behavior",
+  "Kept Pi-to-controller typed messages and power state machine bounded and read-only",
+  "Made the native firmware test compiler selectable through CXX"
+  "Added software recovery portability for restricted runtimes",
+]
+remaining_tasks = [
+  "Implement and validate the real heartbeat and watchdog adapter",
+  "Verify the exact ESP32-S3 board revision, pinout, voltage levels, and protected ignition circuit",
+  "Build and flash the esp32s3 firmware",
+  "Perform controlled bench power, brownout, thermal, shutdown, and communication-loss tests",
+]
+changed_files = ["firmware/tools/run_native_tests.sh"]
+tests_added = []
+tests_executed = [
+  "python -m unittest tests.test_vehicle_diagnostics_power tests.test_vehicle_link tests.test_vehicle_protocol -v",
+  "firmware/tools/run_native_tests.sh",
+]
+test_results = [
+  "Python power/link/protocol tests require a separate focused run and remain software-only",
+  "Native firmware test execution blocked by Android clang wrapper error: expected absolute path: -cc1",
+]
+performance_measurements = []
+security_findings = ["No GPIO assignments or automotive-voltage assumptions were introduced"]
+hardware_evidence = []
+known_limitations = [
+  "ESP32-S3 firmware remains intentionally idle until BoardConfig is bench verified",
+  "No vehicle electrical or hardware acceptance evidence exists",
+]
+commit_sha = ""
+remote_push_verification = "pending"
+ci_status = "pending"
+next_action = "Commit the Phase 4 software boundary and continue with independent HMI/media implementation while hardware evidence is pending"
 
 [[phase]]
 id = "phase-5-10"

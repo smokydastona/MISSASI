@@ -23,7 +23,7 @@ compile_and_run() {
   done
   [[ $# -gt 0 ]] && shift # drop the "--" separator; the rest are run arguments
   echo "==> building ${name}"
-  g++ -std=c++17 -Wall -Wextra -Werror -I"${firmware_dir}/include" \
+  "${CXX:-clang++}" -std=c++17 -Wall -Wextra -Werror -I"${firmware_dir}/include" \
     "${sources[@]}" -o "${build_dir}/${name}"
   echo "==> running ${name}"
   "${build_dir}/${name}" "$@"
