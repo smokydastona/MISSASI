@@ -21,15 +21,15 @@ This document records source-level review of candidate projects before MISSASI a
 | Rank | Project | MISSASI decision question | Initial reuse posture | Audit status |
 |---:|---|---|---|---|
 | 1 | [f-io/LIVI](https://github.com/f-io/LIVI) | Does its projection, audio, video, and multi-display design fit the selected Pi hardware and licenses? | source audit required | reviewed |
-| 2 | [mrmees/openauto-prodigy](https://github.com/mrmees/openauto-prodigy) | Which Qt/QML, wireless Android Auto, Bluetooth calling, and plugin boundaries are reusable or only referential? | source audit required | pending |
-| 3 | [trailcurrentoss/TrailCurrentGodwit](https://github.com/trailcurrentoss/TrailCurrentGodwit) | Which HMI, board, dial, radio, and image layers are already present in the pinned vendored snapshot? | vendored snapshot; preserve attribution | pending |
-| 4 | [RobDeGeorge/OCTAVE](https://github.com/RobDeGeorge/OCTAVE) | Can telemetry, trip recording, simulation, and dashboard patterns inform Kenpi without importing UI ownership? | design reference first | pending |
-| 5 | [BoostedMoose/v-link](https://github.com/BoostedMoose/v-link) | Which vehicle-data and OEM-style integration patterns are compatible with read-only defaults? | design reference first | pending |
-| 6 | [pipewire/pipewire](https://gitlab.freedesktop.org/pipewire/pipewire) and [pipewire/wireplumber](https://gitlab.freedesktop.org/pipewire/wireplumber) | Can one central graph provide deterministic audio focus, mixing, device recovery, and diagnostics? | platform dependency candidate | pending |
-| 7 | [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) and [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | Is a standard signal model useful without making unrestricted vehicle writes possible? | schema/reference candidate | pending |
-| 8 | [opencardev/crankshaft](https://github.com/opencardev/crankshaft) | Which image, boot, kiosk, and diagnostic collector behavior can be reproduced without inheriting obsolete assumptions? | design reference first | pending |
-| 9 | [GStreamer/gstreamer](https://github.com/GStreamer/gstreamer) | Which low-latency decode, buffering, and hardware-acceleration path supports the independent camera boundary? | platform dependency candidate | pending |
-| 10 | [rauc/rauc](https://github.com/rauc/rauc) | Can signed transactional updates and rollback fit the selected Raspberry Pi OS image layout? | platform dependency candidate | pending |
+| 2 | [mrmees/openauto-prodigy](https://github.com/mrmees/openauto-prodigy) | Which Qt/QML, wireless Android Auto, Bluetooth calling, and plugin boundaries are reusable or only referential? | source audit required | reviewed |
+| 3 | [trailcurrentoss/TrailCurrentGodwit](https://github.com/trailcurrentoss/TrailCurrentGodwit) | Which HMI, board, dial, radio, and image layers are already present in the pinned vendored snapshot? | vendored snapshot; preserve attribution | reviewed |
+| 4 | [RobDeGeorge/OCTAVE](https://github.com/RobDeGeorge/OCTAVE) | Can telemetry, trip recording, simulation, and dashboard patterns inform Kenpi without importing UI ownership? | design reference first | reviewed |
+| 5 | [BoostedMoose/v-link](https://github.com/BoostedMoose/v-link) | Which vehicle-data and OEM-style integration patterns are compatible with read-only defaults? | design reference first | reviewed |
+| 6 | [pipewire/pipewire](https://gitlab.freedesktop.org/pipewire/pipewire) and [pipewire/wireplumber](https://gitlab.freedesktop.org/pipewire/wireplumber) | Can one central graph provide deterministic audio focus, mixing, device recovery, and diagnostics? | platform dependency candidate | reviewed |
+| 7 | [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) and [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | Is a standard signal model useful without making unrestricted vehicle writes possible? | schema/reference candidate | reviewed |
+| 8 | [opencardev/crankshaft](https://github.com/opencardev/crankshaft) | Which image, boot, kiosk, and diagnostic collector behavior can be reproduced without inheriting obsolete assumptions? | design reference first | reviewed |
+| 9 | [GStreamer/gstreamer](https://github.com/GStreamer/gstreamer) | Which low-latency decode, buffering, and hardware-acceleration path supports the independent camera boundary? | platform dependency candidate | reviewed |
+| 10 | [rauc/rauc](https://github.com/rauc/rauc) | Can signed transactional updates and rollback fit the selected Raspberry Pi OS image layout? | platform dependency candidate | reviewed |
 
 ## Required record for each project
 
@@ -111,6 +111,87 @@ Tests or evidence required:
 
 Rejected alternatives:
 - None yet.
+
+
+
+## Audit: OpenAuto Prodigy
+
+- Reviewed source: `https://github.com/mrmees/openauto-prodigy`, README and repository layout retrieved 2026-12-25.
+- License: GPL-3.0; reference-only under the current MISSASI policy.
+- Architecture: C++/Qt 6 with QML shell, CMake/CTest, Android Auto protocol library in `libs/`, plugins in `src/`, web configuration panel, and an additive protobuf-over-TCP/WebSocket API.
+- Relevant behavior: wireless Android Auto, Bluetooth A2DP/AVRCP and HFP, local media, equalizer, reconnect handling, dashboards/widgets, theming, and systemd installation on Raspberry Pi OS Trixie.
+- MISSASI decision: use as a design reference for projection and plugin boundaries. Do not copy GPL code into the MIT-oriented Kenpi service. Its API and plugin model must not bypass Kenpi safety contracts.
+- Evidence required: actual Pi 5/target display, phone compatibility, audio focus, reconnect, and failure-isolation tests.
+
+## Audit: TrailCurrent Godwit
+
+- Reviewed source: `https://github.com/trailcurrentoss/TrailCurrentGodwit`, README retrieved 2026-12-25; vendored snapshot is recorded in `missasi/README.md`.
+- License: MIT with additional third-party notices; preserve `THIRD_PARTY_LICENSES.md` and upstream attribution.
+- Architecture: Qt 6/Qt Quick direct-to-display HMI, dual rotary encoder support, board-specific OS layers, offline navigation bundles, FM/weather/SDR radio, voice assistant, dial firmware, CAD, and image build layers.
+- Hardware assumptions: Radxa Dragon Q6A, Raspberry Pi CM5, Raspberry Pi 5, and Seeed RK boards with touch display and encoder peripherals.
+- Safety limitation: upstream README explicitly describes the repository as WIP and demonstration-oriented; it says not to use it in a vehicle. No claim of commercial readiness is imported into MISSASI.
+- MISSASI decision: retain the vendored boundary as the primary HMI/OS foundation. Kenpi code remains outside `missasi/godwit/`; upstream updates require attribution, license review, and target-board testing.
+- Evidence required: Pi 5 boot, display/touch, encoder, offline map, radio, thermal, power, and recovery tests.
+
+## Audit: OCTAVE
+
+- Reviewed source: `https://github.com/RobDeGeorge/OCTAVE`, README retrieved 2026-12-25.
+- License: GPL-3.0+; reference-only.
+- Architecture: cross-platform car head unit with a browser/frontend layer, phone mirroring, live vehicle readings, a simulator, trip history, CSV export, trends, warnings, trouble codes, and configurable frontends. The README describes Windows, macOS, Linux, Raspberry Pi/Orange Pi, Android, and browser targets.
+- Relevant behavior: records every reading of a drive, compares trends, exposes diagnostics, and supports a simulated vehicle for development.
+- MISSASI decision: useful reference for trip/event schemas and simulator-driven UI testing. Do not copy GPL code. Keep Kenpi diagnostics deterministic and read-only by default; do not adopt code-clearing or vehicle-write behavior without a separate safety decision.
+- Evidence required: vehicle-specific PID mapping, passive observation validation, trip-data privacy review, and simulator/replay conformance tests.
+
+## Audit: V-Link
+
+- Reviewed source: `https://github.com/BoostedMoose/v-link`, GitHub repository page and README retrieved 2026-12-25.
+- License: GPL-3.0; reference-only.
+- Architecture: Python/Raspberry Pi OS application with frontend/backend, optional custom V-Link HAT, CAN setup, uinput, updater, system component templates, and hardware test utilities.
+- Relevant behavior: Android Auto/CarPlay-oriented OEM-style UI, live vehicle data, release updates/downgrades, commit-manifest checking, and controlled system-file replacement with backups.
+- Security/failure behavior: updater refuses unexpected Pi models or damaged markers and keeps application files when archive validation fails; system configuration changes are backed up before replacement.
+- MISSASI decision: reference updater and HAT integration patterns only. Do not copy GPL code. The system-component update model is relevant to a future RAUC/systemd design.
+- Evidence required: updater interruption, downgrade, filesystem recovery, HAT electrical isolation, CAN read-only behavior, and Pi model matrix tests.
+
+## Audit: PipeWire and WirePlumber
+
+- PipeWire source: `https://gitlab.freedesktop.org/pipewire/pipewire`, README retrieved 2026-12-25.
+- WirePlumber source: `https://github.com/PipeWire/wireplumber`, repository page and README summary retrieved 2026-12-25.
+- Licenses: PipeWire is mostly MIT with documented exceptions; WirePlumber is MIT. Review component licenses before packaging.
+- Architecture: PipeWire provides multimedia graph nodes, socket IPC, fd passing, ALSA/JACK/PulseAudio compatibility, graph inspection with `pw-top`, `pw-dump`, and `pw-dot`; WirePlumber is the modular PipeWire session/policy manager with a GObject-based high-level library and embedded-device custom session-manager support.
+- MISSASI decision: strongest platform dependency candidate for centralized audio, but not yet adopted. The existing `kenpi.audio.AudioFocusService` remains policy; a future adapter must translate leases into WirePlumber/PipeWire graph policy and surface underruns/device faults.
+- Evidence required: Pi 5 audio graph, A2DP/HFP coexistence, navigation ducking, phone-call echo cancellation, USB disconnect recovery, latency, and amplifier mute sequencing.
+
+## Audit: KUKSA Databroker and COVESA VSS
+
+- Sources: `https://github.com/eclipse-kuksa/kuksa-databroker` and `https://github.com/COVESA/vehicle_signal_specification`, READMEs retrieved 2026-12-25.
+- Licenses: KUKSA repository metadata identifies an Eclipse project; inspect the exact release license files before dependency adoption. VSS declares MPL-2.0.
+- Architecture: KUKSA is a Rust gRPC broker for vehicle data points/signals with metadata, subscriptions, and CLI access; its CLI exposes both `get` and `set`, so write authority must be disabled or isolated for MISSASI. VSS defines a common vehicle-signal language independent of transport or serialization, with versioned releases and `.vspec` sources.
+- MISSASI decision: VSS is a schema/reference candidate. KUKSA is an optional isolated broker candidate, not a direct replacement for Kenpi's read-only vehicle boundary. Any actuator path requires explicit authorization, typed allowlists, and vehicle-specific evidence.
+- Evidence required: signal mapping, version pinning, read-only ACLs, stale-data semantics, transport failure behavior, and no-write regression tests.
+
+## Audit: Crankshaft
+
+- Reviewed source: `https://github.com/opencardev/crankshaft`, README retrieved 2026-12-25.
+- License and implementation details: require source-level license review before reuse; current review is limited to repository README.
+- Architecture: turnkey GNU/Linux distribution that transforms a Raspberry Pi into an Android Auto head unit.
+- MISSASI decision: deployment and kiosk reference only. MISSASI already has its own Raspberry Pi OS image boundary and must not inherit an unreviewed distribution stack.
+- Evidence required: current maintenance status, supported Pi generations, projection transport, boot/recovery behavior, and license inventory.
+
+## Audit: GStreamer
+
+- Reviewed source: `https://github.com/GStreamer/gstreamer`, README retrieved 2026-12-25.
+- License: core is free software with plugin-specific licenses and optional (A)GPL dependencies; the README explicitly requires opt-in for some GPL-dependent plugins.
+- Architecture: Meson/Ninja build, official modules under `subprojects/`, plugin graph, optional hardware acceleration and Qt/QML integration, and selectable static/dynamic plugin sets.
+- MISSASI decision: platform dependency candidate for low-latency camera and media pipelines. Restrict plugins and record licenses in the SBOM; do not enable broad plugin sets by default. The reverse-camera path must remain independent from the 70mai stream pipeline.
+- Evidence required: codec/driver availability on Pi 5, measured latency, frozen-frame detection, reconnect, resource limits, and plugin-license report.
+
+## Audit: RAUC
+
+- Reviewed source: `https://github.com/rauc/rauc`, GitHub repository page and README retrieved 2026-12-25.
+- License: LGPL-2.1; integration requires a deliberate dynamic/system dependency strategy and license review.
+- Architecture: Meson cross-build, host bundle creation/signing, target D-Bus service, cryptographic X.509 verification, A/B or asymmetric slots, bootloader integration, streaming, data migration, hooks, and QEMU tests.
+- MISSASI decision: strong update/rollback candidate, but not yet adopted. Select the Pi bootloader/storage layout first. A/B updates need enough storage, boot-state support, watchdog integration, signed bundles, configuration migration, and recovery testing.
+- Evidence required: interrupted install, signature rejection, power loss during update, rollback, data migration, recovery boot, and Pi storage endurance.
 
 ## Current decision
 
