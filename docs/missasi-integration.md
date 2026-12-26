@@ -5,12 +5,12 @@ vendored Godwit foundation is under `missasi/godwit/`. Its HMI, board layers,
 dial firmware, radio tools, CAD, and image features remain traceable to
 upstream Godwit.
 
-Kenpi remains the Python backend, package, CLI, and systemd service name. Kenpi
-runs inside MISSASI as a headless service. Kenpi-owned code must stay outside
+MISSASI remains the Python backend, package, CLI, and systemd service name. MISSASI
+runs inside MISSASI as a headless service. MISSASI-owned code must stay outside
 `missasi/godwit/`; changes to the vendored tree must retain upstream attribution
 and license records.
 
-The default Kenpi service is loopback-only and read-only for status. Godwit HMI,
+The default MISSASI service is loopback-only and read-only for status. Godwit HMI,
 display, touch, dials, radio, voice, navigation, gateway, pairing, remote
 access, assistant, diagnostics, camera, and vehicle transports are optional
 clients or features. None is enabled by the default status installation.
@@ -30,7 +30,7 @@ The platform is divided into these ownership domains:
 
 - Godwit owns the upstream HMI, board layers, dial firmware, radio tools, CAD,
   and image integration.
-- Kenpi owns headless service contracts, deterministic state, camera gateway
+- MISSASI owns headless service contracts, deterministic state, camera gateway
   policy, vehicle observation, diagnostics, and the local API.
 - Platform service adapters will own audio, radio, navigation, phone projection,
   parking cameras, and physical controls without placing vendor protocols in
@@ -39,7 +39,7 @@ The platform is divided into these ownership domains:
   local gateway. It is never a prerequisite for radio, navigation, camera,
   audio, power, or vehicle status operation.
 
-The reverse-camera and dashcam paths remain independent of Kenpi and AI failure.
+The reverse-camera and dashcam paths remain independent of MISSASI and AI failure.
 No capability is promoted to hardware-verified from host tests, documentation,
 or a visual resource pack.
 
@@ -48,7 +48,7 @@ or a visual resource pack.
 The shipped pack is:
 
 ```text
-kenpi/ui/resource-packs/missasi-default.zip
+MISSASI/ui/resource-packs/missasi-default.zip
 ```
 
 It contains 62 archive entries:
@@ -59,7 +59,7 @@ It contains 62 archive entries:
   dimensions, and animation frame metadata.
 - `README.md`, which describes replacement rules.
 
-The generator is [`kenpi/tools/resource_pack.py`](../kenpi/tools/resource_pack.py).
+The generator is [`MISSASI/tools/resource_pack.py`](../MISSASI/tools/resource_pack.py).
 It creates the pack deterministically from the repository's visual contract.
 
 ### Replacement contract
@@ -73,7 +73,7 @@ A replacement pack or asset must:
 
 ### Packaging and API delivery
 
-`pyproject.toml` includes `resource-packs/*.zip` as `kenpi.ui` package data. A
+`pyproject.toml` includes `resource-packs/*.zip` as `MISSASI.ui` package data. A
 built wheel therefore carries `missasi-default.zip`. The loopback API serves
 the packaged archive at:
 
@@ -99,7 +99,7 @@ Installation does not enable GPIO, UART, camera access, camera power control,
 or vehicle transports. Gateway, pairing, remote access, backup, assistant,
 diagnostics, and hardware integrations remain optional or off by default.
 
-Camera recording must remain independent of Kenpi failure, reboot, disconnect,
+Camera recording must remain independent of MISSASI failure, reboot, disconnect,
 or power loss. No A810 Lite transport, authentication, command, file-transfer,
 stream, physical Raspberry Pi deployment, ESP32 board behavior, or camera/vehicle
 transport is verified by this resource pack or by host-only tests. The overall

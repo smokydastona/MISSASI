@@ -1,5 +1,5 @@
 SUMMARY = "MISSASI headless automotive system image"
-DESCRIPTION = "AGL minimal image with the MISSASI Godwit foundation, Kenpi \
+DESCRIPTION = "AGL minimal image with the MISSASI Godwit foundation, MISSASI \
 headless service and optional HMI drawing straight to the display through \
 eglfs/KMS. No Wayland compositor, so the HMI is the first thing on screen."
 LICENSE = "MIT"
@@ -58,7 +58,7 @@ godwit_readonly_root() {
 # itself (freedreno, v3d) is a Mesa plugin, so it is named here.
 IMAGE_INSTALL:append = " \
     godwit-hmi \
-    kenpi \
+    MISSASI \
     ${GODWIT_STORAGE} \
     photon \
     i2c-tools \

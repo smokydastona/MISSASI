@@ -33,7 +33,7 @@ def _free_port() -> int:
 
 class LiveSshd:
     def __init__(self) -> None:
-        self.tmp = Path(tempfile.mkdtemp(prefix="kenpi-sshd-"))
+        self.tmp = Path(tempfile.mkdtemp(prefix="MISSASI-sshd-"))
         self.tmp.chmod(0o700)
         self.port = _free_port()
         self.user = subprocess.run(

@@ -1,6 +1,6 @@
-#include "kenpi/board_config.h"
+#include "MISSASI/board_config.h"
 
-namespace kenpi {
+namespace MISSASI {
 
 namespace {
 
@@ -49,4 +49,4 @@ bool BoardConfig::IsValid(const char** error) const {
   return true;
 }
 
-}  // namespace kenpi
+}  // namespace MISSASI

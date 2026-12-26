@@ -1,11 +1,11 @@
 # ADR 0001 — Authenticated WebSocket push
 
-Status: Accepted (design). Implementation: server side implemented and tested (`kenpi/gateway/`); not validated on a Pi or with a real Android client. Camera/video/media events have no producers yet and none are fabricated.
+Status: Accepted (design). Implementation: server side implemented and tested (`MISSASI/gateway/`); not validated on a Pi or with a real Android client. Camera/video/media events have no producers yet and none are fabricated.
 
 ## Decision
 REST remains authoritative for snapshots and commands. WebSocket is a
 server-to-client synchronisation channel only, not a second command API.
-The internal dispatcher (`kenpi/core/events.py`) feeds it; the existing
+The internal dispatcher (`MISSASI/core/events.py`) feeds it; the existing
 polling `/api/v1/events` stays as the loopback diagnostic view, not the
 primary update path.
 

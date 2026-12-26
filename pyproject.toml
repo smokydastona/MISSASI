@@ -3,30 +3,30 @@ requires = ["setuptools==78.1.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "kenpi"
+name = "MISSASI"
 version = "0.1.0"
-description = "A safety-first service foundation for the Kenpi camera gateway"
+description = "A safety-first service foundation for the MISSASI camera gateway"
 requires-python = ">=3.11"
 dependencies = ["cryptography>=43"]
 license = { text = "MIT" }
 readme = "README.md"
 
 [project.scripts]
-kenpi = "kenpi.main:main"
-kenpi-devices = "kenpi.tools.devices:main"
-kenpi-backup = "kenpi.tools.backup:main"
-kenpi-features = "kenpi.features:main"
-kenpi-assist = "kenpi.assistant_cli:main"
-kenpi-models = "kenpi.models_cli:main"
-missasi = "kenpi.tools.diagnostics:main"
+MISSASI = "MISSASI.main:main"
+MISSASI-devices = "MISSASI.tools.devices:main"
+MISSASI-backup = "MISSASI.tools.backup:main"
+MISSASI-features = "MISSASI.features:main"
+MISSASI-assist = "MISSASI.assistant_cli:main"
+MISSASI-models = "MISSASI.models_cli:main"
+missasi = "MISSASI.tools.diagnostics:main"
 
 [project.optional-dependencies]
 dev = ["ruff==0.11.2"]
 
 [tool.setuptools.packages.find]
-include = ["kenpi*"]
+include = ["MISSASI*"]
 
 [tool.setuptools.package-data]
-"kenpi.ui" = ["*.html", "*.css", "*.js", "resource-packs/*.zip"]
-"kenpi.diagnostics" = ["*.json"]
-"kenpi.ui.themes.default" = ["*.toml"]
+"MISSASI.ui" = ["*.html", "*.css", "*.js", "resource-packs/*.zip"]
+"MISSASI.diagnostics" = ["*.json"]
+"MISSASI.ui.themes.default" = ["*.toml"]

@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.diagnostics.incidents import IncidentEvent, IncidentTimeline
+from MISSASI.diagnostics.incidents import IncidentEvent, IncidentTimeline
 
 
 class IncidentTimelineTests(unittest.TestCase):

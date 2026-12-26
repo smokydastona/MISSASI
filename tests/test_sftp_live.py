@@ -4,14 +4,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.recovery.backup import (
+from MISSASI.recovery.backup import (
     create_backup,
     fetch,
     list_backups,
     restore_backup,
     verify_archive,
 )
-from kenpi.recovery.destinations import BackupError, SftpDestination
+from MISSASI.recovery.destinations import BackupError, SftpDestination
 from tests import live_sshd
 
 
@@ -52,12 +52,12 @@ class SftpLiveTests(unittest.TestCase):
     def make_tree(self, name):
         root = self.work / name
         (root / "sub").mkdir(parents=True)
-        (root / "a.toml").write_text(f"[kenpi]\n# {name}\n")
+        (root / "a.toml").write_text(f"[MISSASI]\n# {name}\n")
         (root / "sub" / "b.json").write_text('{"x": 1}')
         return root
 
     def test_upload_list_download_round_trip(self):
-        data = self.work / "kenpi-backup-t1.kbk"
+        data = self.work / "MISSASI-backup-t1.kbk"
         data.write_bytes(b"x" * 300_000)
         d = self.dest()
         self.assertIsInstance(d.free_bytes(), int)
@@ -75,7 +75,7 @@ class SftpLiveTests(unittest.TestCase):
         self.assertEqual(d.list_names(), [])
 
     def test_refuses_to_overwrite_existing_backup(self):
-        f = self.work / "kenpi-backup-t2.kbk"
+        f = self.work / "MISSASI-backup-t2.kbk"
         f.write_bytes(b"one")
         d = self.dest()
         d.put(f, f.name)
@@ -85,7 +85,7 @@ class SftpLiveTests(unittest.TestCase):
         self.assertEqual((self.sshd.remote / f.name).read_bytes(), b"one")
 
     def test_interrupted_upload_leaves_partial_not_a_backup(self):
-        f = self.work / "kenpi-backup-t3.kbk"
+        f = self.work / "MISSASI-backup-t3.kbk"
         f.write_bytes(b"y" * 5_000_000)
         killed = []
 
@@ -125,7 +125,7 @@ class SftpLiveTests(unittest.TestCase):
         self.assertEqual((self.sshd.remote / f.name).stat().st_size, 5_000_000)
 
     def test_truncated_upload_is_detected_before_publish(self):
-        f = self.work / "kenpi-backup-t4.kbk"
+        f = self.work / "MISSASI-backup-t4.kbk"
         f.write_bytes(b"z" * 1000)
         calls = []
 
@@ -133,11 +133,11 @@ class SftpLiveTests(unittest.TestCase):
             calls.append(batch)
             if batch.startswith("ls -lan"):
                 # truncate the remote partial between upload and the size check
-                for p in self.sshd.remote.glob(".kenpi-backup-t4*"):
+                for p in self.sshd.remote.glob(".MISSASI-backup-t4*"):
                     p.write_bytes(b"z" * 10)
             return real(argv, batch)
 
-        from kenpi.recovery.destinations import _system_sftp as real
+        from MISSASI.recovery.destinations import _system_sftp as real
 
         d = self.dest(runner=runner)
         with self.assertRaises(BackupError):
@@ -145,7 +145,7 @@ class SftpLiveTests(unittest.TestCase):
         self.assertEqual(d.list_names(), [])
 
     def test_authentication_and_host_key_failures(self):
-        f = self.work / "kenpi-backup-t5.kbk"
+        f = self.work / "MISSASI-backup-t5.kbk"
         f.write_bytes(b"a")
         with self.assertRaises(BackupError):
             self.dest(identity_file=str(self.sshd.other_key)).put(f, f.name)
@@ -166,7 +166,7 @@ class SftpLiveTests(unittest.TestCase):
         self.assertEqual(list(self.sshd.remote.iterdir()), [])
 
     def test_server_down_and_missing_directory_fail_cleanly(self):
-        f = self.work / "kenpi-backup-t6.kbk"
+        f = self.work / "MISSASI-backup-t6.kbk"
         f.write_bytes(b"a")
         with self.assertRaises(BackupError):
             self.dest(path=str(self.sshd.remote / "missing")).put(f, f.name)

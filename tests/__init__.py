@@ -1,1 +1,1 @@
-"""Host-independent Kenpi tests."""
+"""Host-independent MISSASI tests."""

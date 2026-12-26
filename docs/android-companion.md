@@ -1,12 +1,12 @@
 # Android companion
 
-Native Kotlin app in `android/`. It talks to the authenticated Kenpi gateway (HTTPS and
+Native Kotlin app in `android/`. It talks to the authenticated MISSASI gateway (HTTPS and
 `/ws`), not the loopback API. It is an optional MISSASI diagnostic/control companion,
 not the primary MISSASI display or touch client.
 
 ## Layout
 
-- `android/core` - pure-JVM protocol client (no `android.*`): `Pairing` (strict `kenpi://pair`
+- `android/core` - pure-JVM protocol client (no `android.*`): `Pairing` (strict `MISSASI://pair`
   parsing, expiry, IP-literal address), `DeviceKey`/`Proofs` (ECDSA P-256 / SHA-256 proofs
   identical to the server), `PinnedTls` (leaf-certificate SHA-256 pin; no CA trust, no
   hostname fallback), `GatewayApi` (enroll, collect, refresh, snapshot, wireguard; bounded
@@ -25,14 +25,14 @@ not the primary MISSASI display or touch client.
 ```sh
 # core against the real Python gateway (tests/android_interop_server.py)
 cd android
-KENPI_CORE_ONLY=1 KENPI_INTEROP_PYTHON=python KENPI_INTEROP_ROOT=.. ./gradlew :core:test
+MISSASI_CORE_ONLY=1 MISSASI_INTEROP_PYTHON=python MISSASI_INTEROP_ROOT=.. ./gradlew :core:test
 # CI also runs :app:testDebugUnitTest :app:assembleDebug
 ```
 
 Interop covers: pairing with approval and denial, one-time credential collection, pin
 mismatch rejected, bad token 401, refresh rotation, refresh replay -> revocation, live event
-delivery, and remote revocation closing the stream. `KENPI_CORE_ONLY=1` skips the Android
-plugins where Google Maven is unreachable. Without `KENPI_INTEROP_*` the interop tests skip
+delivery, and remote revocation closing the stream. `MISSASI_CORE_ONLY=1` skips the Android
+plugins where Google Maven is unreachable. Without `MISSASI_INTEROP_*` the interop tests skip
 (reported as skipped, not passed).
 
 ## Not verified
@@ -48,8 +48,8 @@ Verified on a Linux host (JDK 17, Gradle 8.9, no Android SDK):
 
 ```
 cd android
-JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 KENPI_CORE_ONLY=1 \
-  KENPI_INTEROP_PYTHON=$(which python) KENPI_INTEROP_ROOT=$(cd .. && pwd) \
+JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 MISSASI_CORE_ONLY=1 \
+  MISSASI_INTEROP_PYTHON=$(which python) MISSASI_INTEROP_ROOT=$(cd .. && pwd) \
   ./gradlew --no-daemon :core:test
 ```
 
@@ -86,5 +86,5 @@ address and records which of a fixed list of common TCP ports accept a connectio
 HTTP/banner text they answer. It refuses non-private addresses, sends no credentials or
 commands, and redacts cookies, tokens, SSIDs and MAC addresses. It is not a packet
 capture and does not make the app able to control a 70mai camera: use PCAPdroid (or a rooted
-`tcpdump`) for captures. PCAPdroid is GPL-3.0, so Kenpi neither embeds nor copies it; an
+`tcpdump`) for captures. PCAPdroid is GPL-3.0, so MISSASI neither embeds nor copies it; an
 in-app VpnService capture engine is not implemented.

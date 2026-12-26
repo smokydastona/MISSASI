@@ -1,7 +1,7 @@
 import unittest
 
-from kenpi.core.errors import ProtocolError
-from kenpi.vehicle.kline import (
+from MISSASI.core.errors import ProtocolError
+from MISSASI.vehicle.kline import (
     Style,
     checksum,
     decode_pid,

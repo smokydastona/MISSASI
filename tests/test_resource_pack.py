@@ -6,8 +6,8 @@ import zipfile
 from pathlib import Path
 from urllib.request import urlopen
 
-from kenpi.api.app import KenpiApiService
-from kenpi.tools.resource_pack import ANIMATIONS, ELEMENTS, build
+from MISSASI.api.app import MISSASIApiService
+from MISSASI.tools.resource_pack import ANIMATIONS, ELEMENTS, build
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
@@ -34,7 +34,7 @@ class ResourcePackTests(unittest.TestCase):
 
 class ResourcePackApiTests(unittest.IsolatedAsyncioTestCase):
     async def test_shipped_zip_is_downloadable(self) -> None:
-        service = KenpiApiService(port=0)
+        service = MISSASIApiService(port=0)
         await service.start()
         try:
             payload = await asyncio.to_thread(

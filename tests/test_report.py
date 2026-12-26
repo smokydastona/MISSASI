@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.tools import register, report
+from MISSASI.tools import register, report
 
 
 class ReportTests(unittest.TestCase):

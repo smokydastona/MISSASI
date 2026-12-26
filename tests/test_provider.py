@@ -3,11 +3,11 @@ import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from kenpi.core.permissions import Permission
-from kenpi.intelligence.orchestrator import Orchestrator
-from kenpi.intelligence.planner import Planner
-from kenpi.intelligence.provider import ChatCompletionsProvider
-from kenpi.intelligence.tools import Tool, ToolRegistry
+from MISSASI.core.permissions import Permission
+from MISSASI.intelligence.orchestrator import Orchestrator
+from MISSASI.intelligence.planner import Planner
+from MISSASI.intelligence.provider import ChatCompletionsProvider
+from MISSASI.intelligence.tools import Tool, ToolRegistry
 
 REPLY = {"content": "[]"}
 SEEN = []

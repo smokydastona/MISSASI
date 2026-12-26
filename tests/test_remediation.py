@@ -1,8 +1,8 @@
 import time
 import unittest
 
-from kenpi.core.permissions import Permission
-from kenpi.diagnostics.remediation import RemediationAction, RemediationRegistry
+from MISSASI.core.permissions import Permission
+from MISSASI.diagnostics.remediation import RemediationAction, RemediationRegistry
 
 
 def run(**kw):

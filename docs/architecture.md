@@ -4,8 +4,8 @@
 
 MISSASI is the complete custom TrailCurrent Raspberry Pi OS head unit. Godwit
 is the vendored Linux/Automotive Grade Linux foundation and remains traceable to
-upstream. Kenpi runs inside MISSASI as the headless Python backend service and
-camera/vehicle gateway. Kenpi-owned code stays outside `missasi/godwit/`.
+upstream. MISSASI runs inside MISSASI as the headless Python backend service and
+camera/vehicle gateway. MISSASI-owned code stays outside `missasi/godwit/`.
 
 Essential automotive functions use deterministic service contracts. Audio,
 radio, navigation, projection, camera, vehicle observation, physical controls,
@@ -17,7 +17,7 @@ The optional AI computer uses a separate authenticated local intent boundary.
 It can request declared actions such as selecting a source or destination, but
 it cannot call internal transports directly or issue arbitrary vehicle writes.
 The dashcam recording path and reverse-camera safety path remain independent of
-Kenpi, MISSASI UI failure, and AI availability.
+MISSASI, MISSASI UI failure, and AI availability.
 
 The machine-readable capability and evidence register is
 `validation/register.toml`. It records implementation status separately from
@@ -28,21 +28,21 @@ physical evidence. Host tests cannot promote a hardware capability beyond E0.
 The Python package uses replaceable interfaces and separates core policy from
 device integrations:
 
-- `kenpi.core`: strict TOML configuration, evidence/capability models, errors,
+- `MISSASI.core`: strict TOML configuration, evidence/capability models, errors,
   and operation results that distinguish transmission, response, acknowledgement,
   and independent verification.
-- `kenpi.platform`: deterministic service lifecycle and typed state contracts for audio, radio, navigation, camera, vehicle observation, and power supervision. These contracts report state only and do not open hardware transports.
-- `kenpi.camera`: transport and codec protocols, explicit command classification,
+- `MISSASI.platform`: deterministic service lifecycle and typed state contracts for audio, radio, navigation, camera, vehicle observation, and power supervision. These contracts report state only and do not open hardware transports.
+- `MISSASI.camera`: transport and codec protocols, explicit command classification,
   session-provider contract, an orchestration service that rejects unknown
   commands, requires E4 evidence and payload validation, serializes requests,
   checks optional session snapshots, requires user initiation for writes, and a transport-independent
   lifecycle state machine with explicit recovery and shutdown transitions.
-- `kenpi.video` and `kenpi.media`: transport-independent interfaces for live
+- `MISSASI.video` and `MISSASI.media`: transport-independent interfaces for live
   frames and camera files/playback.
-- `kenpi.services`: serialized startup and reverse-order shutdown for managed
+- `MISSASI.services`: serialized startup and reverse-order shutdown for managed
   services, including partial startup, cancellation-safe cleanup, and preserved
   startup/rollback failures. The CLI uses this coordinator.
-- `kenpi.api` and `kenpi.ui`: a loopback-only read-only HTTP API and a dashboard
+- `MISSASI.api` and `MISSASI.ui`: a loopback-only read-only HTTP API and a dashboard
   that displays service-reported states without mock data, clears values after
   failed refreshes, and flags stale data when no successful refresh has landed
   within 2.5x the refresh interval. IPv4 and IPv6 loopback are supported; request
@@ -70,7 +70,7 @@ can switch camera power.
 
 ## Runtime and dependencies
 
-MISSASI packages the visual dashboard contract through `kenpi.ui.resource-packs/`; the
+MISSASI packages the visual dashboard contract through `MISSASI.ui.resource-packs/`; the
 PNG pack is UI-only and does not implement a hardware path.
 
 The host-only implementation uses Python's standard library at runtime. Python

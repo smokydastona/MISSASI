@@ -1,7 +1,7 @@
 import unittest
 
-from kenpi.navigation.service import NavigationService, RoutePreference, RouteRequest
-from kenpi.platform.contracts import NavigationFix, ServiceStatus
+from MISSASI.navigation.service import NavigationService, RoutePreference, RouteRequest
+from MISSASI.platform.contracts import NavigationFix, ServiceStatus
 
 
 class NavigationServiceTests(unittest.TestCase):

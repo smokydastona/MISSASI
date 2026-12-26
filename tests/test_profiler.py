@@ -2,7 +2,7 @@ import asyncio
 import socket
 import unittest
 
-from kenpi.tools.profiler import main, profile, validate_target
+from MISSASI.tools.profiler import main, profile, validate_target
 
 
 class ProfilerTests(unittest.IsolatedAsyncioTestCase):

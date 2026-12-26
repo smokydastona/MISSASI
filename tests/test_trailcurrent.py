@@ -1,12 +1,12 @@
 import unittest
 from unittest.mock import AsyncMock
 
-from kenpi.core.events import EventBus, EventType
-from kenpi.trailcurrent.bus import TrailCurrentBus, TrailCurrentUnavailable
-from kenpi.trailcurrent.can import CanFrame, CanTrailCurrentAdapter
-from kenpi.trailcurrent.events import TrailCurrentEvent
-from kenpi.trailcurrent.mqtt import MqttTrailCurrentAdapter
-from kenpi.trailcurrent.signals import Signal, SignalName
+from MISSASI.core.events import EventBus, EventType
+from MISSASI.trailcurrent.bus import TrailCurrentBus, TrailCurrentUnavailable
+from MISSASI.trailcurrent.can import CanFrame, CanTrailCurrentAdapter
+from MISSASI.trailcurrent.events import TrailCurrentEvent
+from MISSASI.trailcurrent.mqtt import MqttTrailCurrentAdapter
+from MISSASI.trailcurrent.signals import Signal, SignalName
 
 
 def _signal() -> Signal:

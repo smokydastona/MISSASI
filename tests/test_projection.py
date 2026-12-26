@@ -1,7 +1,7 @@
 import unittest
 
-from kenpi.platform.contracts import ServiceSnapshot, ServiceStatus
-from kenpi.platform.projection import (
+from MISSASI.platform.contracts import ServiceSnapshot, ServiceStatus
+from MISSASI.platform.projection import (
     PhoneCallState,
     ProjectionProtocol,
     ProjectionState,

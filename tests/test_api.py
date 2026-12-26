@@ -5,7 +5,7 @@ import unittest
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener, urlopen
 
-from kenpi.api.app import KenpiApiService
+from MISSASI.api.app import MISSASIApiService
 
 
 def _ipv6_loopback_usable() -> bool:
@@ -21,7 +21,7 @@ def _ipv6_loopback_usable() -> bool:
 
 class ApiTests(unittest.IsolatedAsyncioTestCase):
     async def test_shutdown_closes_idle_clients(self) -> None:
-        service = KenpiApiService(port=0)
+        service = MISSASIApiService(port=0)
         await service.start()
         connection = await asyncio.to_thread(
             socket.create_connection, ("127.0.0.1", service.bound_port), 2
@@ -40,10 +40,10 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         for port in (True, 8080.0, "8080"):
             with self.subTest(port=port):
                 with self.assertRaises(ValueError):
-                    KenpiApiService(port=port)
+                    MISSASIApiService(port=port)
 
     async def test_idle_connections_are_bounded_and_slots_recover(self) -> None:
-        service = KenpiApiService(port=0)
+        service = MISSASIApiService(port=0)
         await service.start()
         connections: list[socket.socket] = []
         try:
@@ -75,7 +75,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
 
     @unittest.skipUnless(_ipv6_loopback_usable(), "IPv6 loopback is unavailable")
     async def test_ipv6_loopback_status_and_restart(self) -> None:
-        service = KenpiApiService(
+        service = MISSASIApiService(
             host="::1", port=0, health_check=lambda: {"application_status": "ok"}
         )
         opener = build_opener(ProxyHandler({}))
@@ -97,7 +97,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         def broken_health() -> dict[str, object]:
             raise OSError("unavailable")
 
-        service = KenpiApiService(port=0, health_check=broken_health)
+        service = MISSASIApiService(port=0, health_check=broken_health)
         await service.start()
         try:
             with self.assertRaises(HTTPError) as caught:
@@ -114,10 +114,10 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_api_refuses_non_loopback_bind(self) -> None:
         with self.assertRaises(ValueError):
-            KenpiApiService(host="0.0.0.0")
+            MISSASIApiService(host="0.0.0.0")
 
     async def test_status_routes_serve_live_capability_and_health_data(self) -> None:
-        service = KenpiApiService(
+        service = MISSASIApiService(
             port=0, health_check=lambda: {"application_status": "ok"}
         )
         await service.start()
@@ -160,7 +160,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
     async def test_status_route_reports_version_uptime_and_coordinator_state(
         self,
     ) -> None:
-        service = KenpiApiService(
+        service = MISSASIApiService(
             port=0,
             status_provider=lambda: {"is_running": True, "started_service_count": 1},
         )
@@ -182,7 +182,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             await service.stop()
 
     async def test_status_route_without_status_provider_omits_coordinator(self) -> None:
-        service = KenpiApiService(port=0)
+        service = MISSASIApiService(port=0)
         await service.start()
         try:
             response = await asyncio.to_thread(
@@ -199,7 +199,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         def broken_status() -> dict[str, object]:
             raise RuntimeError("coordinator unavailable")
 
-        service = KenpiApiService(port=0, status_provider=broken_status)
+        service = MISSASIApiService(port=0, status_provider=broken_status)
         await service.start()
         try:
             response = await asyncio.to_thread(
@@ -214,7 +214,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
     async def test_default_health_reports_unavailable_metrics_as_null_or_real_values(
         self,
     ) -> None:
-        service = KenpiApiService(port=0)
+        service = MISSASIApiService(port=0)
         await service.start()
         try:
             response = await asyncio.to_thread(

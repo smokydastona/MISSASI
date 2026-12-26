@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
 
-from kenpi.tools.gps_log import (
+from MISSASI.tools.gps_log import (
     GpsLogFormatError,
     iter_gps_log_records,
     parse_gps_log_file,

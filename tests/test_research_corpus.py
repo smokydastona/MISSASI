@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.tools import research_corpus as rc
+from MISSASI.tools import research_corpus as rc
 
 
 class ResearchCorpusTests(unittest.TestCase):
@@ -18,7 +18,7 @@ class ResearchCorpusTests(unittest.TestCase):
         for p in rc.load_corpus():
             if p["category"] == "dashcam" and "Lite" not in p["slug"]:
                 self.assertNotIn(
-                    "verified", p["kenpi_use"].lower().replace("unverified", "")
+                    "verified", p["MISSASI_use"].lower().replace("unverified", "")
                 )
 
     def test_render_marks_unverified(self):

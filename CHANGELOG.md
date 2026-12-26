@@ -5,7 +5,7 @@
 ### Added
 
 - Documented MISSASI as the visible product and operating-system identity while
-  retaining Kenpi as the Python package, CLI, backend, and systemd service name.
+  retaining MISSASI as the Python package, CLI, backend, and systemd service name.
 - Documented the vendored Godwit boundary at `missasi/godwit/`.
 - Shipped the deterministic `missasi-default.zip` PNG resource pack with 30
   visual dashboard elements, 30 animation frames, `manifest.toml`, and

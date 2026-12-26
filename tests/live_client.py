@@ -32,7 +32,7 @@ class PersistentKey(DeviceKey):
         super().__init__()
         if pem:
             self.key = serialization.load_pem_private_key(pem, None)
-            from kenpi.security.devices import b64e
+            from MISSASI.security.devices import b64e
 
             self.public = b64e(
                 self.key.public_key().public_bytes(
@@ -76,7 +76,7 @@ async def request(state, method, path, body=None, token=None, host=None, timeout
         host or state["host"], state["port"], state["fingerprint"], timeout
     )
     data = json.dumps(body).encode() if body is not None else b""
-    head = f"{method} {path} HTTP/1.1\r\nHost: kenpi\r\nContent-Length: {len(data)}\r\n"
+    head = f"{method} {path} HTTP/1.1\r\nHost: MISSASI\r\nContent-Length: {len(data)}\r\n"
     if token:
         head += f"Authorization: Bearer {token}\r\n"
     writer.write(head.encode() + b"\r\n" + data)
@@ -237,7 +237,7 @@ async def cmd_ws(a):
             key = base64.b64encode(os.urandom(16)).decode()
             writer.write(
                 (
-                    f"GET /ws HTTP/1.1\r\nHost: kenpi\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                    f"GET /ws HTTP/1.1\r\nHost: MISSASI\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
                     f"Sec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n"
                 ).encode()  # fmt: skip
             )

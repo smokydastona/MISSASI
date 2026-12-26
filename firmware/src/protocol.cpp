@@ -1,8 +1,8 @@
-#include "kenpi/protocol.h"
+#include "MISSASI/protocol.h"
 
 #include <algorithm>
 
-namespace kenpi {
+namespace MISSASI {
 
 std::uint16_t Crc16(const std::uint8_t* data, std::size_t length) {
   std::uint16_t crc = 0xFFFF;
@@ -124,4 +124,4 @@ bool SequenceTracker::Accept(std::uint16_t sequence) {
   return true;
 }
 
-}  // namespace kenpi
+}  // namespace MISSASI

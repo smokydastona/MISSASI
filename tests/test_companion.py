@@ -5,10 +5,10 @@ import unittest
 import wave
 from pathlib import Path
 
-from kenpi.companion import CompanionRegistry, MAX_LINES, MAX_LINE_CHARS, redact
-from kenpi.voice.chatterbox_backend import validate_reference
-from kenpi.voice.engines import ChatterboxEngine
-from kenpi.voice.pipeline_server import serve
+from MISSASI.companion import CompanionRegistry, MAX_LINES, MAX_LINE_CHARS, redact
+from MISSASI.voice.chatterbox_backend import validate_reference
+from MISSASI.voice.engines import ChatterboxEngine
+from MISSASI.voice.pipeline_server import serve
 from tests.test_assistant import make_assistant
 from tests.test_characters import FakeBackend
 from tests.test_gateway import GatewayCase
@@ -76,9 +76,9 @@ class ChatterboxTests(unittest.TestCase):
 class RegistryTests(unittest.TestCase):
     def test_redaction(self) -> None:
         text = redact(
-            "Authorization: Bearer abc123 token=xyz kenpi://pair?x=1 " + "A" * 40
+            "Authorization: Bearer abc123 token=xyz MISSASI://pair?x=1 " + "A" * 40
         )
-        for secret in ("abc123", "xyz", "kenpi://", "A" * 40):
+        for secret in ("abc123", "xyz", "MISSASI://", "A" * 40):
             self.assertNotIn(secret, text)
 
     def test_bounds_and_validation(self) -> None:

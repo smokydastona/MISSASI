@@ -60,7 +60,7 @@ factory-mode procedures below are implemented in this repository.
   icon, HDR, and telnet, verifying every patched word against the stock image
   first and refusing to build on any other version. This is firmware
   reverse-engineering and binary patching of a specific proprietary image;
-  Kenpi's policy (above) is to never flash modified firmware to the project
+  MISSASI's policy (above) is to never flash modified firmware to the project
   camera, so this approach is not applicable regardless of model match.
 - **[350d/70Mai_A810S_Firmware](https://github.com/350d/70Mai_A810S_Firmware)**
   — a custom firmware project for **70mai A810S, based on 1.5.40ww**.
@@ -81,11 +81,11 @@ factory-mode procedures below are implemented in this repository.
   a non-CRC auth channel on `0010`/`0011`) and a reverse-engineered 70mai
   **cloud account login API** (`https://us-api.70mai.com/accountApi/V3/...`)
   using an MD5-based request-signing scheme tied to a hardcoded "channel
-  magic" value. **Not reproduced here, deliberately**: Kenpi is local-only by
+  magic" value. **Not reproduced here, deliberately**: MISSASI is local-only by
   design (see `docs/android-companion.md`) and does not implement a client
   for 70mai's cloud account/login API. Reproducing vendor cloud
   authentication logic is out of scope for a local gateway, is not needed for
-  any Kenpi capability gate, and risks violating 70mai's terms of service;
+  any MISSASI capability gate, and risks violating 70mai's terms of service;
   this repository will not add that client. The BLE GATT UUIDs are recorded
   here purely as a research lead in case BLE provisioning is revisited later
   with the physical A810 Lite and the device's own terms.
@@ -98,13 +98,13 @@ factory-mode procedures below are implemented in this repository.
   inferred as ×0.01 g), an associated video filename, and three reserved
   fields of unknown meaning. This is parsing of an **already-exported SD
   card log file**, not a live camera/network protocol, so it carries no
-  camera-control risk. See `kenpi/tools/gps_log.py` for a ported, tested
+  camera-control risk. See `MISSASI/tools/gps_log.py` for a ported, tested
   parser with the same caveats preserved.
 
 ## Why firmware patching, telnet-enabling, and cloud-auth clients are out of scope
 
 The sources above are useful as attributed research leads, but none of them
-are implemented as executable Kenpi features, because:
+are implemented as executable MISSASI features, because:
 
 - Firmware patching/flashing is explicitly against this project's policy
   (see **Policy** above) regardless of which model a given tool targets.
@@ -113,9 +113,9 @@ are implemented as executable Kenpi features, because:
   its own authors only against a different model/firmware; running it
   against the A810 Lite without independent rediscovery would be acting on
   E1 evidence as if it were E4, which this project's evidence rules forbid.
-- 70mai's cloud login/signing API is a third-party service outside Kenpi's
+- 70mai's cloud login/signing API is a third-party service outside MISSASI's
   local-only architecture; reproducing its authentication scheme is not
-  needed for any Kenpi capability and raises its own legal/ethical concerns
+  needed for any MISSASI capability and raises its own legal/ethical concerns
   independent of hardware risk.
 
 ## Bench checklist
@@ -124,7 +124,7 @@ are implemented as executable Kenpi features, because:
    privately (the serial is a device identifier: redact before sharing).
 2. Record the firmware version shown in the official app before any change.
 3. Capture the official app's connection sequence with
-   `python -m kenpi.tools.redact` applied to any text exports before sharing.
+   `python -m MISSASI.tools.redact` applied to any text exports before sharing.
 4. If an official update is offered, first capture on the current version, then
    update, then record the new version and capture again. Never skip back or
    sideload.

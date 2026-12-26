@@ -1,4 +1,4 @@
-name: Headless Kenpi artifacts
+name: Headless MISSASI artifacts
 
 on:
   push:
@@ -27,7 +27,7 @@ jobs:
         run: |
           python -m unittest tests.test_main tests.test_trailcurrent tests.test_resource_pack -v
       - name: Compile service
-        run: python -m compileall -q kenpi
+        run: python -m compileall -q MISSASI
       - name: Verify the vendored Godwit snapshot
         run: |
           test -f missasi/README.md
@@ -43,18 +43,18 @@ jobs:
           from zipfile import ZipFile
           wheel = next(Path('out').glob('*.whl'))
           with ZipFile(wheel) as archive:
-              assert 'kenpi/ui/resource-packs/missasi-default.zip' in archive.namelist()
+              assert 'MISSASI/ui/resource-packs/missasi-default.zip' in archive.namelist()
           PY
       - name: Build source artifact
         run: |
           mkdir -p out/source
-          git archive --format=tar.gz --prefix=kenpi-${GITHUB_SHA}/ HEAD > out/source/kenpi-${GITHUB_SHA}.tar.gz
+          git archive --format=tar.gz --prefix=MISSASI-${GITHUB_SHA}/ HEAD > out/source/MISSASI-${GITHUB_SHA}.tar.gz
       - name: Write checksums
         run: |
           (cd out && find . -type f -print0 | sort -z | xargs -0 sha256sum) | tee out/SHA256SUMS
       - uses: actions/upload-artifact@v6
         with:
-          name: kenpi-headless-${{ matrix.python-version }}
+          name: MISSASI-headless-${{ matrix.python-version }}
           path: out/
           if-no-files-found: error
 
@@ -64,7 +64,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Verify headless systemd unit
         run: |
-          sudo mkdir -p /opt/kenpi/current/venv/bin
-          printf '#!/bin/sh\nexit 0\n' | sudo tee /opt/kenpi/current/venv/bin/python > /dev/null
-          sudo chmod +x /opt/kenpi/current/venv/bin/python
-          systemd-analyze verify ./deploy/kenpi-status.service
+          sudo mkdir -p /opt/MISSASI/current/venv/bin
+          printf '#!/bin/sh\nexit 0\n' | sudo tee /opt/MISSASI/current/venv/bin/python > /dev/null
+          sudo chmod +x /opt/MISSASI/current/venv/bin/python
+          systemd-analyze verify ./deploy/MISSASI-status.service

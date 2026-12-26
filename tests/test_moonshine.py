@@ -1,8 +1,8 @@
 import unittest
 
-from kenpi.voice.audio import AudioUnavailable, pcm_to_wav, wav_to_pcm
-from kenpi.voice.engines import EngineUnavailable, SynthesisRequest
-from kenpi.voice.moonshine import MoonshineTranscriber, MoonshineTTSEngine
+from MISSASI.voice.audio import AudioUnavailable, pcm_to_wav, wav_to_pcm
+from MISSASI.voice.engines import EngineUnavailable, SynthesisRequest
+from MISSASI.voice.moonshine import MoonshineTranscriber, MoonshineTTSEngine
 
 
 class Line:
@@ -11,7 +11,7 @@ class Line:
 
 
 class FakeTranscript:
-    lines = [Line("hey  kenpi"), Line("is the camera recording")]
+    lines = [Line("hey  MISSASI"), Line("is the camera recording")]
 
 
 class FakeSTT:
@@ -37,7 +37,7 @@ class TranscriberTests(unittest.TestCase):
         stt = FakeSTT()
         transcriber = MoonshineTranscriber(factory=lambda: stt)
         text = transcriber.transcribe(pcm_to_wav(b"\x00\x01" * 1600))
-        self.assertEqual(text, "hey kenpi is the camera recording")
+        self.assertEqual(text, "hey MISSASI is the camera recording")
         self.assertEqual(stt.calls, [(1600, 16000)])
 
     def test_unconfigured_is_unavailable(self):
@@ -107,9 +107,9 @@ class SelectionTests(unittest.TestCase):
         import tempfile
         from dataclasses import replace
 
-        from kenpi.assistant import AssistantSettings
-        from kenpi.assistant_cli import _select_transcriber
-        from kenpi.voice.audio import WhisperCppTranscriber
+        from MISSASI.assistant import AssistantSettings
+        from MISSASI.assistant_cli import _select_transcriber
+        from MISSASI.voice.audio import WhisperCppTranscriber
 
         with tempfile.TemporaryDirectory() as d:
             base = AssistantSettings(whisper_model=f"{d}/w.bin", whisper_binary="sh")

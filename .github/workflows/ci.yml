@@ -21,19 +21,19 @@ jobs:
       - name: Install package and development checks
         run: python -m pip install '.[dev]'
       - name: Check formatting
-        run: ruff format --check kenpi tests
+        run: ruff format --check MISSASI tests
       - name: Lint
-        run: ruff check kenpi tests
+        run: ruff check MISSASI tests
       - name: Compile
-        run: python -m compileall -q kenpi tests
+        run: python -m compileall -q MISSASI tests
       - name: Unit tests
         run: python -m unittest discover -v
       - name: Capability register is consistent with the runtime
-        run: python -m kenpi.tools.register
+        run: python -m MISSASI.tools.register
       - name: Disconnected modules are justified; no copyleft dependencies
-        run: python -m kenpi.tools.audit --strict --output "$RUNNER_TEMP/audit"
+        run: python -m MISSASI.tools.audit --strict --output "$RUNNER_TEMP/audit"
       - name: Build wheel
-        run: python -m pip wheel --no-deps --wheel-dir /tmp/kenpi-wheels .
+        run: python -m pip wheel --no-deps --wheel-dir /tmp/MISSASI-wheels .
 
   shell:
     runs-on: ubuntu-24.04
@@ -45,24 +45,24 @@ jobs:
             deploy/install-status.sh \
             deploy/rollback-status.sh \
             os-image/build.sh \
-            os-image/stage-kenpi/prerun.sh \
-            os-image/stage-kenpi/00-install-kenpi/01-run.sh \
-            os-image/stage-kenpi/00-install-kenpi/02-run-chroot.sh
+            os-image/stage-MISSASI/prerun.sh \
+            os-image/stage-MISSASI/00-install-MISSASI/01-run.sh \
+            os-image/stage-MISSASI/00-install-MISSASI/02-run-chroot.sh
 
   systemd-unit:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - name: Verify kenpi-status.service
+      - name: Verify MISSASI-status.service
         run: |
           # systemd-analyze verify also checks that ExecStart's binary exists on disk.
           # That path only exists on a deployed host, so stand in a placeholder here
           # purely to exercise unit-file syntax, dependency, and sandboxing directive
-          # checks; this does not validate kenpi's own runtime behavior.
-          sudo mkdir -p /opt/kenpi/current/venv/bin
-          printf '#!/bin/sh\nexit 0\n' | sudo tee /opt/kenpi/current/venv/bin/python > /dev/null
-          sudo chmod +x /opt/kenpi/current/venv/bin/python
-          systemd-analyze verify ./deploy/kenpi-status.service
+          # checks; this does not validate MISSASI's own runtime behavior.
+          sudo mkdir -p /opt/MISSASI/current/venv/bin
+          printf '#!/bin/sh\nexit 0\n' | sudo tee /opt/MISSASI/current/venv/bin/python > /dev/null
+          sudo chmod +x /opt/MISSASI/current/venv/bin/python
+          systemd-analyze verify ./deploy/MISSASI-status.service
 
   firmware:
     runs-on: ubuntu-24.04
@@ -87,9 +87,9 @@ jobs:
       - name: Run core tests (Kotlin client against the real Python gateway)
         working-directory: android
         env:
-          KENPI_CORE_ONLY: "1"
-          KENPI_INTEROP_PYTHON: python
-          KENPI_INTEROP_ROOT: ${{ github.workspace }}
+          MISSASI_CORE_ONLY: "1"
+          MISSASI_INTEROP_PYTHON: python
+          MISSASI_INTEROP_ROOT: ${{ github.workspace }}
         run: ./gradlew :core:test --stacktrace
       # The app module (tests, lint, APKs, emulator smoke test) is built by android.yml.
 
@@ -116,4 +116,4 @@ jobs:
       - name: Real OpenSSH SFTP tests
         run: python -m unittest tests.test_sftp_live -v
       - name: Real WireGuard tunnel tests
-        run: sudo -E env "PATH=$PATH" KENPI_LIVE_WG=1 python -m unittest tests.test_wireguard_live -v
+        run: sudo -E env "PATH=$PATH" MISSASI_LIVE_WG=1 python -m unittest tests.test_wireguard_live -v

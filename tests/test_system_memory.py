@@ -2,10 +2,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.diagnostics.checks import check_system
-from kenpi.diagnostics.models import DiagnosticContext, Status
-from kenpi.diagnostics.system import collect_system
-from kenpi.intelligence.memory import ConversationStore
+from MISSASI.diagnostics.checks import check_system
+from MISSASI.diagnostics.models import DiagnosticContext, Status
+from MISSASI.diagnostics.system import collect_system
+from MISSASI.intelligence.memory import ConversationStore
 
 
 class SystemTests(unittest.TestCase):
@@ -89,8 +89,8 @@ class NetworkTests(unittest.TestCase):
         from cryptography.hazmat.primitives.asymmetric import ec
         from cryptography.x509.oid import NameOID
 
-        from kenpi.diagnostics.checks import check_network_routes
-        from kenpi.diagnostics.system import collect_network
+        from MISSASI.diagnostics.checks import check_network_routes
+        from MISSASI.diagnostics.system import collect_network
 
         key = ec.generate_private_key(ec.SECP256R1())
         name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "t")])
@@ -143,8 +143,8 @@ class ListenCommandTests(unittest.TestCase):
         import contextlib
         import io
 
-        from kenpi.assistant_cli import main
-        from kenpi.features import FeatureStore
+        from MISSASI.assistant_cli import main
+        from MISSASI.features import FeatureStore
 
         with tempfile.TemporaryDirectory() as d:
             FeatureStore(Path(d)).set_enabled("assistant", True)
@@ -157,9 +157,9 @@ class ListenCommandTests(unittest.TestCase):
 
 class FilesystemTests(unittest.TestCase):
     def test_readonly_mounts_and_check(self) -> None:
-        from kenpi.diagnostics.checks import DiagnosticContext, check_system
-        from kenpi.diagnostics.models import Status
-        from kenpi.diagnostics.system import readonly_mounts
+        from MISSASI.diagnostics.checks import DiagnosticContext, check_system
+        from MISSASI.diagnostics.models import Status
+        from MISSASI.diagnostics.system import readonly_mounts
 
         text = (
             "/dev/mmcblk0p2 / ext4 ro,relatime 0 0\n"
@@ -189,9 +189,9 @@ class WireGuardHandshakeTests(unittest.TestCase):
     def test_handshake_age_from_real_subprocess(self) -> None:
         import stat
 
-        from kenpi.diagnostics.checks import DiagnosticContext, check_network_routes
-        from kenpi.diagnostics.models import Status
-        from kenpi.diagnostics.system import collect_network
+        from MISSASI.diagnostics.checks import DiagnosticContext, check_network_routes
+        from MISSASI.diagnostics.models import Status
+        from MISSASI.diagnostics.system import collect_network
 
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -199,12 +199,12 @@ class WireGuardHandshakeTests(unittest.TestCase):
             net.mkdir(parents=True)
             (net / "uevent").write_text("DEVTYPE=wireguard\n")
             fake = root / "wg"
-            fake.write_text('#!/bin/sh\nprintf "PEERKEY\\t%s\\n" "$KENPI_TEST_STAMP"\n')
+            fake.write_text('#!/bin/sh\nprintf "PEERKEY\\t%s\\n" "$MISSASI_TEST_STAMP"\n')
             fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
             import os
 
             def run(stamp: str):
-                os.environ["KENPI_TEST_STAMP"] = stamp
+                os.environ["MISSASI_TEST_STAMP"] = stamp
                 data = collect_network(
                     root / "proc",
                     root / "sys",
@@ -226,7 +226,7 @@ class WireGuardHandshakeTests(unittest.TestCase):
                 _, old = run("100")
                 self.assertEqual(old.status, Status.WARN)
             finally:
-                os.environ.pop("KENPI_TEST_STAMP", None)
+                os.environ.pop("MISSASI_TEST_STAMP", None)
             data = collect_network(
                 root / "proc",
                 root / "sys",
@@ -243,24 +243,24 @@ class HostnameResolutionTests(unittest.TestCase):
         import socket
         import threading
 
-        from kenpi.diagnostics.system import _hostname_resolves
+        from MISSASI.diagnostics.system import _hostname_resolves
 
-        self.assertTrue(_hostname_resolves(lambda n: "127.0.0.1", lambda: "kenpi"))
+        self.assertTrue(_hostname_resolves(lambda n: "127.0.0.1", lambda: "MISSASI"))
 
         def fail(_):
             raise socket.gaierror("no")
 
-        self.assertFalse(_hostname_resolves(fail, lambda: "kenpi"))
+        self.assertFalse(_hostname_resolves(fail, lambda: "MISSASI"))
         block = threading.Event()
         self.addCleanup(block.set)
         self.assertIsNone(
-            _hostname_resolves(lambda n: block.wait(5), lambda: "kenpi", timeout=0.1)
+            _hostname_resolves(lambda n: block.wait(5), lambda: "MISSASI", timeout=0.1)
         )
 
     def test_check_statuses(self):
-        from kenpi.diagnostics.checks import check_network_routes
-        from kenpi.diagnostics.models import DiagnosticContext
-        from kenpi.diagnostics.models import Status
+        from MISSASI.diagnostics.checks import check_network_routes
+        from MISSASI.diagnostics.models import DiagnosticContext
+        from MISSASI.diagnostics.models import Status
 
         def status(value):
             results = check_network_routes(
@@ -303,7 +303,7 @@ class UsbTests(unittest.TestCase):
         return root
 
     def test_reads_devices_and_flags_unbound(self):
-        from kenpi.diagnostics.system import read_usb_devices
+        from MISSASI.diagnostics.system import read_usb_devices
 
         with tempfile.TemporaryDirectory() as d:
             devices = read_usb_devices(self.make(Path(d)))
@@ -322,14 +322,14 @@ class UsbTests(unittest.TestCase):
             self.assertIn("dead:beef", usb.detail)
 
     def test_unreadable_bus_is_none(self):
-        from kenpi.diagnostics.system import read_usb_devices
+        from MISSASI.diagnostics.system import read_usb_devices
 
         with tempfile.TemporaryDirectory() as d:
             self.assertIsNone(read_usb_devices(Path(d)))
 
     def test_unbound_maps_to_fault(self):
-        from kenpi.diagnostics.faults import detect_faults
-        from kenpi.diagnostics.models import CheckResult, Subsystem
+        from MISSASI.diagnostics.faults import detect_faults
+        from MISSASI.diagnostics.models import CheckResult, Subsystem
 
         faults = detect_faults(
             [CheckResult(Subsystem.HOST, "usb", Status.WARN, "x", {})], None
@@ -354,7 +354,7 @@ class BoardTests(unittest.TestCase):
         return {r.name: r for r in check_system(ctx)}["board_power"]
 
     def test_reads_model_psu_and_fan(self):
-        from kenpi.diagnostics.system import read_board
+        from MISSASI.diagnostics.system import read_board
 
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -366,7 +366,7 @@ class BoardTests(unittest.TestCase):
             )
 
     def test_weak_supply_warns_and_maps_to_fault(self):
-        from kenpi.diagnostics.faults import detect_faults
+        from MISSASI.diagnostics.faults import detect_faults
 
         result = self.check(
             {

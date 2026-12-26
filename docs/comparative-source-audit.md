@@ -14,7 +14,7 @@ This document records source-level review of candidate projects before MISSASI a
 4. Record hardware and protocol assumptions separately from software behavior.
 5. Treat GPL, AGPL, LGPL, missing, and unclear licenses as reference-only until a separate integration strategy is approved.
 6. Do not promote a capability above E0 from documentation, mocks, screenshots, or host-only tests.
-7. Preserve the MISSASI boundaries: Godwit remains vendored under `missasi/godwit/`; Kenpi remains a headless service; safety-critical camera and power paths remain independent.
+7. Preserve the MISSASI boundaries: Godwit remains vendored under `missasi/godwit/`; MISSASI remains a headless service; safety-critical camera and power paths remain independent.
 
 ## Priority audit matrix
 
@@ -23,7 +23,7 @@ This document records source-level review of candidate projects before MISSASI a
 | 1 | [f-io/LIVI](https://github.com/f-io/LIVI) | Does its projection, audio, video, and multi-display design fit the selected Pi hardware and licenses? | source audit required | reviewed |
 | 2 | [mrmees/openauto-prodigy](https://github.com/mrmees/openauto-prodigy) | Which Qt/QML, wireless Android Auto, Bluetooth calling, and plugin boundaries are reusable or only referential? | source audit required | reviewed |
 | 3 | [trailcurrentoss/TrailCurrentGodwit](https://github.com/trailcurrentoss/TrailCurrentGodwit) | Which HMI, board, dial, radio, and image layers are already present in the pinned vendored snapshot? | vendored snapshot; preserve attribution | reviewed |
-| 4 | [RobDeGeorge/OCTAVE](https://github.com/RobDeGeorge/OCTAVE) | Can telemetry, trip recording, simulation, and dashboard patterns inform Kenpi without importing UI ownership? | design reference first | reviewed |
+| 4 | [RobDeGeorge/OCTAVE](https://github.com/RobDeGeorge/OCTAVE) | Can telemetry, trip recording, simulation, and dashboard patterns inform MISSASI without importing UI ownership? | design reference first | reviewed |
 | 5 | [BoostedMoose/v-link](https://github.com/BoostedMoose/v-link) | Which vehicle-data and OEM-style integration patterns are compatible with read-only defaults? | design reference first | reviewed |
 | 6 | [pipewire/pipewire](https://gitlab.freedesktop.org/pipewire/pipewire) and [pipewire/wireplumber](https://gitlab.freedesktop.org/pipewire/wireplumber) | Can one central graph provide deterministic audio focus, mixing, device recovery, and diagnostics? | platform dependency candidate | reviewed |
 | 7 | [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) and [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | Is a standard signal model useful without making unrestricted vehicle writes possible? | schema/reference candidate | reviewed |
@@ -120,7 +120,7 @@ Rejected alternatives:
 - License: GPL-3.0; reference-only under the current MISSASI policy.
 - Architecture: C++/Qt 6 with QML shell, CMake/CTest, Android Auto protocol library in `libs/`, plugins in `src/`, web configuration panel, and an additive protobuf-over-TCP/WebSocket API.
 - Relevant behavior: wireless Android Auto, Bluetooth A2DP/AVRCP and HFP, local media, equalizer, reconnect handling, dashboards/widgets, theming, and systemd installation on Raspberry Pi OS Trixie.
-- MISSASI decision: use as a design reference for projection and plugin boundaries. Do not copy GPL code into the MIT-oriented Kenpi service. Its API and plugin model must not bypass Kenpi safety contracts.
+- MISSASI decision: use as a design reference for projection and plugin boundaries. Do not copy GPL code into the MIT-oriented MISSASI service. Its API and plugin model must not bypass MISSASI safety contracts.
 - Evidence required: actual Pi 5/target display, phone compatibility, audio focus, reconnect, and failure-isolation tests.
 
 ## Audit: TrailCurrent Godwit
@@ -130,7 +130,7 @@ Rejected alternatives:
 - Architecture: Qt 6/Qt Quick direct-to-display HMI, dual rotary encoder support, board-specific OS layers, offline navigation bundles, FM/weather/SDR radio, voice assistant, dial firmware, CAD, and image build layers.
 - Hardware assumptions: Radxa Dragon Q6A, Raspberry Pi CM5, Raspberry Pi 5, and Seeed RK boards with touch display and encoder peripherals.
 - Safety limitation: upstream README explicitly describes the repository as WIP and demonstration-oriented; it says not to use it in a vehicle. No claim of commercial readiness is imported into MISSASI.
-- MISSASI decision: retain the vendored boundary as the primary HMI/OS foundation. Kenpi code remains outside `missasi/godwit/`; upstream updates require attribution, license review, and target-board testing.
+- MISSASI decision: retain the vendored boundary as the primary HMI/OS foundation. MISSASI code remains outside `missasi/godwit/`; upstream updates require attribution, license review, and target-board testing.
 - Evidence required: Pi 5 boot, display/touch, encoder, offline map, radio, thermal, power, and recovery tests.
 
 ## Audit: OCTAVE
@@ -139,7 +139,7 @@ Rejected alternatives:
 - License: GPL-3.0+; reference-only.
 - Architecture: cross-platform car head unit with a browser/frontend layer, phone mirroring, live vehicle readings, a simulator, trip history, CSV export, trends, warnings, trouble codes, and configurable frontends. The README describes Windows, macOS, Linux, Raspberry Pi/Orange Pi, Android, and browser targets.
 - Relevant behavior: records every reading of a drive, compares trends, exposes diagnostics, and supports a simulated vehicle for development.
-- MISSASI decision: useful reference for trip/event schemas and simulator-driven UI testing. Do not copy GPL code. Keep Kenpi diagnostics deterministic and read-only by default; do not adopt code-clearing or vehicle-write behavior without a separate safety decision.
+- MISSASI decision: useful reference for trip/event schemas and simulator-driven UI testing. Do not copy GPL code. Keep MISSASI diagnostics deterministic and read-only by default; do not adopt code-clearing or vehicle-write behavior without a separate safety decision.
 - Evidence required: vehicle-specific PID mapping, passive observation validation, trip-data privacy review, and simulator/replay conformance tests.
 
 ## Audit: V-Link
@@ -158,7 +158,7 @@ Rejected alternatives:
 - WirePlumber source: `https://github.com/PipeWire/wireplumber`, repository page and README summary retrieved 2026-12-25.
 - Licenses: PipeWire is mostly MIT with documented exceptions; WirePlumber is MIT. Review component licenses before packaging.
 - Architecture: PipeWire provides multimedia graph nodes, socket IPC, fd passing, ALSA/JACK/PulseAudio compatibility, graph inspection with `pw-top`, `pw-dump`, and `pw-dot`; WirePlumber is the modular PipeWire session/policy manager with a GObject-based high-level library and embedded-device custom session-manager support.
-- MISSASI decision: strongest platform dependency candidate for centralized audio, but not yet adopted. The existing `kenpi.audio.AudioFocusService` remains policy; a future adapter must translate leases into WirePlumber/PipeWire graph policy and surface underruns/device faults.
+- MISSASI decision: strongest platform dependency candidate for centralized audio, but not yet adopted. The existing `MISSASI.audio.AudioFocusService` remains policy; a future adapter must translate leases into WirePlumber/PipeWire graph policy and surface underruns/device faults.
 - Evidence required: Pi 5 audio graph, A2DP/HFP coexistence, navigation ducking, phone-call echo cancellation, USB disconnect recovery, latency, and amplifier mute sequencing.
 
 ## Audit: KUKSA Databroker and COVESA VSS
@@ -166,7 +166,7 @@ Rejected alternatives:
 - Sources: `https://github.com/eclipse-kuksa/kuksa-databroker` and `https://github.com/COVESA/vehicle_signal_specification`, READMEs retrieved 2026-12-25.
 - Licenses: KUKSA repository metadata identifies an Eclipse project; inspect the exact release license files before dependency adoption. VSS declares MPL-2.0.
 - Architecture: KUKSA is a Rust gRPC broker for vehicle data points/signals with metadata, subscriptions, and CLI access; its CLI exposes both `get` and `set`, so write authority must be disabled or isolated for MISSASI. VSS defines a common vehicle-signal language independent of transport or serialization, with versioned releases and `.vspec` sources.
-- MISSASI decision: VSS is a schema/reference candidate. KUKSA is an optional isolated broker candidate, not a direct replacement for Kenpi's read-only vehicle boundary. Any actuator path requires explicit authorization, typed allowlists, and vehicle-specific evidence.
+- MISSASI decision: VSS is a schema/reference candidate. KUKSA is an optional isolated broker candidate, not a direct replacement for MISSASI's read-only vehicle boundary. Any actuator path requires explicit authorization, typed allowlists, and vehicle-specific evidence.
 - Evidence required: signal mapping, version pinning, read-only ACLs, stale-data semantics, transport failure behavior, and no-write regression tests.
 
 ## Audit: Crankshaft
@@ -195,4 +195,4 @@ Rejected alternatives:
 
 ## Current decision
 
-Phase 0 does not add runtime dependencies. The existing Kenpi contracts, capability register, Godwit vendoring boundary, and host-only verification remain the controlling architecture until the remaining nine reviews and the hardware bill of materials are complete.
+Phase 0 does not add runtime dependencies. The existing MISSASI contracts, capability register, Godwit vendoring boundary, and host-only verification remain the controlling architecture until the remaining nine reviews and the hardware bill of materials are complete.

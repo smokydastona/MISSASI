@@ -1,6 +1,6 @@
 # MISSASI audio architecture
 
-`kenpi.audio.AudioFocusService` is the deterministic policy layer for MISSASI audio. It owns source priority, focus leases, ducking state, and persisted-volume policy. It does not claim that an audio device exists and does not open ALSA or PipeWire transports.
+`MISSASI.audio.AudioFocusService` is the deterministic policy layer for MISSASI audio. It owns source priority, focus leases, ducking state, and persisted-volume policy. It does not claim that an audio device exists and does not open ALSA or PipeWire transports.
 
 ## Priority
 

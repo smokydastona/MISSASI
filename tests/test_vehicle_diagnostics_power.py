@@ -1,13 +1,13 @@
 import unittest
 
-from kenpi.vehicle.diagnostics import (
+from MISSASI.vehicle.diagnostics import (
     DiagnosticProtocol,
     LivePid,
     PassiveCanFrame,
     ReadOnlyDiagnosticSession,
     TroubleCode,
 )
-from kenpi.vehicle.power import PowerDecision, PowerReading, PowerSupervisorPolicy
+from MISSASI.vehicle.power import PowerDecision, PowerReading, PowerSupervisorPolicy
 
 
 class VehicleDiagnosticsTests(unittest.TestCase):

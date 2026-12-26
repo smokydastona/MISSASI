@@ -5,7 +5,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from kenpi.hardware.platform import (
+from MISSASI.hardware.platform import (
     collect_network_health,
     collect_platform_health,
     read_temperature,
@@ -16,7 +16,7 @@ class VirtualFilesystem:
     """In-memory kernel ABI fixtures; tests never create temporary files."""
 
     def __init__(self) -> None:
-        self.root = Path("/virtual/kenpi")
+        self.root = Path("/virtual/MISSASI")
         self.files: dict[Path, bytes] = {}
         self.directories = {self.root}
         self.stack = ExitStack()
@@ -67,7 +67,7 @@ class VirtualFilesystem:
         ):
             self.stack.enter_context(patch.object(Path, name, replacement))
         self.stack.enter_context(
-            patch("kenpi.services.health.shutil.disk_usage", disk_usage)
+            patch("MISSASI.services.health.shutil.disk_usage", disk_usage)
         )
         return self
 
@@ -287,7 +287,7 @@ class DeploymentTests(unittest.TestCase):
     def deployment_inputs() -> tuple[str, str, str]:
         return (
             Path("deploy/install-status.sh").read_text(),
-            Path("deploy/kenpi-status.service").read_text(),
+            Path("deploy/MISSASI-status.service").read_text(),
             Path("deploy/status.toml").read_text(),
         )
 
@@ -302,7 +302,7 @@ class DeploymentTests(unittest.TestCase):
             [
                 "metadata-validation",
                 str(filesystem.root / "protected/status.toml"),
-                str(filesystem.root / "protected/kenpi-status.service"),
+                str(filesystem.root / "protected/MISSASI-status.service"),
             ],
         ):
             exec(compile(code, "<installer-metadata-validation>", "exec"), {})
@@ -311,7 +311,7 @@ class DeploymentTests(unittest.TestCase):
         script, _, _ = self.deployment_inputs()
         self.assertLess(
             script.index('git -C "$source_root" show "$commit:$relative"'),
-            script.index("runuser -u kenpi"),
+            script.index("runuser -u MISSASI"),
         )
         self.assertIn('mkdir -m 0700 "$backup"', script)
         self.assertIn("if [[ $mode != 100644 ]]", script)
@@ -323,8 +323,8 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(
             privileged_copies,
             [
-                'install -o root -g kenpi -m 0640 "$backup/status.toml" "$config"',
-                'install -o root -g root -m 0644 "$backup/kenpi-status.service" "$unit"',
+                'install -o root -g MISSASI -m 0640 "$backup/status.toml" "$config"',
+                'install -o root -g root -m 0644 "$backup/MISSASI-status.service" "$unit"',
             ],
         )
         self.assertIn('systemd-analyze verify "$unit"', script)
@@ -333,12 +333,12 @@ class DeploymentTests(unittest.TestCase):
         script, unit, config = self.deployment_inputs()
         with VirtualFilesystem() as filesystem:
             (filesystem.root / "protected/status.toml").write_text(config)
-            (filesystem.root / "protected/kenpi-status.service").write_text(unit)
+            (filesystem.root / "protected/MISSASI-status.service").write_text(unit)
             (filesystem.root / "source/status.toml").write_text(
                 config.replace("camera_enabled = false", "camera_enabled = true")
             )
-            (filesystem.root / "source/kenpi-status.service").write_text(
-                unit.replace("User=kenpi", "User=root")
+            (filesystem.root / "source/MISSASI-status.service").write_text(
+                unit.replace("User=MISSASI", "User=root")
             )
             self.validate_metadata(script, filesystem)
 
@@ -347,31 +347,31 @@ class DeploymentTests(unittest.TestCase):
         private_parent = script.index('mkdir -m 0700 "$release"')
         archive = script.index('archive "$commit" > "$release/source.tar"')
         source_and_venv = script.index(
-            'install -d -o kenpi -g kenpi -m 0755 "$release/source" "$release/venv"'
+            'install -d -o MISSASI -g MISSASI -m 0755 "$release/source" "$release/venv"'
         )
         scratch = script.index(
-            'install -d -o kenpi -g kenpi -m 0700 "$release/build-tmp"'
+            'install -d -o MISSASI -g MISSASI -m 0700 "$release/build-tmp"'
         )
         expose_parent = script.index('chmod 0755 "$release"')
-        builder = script.index("runuser -u kenpi")
+        builder = script.index("runuser -u MISSASI")
         self.assertLess(private_parent, archive)
         self.assertLess(archive, source_and_venv)
         self.assertLess(source_and_venv, scratch)
         self.assertLess(scratch, expose_parent)
         self.assertLess(expose_parent, builder)
-        self.assertNotIn('chown kenpi:kenpi "$release"', script)
+        self.assertNotIn('chown MISSASI:MISSASI "$release"', script)
         self.assertNotIn('chmod -R go-w "$release"', script)
-        self.assertIn('runuser -u kenpi -- chmod -R go-w "$release/venv"', script)
+        self.assertIn('runuser -u MISSASI -- chmod -R go-w "$release/venv"', script)
         self.assertIn('chown -hR -P root:root "$release"', script)
         self.assertIn("! -type l -a -perm /6022", script)
 
     def test_metadata_validator_rejects_unsafe_unit_and_config(self) -> None:
         script, unit, config = self.deployment_inputs()
         for changed_unit, changed_config in (
-            (unit.replace("User=kenpi", "User=root"), config),
+            (unit.replace("User=MISSASI", "User=root"), config),
             (unit.replace("ExecStart=", "ExecStart=+"), config),
             (
-                unit.replace("User=kenpi", "User=kenpi\nExecStartPre=+/bin/false"),
+                unit.replace("User=MISSASI", "User=MISSASI\nExecStartPre=+/bin/false"),
                 config,
             ),
             (unit, config.replace("camera_enabled = false", "camera_enabled = true")),
@@ -381,7 +381,7 @@ class DeploymentTests(unittest.TestCase):
                     (filesystem.root / "protected/status.toml").write_text(
                         changed_config
                     )
-                    (filesystem.root / "protected/kenpi-status.service").write_text(
+                    (filesystem.root / "protected/MISSASI-status.service").write_text(
                         changed_unit
                     )
                     with self.assertRaises((AssertionError, ValueError)):

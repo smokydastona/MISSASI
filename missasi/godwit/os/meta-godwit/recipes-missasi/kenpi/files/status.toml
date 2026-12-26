@@ -1,4 +1,4 @@
-[kenpi]
+[MISSASI]
 environment = "production"
 api_host = "127.0.0.1"
 api_port = 8080
@@ -7,7 +7,7 @@ camera_request_timeout_seconds = 3.0
 vehicle_uart_enabled = false
 media_directory = ""
 vehicle_heartbeat_timeout_seconds = 5.0
-state_directory = "/var/lib/kenpi"
+state_directory = "/var/lib/MISSASI"
 gateway_enabled = false
 theme = "default"
-theme_directory = "/var/lib/kenpi/themes"
+theme_directory = "/var/lib/MISSASI/themes"

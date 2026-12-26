@@ -1,7 +1,7 @@
 # MISSASI testing
 
 The host test suite separates deterministic protocol and service behavior from
-physical acceptance. `kenpi.vehicle.simulation.SimulatedVehicle` provides an
+physical acceptance. `MISSASI.vehicle.simulation.SimulatedVehicle` provides an
 in-memory framed controller stream for CI. It does not read GPIO, open a serial
 device, or control vehicle or camera power.
 

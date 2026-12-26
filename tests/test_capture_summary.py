@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.tools.capture_summary import load_har, main, render, summarise
+from MISSASI.tools.capture_summary import load_har, main, render, summarise
 
 
 def har(*urls, extra=""):

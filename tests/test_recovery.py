@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.recovery.backup import (
+from MISSASI.recovery.backup import (
     FORMAT_VERSION,
     Manifest,
     apply_retention,
@@ -17,7 +17,7 @@ from kenpi.recovery.backup import (
     restore_backup,
     verify_archive,
 )
-from kenpi.recovery.destinations import (
+from MISSASI.recovery.destinations import (
     BackupError,
     LocalDirectoryDestination,
     SftpDestination,
@@ -39,7 +39,7 @@ class Base(unittest.TestCase):
             self.media,
         ):
             d.mkdir(parents=True)
-        (self.cfg / "kenpi.toml").write_text("[kenpi]\n")
+        (self.cfg / "MISSASI.toml").write_text("[MISSASI]\n")
         (self.state / "evidence" / "a.json").write_text('{"a":1}')
         (self.state / "gateway" / "devices.json").write_text('{"secret": 1}')
         (self.state / "gateway" / "secret.key").write_bytes(b"k" * 32)
@@ -65,7 +65,7 @@ class Base(unittest.TestCase):
         )
 
     def mutate(self):
-        (self.cfg / "kenpi.toml").write_text("[kenpi]\nenvironment = 'test'\n")
+        (self.cfg / "MISSASI.toml").write_text("[MISSASI]\nenvironment = 'test'\n")
         (self.state / "evidence" / "a.json").write_text('{"a":2}')
 
 
@@ -75,7 +75,7 @@ class BackupTests(Base):
         manifest = verify_archive(self.archive(info))
         self.assertEqual(manifest.format_version, FORMAT_VERSION)
         self.assertFalse(manifest.includes_media)
-        self.assertIn("payload/config/kenpi.toml", manifest.checksums)
+        self.assertIn("payload/config/MISSASI.toml", manifest.checksums)
         self.assertNotIn("media", manifest.components)
 
     def test_credentials_and_keys_never_archived(self):
@@ -105,7 +105,7 @@ class BackupTests(Base):
         self.assertEqual(self.dest.list_names(), [])
 
     def test_interrupted_upload_detected_not_listed_as_complete(self):
-        (self.usb / ".kenpi-backup-20250101T000000Z-ab12.kbk.partial").write_bytes(
+        (self.usb / ".MISSASI-backup-20250101T000000Z-ab12.kbk.partial").write_bytes(
             b"half"
         )
         listing = list_backups(self.dest)
@@ -168,7 +168,7 @@ class IntegrityTests(Base):
     def test_checksum_mismatch_detected(self):
         forged = self._rewrite(
             self.backup(),
-            lambda m, d: (m, b"tampered") if m.name.endswith("kenpi.toml") else (m, d),
+            lambda m, d: (m, b"tampered") if m.name.endswith("MISSASI.toml") else (m, d),
         )
         with self.assertRaises(BackupError):
             verify_archive(forged)
@@ -182,7 +182,7 @@ class IntegrityTests(Base):
 
     def test_path_traversal_member_rejected(self):
         def mutate(member, data):
-            if member.name.endswith("kenpi.toml"):
+            if member.name.endswith("MISSASI.toml"):
                 member.name = "payload/config/../../escape"
             return member, data
 
@@ -191,7 +191,7 @@ class IntegrityTests(Base):
 
     def test_symlink_member_rejected(self):
         def mutate(member, data):
-            if member.name.endswith("kenpi.toml"):
+            if member.name.endswith("MISSASI.toml"):
                 member.type, member.linkname = tarfile.SYMTYPE, "/etc/passwd"
                 return member, b""
             return member, data
@@ -201,7 +201,7 @@ class IntegrityTests(Base):
 
     def test_credentials_smuggled_into_archive_rejected(self):
         def mutate(member, data):
-            if member.name.endswith("kenpi.toml"):
+            if member.name.endswith("MISSASI.toml"):
                 member.name = "payload/state/gateway/devices.json"
             return member, data
 
@@ -212,7 +212,7 @@ class IntegrityTests(Base):
         for bad in (
             b"{}",
             b"nope",
-            json.dumps({"format": "kenpi-backup", "format_version": 99}).encode(),
+            json.dumps({"format": "MISSASI-backup", "format_version": 99}).encode(),
         ):
             with self.assertRaises(BackupError):
                 Manifest.parse(bad)
@@ -230,11 +230,11 @@ class RestoreTests(Base):
     def test_dry_run_changes_nothing(self):
         info = self.backup()
         self.mutate()
-        before = (self.cfg / "kenpi.toml").read_text()
+        before = (self.cfg / "MISSASI.toml").read_text()
         report = self.restore(info, dry_run=True, confirm=False)
         self.assertEqual(report.status, "dry-run")
-        self.assertIn("kenpi.toml", report.overwrites["config"])
-        self.assertEqual((self.cfg / "kenpi.toml").read_text(), before)
+        self.assertIn("MISSASI.toml", report.overwrites["config"])
+        self.assertEqual((self.cfg / "MISSASI.toml").read_text(), before)
         self.assertFalse(self.recovery.exists())
 
     def test_confirmation_required(self):
@@ -252,7 +252,7 @@ class RestoreTests(Base):
             after_restore=lambda: calls.append("after"),
         )
         self.assertEqual(report.status, "restored")
-        self.assertEqual((self.cfg / "kenpi.toml").read_text(), "[kenpi]\n")
+        self.assertEqual((self.cfg / "MISSASI.toml").read_text(), "[MISSASI]\n")
         self.assertEqual((self.state / "evidence" / "a.json").read_text(), '{"a":1}')
         self.assertEqual(calls, ["restart", "health", "after"])
         # Credentials are carried over from the live installation, never taken from a backup.
@@ -261,9 +261,9 @@ class RestoreTests(Base):
         )
         # The pre-restore snapshot preserves the previous state.
         self.assertIn(
-            "environment", (report.snapshot / "config" / "kenpi.toml").read_text()
+            "environment", (report.snapshot / "config" / "MISSASI.toml").read_text()
         )
-        self.assertEqual([p.name for p in self.tmp.glob(".*kenpi-*")], [])
+        self.assertEqual([p.name for p in self.tmp.glob(".*MISSASI-*")], [])
 
     def test_health_failure_rolls_back_everything(self):
         info = self.backup()
@@ -276,10 +276,10 @@ class RestoreTests(Base):
         )
         self.assertEqual(report.status, "rolled_back")
         self.assertIn("health", report.reason)
-        self.assertIn("environment", (self.cfg / "kenpi.toml").read_text())
+        self.assertIn("environment", (self.cfg / "MISSASI.toml").read_text())
         self.assertEqual((self.state / "evidence" / "a.json").read_text(), '{"a":2}')
         self.assertEqual(len(restarts), 2)
-        self.assertEqual([p.name for p in self.tmp.glob(".*kenpi-*")], [])
+        self.assertEqual([p.name for p in self.tmp.glob(".*MISSASI-*")], [])
 
     def test_health_exception_rolls_back(self):
         info = self.backup()
@@ -289,7 +289,7 @@ class RestoreTests(Base):
             raise RuntimeError("down")
 
         self.assertEqual(self.restore(info, health_check=boom).status, "rolled_back")
-        self.assertIn("environment", (self.cfg / "kenpi.toml").read_text())
+        self.assertIn("environment", (self.cfg / "MISSASI.toml").read_text())
 
     def test_staged_validation_failure_never_touches_live_files(self):
         info = self.backup()
@@ -300,7 +300,7 @@ class RestoreTests(Base):
 
         report = self.restore(info, validate_staged=reject)
         self.assertEqual(report.status, "rolled_back")
-        self.assertIn("environment", (self.cfg / "kenpi.toml").read_text())
+        self.assertIn("environment", (self.cfg / "MISSASI.toml").read_text())
 
     def test_activation_failure_rolls_back_partial_swap(self):
         info = self.backup()
@@ -309,7 +309,7 @@ class RestoreTests(Base):
         calls = {"n": 0}
 
         def flaky(src, dst, *a, **k):
-            if ".kenpi-stage-" in str(src) and "var" in str(src):
+            if ".MISSASI-stage-" in str(src) and "var" in str(src):
                 calls["n"] += 1
                 raise OSError("disk error")
             return real(src, dst, *a, **k)
@@ -321,7 +321,7 @@ class RestoreTests(Base):
             os.rename = real
         self.assertEqual(calls["n"], 1)
         self.assertEqual(report.status, "rolled_back")
-        self.assertIn("environment", (self.cfg / "kenpi.toml").read_text())
+        self.assertIn("environment", (self.cfg / "MISSASI.toml").read_text())
         self.assertEqual((self.state / "evidence" / "a.json").read_text(), '{"a":2}')
 
     def test_restore_to_fresh_machine_has_no_credentials(self):
@@ -332,7 +332,7 @@ class RestoreTests(Base):
         shutil.rmtree(self.cfg)
         self.assertEqual(self.restore(info).status, "restored")
         self.assertFalse((self.state / "gateway").exists())
-        self.assertTrue((self.cfg / "kenpi.toml").exists())
+        self.assertTrue((self.cfg / "MISSASI.toml").exists())
 
     def test_media_never_overwritten_and_only_when_requested(self):
         info = self.backup(include_media=True)
@@ -364,7 +364,7 @@ class RestoreTests(Base):
         path.write_bytes(path.read_bytes()[:-60])
         with self.assertRaises(BackupError):
             self.restore(info)
-        self.assertIn("environment", (self.cfg / "kenpi.toml").read_text())
+        self.assertIn("environment", (self.cfg / "MISSASI.toml").read_text())
         self.assertFalse(self.recovery.exists())
 
     def test_recovery_dir_inside_root_refused(self):
@@ -394,7 +394,7 @@ class SftpTests(unittest.TestCase):
             return 0, ""
 
         return SftpDestination(
-            "pi.example", "kenpi", "/srv/backups", "/k/id", "/k/known", 2222, runner
+            "pi.example", "MISSASI", "/srv/backups", "/k/id", "/k/known", 2222, runner
         )
 
     def test_strict_host_checking_and_no_password(self):
@@ -403,41 +403,41 @@ class SftpTests(unittest.TestCase):
         argv = self.calls[0][0]
         self.assertIn("StrictHostKeyChecking=yes", argv)
         self.assertIn("BatchMode=yes", argv)
-        self.assertIn("kenpi@pi.example", argv)
+        self.assertIn("MISSASI@pi.example", argv)
 
     def test_put_uses_partial_then_nonoverwriting_rename(self):
         with tempfile.TemporaryDirectory() as tmp:
             local = Path(tmp, "a.kbk")
             local.write_bytes(b"12345")
-            partial = "/srv/backups/.kenpi-backup-2.kbk.partial"
+            partial = "/srv/backups/.MISSASI-backup-2.kbk.partial"
             dest = self.make(
                 {
-                    "ls -a1": (0, "kenpi-backup-1.kbk\n"),
+                    "ls -a1": (0, "MISSASI-backup-1.kbk\n"),
                     "ls -lan": (0, f"-rw-r--r-- ? 1 1 5 Nov 7 20:00 {partial}\n"),
                 }
             )
-            dest.put(local, "kenpi-backup-2.kbk")
+            dest.put(local, "MISSASI-backup-2.kbk")
             batches = [c[1] for c in self.calls]
             self.assertIn("put", batches[1])
             self.assertIn("rename", batches[-1])
-            self.assertIn(".kenpi-backup-2.kbk.partial", batches[-1])
+            self.assertIn(".MISSASI-backup-2.kbk.partial", batches[-1])
             short = self.make(
                 {"ls -lan": (0, f"-rw-r--r-- ? 1 1 2 Nov 7 20:00 {partial}\n")}
             )
             with self.assertRaises(BackupError):
-                short.put(local, "kenpi-backup-3.kbk")
+                short.put(local, "MISSASI-backup-3.kbk")
             self.assertFalse(any("rename" in c[1] for c in self.calls[-3:]))
 
     def test_put_refuses_existing_name(self):
-        dest = self.make({"ls -a1": (0, "kenpi-backup-2.kbk\n")})
+        dest = self.make({"ls -a1": (0, "MISSASI-backup-2.kbk\n")})
         with self.assertRaises(BackupError):
-            dest.put(Path("/nonexistent/a.kbk"), "kenpi-backup-2.kbk")
+            dest.put(Path("/nonexistent/a.kbk"), "MISSASI-backup-2.kbk")
 
     def test_listing_and_failure(self):
         dest = self.make(
-            {"ls -a1": (0, "kenpi-backup-1.kbk\nother\n.kenpi-backup-3.kbk.partial\n")}
+            {"ls -a1": (0, "MISSASI-backup-1.kbk\nother\n.MISSASI-backup-3.kbk.partial\n")}
         )
-        self.assertEqual(dest.list_names(), ["kenpi-backup-1.kbk"])
+        self.assertEqual(dest.list_names(), ["MISSASI-backup-1.kbk"])
         self.assertEqual(len(dest.list_partials()), 1)
         with self.assertRaises(BackupError):
             self.make({"ls": (1, "")}).list_names()

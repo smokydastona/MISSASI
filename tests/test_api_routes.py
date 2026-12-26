@@ -6,8 +6,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import urlopen
 
-from kenpi.api.app import KenpiApiService
-from kenpi.media.library import LocalMediaLibrary
+from MISSASI.api.app import MISSASIApiService
+from MISSASI.media.library import LocalMediaLibrary
 
 
 async def fetch(url: str) -> tuple[int, bytes]:
@@ -27,7 +27,7 @@ class RouteTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         (self.root / "clip.mp4").write_bytes(b"abc" * 1000)
-        self.service = KenpiApiService(
+        self.service = MISSASIApiService(
             port=0,
             media_library=LocalMediaLibrary(self.root, 0),
             vehicle_provider=lambda: {"link_state": "no_data"},
@@ -51,7 +51,7 @@ class RouteTests(unittest.IsolatedAsyncioTestCase):
         )
 
     async def test_vehicle_disabled_without_provider(self) -> None:
-        service = KenpiApiService(port=0)
+        service = MISSASIApiService(port=0)
         await service.start()
         try:
             _, body = await fetch(
@@ -94,7 +94,7 @@ class RouteTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn(200, codes)
 
     async def test_media_route_without_library(self) -> None:
-        service = KenpiApiService(port=0)
+        service = MISSASIApiService(port=0)
         await service.start()
         try:
             base = f"http://127.0.0.1:{service.bound_port}"

@@ -23,33 +23,33 @@ for command in runuser useradd groupadd install tar systemctl systemd-analyze cu
     command -v "$command" >/dev/null
 done
 
-if ! getent group kenpi >/dev/null; then
-    groupadd --system kenpi
+if ! getent group MISSASI >/dev/null; then
+    groupadd --system MISSASI
 fi
-if ! getent passwd kenpi >/dev/null; then
-    useradd --system --gid kenpi --home-dir /nonexistent \
-        --shell /usr/sbin/nologin kenpi
+if ! getent passwd MISSASI >/dev/null; then
+    useradd --system --gid MISSASI --home-dir /nonexistent \
+        --shell /usr/sbin/nologin MISSASI
 fi
-IFS=: read -r _ _ uid gid _ home shell < <(getent passwd kenpi)
+IFS=: read -r _ _ uid gid _ home shell < <(getent passwd MISSASI)
 if [[ $uid -eq 0 || $home != /nonexistent || $shell != /usr/sbin/nologin ]] ||
-    [[ $(id -Gn kenpi) != kenpi ]] ||
-    [[ $gid != "$(getent group kenpi | cut -d: -f3)" ]]; then
-    echo "Refusing an existing kenpi account with unexpected privileges." >&2
+    [[ $(id -Gn MISSASI) != MISSASI ]] ||
+    [[ $gid != "$(getent group MISSASI | cut -d: -f3)" ]]; then
+    echo "Refusing an existing MISSASI account with unexpected privileges." >&2
     exit 1
 fi
 
-base=/opt/kenpi
+base=/opt/MISSASI
 release=$base/releases/$commit
-unit=/etc/systemd/system/kenpi-status.service
-config=/etc/kenpi/status.toml
-for path in "$base" "$base/releases" /etc/kenpi "$unit" "$config"; do
+unit=/etc/systemd/system/MISSASI-status.service
+config=/etc/MISSASI/status.toml
+for path in "$base" "$base/releases" /etc/MISSASI "$unit" "$config"; do
     if [[ -L $path ]]; then
         echo "Refusing symlink at $path" >&2
         exit 1
     fi
 done
 install -d -o root -g root -m 0755 "$base" "$base/releases"
-install -d -o root -g kenpi -m 0750 /etc/kenpi
+install -d -o root -g MISSASI -m 0750 /etc/MISSASI
 if [[ -L $base/.install.lock ]]; then
     echo "Refusing symlink install lock." >&2
     exit 1
@@ -67,14 +67,14 @@ if [[ -n $old_target && ! $old_target =~ ^releases/[0-9a-f]{40}$ ]]; then
     exit 1
 fi
 was_active=false
-systemctl is-active --quiet kenpi-status.service && was_active=true
+systemctl is-active --quiet MISSASI-status.service && was_active=true
 was_enabled=false
-systemctl is-enabled --quiet kenpi-status.service && was_enabled=true
+systemctl is-enabled --quiet MISSASI-status.service && was_enabled=true
 backup=$base/install-backup-$$
 mkdir -m 0700 "$backup"
 if [[ -e $unit ]]; then cp -p "$unit" "$backup/unit"; fi
 if [[ -e $config ]]; then cp -p "$config" "$backup/config"; fi
-systemctl stop kenpi-status.service || {
+systemctl stop MISSASI-status.service || {
     rm -rf -- "$backup"
     [[ ! -e $unit ]] || exit 1
 }
@@ -83,7 +83,7 @@ switched=false
 cleanup() {
     status=$?
     if [[ $status -ne 0 ]]; then
-        systemctl stop kenpi-status.service ||
+        systemctl stop MISSASI-status.service ||
             echo "Recovery could not stop the status service." >&2
         if $switched; then
             rm -f -- "$base/current"
@@ -93,7 +93,7 @@ cleanup() {
         fi
         if $created; then rm -rf -- "$release"; fi
         if ! $was_enabled; then
-            systemctl disable kenpi-status.service ||
+            systemctl disable MISSASI-status.service ||
                 echo "Recovery could not disable the status service." >&2
         fi
         if [[ -f $backup/unit ]]; then
@@ -108,7 +108,7 @@ cleanup() {
         fi
         systemctl daemon-reload || echo "Recovery could not reload systemd." >&2
         if $was_active; then
-            systemctl start kenpi-status.service ||
+            systemctl start MISSASI-status.service ||
                 echo "Recovery could not restart the previous status service." >&2
         fi
     fi
@@ -116,7 +116,7 @@ cleanup() {
 }
 trap cleanup EXIT
 # Privileged installation inputs never come from the builder-owned release.
-for relative in deploy/kenpi-status.service deploy/status.toml; do
+for relative in deploy/MISSASI-status.service deploy/status.toml; do
     mode=$(git -C "$source_root" ls-tree "$commit" -- "$relative" | cut -d' ' -f1)
     if [[ $mode != 100644 ]]; then
         echo "Deployment metadata must be a regular committed file." >&2
@@ -139,27 +139,27 @@ done
 python3 -I -c '
 import configparser, pathlib, sys, tomllib
 data = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
-assert data == {"kenpi": {
+assert data == {"MISSASI": {
     "environment": "production", "api_host": "127.0.0.1", "api_port": 8080,
     "camera_enabled": False, "vehicle_uart_enabled": False,
 }}, "deployment configuration must retain the safe production defaults"
-assert data["kenpi"]["camera_enabled"] is False
-assert data["kenpi"]["vehicle_uart_enabled"] is False
+assert data["MISSASI"]["camera_enabled"] is False
+assert data["MISSASI"]["vehicle_uart_enabled"] is False
 unit = configparser.ConfigParser(interpolation=None, strict=False)
 unit.optionxform = str
 unit.read_string(pathlib.Path(sys.argv[2]).read_text())
 service = unit["Service"]
-assert service["User"] == "kenpi" and service["Group"] == "kenpi"
+assert service["User"] == "MISSASI" and service["Group"] == "MISSASI"
 assert service["ExecStart"] == (
-    "/opt/kenpi/current/venv/bin/python -m kenpi.main "
-    "--config /etc/kenpi/status.toml"
+    "/opt/MISSASI/current/venv/bin/python -m MISSASI.main "
+    "--config /etc/MISSASI/status.toml"
 )
 assert {key for key in service if key.startswith("Exec")} == {"ExecStart"}
 assert "SupplementaryGroups" not in service
 assert service["NoNewPrivileges"] == "true"
 assert service["CapabilityBoundingSet"] == service["AmbientCapabilities"] == ""
 assert service["PrivateDevices"] == "true" and service["ProtectSystem"] == "strict"
-' "$backup/status.toml" "$backup/kenpi-status.service"
+' "$backup/status.toml" "$backup/MISSASI-status.service"
 if [[ -e $release || -L $release ]]; then
     echo "Release already exists; use rollback-status.sh to select it." >&2
     exit 1
@@ -168,39 +168,39 @@ mkdir -m 0700 "$release"
 created=true
 git -C "$source_root" archive "$commit" > "$release/source.tar"
 # Prepare leaf directories while the root-owned parent is inaccessible to builders.
-install -d -o kenpi -g kenpi -m 0755 "$release/source" "$release/venv"
-install -d -o kenpi -g kenpi -m 0700 "$release/build-tmp"
+install -d -o MISSASI -g MISSASI -m 0755 "$release/source" "$release/venv"
+install -d -o MISSASI -g MISSASI -m 0700 "$release/build-tmp"
 chmod 0755 "$release"
-runuser -u kenpi -- tar -xf "$release/source.tar" -C "$release/source"
-runuser -u kenpi -- python3 -c '
+runuser -u MISSASI -- tar -xf "$release/source.tar" -C "$release/source"
+runuser -u MISSASI -- python3 -c '
 import pathlib, sys, tomllib
 data = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
-assert data["project"]["name"] == "kenpi"
+assert data["project"]["name"] == "MISSASI"
 assert data["project"]["version"] == "0.1.0"
 assert data["build-system"]["requires"] == ["setuptools==78.1.1"]
 assert data["project"]["dependencies"] == ["cryptography>=43"]
 ' "$release/source/pyproject.toml"
-runuser -u kenpi -- env TMPDIR="$release/build-tmp" \
+runuser -u MISSASI -- env TMPDIR="$release/build-tmp" \
     python3 -m venv "$release/venv"
-runuser -u kenpi -- env TMPDIR="$release/build-tmp" \
+runuser -u MISSASI -- env TMPDIR="$release/build-tmp" \
     "$release/venv/bin/python" -m pip install --no-cache-dir \
     --disable-pip-version-check 'setuptools==78.1.1'
-runuser -u kenpi -- env TMPDIR="$release/build-tmp" \
+runuser -u MISSASI -- env TMPDIR="$release/build-tmp" \
     "$release/venv/bin/python" -m pip install --no-cache-dir \
     --disable-pip-version-check --only-binary=:all: 'cryptography>=43'
-runuser -u kenpi -- env TMPDIR="$release/build-tmp" \
+runuser -u MISSASI -- env TMPDIR="$release/build-tmp" \
     "$release/venv/bin/python" -m pip install --no-cache-dir \
     --disable-pip-version-check --no-deps --no-build-isolation "$release/source"
-runuser -u kenpi -- "$release/venv/bin/python" -I -c \
-    'import importlib.metadata; assert importlib.metadata.version("kenpi") == "0.1.0"'
+runuser -u MISSASI -- "$release/venv/bin/python" -I -c \
+    'import importlib.metadata; assert importlib.metadata.version("MISSASI") == "0.1.0"'
 if [[ -e $config ]] && ! cmp -s "$config" "$backup/status.toml"; then
     echo "Refusing to overwrite an existing modified status configuration." >&2
     exit 1
 fi
-install -o root -g kenpi -m 0640 "$backup/status.toml" "$config"
-install -o root -g root -m 0644 "$backup/kenpi-status.service" "$unit"
+install -o root -g MISSASI -m 0640 "$backup/status.toml" "$config"
+install -o root -g root -m 0644 "$backup/MISSASI-status.service" "$unit"
 rm -rf -- "$release/source" "$release/source.tar" "$release/build-tmp"
-runuser -u kenpi -- chmod -R go-w "$release/venv"
+runuser -u MISSASI -- chmod -R go-w "$release/venv"
 chown -hR -P root:root "$release"
 if [[ -n $(find -P "$release" -xdev \
     \( ! -user root -o \( ! -type l -a -perm /6022 \) \) -print -quit) ]]; then
@@ -212,10 +212,10 @@ mv -Tf "$base/current.new" "$base/current"
 switched=true
 systemd-analyze verify "$unit"
 systemctl daemon-reload
-systemctl enable --now kenpi-status.service
+systemctl enable --now MISSASI-status.service
 curl --fail --silent --show-error --retry 10 --retry-connrefused \
     --retry-delay 1 --connect-timeout 2 --max-time 5 --retry-max-time 60 \
     http://127.0.0.1:8080/healthz
-systemctl is-active --quiet kenpi-status.service
+systemctl is-active --quiet MISSASI-status.service
 echo
 echo "Installed $commit. Previous release: ${old_target:-none}"

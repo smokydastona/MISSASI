@@ -67,10 +67,10 @@ once the camera model/firmware is confirmed, rising to E3 only once a request
 has been replayed independently from this project's own client and produced a
 camera-side effect you independently verified. Capture one operation at a time,
 record hardware/firmware per the template above, and run every exported log
-through `python -m kenpi.tools.redact` before sharing — these captures
+through `python -m MISSASI.tools.redact` before sharing — these captures
 routinely contain session tokens, Wi-Fi credentials, and device identifiers.
 
-After redaction, `python -m kenpi.tools.capture_summary capture.har --model "A810 Lite"
+After redaction, `python -m MISSASI.tools.capture_summary capture.har --model "A810 Lite"
 --firmware <version>` turns a HAR export into a table of observed endpoints (method, host:port,
 path, counts, statuses, content types, query keys). It refuses any input the redactor would still
 change, and its output is an unverified observation list, not a command definition. It has only
@@ -99,13 +99,13 @@ nothing here changes that gate.
 
 ## Connect-only reachability profiler
 
-`python -m kenpi.tools.profiler --target <private-ip> [--port N ...]` completes a
+`python -m MISSASI.tools.profiler --target <private-ip> [--port N ...]` completes a
 TCP handshake per port and closes immediately. It sends no payload, reads no
 banner, and rejects public, multicast and hostname targets. The default ports
 (21, 23, 80, 554) are unverified hypotheses from other 70mai models; an open port
 is E0 reachability data only and proves nothing about A810 Lite behavior. It is
 not a passive sniffer: it does make connections, so run it only against your own
-camera on a bench. The JSON output (`kenpi.profile/1`) can be redacted and kept
+camera on a bench. The JSON output (`MISSASI.profile/1`) can be redacted and kept
 as a fixture once real results exist.
 
 ## Third-party leads (unverified, other models)
@@ -126,14 +126,14 @@ timestamp/sign hash on every `/cgi-bin/*.cgi` call; that `getfilecount.cgi`,
 `getfilelist.cgi`, `setwifiboot.cgi` and a Novatek `?custom=1&cmd=3015` XML command exist;
 that file-type folders are numbered 0/1/3/6/8; that the camera keeps only one pairing
 token (re-pairing from another client would lock out the official app); and that hotspot
-addresses are 192.72.1.1 or 192.168.0.1. Kenpi treats every item as a hypothesis for the
+addresses are 192.72.1.1 or 192.168.0.1. MISSASI treats every item as a hypothesis for the
 A810 Lite: none is coded, none of the endpoints may be called, and no token or signing
 scheme is derived or reused from other models (see the rules above and the Kino note).
 
 What would change that: a redacted capture from the user's own A810 Lite showing the exact
-requests. Pairing carries a real risk: a Kenpi-created token could invalidate the phone
+requests. Pairing carries a real risk: a MISSASI-created token could invalidate the phone
 app's pairing, so the first capture must be passive (official app only), and any later
-Kenpi pairing needs an explicit warning and user confirmation. Settings changes need
+MISSASI pairing needs an explicit warning and user confirmation. Settings changes need
 independent read-back and restoration (docs/evidence-and-validation.md). The A810 Lite
 manual setting names (clip length, G-sensor, HDR, auto-off) are manual features, not
 verified protocol parameters.

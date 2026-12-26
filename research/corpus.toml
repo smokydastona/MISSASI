@@ -1,1539 +1,1539 @@
 # Machine-readable research corpus. Metadata (license, activity) lives in
-# research/metadata.json and is refreshed with: python -m kenpi.tools.research_corpus refresh
+# research/metadata.json and is refreshed with: python -m MISSASI.tools.research_corpus refresh
 
 [[project]]
 slug = "openDsh/dash"
 category = "headunit"
 role = "Qt/QML Android Auto + vehicle dashboard"
-kenpi_use = "Reference for touchscreen navigation and camera/media tabs; GPL, do not copy code"
+MISSASI_use = "Reference for touchscreen navigation and camera/media tabs; GPL, do not copy code"
 
 [[project]]
 slug = "opencardev/openauto"
 category = "headunit"
 role = "Android Auto head unit (Qt)"
-kenpi_use = "Reference only; needs phone projection, not a Pi-as-source path"
+MISSASI_use = "Reference only; needs phone projection, not a Pi-as-source path"
 
 [[project]]
 slug = "opencardev/crankshaft"
 category = "headunit"
 role = "Pi Android Auto distribution"
-kenpi_use = "Reference for Pi image/boot/kiosk integration"
+MISSASI_use = "Reference for Pi image/boot/kiosk integration"
 
 [[project]]
 slug = "f1xpl/openauto"
 category = "headunit"
 role = "Original OpenAuto"
-kenpi_use = "Upstream of OpenCarDev fork; no license declared"
+MISSASI_use = "Upstream of OpenCarDev fork; no license declared"
 
 [[project]]
 slug = "aa-proxy/aa-proxy-rs"
 category = "headunit"
 role = "Android Auto protocol proxy (Rust)"
-kenpi_use = "Protocol reference only; Kenpi is not an Android Auto receiver"
+MISSASI_use = "Protocol reference only; MISSASI is not an Android Auto receiver"
 
 [[project]]
 slug = "nisargjhaveri/WirelessAndroidAutoDongle"
 category = "headunit"
 role = "Pi wireless Android Auto dongle"
-kenpi_use = "Reference for Pi USB gadget/Bluetooth handoff"
+MISSASI_use = "Reference for Pi USB gadget/Bluetooth handoff"
 
 [[project]]
 slug = "Mauznemo/SmartifyOS"
 category = "headunit"
 role = "Custom infotainment GUI"
-kenpi_use = "Reference; license is non-standard, review before any reuse"
+MISSASI_use = "Reference; license is non-standard, review before any reuse"
 
 [[project]]
 slug = "PiDashLab/EMU-PiDashboard"
 category = "headunit"
 role = "Qt/QML Pi dashboard with SocketCAN"
-kenpi_use = "UI/kiosk reference; GPL"
+MISSASI_use = "UI/kiosk reference; GPL"
 
 [[project]]
 slug = "espressif/esp-idf"
 category = "esp32"
 role = "Official ESP32-S3 framework"
-kenpi_use = "Target for a future production firmware build (currently Arduino)"
+MISSASI_use = "Target for a future production firmware build (currently Arduino)"
 
 [[project]]
 slug = "espressif/arduino-esp32"
 category = "esp32"
 role = "Arduino core for ESP32"
-kenpi_use = "Current firmware framework"
+MISSASI_use = "Current firmware framework"
 
 [[project]]
 slug = "platformio/platformio-core"
 category = "esp32"
 role = "Embedded build/test"
-kenpi_use = "Already used (firmware/platformio.ini)"
+MISSASI_use = "Already used (firmware/platformio.ini)"
 
 [[project]]
 slug = "esphome/esphome"
 category = "esp32"
 role = "Device firmware/integration"
-kenpi_use = "Design reference only"
+MISSASI_use = "Design reference only"
 
 [[project]]
 slug = "meshtastic/firmware"
 category = "esp32"
 role = "ESP32 + SX1262 LoRa firmware"
-kenpi_use = "Board-support reference for SX1262; GPL; not vehicle power firmware"
+MISSASI_use = "Board-support reference for SX1262; GPL; not vehicle power firmware"
 
 [[project]]
 slug = "jgromes/RadioLib"
 category = "esp32"
 role = "Radio abstraction (SX126x)"
-kenpi_use = "Candidate dependency if the LoRa radio is ever used; MIT"
+MISSASI_use = "Candidate dependency if the LoRa radio is ever used; MIT"
 
 [[project]]
 slug = "raspberrypi/linux"
 category = "pi"
 role = "Raspberry Pi kernel"
-kenpi_use = "Reference for UART/GPIO overlays"
+MISSASI_use = "Reference for UART/GPIO overlays"
 
 [[project]]
 slug = "raspberrypi/documentation"
 category = "pi"
 role = "Official Pi docs"
-kenpi_use = "Verify UART/GPIO electrical facts before assigning pins"
+MISSASI_use = "Verify UART/GPIO electrical facts before assigning pins"
 
 [[project]]
 slug = "brgl/libgpiod"
 category = "pi"
 role = "Linux GPIO character device"
-kenpi_use = "Preferred GPIO interface when GPIO is needed"
+MISSASI_use = "Preferred GPIO interface when GPIO is needed"
 
 [[project]]
 slug = "gpiozero/gpiozero"
 category = "pi"
 role = "Python GPIO"
-kenpi_use = "Optional; libgpiod preferred"
+MISSASI_use = "Optional; libgpiod preferred"
 
 [[project]]
 slug = "pyserial/pyserial"
 category = "pi"
 role = "Serial port library"
-kenpi_use = "Not adopted: kenpi.vehicle.link uses stdlib termios to stay dependency-free"
+MISSASI_use = "Not adopted: MISSASI.vehicle.link uses stdlib termios to stay dependency-free"
 
 [[project]]
 slug = "bluez/bluez"
 category = "pi"
 role = "Linux Bluetooth stack"
-kenpi_use = "Needed if BLE pairing with the camera is evidenced"
+MISSASI_use = "Needed if BLE pairing with the camera is evidenced"
 
 [[project]]
 slug = "hardbyte/python-can"
 category = "can"
 role = "CAN interface library"
-kenpi_use = "Only if vehicle CAN access is added; LGPL"
+MISSASI_use = "Only if vehicle CAN access is added; LGPL"
 
 [[project]]
 slug = "cantools/cantools"
 category = "can"
 role = "CAN DBC codec"
-kenpi_use = "Only if CAN is added"
+MISSASI_use = "Only if CAN is added"
 
 [[project]]
 slug = "commaai/opendbc"
 category = "can"
 role = "CAN databases"
-kenpi_use = "Reference; vehicle-specific"
+MISSASI_use = "Reference; vehicle-specific"
 
 [[project]]
 slug = "linux-can/can-utils"
 category = "can"
 role = "SocketCAN tools"
-kenpi_use = "Diagnostic tooling"
+MISSASI_use = "Diagnostic tooling"
 
 [[project]]
 slug = "collin80/SavvyCAN"
 category = "can"
 role = "CAN analyzer"
-kenpi_use = "Diagnostic tooling"
+MISSASI_use = "Diagnostic tooling"
 
 [[project]]
 slug = "openvehicles/Open-Vehicle-Monitoring-System-3"
 category = "can"
 role = "Vehicle monitoring firmware"
-kenpi_use = "Reference for ignition/12V monitoring design"
+MISSASI_use = "Reference for ignition/12V monitoring design"
 
 [[project]]
 slug = "commaai/openpilot"
 category = "can"
 role = "Vehicle integration stack"
-kenpi_use = "Architecture reference only; out of scope"
+MISSASI_use = "Architecture reference only; out of scope"
 
 [[project]]
 slug = "GStreamer/gstreamer"
 category = "media"
 role = "Media pipeline framework"
-kenpi_use = "Candidate RTSP/H.264 decode path on Pi (hardware decode)"
+MISSASI_use = "Candidate RTSP/H.264 decode path on Pi (hardware decode)"
 
 [[project]]
 slug = "FFmpeg/FFmpeg"
 category = "media"
 role = "Decode/transcode"
-kenpi_use = "Candidate decoder via subprocess; verify build license flags"
+MISSASI_use = "Candidate decoder via subprocess; verify build license flags"
 
 [[project]]
 slug = "bluenviron/mediamtx"
 category = "media"
 role = "RTSP/WebRTC/HLS server"
-kenpi_use = "Candidate bridge: camera RTSP to browser-friendly stream"
+MISSASI_use = "Candidate bridge: camera RTSP to browser-friendly stream"
 
 [[project]]
 slug = "AlexxIT/go2rtc"
 category = "media"
 role = "Stream bridge"
-kenpi_use = "Candidate bridge for RTSP to MSE/WebRTC/MJPEG in the dashboard"
+MISSASI_use = "Candidate bridge for RTSP to MSE/WebRTC/MJPEG in the dashboard"
 
 [[project]]
 slug = "mpv-player/mpv"
 category = "media"
 role = "Media player"
-kenpi_use = "Candidate local playback of downloaded clips"
+MISSASI_use = "Candidate local playback of downloaded clips"
 
 [[project]]
 slug = "home-assistant/core"
 category = "integration"
 role = "Integration/state architecture"
-kenpi_use = "Design reference for coordinator/entity pattern"
+MISSASI_use = "Design reference for coordinator/entity pattern"
 
 [[project]]
 slug = "node-red/node-red"
 category = "integration"
 role = "Flow automation"
-kenpi_use = "Optional tooling, not a dependency"
+MISSASI_use = "Optional tooling, not a dependency"
 
 [[project]]
 slug = "eclipse-mosquitto/mosquitto"
 category = "integration"
 role = "MQTT broker"
-kenpi_use = "Optional internal bus; not adopted (single-process design)"
+MISSASI_use = "Optional internal bus; not adopted (single-process design)"
 
 [[project]]
 slug = "eclipse-paho/paho.mqtt.python"
 category = "integration"
 role = "MQTT client"
-kenpi_use = "Optional; not adopted"
+MISSASI_use = "Optional; not adopted"
 
 [[project]]
 slug = "wireshark/wireshark"
 category = "reveng"
 role = "Packet analysis"
-kenpi_use = "Capture A810 Lite app traffic for protocol evidence"
+MISSASI_use = "Capture A810 Lite app traffic for protocol evidence"
 
 [[project]]
 slug = "mitmproxy/mitmproxy"
 category = "reveng"
 role = "HTTP(S) interception"
-kenpi_use = "Record vendor-app HTTP calls for the contract"
+MISSASI_use = "Record vendor-app HTTP calls for the contract"
 
 [[project]]
 slug = "alufers/mitmproxy2swagger"
 category = "reveng"
 role = "Capture to OpenAPI"
-kenpi_use = "Turn captures into an endpoint contract"
+MISSASI_use = "Turn captures into an endpoint contract"
 
 [[project]]
 slug = "secdev/scapy"
 category = "reveng"
 role = "Packet crafting"
-kenpi_use = "Protocol experiments"
+MISSASI_use = "Protocol experiments"
 
 [[project]]
 slug = "NationalSecurityAgency/ghidra"
 category = "reveng"
 role = "Binary analysis"
-kenpi_use = "Analyze camera firmware you legally obtained"
+MISSASI_use = "Analyze camera firmware you legally obtained"
 
 [[project]]
 slug = "ReFirmLabs/binwalk"
 category = "reveng"
 role = "Firmware extraction"
-kenpi_use = "Firmware inspection"
+MISSASI_use = "Firmware inspection"
 
 [[project]]
 slug = "onekey-sec/unblob"
 category = "reveng"
 role = "Firmware extraction"
-kenpi_use = "Firmware inspection"
+MISSASI_use = "Firmware inspection"
 
 [[project]]
 slug = "frida/frida"
 category = "reveng"
 role = "Dynamic instrumentation"
-kenpi_use = "Inspect vendor app request signing"
+MISSASI_use = "Inspect vendor app request signing"
 
 [[project]]
 slug = "openocd-org/openocd"
 category = "reveng"
 role = "JTAG/SWD debugging"
-kenpi_use = "ESP32-S3 debugging"
+MISSASI_use = "ESP32-S3 debugging"
 
 [[project]]
 slug = "renode/renode"
 category = "test"
 role = "Embedded simulation"
-kenpi_use = "Possible firmware simulation; evaluate ESP32-S3 support first"
+MISSASI_use = "Possible firmware simulation; evaluate ESP32-S3 support first"
 
 [[project]]
 slug = "niwciu/PY_MICRO_HIL"
 category = "test"
 role = "Pi hardware-in-the-loop framework"
-kenpi_use = "Candidate for bench acceptance automation"
+MISSASI_use = "Candidate for bench acceptance automation"
 
 [[project]]
 slug = "pytest-dev/pytest"
 category = "test"
 role = "Python tests"
-kenpi_use = "Not adopted: suite uses unittest with no deps"
+MISSASI_use = "Not adopted: suite uses unittest with no deps"
 
 [[project]]
 slug = "HypothesisWorks/hypothesis"
 category = "test"
 role = "Property tests"
-kenpi_use = "Candidate for protocol decoder fuzzing"
+MISSASI_use = "Candidate for protocol decoder fuzzing"
 
 [[project]]
 slug = "microsoft/playwright"
 category = "test"
 role = "Browser automation"
-kenpi_use = "Candidate for dashboard browser tests"
+MISSASI_use = "Candidate for dashboard browser tests"
 
 [[project]]
 slug = "robotframework/robotframework"
 category = "test"
 role = "Acceptance tests"
-kenpi_use = "Optional for hardware acceptance procedures"
+MISSASI_use = "Optional for hardware acceptance procedures"
 
 [[project]]
 slug = "ThrowTheSwitch/Unity"
 category = "test"
 role = "Embedded C tests"
-kenpi_use = "Already referenced in platformio.ini"
+MISSASI_use = "Already referenced in platformio.ini"
 
 [[project]]
 slug = "google/googletest"
 category = "test"
 role = "C++ tests"
-kenpi_use = "Alternative to the current assertion macros"
+MISSASI_use = "Alternative to the current assertion macros"
 
 [[project]]
 slug = "astral-sh/ruff"
 category = "quality"
 role = "Lint/format"
-kenpi_use = "Already used (pinned)"
+MISSASI_use = "Already used (pinned)"
 
 [[project]]
 slug = "PyCQA/bandit"
 category = "quality"
 role = "Python security lint"
-kenpi_use = "Candidate CI job"
+MISSASI_use = "Candidate CI job"
 
 [[project]]
 slug = "semgrep/semgrep"
 category = "quality"
 role = "Static analysis"
-kenpi_use = "Candidate CI job"
+MISSASI_use = "Candidate CI job"
 
 [[project]]
 slug = "aquasecurity/trivy"
 category = "quality"
 role = "Vulnerability scanning"
-kenpi_use = "Candidate for OS image/deps"
+MISSASI_use = "Candidate for OS image/deps"
 
 [[project]]
 slug = "usebruno/bruno"
 category = "api"
 role = "API client"
-kenpi_use = "Capture/replay collections for the camera contract"
+MISSASI_use = "Capture/replay collections for the camera contract"
 
 [[project]]
 slug = "hoppscotch/hoppscotch"
 category = "api"
 role = "API client"
-kenpi_use = "Alternative"
+MISSASI_use = "Alternative"
 
 [[project]]
 slug = "350d/70Mai_A810S_Firmware"
 category = "dashcam"
 role = "Custom firmware for A810S (not Lite)"
-kenpi_use = "Evidence lead: HTTP control with signature validation, RTSP preview, FTP/telnet in this fork; do NOT assume A810 Lite parity"
+MISSASI_use = "Evidence lead: HTTP control with signature validation, RTSP preview, FTP/telnet in this fork; do NOT assume A810 Lite parity"
 
 [[project]]
 slug = "350d/70Mai_A800S_Firmware"
 category = "dashcam"
 role = "Custom firmware for A800S"
-kenpi_use = "Related-model lead only"
+MISSASI_use = "Related-model lead only"
 
 [[project]]
 slug = "ClanSlum/Kino"
 category = "dashcam"
 role = "A810 viewer (React Native): BLE pairing, signed HTTP CGI, RTSP live"
-kenpi_use = "Strongest protocol lead found; no license, so observe only; target is A810, not Lite"
+MISSASI_use = "Strongest protocol lead found; no license, so observe only; target is A810, not Lite"
 
 [[project]]
 slug = "vlw/70mai-a810-cn-mod"
 category = "dashcam"
 role = "Firmware builder for A810 PRO (CN)"
-kenpi_use = "Lead on firmware structure; different model"
+MISSASI_use = "Lead on firmware structure; different model"
 
 [[project]]
 slug = "sparkcyf/70mai-gps-log-viasualizer"
 category = "dashcam"
 role = "A810 GPS log visualizer"
-kenpi_use = "Related to kenpi/tools/gps_log.py"
+MISSASI_use = "Related to MISSASI/tools/gps_log.py"
 
 [[project]]
 slug = "XuZhen86/70MaiM300Toolbox"
 category = "dashcam"
 role = "Python CLI for M300"
-kenpi_use = "Different model; protocol cross-check only"
+MISSASI_use = "Different model; protocol cross-check only"
 
 [[project]]
 slug = "geo-chen/70mai"
 category = "dashcam"
 role = "Community protocol research on 70mai Dash Cam 1S"
-kenpi_use = "Read-only probing patterns (RTSP, HTTP file listing, pairing bypass); unverified against A810 Lite"
+MISSASI_use = "Read-only probing patterns (RTSP, HTTP file listing, pairing bypass); unverified against A810 Lite"
 
 [[project]]
 slug = "Sr-bgb/70mai_http_to_sftp"
 category = "dashcam"
 role = "Android app for 70mai HTTP file backup with protocol docs"
-kenpi_use = "CGI endpoint and signing reference; GPL-3.0, reference-only"
+MISSASI_use = "CGI endpoint and signing reference; GPL-3.0, reference-only"
 
 [[project]]
 slug = "Tooelite/70mai_dash_cam_a800s_kitchen"
 category = "dashcam"
 role = "Linux shell pipeline for A800S firmware patching"
-kenpi_use = "Firmware unpack/repack reference for DR2800; do not flash to A810 Lite"
+MISSASI_use = "Firmware unpack/repack reference for DR2800; do not flash to A810 Lite"
 
 [[project]]
 slug = "guysoft/OctoPi"
 category = "pi"
 role = "Pi image builder for OctoPrint (GPL-3.0 shell/config)"
-kenpi_use = "Reviewed in depth, code not copied. Ideas reimplemented independently: one-shot safe mode (kenpi --safe), unprivileged service layout, user-editable boot-partition config (not adopted: boot-partition overrides would bypass strict config validation), supervisor with friendly backend-down pages (not adopted: dashboard is served in-process on loopback)"
+MISSASI_use = "Reviewed in depth, code not copied. Ideas reimplemented independently: one-shot safe mode (MISSASI --safe), unprivileged service layout, user-editable boot-partition config (not adopted: boot-partition overrides would bypass strict config validation), supervisor with friendly backend-down pages (not adopted: dashboard is served in-process on loopback)"
 
 [[project]]
 slug = "OctoPrint/OctoPrint"
 category = "integration"
 role = "3D-printer web interface (AGPL-3.0 Python)"
-kenpi_use = "Reviewed design, code not copied (AGPL). Ideas reimplemented independently: start-once safe mode that skips optional services. Studied and not adopted: plugin hook system, event bus and app-key approval workflow, because Kenpi has no consumers for them yet"
+MISSASI_use = "Reviewed design, code not copied (AGPL). Ideas reimplemented independently: start-once safe mode that skips optional services. Studied and not adopted: plugin hook system, event bus and app-key approval workflow, because MISSASI has no consumers for them yet"
 
 [[project]]
 slug = "bq/OctoPrint-AppCompanion"
 category = "integration"
 role = "2015 OctoPrint plugin whitelisting one Android app key (source header says AGPLv3; GitHub shows no license)"
-kenpi_use = "Reference only. Shows pre-shared app-key identity for an Android companion; Kenpi's companion has no remote command path, so nothing to adopt"
+MISSASI_use = "Reference only. Shows pre-shared app-key identity for an Android companion; MISSASI's companion has no remote command path, so nothing to adopt"
 
 [[project]]
 slug = "Biohub/octopi"
 category = "integration"
 role = "Unrelated: protein coordinate search in cryo-ET tomograms"
-kenpi_use = "Reviewed and rejected: name collision with OctoPi/OctoPrint, no automotive, Pi or camera relevance"
+MISSASI_use = "Reviewed and rejected: name collision with OctoPi/OctoPrint, no automotive, Pi or camera relevance"
 
 [[project]]
 slug = "f-io/LIVI"
 category = "headunit"
 role = "Linux in-vehicle infotainment reference"
-kenpi_use = "Phase 0 comparative source audit target; no compatibility or adoption claim"
+MISSASI_use = "Phase 0 comparative source audit target; no compatibility or adoption claim"
 
 [[project]]
 slug = "mrmees/openauto-prodigy"
 category = "headunit"
 role = "Qt/QML Android Auto and infotainment reference"
-kenpi_use = "Phase 0 comparative source audit target; no compatibility or adoption claim"
+MISSASI_use = "Phase 0 comparative source audit target; no compatibility or adoption claim"
 
 [[project]]
 slug = "trailcurrentoss/TrailCurrentGodwit"
 category = "headunit"
 role = "TrailCurrent Godwit upstream foundation"
-kenpi_use = "Pinned vendored snapshot is under missasi/godwit; audit upstream changes before updates"
+MISSASI_use = "Pinned vendored snapshot is under missasi/godwit; audit upstream changes before updates"
 
 [[project]]
 slug = "RobDeGeorge/OCTAVE"
 category = "headunit"
 role = "Automotive telemetry and dashboard reference"
-kenpi_use = "Phase 0 comparative source audit target; design reference until reviewed"
+MISSASI_use = "Phase 0 comparative source audit target; design reference until reviewed"
 
 [[project]]
 slug = "BoostedMoose/v-link"
 category = "integration"
 role = "Vehicle-data and OEM-style integration reference"
-kenpi_use = "Phase 0 comparative source audit target; read-only vehicle boundary required"
+MISSASI_use = "Phase 0 comparative source audit target; read-only vehicle boundary required"
 
 [[project]]
 slug = "pipewire/pipewire"
 category = "media"
 role = "Central Linux audio and media graph"
-kenpi_use = "Phase 0 comparative source audit target; platform dependency candidate"
+MISSASI_use = "Phase 0 comparative source audit target; platform dependency candidate"
 
 [[project]]
 slug = "pipewire/wireplumber"
 category = "media"
 role = "PipeWire session and policy manager"
-kenpi_use = "Phase 0 comparative source audit target; platform dependency candidate"
+MISSASI_use = "Phase 0 comparative source audit target; platform dependency candidate"
 
 [[project]]
 slug = "eclipse-kuksa/kuksa-databroker"
 category = "integration"
 role = "Vehicle signal data broker"
-kenpi_use = "Phase 0 comparative source audit target; typed read-only signal boundary required"
+MISSASI_use = "Phase 0 comparative source audit target; typed read-only signal boundary required"
 
 [[project]]
 slug = "COVESA/vehicle_signal_specification"
 category = "integration"
 role = "Standard vehicle signal schema"
-kenpi_use = "Phase 0 comparative source audit target; schema/reference candidate"
+MISSASI_use = "Phase 0 comparative source audit target; schema/reference candidate"
 
 [[project]]
 slug = "rauc/rauc"
 category = "quality"
 role = "Signed embedded Linux update and rollback system"
-kenpi_use = "Phase 0 comparative source audit target; platform dependency candidate"
+MISSASI_use = "Phase 0 comparative source audit target; platform dependency candidate"
 
 
 [[project]]
 slug = "lamemakes/pilot-drive"
 category = "headunit"
 role = "Infotainment web frontend reference"
-kenpi_use = "UI reference only; no automotive transport integration claim"
+MISSASI_use = "UI reference only; no automotive transport integration claim"
 
 [[project]]
 slug = "viktorgino/headunit-desktop"
 category = "headunit"
 role = "Raspberry Pi headunit desktop reference"
-kenpi_use = "UI/kiosk reference only"
+MISSASI_use = "UI/kiosk reference only"
 
 [[project]]
 slug = "blakereuben/pi-auto-headunit"
 category = "headunit"
 role = "Pi headunit reference"
-kenpi_use = "UI/reference only"
+MISSASI_use = "UI/reference only"
 
 [[project]]
 slug = "average-web-dev/openhu"
 category = "headunit"
 role = "Open headunit web UI reference"
-kenpi_use = "UI reference only"
+MISSASI_use = "UI reference only"
 
 [[project]]
 slug = "rish3119/Vehicle-Infotainment-System"
 category = "headunit"
 role = "Vehicle infotainment dashboard reference"
-kenpi_use = "UI/reference only"
+MISSASI_use = "UI/reference only"
 
 [[project]]
 slug = "AKJ7/CANExplorer"
 category = "can"
 role = "CAN traffic analyzer"
-kenpi_use = "Diagnostic tooling; reference only"
+MISSASI_use = "Diagnostic tooling; reference only"
 
 [[project]]
 slug = "bgunson/onboardpi"
 category = "can"
 role = "Pi CAN vehicle interface reference"
-kenpi_use = "Hardware wiring reference for Pi-to-vehicle boundary"
+MISSASI_use = "Hardware wiring reference for Pi-to-vehicle boundary"
 
 [[project]]
 slug = "brendan-w/python-OBD"
 category = "can"
 role = "Generic OBD-II Python library"
-kenpi_use = "Candidate OBD-II decoder for read-only observation"
+MISSASI_use = "Candidate OBD-II decoder for read-only observation"
 
 [[project]]
 slug = "pylessard/python-udsoncan"
 category = "can"
 role = "UDS diagnostic transport"
-kenpi_use = "Candidate ISO-14229/UDS transport for diagnostic sessions"
+MISSASI_use = "Candidate ISO-14229/UDS transport for diagnostic sessions"
 
 [[project]]
 slug = "danielhrisca/asammdf"
 category = "can"
 role = "Measurement data recording"
-kenpi_use = "Candidate trip telemetry recording format"
+MISSASI_use = "Candidate trip telemetry recording format"
 
 [[project]]
 slug = "Ircama/ELM327-emulator"
 category = "can"
 role = "ELM327 simulation"
-kenpi_use = "Simulation target for OBD-II development without a vehicle"
+MISSASI_use = "Simulation target for OBD-II development without a vehicle"
 
 [[project]]
 slug = "PiCCANTE"
 category = "can"
 role = "Pi CAN development board reference"
-kenpi_use = "Hardware interface reference"
+MISSASI_use = "Hardware interface reference"
 
 [[project]]
 slug = "keatsane/can-logger"
 category = "can"
 role = "CAN logging"
-kenpi_use = "Candidate passive CAN capture tool"
+MISSASI_use = "Candidate passive CAN capture tool"
 
 [[project]]
 slug = "iDoka/awesome-canbus"
 category = "can"
 role = "CAN ecosystem catalog"
-kenpi_use = "Reference for CAN tools and license review"
+MISSASI_use = "Reference for CAN tools and license review"
 
 [[project]]
 slug = "GENIVI/CANdevStudio"
 category = "can"
 role = "CAN development tool"
-kenpi_use = "Candidate diagnostic tooling; reference only"
+MISSASI_use = "Candidate diagnostic tooling; reference only"
 
 [[project]]
 slug = "berry-audio/berryaudio"
 category = "media"
 role = "Pi audio system reference"
-kenpi_use = "Audio stack reference for Raspberry Pi"
+MISSASI_use = "Audio stack reference for Raspberry Pi"
 
 [[project]]
 slug = "RASPIAUDIOadmin/Digital-Radio-for-Raspberry-Pi"
 category = "media"
 role = "AM/FM radio hardware reference"
-kenpi_use = "Tuner hardware and reference implementation for Pi"
+MISSASI_use = "Tuner hardware and reference implementation for Pi"
 
 [[project]]
 slug = "HEnquist/camilladsp"
 category = "media"
 role = "Advanced speaker DSP"
-kenpi_use = "Candidate DSP for speaker crossover, time alignment, and equalizer"
+MISSASI_use = "Candidate DSP for speaker crossover, time alignment, and equalizer"
 
 [[project]]
 slug = "HEnquist/camillagui"
 category = "media"
 role = "CamillaDSP configuration UI"
-kenpi_use = "UI reference for audio settings only"
+MISSASI_use = "UI reference for audio settings only"
 
 [[project]]
 slug = "music-assistant/server"
 category = "media"
 role = "Extensible music server"
-kenpi_use = "Candidate music service reference"
+MISSASI_use = "Candidate music service reference"
 
 [[project]]
 slug = "SREERAJSVT/SiSeriesRadio"
 category = "media"
 role = "Si-series radio tuner reference"
-kenpi_use = "Tuner driver reference"
+MISSASI_use = "Tuner driver reference"
 
 [[project]]
 slug = "theori-io/nrsc5"
 category = "media"
 role = "NRSC-5 HD Radio demodulator"
-kenpi_use = "HD Radio reference where supported"
+MISSASI_use = "HD Radio reference where supported"
 
 [[project]]
 slug = "jackaudio/jack2"
 category = "media"
 role = "Audio routing reference"
-kenpi_use = "Architecture reference for low-latency routing"
+MISSASI_use = "Architecture reference for low-latency routing"
 
 [[project]]
 slug = "bobrathbone/piradio6"
 category = "media"
 role = "Pi radio implementation"
-kenpi_use = "AM/FM implementation reference"
+MISSASI_use = "AM/FM implementation reference"
 
 [[project]]
 slug = "maplibre/maplibre-native-qt"
 category = "navigation"
 role = "Qt map rendering"
-kenpi_use = "Candidate Qt map renderer for native navigation"
+MISSASI_use = "Candidate Qt map renderer for native navigation"
 
 [[project]]
 slug = "graphhopper/graphhopper"
 category = "navigation"
 role = "Offline routing engine"
-kenpi_use = "Candidate offline routing engine"
+MISSASI_use = "Candidate offline routing engine"
 
 [[project]]
 slug = "osmandapp/OsmAnd"
 category = "navigation"
 role = "Offline navigation reference"
-kenpi_use = "Navigation UX reference"
+MISSASI_use = "Navigation UX reference"
 
 [[project]]
 slug = "navit-gps/navit"
 category = "navigation"
 role = "Native automotive navigation"
-kenpi_use = "Candidate offline navigation stack"
+MISSASI_use = "Candidate offline navigation stack"
 
 [[project]]
 slug = "Framstag/libosmscout"
 category = "navigation"
 role = "Offline map search"
-kenpi_use = "Candidate address/POI search library"
+MISSASI_use = "Candidate address/POI search library"
 
 [[project]]
 slug = "onthegomap/planetiler"
 category = "navigation"
 role = "Offline vector map generation"
-kenpi_use = "Candidate regional offline map generator"
+MISSASI_use = "Candidate regional offline map generator"
 
 [[project]]
 slug = "opencv/opencv"
 category = "camera"
 role = "Image processing and calibration"
-kenpi_use = "Candidate camera calibration and image processing library"
+MISSASI_use = "Candidate camera calibration and image processing library"
 
 [[project]]
 slug = "libcamera-org/libcamera"
 category = "camera"
 role = "Linux camera interfaces"
-kenpi_use = "Candidate camera interface abstraction"
+MISSASI_use = "Candidate camera interface abstraction"
 
 [[project]]
 slug = "raspberrypi/picamera2"
 category = "camera"
 role = "Raspberry Pi camera support"
-kenpi_use = "Candidate Pi camera driver integration"
+MISSASI_use = "Candidate Pi camera driver integration"
 
 [[project]]
 slug = "neozhaoliang/surround-view-system-introduction"
 category = "camera"
 role = "Surround view research candidate"
-kenpi_use = "Surround view design reference; URL needs verification"
+MISSASI_use = "Surround view design reference; URL needs verification"
 
 [[project]]
 slug = "github.com/buildroot/buildroot"
 category = "os"
 role = "Embedded Linux build system"
-kenpi_use = "Candidate image build system reference"
+MISSASI_use = "Candidate image build system reference"
 
 [[project]]
 slug = "github.com/openembedded/openembedded-core"
 category = "os"
 role = "Embedded Linux build system"
-kenpi_use = "Candidate AGL-derived build reference"
+MISSASI_use = "Candidate AGL-derived build reference"
 
 [[project]]
 slug = "lvgl/lvgl"
 category = "os"
 role = "Embedded GUI library"
-kenpi_use = "Candidate lightweight HMI rendering reference"
+MISSASI_use = "Candidate lightweight HMI rendering reference"
 
 [[project]]
 slug = "candle-usb/candleLight_fw"
 category = "os"
 role = "ESP32 USB-CAN firmware reference"
-kenpi_use = "Firmware transport reference for ESP32-CAN boundary"
+MISSASI_use = "Firmware transport reference for ESP32-CAN boundary"
 
 [[project]]
 slug = "google/oss-fuzz"
 category = "test"
 role = "Continuous fuzzing"
-kenpi_use = "Candidate fuzz testing infrastructure"
+MISSASI_use = "Candidate fuzz testing infrastructure"
 
 [[project]]
 slug = "catchorg/Catch2"
 category = "test"
 role = "C++ unit tests"
-kenpi_use = "Candidate C++ test framework for firmware"
+MISSASI_use = "Candidate C++ test framework for firmware"
 
 [[project]]
 slug = "qemu/qemu"
 category = "test"
 role = "Hardware emulation"
-kenpi_use = "Candidate firmware simulation environment"
+MISSASI_use = "Candidate firmware simulation environment"
 
 [[project]]
 slug = "snakers4/silero-vad"
 category = "voice"
 role = "Voice activity detection"
-kenpi_use = "Candidate offline voice activity detection"
+MISSASI_use = "Candidate offline voice activity detection"
 
 [[project]]
 slug = "https://www.openroadcode.org/"
 category = "web"
 role = "Automotive code resource"
-kenpi_use = "Web research reference only"
+MISSASI_use = "Web research reference only"
 
 [[project]]
 slug = "http://linux-chenxing.org/boards/dashcamlite.html"
 category = "web"
 role = "70mai Dash Cam Lite SD-card boot documentation"
-kenpi_use = "Older SigmaStar Mercury5 hardware reference; unrelated to A810 Lite"
+MISSASI_use = "Older SigmaStar Mercury5 hardware reference; unrelated to A810 Lite"
 
 [[project]]
 slug = "https://gpsd.gitlab.io/gpsd/"
 category = "navigation"
 role = "GNSS receiver service"
-kenpi_use = "Candidate GNSS service integration"
+MISSASI_use = "Candidate GNSS service integration"
 
 [[project]]
 slug = "https://www.automotivelinux.org/"
 category = "os"
 role = "Automotive Grade Linux project"
-kenpi_use = "AGL design reference; Raspberry Pi OS remains the deployment target"
+MISSASI_use = "AGL design reference; Raspberry Pi OS remains the deployment target"
 
 [[project]]
 slug = "rhysmorgan134/react-carplay"
 category = "phone"
 role = "CarPlay integration reference"
-kenpi_use = "Candidate CarPlay integration architecture"
+MISSASI_use = "Candidate CarPlay integration architecture"
 
 [[project]]
 slug = "f1xpl/aasdk"
 category = "phone"
 role = "Android Auto protocol infrastructure"
-kenpi_use = "Candidate Android Auto protocol infrastructure"
+MISSASI_use = "Candidate Android Auto protocol infrastructure"
 
 [[project]]
 slug = "smokydastona/MISSASI"
 category = "headunit"
 role = "MISSASI host head unit distribution"
-kenpi_use = "Reference: host distribution Kenpi runs in; Android companion pairing target"
+MISSASI_use = "Reference: host distribution MISSASI runs in; Android companion pairing target"
 
 [[project]]
 slug = "smokydastona/Mordecai-AI-Android"
 category = "headunit"
 role = "Android AI assistant companion app"
-kenpi_use = "Reference: Android companion architecture, pairing and device model"
+MISSASI_use = "Reference: Android companion architecture, pairing and device model"
 
 [[project]]
 slug = "trailcurrentoss/TrailCurrentPeregrine"
 category = "headunit"
 role = "TrailCurrent Peregrine upstream"
-kenpi_use = "Reference: upstream foundation alongside Godwit; audit before any update"
+MISSASI_use = "Reference: upstream foundation alongside Godwit; audit before any update"
 
 [[project]]
 slug = "RPi-Distro/pi-gen"
 category = "os"
 role = "Raspberry Pi image builder"
-kenpi_use = "Reference: Pi image, boot and first-boot customization for deployment"
+MISSASI_use = "Reference: Pi image, boot and first-boot customization for deployment"
 
 [[project]]
 slug = "yoctoproject/poky"
 category = "os"
 role = "Yocto reference distribution"
-kenpi_use = "Reference: embedded Linux build and BSP layout"
+MISSASI_use = "Reference: embedded Linux build and BSP layout"
 
 [[project]]
 slug = "qt/qtbase"
 category = "os"
 role = "Qt core library"
-kenpi_use = "Reference: Qt GUI, rendering and platform integration"
+MISSASI_use = "Reference: Qt GUI, rendering and platform integration"
 
 [[project]]
 slug = "qt/qtdeclarative"
 category = "os"
 role = "Qt QML declarative UI"
-kenpi_use = "Reference: QML UI reference for the head unit dashboard"
+MISSASI_use = "Reference: QML UI reference for the head unit dashboard"
 
 [[project]]
 slug = "gitlab.freedesktop.org/wayland/weston"
 category = "os"
 role = "Wayland compositor"
-kenpi_use = "Reference: display server and kiosk compositor reference"
+MISSASI_use = "Reference: display server and kiosk compositor reference"
 
 [[project]]
 slug = "rhysmorgan134/node-CarPlay"
 category = "phone"
 role = "CarPlay server in Node.js"
-kenpi_use = "Reference: CarPlay protocol and headless server integration"
+MISSASI_use = "Reference: CarPlay protocol and headless server integration"
 
 [[project]]
 slug = "FD-/RPiPlay"
 category = "phone"
 role = "AirPlay receiver"
-kenpi_use = "Reference: AirPlay screen mirroring reference"
+MISSASI_use = "Reference: AirPlay screen mirroring reference"
 
 [[project]]
 slug = "FDH2/UxPlay"
 category = "phone"
 role = "AirPlay receiver implementation"
-kenpi_use = "Reference: AirPlay playback and mirroring implementation"
+MISSASI_use = "Reference: AirPlay playback and mirroring implementation"
 
 [[project]]
 slug = "mikebrady/shairport-sync"
 category = "phone"
 role = "AirPlay audio receiver"
-kenpi_use = "Reference: AirPlay audio sink reference"
+MISSASI_use = "Reference: AirPlay audio sink reference"
 
 [[project]]
 slug = "Genymobile/scrcpy"
 category = "phone"
 role = "Android screen mirroring and device control"
-kenpi_use = "Reference: phone projection and device control reference"
+MISSASI_use = "Reference: phone projection and device control reference"
 
 [[project]]
 slug = "KDE/kdeconnect-kde"
 category = "phone"
 role = "KDE Connect integration"
-kenpi_use = "Reference: phone-to-host integration reference"
+MISSASI_use = "Reference: phone-to-host integration reference"
 
 [[project]]
 slug = "libimobiledevice/libimobiledevice"
 category = "phone"
 role = "iOS device access library"
-kenpi_use = "Reference: iOS device communication and provisioning reference"
+MISSASI_use = "Reference: iOS device communication and provisioning reference"
 
 [[project]]
 slug = "libimobiledevice/usbmuxd"
 category = "phone"
 role = "iOS USB multiplexer"
-kenpi_use = "Reference: iOS USB transport reference"
+MISSASI_use = "Reference: iOS USB transport reference"
 
 [[project]]
 slug = "android.googlesource.com/platform/packages/modules/adb/"
 category = "phone"
 role = "Android Debug Bridge"
-kenpi_use = "Reference: Android device tooling and device-control reference"
+MISSASI_use = "Reference: Android device tooling and device-control reference"
 
 [[project]]
 slug = "alsa-project"
 category = "media"
 role = "ALSA sound framework"
-kenpi_use = "Reference: Linux audio stack and device access"
+MISSASI_use = "Reference: Linux audio stack and device access"
 
 [[project]]
 slug = "arkq/bluez-alsa"
 category = "media"
 role = "Bluetooth Audio ALSA backend"
-kenpi_use = "Reference: Bluetooth audio playback reference"
+MISSASI_use = "Reference: Bluetooth audio playback reference"
 
 [[project]]
 slug = "wwmm/easyeffects"
 category = "media"
 role = "Audio effects processor"
-kenpi_use = "Reference: audio effects and filtering reference"
+MISSASI_use = "Reference: audio effects and filtering reference"
 
 [[project]]
 slug = "jaakkopasanen/AutoEq"
 category = "media"
 role = "Headphone equalization data"
-kenpi_use = "Reference: equalizer profile reference"
+MISSASI_use = "Reference: equalizer profile reference"
 
 [[project]]
 slug = "lsp-plugins/lsp-plugins"
 category = "media"
 role = "Linux audio plugin framework"
-kenpi_use = "Reference: audio plugin and effects reference"
+MISSASI_use = "Reference: audio plugin and effects reference"
 
 [[project]]
 slug = "xiph/rnnoise"
 category = "media"
 role = "Noise suppression"
-kenpi_use = "Reference: noise reduction for voice capture"
+MISSASI_use = "Reference: noise reduction for voice capture"
 
 [[project]]
 slug = "xiph/speexdsp"
 category = "media"
 role = "Speex DSP library"
-kenpi_use = "Reference: speech signal processing reference"
+MISSASI_use = "Reference: speech signal processing reference"
 
 [[project]]
 slug = "MusicPlayerDaemon/MPD"
 category = "media"
 role = "Music player daemon"
-kenpi_use = "Reference: headless music server reference"
+MISSASI_use = "Reference: headless music server reference"
 
 [[project]]
 slug = "mopidy/mopidy"
 category = "media"
 role = "Extensible music server"
-kenpi_use = "Reference: extensible music server reference"
+MISSASI_use = "Reference: extensible music server reference"
 
 [[project]]
 slug = "librespot-org/librespot"
 category = "media"
 role = "Spotify client library"
-kenpi_use = "Reference: streaming client library reference"
+MISSASI_use = "Reference: streaming client library reference"
 
 [[project]]
 slug = "badaix/snapcast"
 category = "media"
 role = "Synced multi-room audio"
-kenpi_use = "Reference: synchronized audio output reference"
+MISSASI_use = "Reference: synchronized audio output reference"
 
 [[project]]
 slug = "videolan/vlc"
 category = "media"
 role = "Media player"
-kenpi_use = "Reference: media playback and format support reference"
+MISSASI_use = "Reference: media playback and format support reference"
 
 [[project]]
 slug = "taglib/taglib"
 category = "media"
 role = "Audio metadata library"
-kenpi_use = "Reference: metadata reading and writing reference"
+MISSASI_use = "Reference: metadata reading and writing reference"
 
 [[project]]
 slug = "acoustid/chromaprint"
 category = "media"
 role = "Audio fingerprinting"
-kenpi_use = "Reference: audio fingerprinting reference"
+MISSASI_use = "Reference: audio fingerprinting reference"
 
 [[project]]
 slug = "osmocom/rtl-sdr"
 category = "media"
 role = "RTL-SDR driver and tools"
-kenpi_use = "Reference: SDR hardware and capture reference"
+MISSASI_use = "Reference: SDR hardware and capture reference"
 
 [[project]]
 slug = "AlexandreRouma/SDRPlusPlus"
 category = "media"
 role = "SDR GUI application"
-kenpi_use = "Reference: SDR application UI reference"
+MISSASI_use = "Reference: SDR application UI reference"
 
 [[project]]
 slug = "f4exb/sdrangel"
 category = "media"
 role = "SDR software platform"
-kenpi_use = "Reference: SDR software architecture reference"
+MISSASI_use = "Reference: SDR software architecture reference"
 
 [[project]]
 slug = "gnuradio/gnuradio"
 category = "media"
 role = "Software radio framework"
-kenpi_use = "Reference: SDR signal processing framework reference"
+MISSASI_use = "Reference: SDR signal processing framework reference"
 
 [[project]]
 slug = "pothosware/SoapySDR"
 category = "media"
 role = "SDR abstraction layer"
-kenpi_use = "Reference: portable SDR device abstraction reference"
+MISSASI_use = "Reference: portable SDR device abstraction reference"
 
 [[project]]
 slug = "windytan/redsea"
 category = "media"
 role = "FM and RDS decoder"
-kenpi_use = "Reference: FM demodulation and RDS decoding reference"
+MISSASI_use = "Reference: FM demodulation and RDS decoding reference"
 
 [[project]]
 slug = "AlbrechtL/welle.io"
 category = "media"
 role = "DAB and DAB+ decoder"
-kenpi_use = "Reference: digital audio broadcast decoding reference"
+MISSASI_use = "Reference: digital audio broadcast decoding reference"
 
 [[project]]
 slug = "pu2clr/SI4735"
 category = "media"
 role = "SI4735 radio library"
-kenpi_use = "Reference: radio tuner library reference"
+MISSASI_use = "Reference: radio tuner library reference"
 
 [[project]]
 slug = "segler-alex/radiobrowser-api-rust"
 category = "media"
 role = "Radio directory API client"
-kenpi_use = "Reference: radio station directory integration reference"
+MISSASI_use = "Reference: radio station directory integration reference"
 
 [[project]]
 slug = "organicmaps/organicmaps"
 category = "navigation"
 role = "Offline maps and navigation app"
-kenpi_use = "Reference: offline maps and turn-by-turn navigation reference"
+MISSASI_use = "Reference: offline maps and turn-by-turn navigation reference"
 
 [[project]]
 slug = "maplibre/maplibre-native"
 category = "navigation"
 role = "Map rendering library"
-kenpi_use = "Reference: native map rendering reference"
+MISSASI_use = "Reference: native map rendering reference"
 
 [[project]]
 slug = "maplibre/maplibre-gl-js"
 category = "navigation"
 role = "Web map renderer"
-kenpi_use = "Reference: web map rendering reference"
+MISSASI_use = "Reference: web map rendering reference"
 
 [[project]]
 slug = "valhalla/valhalla"
 category = "navigation"
 role = "Routing engine"
-kenpi_use = "Reference: offline routing engine reference"
+MISSASI_use = "Reference: offline routing engine reference"
 
 [[project]]
 slug = "Project-OSRM/osrm-backend"
 category = "navigation"
 role = "Routing backend"
-kenpi_use = "Reference: routing engine and tile reference"
+MISSASI_use = "Reference: routing engine and tile reference"
 
 [[project]]
 slug = "abrensch/brouter"
 category = "navigation"
 role = "Offline routing engine"
-kenpi_use = "Reference: routing profile and algorithm reference"
+MISSASI_use = "Reference: routing profile and algorithm reference"
 
 [[project]]
 slug = "openmaptiles/openmaptiles"
 category = "navigation"
 role = "OpenMapTiles vector tile schema"
-kenpi_use = "Reference: vector map tile schema reference"
+MISSASI_use = "Reference: vector map tile schema reference"
 
 [[project]]
 slug = "maptiler/tileserver-gl"
 category = "navigation"
 role = "Map tile server"
-kenpi_use = "Reference: tile serving and rendering reference"
+MISSASI_use = "Reference: tile serving and rendering reference"
 
 [[project]]
 slug = "osm-search/Nominatim"
 category = "navigation"
 role = "OpenStreetMap geocoder"
-kenpi_use = "Reference: geocoding and search integration reference"
+MISSASI_use = "Reference: geocoding and search integration reference"
 
 [[project]]
 slug = "komoot/photon"
 category = "navigation"
 role = "OpenStreetMap geocoder"
-kenpi_use = "Reference: geocoding service reference"
+MISSASI_use = "Reference: geocoding service reference"
 
 [[project]]
 slug = "traccar/traccar"
 category = "navigation"
 role = "GPS tracking server"
-kenpi_use = "Reference: GPS tracking and telemetry server reference"
+MISSASI_use = "Reference: GPS tracking and telemetry server reference"
 
 [[project]]
 slug = "www.openstreetmap.org/"
 category = "navigation"
 role = "OpenStreetMap map data"
-kenpi_use = "Reference: map data and tile provenance reference"
+MISSASI_use = "Reference: map data and tile provenance reference"
 
 [[project]]
 slug = "github.com/v4l2loopback/v4l2loopback"
 category = "camera"
 role = "Virtual video device"
-kenpi_use = "Reference: virtual camera and source compositing reference"
+MISSASI_use = "Reference: virtual camera and source compositing reference"
 
 [[project]]
 slug = "pikvm/ustreamer"
 category = "camera"
 role = "IP camera streaming server"
-kenpi_use = "Reference: camera streaming and web control reference"
+MISSASI_use = "Reference: camera streaming and web control reference"
 
 [[project]]
 slug = "Motion-Project/motion"
 category = "camera"
 role = "Motion detection and capture"
-kenpi_use = "Reference: motion detection and capture pipeline reference"
+MISSASI_use = "Reference: motion detection and capture pipeline reference"
 
 [[project]]
 slug = "blakeblackshear/frigate"
 category = "camera"
 role = "NVR with AI object detection"
-kenpi_use = "Reference: camera recording and detection reference"
+MISSASI_use = "Reference: camera recording and detection reference"
 
 [[project]]
 slug = "ethz-asl/kalibr"
 category = "camera"
 role = "Camera and stereo calibration"
-kenpi_use = "Reference: camera calibration and extrinsics reference"
+MISSASI_use = "Reference: camera calibration and extrinsics reference"
 
 [[project]]
 slug = "AprilRobotics/apriltag"
 category = "camera"
 role = "AprilTag detection"
-kenpi_use = "Reference: fiducial marker detection reference"
+MISSASI_use = "Reference: fiducial marker detection reference"
 
 [[project]]
 slug = "commaai/panda"
 category = "can"
 role = "CAN hardware interface"
-kenpi_use = "Reference: CAN hardware interface and bridge reference"
+MISSASI_use = "Reference: CAN hardware interface and bridge reference"
 
 [[project]]
 slug = "macchina/m2-hardware"
 category = "can"
 role = "Vehicle interface hardware"
-kenpi_use = "Reference: vehicle-to-computer hardware reference"
+MISSASI_use = "Reference: vehicle-to-computer hardware reference"
 
 [[project]]
 slug = "collin80/ESP32RET"
 category = "can"
 role = "ESP32 CAN analysis tools"
-kenpi_use = "Reference: ESP32 CAN capture reference"
+MISSASI_use = "Reference: ESP32 CAN capture reference"
 
 [[project]]
 slug = "pylessard/python-can-isotp"
 category = "can"
 role = "CAN ISO-TP implementation"
-kenpi_use = "Reference: ISO-TP segmentation and reassembly reference"
+MISSASI_use = "Reference: ISO-TP segmentation and reassembly reference"
 
 [[project]]
 slug = "CaringCaribou/caringcaribou"
 category = "can"
 role = "CAN security tooling"
-kenpi_use = "Reference: CAN fuzzing and security testing reference"
+MISSASI_use = "Reference: CAN fuzzing and security testing reference"
 
 [[project]]
 slug = "Elecrow-RD"
 category = "esp32"
 role = "Elecrow hardware reference"
-kenpi_use = "Reference: ESP32 and companion board reference"
+MISSASI_use = "Reference: ESP32 and companion board reference"
 
 [[project]]
 slug = "scottbez1/smartknob"
 category = "esp32"
 role = "Smart rotary knob project"
-kenpi_use = "Reference: rotary encoder and haptic UI reference"
+MISSASI_use = "Reference: rotary encoder and haptic UI reference"
 
 [[project]]
 slug = "LovyanGFX"
 category = "esp32"
 role = "Embedded graphics library"
-kenpi_use = "Reference: display driver and graphics rendering reference"
+MISSASI_use = "Reference: display driver and graphics rendering reference"
 
 [[project]]
 slug = "Bodmer/TFT_eSPI"
 category = "esp32"
 role = "TFT display library"
-kenpi_use = "Reference: display driver and UI rendering reference"
+MISSASI_use = "Reference: display driver and UI rendering reference"
 
 [[project]]
 slug = "hathach/tinyusb"
 category = "esp32"
 role = "USB device and host stack"
-kenpi_use = "Reference: USB peripheral and host reference"
+MISSASI_use = "Reference: USB peripheral and host reference"
 
 [[project]]
 slug = "PaulStoffregen/Encoder"
 category = "esp32"
 role = "Rotary encoder library"
-kenpi_use = "Reference: encoder input and debouncing reference"
+MISSASI_use = "Reference: encoder input and debouncing reference"
 
 [[project]]
 slug = "bxparks/AceButton"
 category = "esp32"
 role = "Button handling library"
-kenpi_use = "Reference: button input and long-press reference"
+MISSASI_use = "Reference: button input and long-press reference"
 
 [[project]]
 slug = "HelTecAutomation/Heltec_ESP32"
 category = "esp32"
 role = "Heltec ESP32 board support"
-kenpi_use = "Reference: board support and LED/OLED integration reference"
+MISSASI_use = "Reference: board support and LED/OLED integration reference"
 
 [[project]]
 slug = "git.kernel.org/pub/scm/network/ofono/ofono.git/"
 category = "api"
 role = "Telephony and modem stack"
-kenpi_use = "Reference: telephony and modem control reference"
+MISSASI_use = "Reference: telephony and modem control reference"
 
 [[project]]
 slug = "gitlab.freedesktop.org/mobile-broadband/ModemManager"
 category = "api"
 role = "Mobile broadband manager"
-kenpi_use = "Reference: modem and mobile broadband management reference"
+MISSASI_use = "Reference: modem and mobile broadband management reference"
 
 [[project]]
 slug = "gitlab.freedesktop.org/NetworkManager/NetworkManager"
 category = "api"
 role = "Network manager"
-kenpi_use = "Reference: network configuration and connectivity reference"
+MISSASI_use = "Reference: network configuration and connectivity reference"
 
 [[project]]
 slug = "zeromq/libzmq"
 category = "api"
 role = "ZeroMQ messaging library"
-kenpi_use = "Reference: lightweight messaging reference"
+MISSASI_use = "Reference: lightweight messaging reference"
 
 [[project]]
 slug = "grpc/grpc"
 category = "api"
 role = "RPC framework"
-kenpi_use = "Reference: RPC and streaming API reference"
+MISSASI_use = "Reference: RPC and streaming API reference"
 
 [[project]]
 slug = "protocolbuffers/protobuf"
 category = "api"
 role = "Protocol buffers"
-kenpi_use = "Reference: serialization and schema reference"
+MISSASI_use = "Reference: serialization and schema reference"
 
 [[project]]
 slug = "avahi/avahi"
 category = "api"
 role = "mDNS and DNS-SD"
-kenpi_use = "Reference: service discovery reference"
+MISSASI_use = "Reference: service discovery reference"
 
 [[project]]
 slug = "socketio/socket.io"
 category = "api"
 role = "WebSocket real-time library"
-kenpi_use = "Reference: real-time client/server transport reference"
+MISSASI_use = "Reference: real-time client/server transport reference"
 
 [[project]]
 slug = "fastapi/fastapi"
 category = "api"
 role = "Python web framework"
-kenpi_use = "Reference: HTTP API and validation reference"
+MISSASI_use = "Reference: HTTP API and validation reference"
 
 [[project]]
 slug = "nats-io/nats-server"
 category = "api"
 role = "NATS messaging server"
-kenpi_use = "Reference: lightweight messaging and queue reference"
+MISSASI_use = "Reference: lightweight messaging and queue reference"
 
 [[project]]
 slug = "OpenVoiceOS"
 category = "voice"
 role = "Open source voice operating system"
-kenpi_use = "Reference: voice assistant and skill platform reference"
+MISSASI_use = "Reference: voice assistant and skill platform reference"
 
 [[project]]
 slug = "leon-ai/leon"
 category = "voice"
 role = "Personal AI assistant"
-kenpi_use = "Reference: assistant orchestration and intent handling reference"
+MISSASI_use = "Reference: assistant orchestration and intent handling reference"
 
 [[project]]
 slug = "dscripka/openWakeWord"
 category = "voice"
 role = "Wake word detection"
-kenpi_use = "Reference: offline wake word detection reference"
+MISSASI_use = "Reference: offline wake word detection reference"
 
 [[project]]
 slug = "ggml-org/whisper.cpp"
 category = "voice"
 role = "Speech recognition"
-kenpi_use = "Reference: local speech-to-text reference"
+MISSASI_use = "Reference: local speech-to-text reference"
 
 [[project]]
 slug = "SYSTRAN/faster-whisper"
 category = "voice"
 role = "Faster Whisper inference"
-kenpi_use = "Reference: fast speech-to-text reference"
+MISSASI_use = "Reference: fast speech-to-text reference"
 
 [[project]]
 slug = "alphacep/vosk-api"
 category = "voice"
 role = "Offline speech recognition"
-kenpi_use = "Reference: lightweight offline speech recognition reference"
+MISSASI_use = "Reference: lightweight offline speech recognition reference"
 
 [[project]]
 slug = "k2-fsa/sherpa-onnx"
 category = "voice"
 role = "ONNX speech and keyword tools"
-kenpi_use = "Reference: on-device speech recognition and TTS reference"
+MISSASI_use = "Reference: on-device speech recognition and TTS reference"
 
 [[project]]
 slug = "OHF-Voice/piper1-gpl"
 category = "voice"
 role = "Text-to-speech engine"
-kenpi_use = "Reference: local text-to-speech reference"
+MISSASI_use = "Reference: local text-to-speech reference"
 
 [[project]]
 slug = "ggml-org/llama.cpp"
 category = "voice"
 role = "Local LLM inference"
-kenpi_use = "Reference: local language model inference reference"
+MISSASI_use = "Reference: local language model inference reference"
 
 [[project]]
 slug = "microsoft/onnxruntime"
 category = "voice"
 role = "ONNX runtime"
-kenpi_use = "Reference: cross-platform model inference reference"
+MISSASI_use = "Reference: cross-platform model inference reference"
 
 [[project]]
 slug = "rhasspy/wyoming"
 category = "voice"
 role = "Voice protocol"
-kenpi_use = "Reference: voice protocol and service integration reference"
+MISSASI_use = "Reference: voice protocol and service integration reference"
 
 [[project]]
 slug = "ollama/ollama"
 category = "voice"
 role = "Local language model runner"
-kenpi_use = "Reference: local model serving reference"
+MISSASI_use = "Reference: local model serving reference"
 
 [[project]]
 slug = "systemd/systemd"
 category = "quality"
 role = "System and service manager"
-kenpi_use = "Reference: service supervision and startup ordering reference"
+MISSASI_use = "Reference: service supervision and startup ordering reference"
 
 [[project]]
 slug = "sbabic/swupdate"
 category = "quality"
 role = "Software update framework"
-kenpi_use = "Reference: firmware update and rollback reference"
+MISSASI_use = "Reference: firmware update and rollback reference"
 
 [[project]]
 slug = "mendersoftware/mender"
 category = "quality"
 role = "Device update and inventory platform"
-kenpi_use = "Reference: fleet update and remote management reference"
+MISSASI_use = "Reference: fleet update and remote management reference"
 
 [[project]]
 slug = "u-boot/u-boot"
 category = "os"
 role = "Bootloader"
-kenpi_use = "Reference: bootloader and boot flow reference"
+MISSASI_use = "Reference: bootloader and boot flow reference"
 
 [[project]]
 slug = "memfault/memfault-firmware-sdk"
 category = "quality"
 role = "Firmware observability SDK"
-kenpi_use = "Reference: crash and telemetry collection reference"
+MISSASI_use = "Reference: crash and telemetry collection reference"
 
 [[project]]
 slug = "open-telemetry/opentelemetry-collector"
 category = "api"
 role = "Telemetry collector"
-kenpi_use = "Reference: telemetry collection and export reference"
+MISSASI_use = "Reference: telemetry collection and export reference"
 
 [[project]]
 slug = "prometheus/prometheus"
 category = "quality"
 role = "Metrics and alerting"
-kenpi_use = "Reference: metrics and alerting reference"
+MISSASI_use = "Reference: metrics and alerting reference"
 
 [[project]]
 slug = "grafana/grafana"
 category = "quality"
 role = "Dashboard and observability"
-kenpi_use = "Reference: dashboards and observability reference"
+MISSASI_use = "Reference: dashboards and observability reference"
 
 [[project]]
 slug = "grafana/loki"
 category = "quality"
 role = "Log aggregation"
-kenpi_use = "Reference: centralized log aggregation reference"
+MISSASI_use = "Reference: centralized log aggregation reference"
 
 [[project]]
 slug = "google/perfetto"
 category = "quality"
 role = "Performance tracing"
-kenpi_use = "Reference: system and app tracing reference"
+MISSASI_use = "Reference: system and app tracing reference"
 
 [[project]]
 slug = "bpftrace/bpftrace"
 category = "quality"
 role = "eBPF tracing"
-kenpi_use = "Reference: kernel and runtime tracing reference"
+MISSASI_use = "Reference: kernel and runtime tracing reference"
 
 [[project]]
 slug = "iovisor/bcc"
 category = "quality"
 role = "eBPF toolset"
-kenpi_use = "Reference: kernel and performance tooling reference"
+MISSASI_use = "Reference: kernel and performance tooling reference"
 
 [[project]]
 slug = "strace/strace"
 category = "quality"
 role = "System call tracer"
-kenpi_use = "Reference: syscall and behavior tracing reference"
+MISSASI_use = "Reference: syscall and behavior tracing reference"
 
 [[project]]
 slug = "ColinIanKing/stress-ng"
 category = "quality"
 role = "Stress testing tool"
-kenpi_use = "Reference: stress and stability testing reference"
+MISSASI_use = "Reference: stress and stability testing reference"
 
 [[project]]
 slug = "axboe/fio"
 category = "quality"
 role = "Storage benchmarking"
-kenpi_use = "Reference: storage performance benchmarking reference"
+MISSASI_use = "Reference: storage performance benchmarking reference"
 
 [[project]]
 slug = "Shopify/toxiproxy"
 category = "quality"
 role = "Network fault simulation"
-kenpi_use = "Reference: fault injection and resilience testing reference"
+MISSASI_use = "Reference: fault injection and resilience testing reference"
 
 [[project]]
 slug = "AFLplusplus/AFLplusplus"
 category = "test"
 role = "Fuzzing"
-kenpi_use = "Reference: coverage-guided fuzzing reference"
+MISSASI_use = "Reference: coverage-guided fuzzing reference"
 
 [[project]]
 slug = "getsentry/sentry-native"
 category = "quality"
 role = "Crash and error reporting"
-kenpi_use = "Reference: crash reporting and diagnostics reference"
+MISSASI_use = "Reference: crash reporting and diagnostics reference"
 
 [[project]]
 slug = "gitleaks/gitleaks"
 category = "quality"
 role = "Secret scanning"
-kenpi_use = "Reference: secret scanning and credential hygiene reference"
+MISSASI_use = "Reference: secret scanning and credential hygiene reference"
 
 [[project]]
 slug = "anchore/syft"
 category = "quality"
 role = "SBOM generation"
-kenpi_use = "Reference: software bill of materials generation reference"
+MISSASI_use = "Reference: software bill of materials generation reference"
 
 [[project]]
 slug = "anchore/grype"
 category = "quality"
 role = "Vulnerability scanning"
-kenpi_use = "Reference: vulnerability scanning reference"
+MISSASI_use = "Reference: vulnerability scanning reference"
 
 [[project]]
 slug = "gitlab.com/kicad/code/kicad"
 category = "hardware"
 role = "Electronics design suite"
-kenpi_use = "Reference: schematic and PCB design reference"
+MISSASI_use = "Reference: schematic and PCB design reference"
 
 [[project]]
 slug = "FreeCAD/FreeCAD"
 category = "hardware"
 role = "Parametric CAD"
-kenpi_use = "Reference: mechanical modeling and enclosure design reference"
+MISSASI_use = "Reference: mechanical modeling and enclosure design reference"
 
 [[project]]
 slug = "openscad/openscad"
 category = "hardware"
 role = "Scripted 3D modeling"
-kenpi_use = "Reference: parametric enclosure and bracket design reference"
+MISSASI_use = "Reference: parametric enclosure and bracket design reference"
 
 [[project]]
 slug = "raspberrypi/rpi-eeprom"
 category = "hardware"
 role = "Raspberry Pi boot EEPROM tooling"
-kenpi_use = "Reference: boot EEPROM and boot configuration reference"
+MISSASI_use = "Reference: boot EEPROM and boot configuration reference"
 
 [[project]]
 slug = "networkupstools/nut"
 category = "hardware"
 role = "UPS management"
-kenpi_use = "Reference: uninterruptible power supply management reference"
+MISSASI_use = "Reference: uninterruptible power supply management reference"
 
 [[project]]
 slug = "PiSupply/PiJuice"
 category = "hardware"
 role = "Raspberry Pi power management"
-kenpi_use = "Reference: battery and power management reference"
+MISSASI_use = "Reference: battery and power management reference"
 
 [[project]]
 slug = "SpellFoundry/Sleepy-Pi-2"
 category = "hardware"
 role = "Low-power Raspberry Pi platform"
-kenpi_use = "Reference: low-power and wake architecture reference"
+MISSASI_use = "Reference: low-power and wake architecture reference"
 
 [[project]]
 slug = "zephyrproject-rtos/zephyr"
 category = "hardware"
 role = "Real-time operating system"
-kenpi_use = "Reference: RTOS, drivers and firmware platform reference"
+MISSASI_use = "Reference: RTOS, drivers and firmware platform reference"
 
 [[project]]
 slug = "FreeRTOS/FreeRTOS"
 category = "hardware"
 role = "Real-time operating system"
-kenpi_use = "Reference: RTOS kernel and scheduling reference"
+MISSASI_use = "Reference: RTOS kernel and scheduling reference"
 
 [[project]]
 slug = "fr3ts0n/AndrOBD"
 category = "can"
 role = "Android OBD-II application"
-kenpi_use = "Reference: Android OBD-II client reference"
+MISSASI_use = "Reference: Android OBD-II client reference"
 
 [[project]]
 slug = "Pbartek/pyobd-pi"
 category = "can"
 role = "Pi OBD-II tooling"
-kenpi_use = "Reference: OBD-II data retrieval and decoding reference"
+MISSASI_use = "Reference: OBD-II data retrieval and decoding reference"
 
 [[project]]
 slug = "netdata/netdata"
 category = "quality"
 role = "Real-time system monitoring"
-kenpi_use = "Reference: live system monitoring and alerting reference"
+MISSASI_use = "Reference: live system monitoring and alerting reference"

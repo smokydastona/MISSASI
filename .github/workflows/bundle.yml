@@ -29,7 +29,7 @@ jobs:
         run: |
           count=$(git rev-list --count HEAD)
           echo "count=$count" >> "$GITHUB_OUTPUT"
-          echo "version=$(python3 -m kenpi.tools.release version "$count")" >> "$GITHUB_OUTPUT"
+          echo "version=$(python3 -m MISSASI.tools.release version "$count")" >> "$GITHUB_OUTPUT"
 
   python:
     needs: version
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: python -m kenpi.tools.release stamp "${{ needs.version.outputs.version }}"
+      - run: python -m MISSASI.tools.release stamp "${{ needs.version.outputs.version }}"
       - run: python -m pip wheel --no-deps --wheel-dir out .
       - uses: actions/upload-artifact@v6
         with:
@@ -62,7 +62,7 @@ jobs:
       - name: Collect binaries
         run: |
           mkdir out
-          cp firmware/.pio/build/esp32s3/firmware.bin out/kenpi-controller-${{ needs.version.outputs.version }}.bin
+          cp firmware/.pio/build/esp32s3/firmware.bin out/MISSASI-controller-${{ needs.version.outputs.version }}.bin
           for f in bootloader partitions; do
             [ -f firmware/.pio/build/esp32s3/$f.bin ] && cp firmware/.pio/build/esp32s3/$f.bin out/
           done
@@ -84,13 +84,13 @@ jobs:
       - name: Build debug APK
         working-directory: android
         env:
-          KENPI_VERSION: ${{ needs.version.outputs.version }}
-          KENPI_VERSION_CODE: ${{ needs.version.outputs.count }}
+          MISSASI_VERSION: ${{ needs.version.outputs.version }}
+          MISSASI_VERSION_CODE: ${{ needs.version.outputs.count }}
         run: ./gradlew assembleDebug --stacktrace
       - name: Collect APK
         run: |
           mkdir out
-          cp android/app/build/outputs/apk/debug/*.apk out/kenpi-companion-${{ needs.version.outputs.version }}.apk
+          cp android/app/build/outputs/apk/debug/*.apk out/MISSASI-companion-${{ needs.version.outputs.version }}.apk
       - uses: actions/upload-artifact@v6
         with:
           name: component-android
@@ -149,21 +149,21 @@ jobs:
           for c in python firmware android os-image; do
             if [ -d "parts/component-$c" ]; then mv "parts/component-$c" "artifacts/$c"; fi
           done
-          cp deploy/install-status.sh deploy/rollback-status.sh deploy/kenpi-status.service deploy/status.toml artifacts/deploy/
-          cp config/kenpi.example.toml artifacts/deploy/
+          cp deploy/install-status.sh deploy/rollback-status.sh deploy/MISSASI-status.service deploy/status.toml artifacts/deploy/
+          cp config/MISSASI.example.toml artifacts/deploy/
           cp README.md LICENSE artifacts/deploy/
           cp -a missasi artifacts/
       - name: Assemble single bundle
         id: assemble
         run: |
           v="${{ needs.version.outputs.version }}"
-          python -m kenpi.tools.release assemble artifacts "dist/kenpi-$v.zip" "$v" "$GITHUB_SHA"
+          python -m MISSASI.tools.release assemble artifacts "dist/MISSASI-$v.zip" "$v" "$GITHUB_SHA"
       - name: Unpack so the artifact download is one zip
         if: ${{ always() && hashFiles('dist/*.zip') != '' }}
-        run: unzip -q dist/kenpi-*.zip -d "bundle"
+        run: unzip -q dist/MISSASI-*.zip -d "bundle"
       - uses: actions/upload-artifact@v6
         if: ${{ always() && hashFiles('dist/*.zip') != '' }}
         with:
-          name: kenpi-${{ needs.version.outputs.version }}
+          name: MISSASI-${{ needs.version.outputs.version }}
           path: bundle
           retention-days: 90

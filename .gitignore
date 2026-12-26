@@ -11,7 +11,7 @@ local.properties
 *.iml
 captures/*
 !captures/README.md
-config/kenpi.yaml
+config/MISSASI.yaml
 *.log
 os-image/.pi-gen/
 firmware/.native-build/

@@ -4,8 +4,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
-from kenpi.core.config import KenpiConfig
-from kenpi.main import _serve
+from MISSASI.core.config import MISSASIConfig
+from MISSASI.main import _serve
 
 
 class MainTests(unittest.IsolatedAsyncioTestCase):
@@ -14,8 +14,8 @@ class MainTests(unittest.IsolatedAsyncioTestCase):
         service = AsyncMock()
         loop = asyncio.get_running_loop()
         with (
-            patch("kenpi.main.load_config", return_value=KenpiConfig()),
-            patch("kenpi.main.KenpiApiService", return_value=service),
+            patch("MISSASI.main.load_config", return_value=MISSASIConfig()),
+            patch("MISSASI.main.MISSASIApiService", return_value=service),
             patch.object(
                 loop,
                 "add_signal_handler",
@@ -38,8 +38,8 @@ class MainTests(unittest.IsolatedAsyncioTestCase):
         service.start.side_effect = OSError("bind failed")
         loop = asyncio.get_running_loop()
         with (
-            patch("kenpi.main.load_config", return_value=KenpiConfig()),
-            patch("kenpi.main.KenpiApiService", return_value=service),
+            patch("MISSASI.main.load_config", return_value=MISSASIConfig()),
+            patch("MISSASI.main.MISSASIApiService", return_value=service),
             patch.object(loop, "add_signal_handler"),
             patch.object(loop, "remove_signal_handler") as remove,
         ):
@@ -51,20 +51,20 @@ class MainTests(unittest.IsolatedAsyncioTestCase):
 
 class SafeModeWiringTests(unittest.IsolatedAsyncioTestCase):
     async def test_safe_mode_skips_vehicle_link_and_media(self) -> None:
-        config = KenpiConfig(
+        config = MISSASIConfig(
             vehicle_uart_enabled=True,
             vehicle_uart_device="/dev/ttyAMA0",
             vehicle_uart_baud=115200,
-            media_directory="/tmp/kenpi-safe-mode-media",
+            media_directory="/tmp/MISSASI-safe-mode-media",
         )
         service = AsyncMock()
         service.start.side_effect = OSError("stop here")
         loop = asyncio.get_running_loop()
         with (
-            patch("kenpi.main.load_config", return_value=config),
-            patch("kenpi.main.KenpiApiService", return_value=service) as api,
-            patch("kenpi.main.VehicleLinkService") as link,
-            patch("kenpi.main.LocalMediaLibrary") as library,
+            patch("MISSASI.main.load_config", return_value=config),
+            patch("MISSASI.main.MISSASIApiService", return_value=service) as api,
+            patch("MISSASI.main.VehicleLinkService") as link,
+            patch("MISSASI.main.LocalMediaLibrary") as library,
             patch.object(loop, "add_signal_handler"),
             patch.object(loop, "remove_signal_handler"),
         ):

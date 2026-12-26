@@ -1,1 +1,0 @@
-"""Kenpi gateway package."""

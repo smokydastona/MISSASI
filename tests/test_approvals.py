@@ -1,10 +1,10 @@
 import unittest
 
-from kenpi.core.permissions import Permission
-from kenpi.intelligence.approvals import ApprovalStore
-from kenpi.intelligence.orchestrator import Orchestrator
-from kenpi.intelligence.planner import Planner
-from kenpi.intelligence.tools import Tool, ToolRegistry
+from MISSASI.core.permissions import Permission
+from MISSASI.intelligence.approvals import ApprovalStore
+from MISSASI.intelligence.orchestrator import Orchestrator
+from MISSASI.intelligence.planner import Planner
+from MISSASI.intelligence.tools import Tool, ToolRegistry
 
 
 class Clock:
@@ -65,8 +65,8 @@ class ApprovalTests(unittest.TestCase):
         self.assertEqual(orch.pending_approvals(), [])
 
     def test_describe_does_not_leak_approval_id(self):
-        from kenpi.intelligence.orchestrator import Response
-        from kenpi.intelligence.planner import Plan
+        from MISSASI.intelligence.orchestrator import Response
+        from MISSASI.intelligence.planner import Plan
 
         outcome = self._request()
         text = str(Response("m", Plan((), 0.0, None, None), (outcome,)).describe())

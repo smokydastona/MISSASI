@@ -5,10 +5,10 @@ import unittest
 from pathlib import Path
 from urllib.request import urlopen
 
-from kenpi.api.app import KenpiApiService
-from kenpi.core.config import KenpiConfig
-from kenpi.core.errors import ConfigurationError
-from kenpi.ui.theme import ThemeError, load_theme, validate_theme_id
+from MISSASI.api.app import MISSASIApiService
+from MISSASI.core.config import MISSASIConfig
+from MISSASI.core.errors import ConfigurationError
+from MISSASI.ui.theme import ThemeError, load_theme, validate_theme_id
 
 
 THEME = """schema_version = 1
@@ -45,8 +45,8 @@ class ThemeLoaderTests(unittest.TestCase):
             theme = load_theme("forest-night", directory)
         self.assertEqual(theme.id, "forest-night")
         self.assertEqual(theme.source, "user")
-        self.assertIn("--kenpi-color-surface: #102018", theme.css())
-        self.assertIn("--kenpi-font-size: 20px", theme.css())
+        self.assertIn("--MISSASI-color-surface: #102018", theme.css())
+        self.assertIn("--MISSASI-font-size: 20px", theme.css())
 
     def test_invalid_theme_falls_back_to_packaged_default(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -66,7 +66,7 @@ class ThemeLoaderTests(unittest.TestCase):
 
     def test_config_rejects_unsafe_theme_directory(self) -> None:
         with self.assertRaises(ConfigurationError):
-            KenpiConfig(theme_directory="/var/lib/kenpi/../escape")
+            MISSASIConfig(theme_directory="/var/lib/MISSASI/../escape")
 
 
 class ThemeApiTests(unittest.IsolatedAsyncioTestCase):
@@ -75,7 +75,7 @@ class ThemeApiTests(unittest.IsolatedAsyncioTestCase):
             path = Path(directory) / "forest-night"
             path.mkdir()
             (path / "theme.toml").write_text(THEME, encoding="utf-8")
-            service = KenpiApiService(
+            service = MISSASIApiService(
                 port=0, theme="forest-night", theme_directory=directory
             )
             await service.start()
@@ -96,4 +96,4 @@ class ThemeApiTests(unittest.IsolatedAsyncioTestCase):
                 await service.stop()
         self.assertEqual(metadata["id"], "forest-night")
         self.assertEqual(metadata["source"], "user")
-        self.assertIn(b"--kenpi-color-surface: #102018", css)
+        self.assertIn(b"--MISSASI-color-surface: #102018", css)

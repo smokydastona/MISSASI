@@ -4,12 +4,12 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
-from kenpi.camera.adapter import ConnectionState, TransportResponse
-from kenpi.camera.commands import CommandDefinition, CommandRegistry
-from kenpi.camera.control import CameraControlService
-from kenpi.camera.session import SessionSnapshot, SessionState
-from kenpi.core.errors import CommandRejected
-from kenpi.core.models import CommandSafety, EvidenceLevel
+from MISSASI.camera.adapter import ConnectionState, TransportResponse
+from MISSASI.camera.commands import CommandDefinition, CommandRegistry
+from MISSASI.camera.control import CameraControlService
+from MISSASI.camera.session import SessionSnapshot, SessionState
+from MISSASI.core.errors import CommandRejected
+from MISSASI.core.models import CommandSafety, EvidenceLevel
 
 
 @dataclass
@@ -125,7 +125,7 @@ class CameraControlTests(unittest.IsolatedAsyncioTestCase):
             test_mode=True,
             session_provider=Provider(),
         )
-        with patch("kenpi.camera.control.datetime", Clock):
+        with patch("MISSASI.camera.control.datetime", Clock):
             with self.assertRaises(CommandRejected):
                 await service.execute("status")
         self.assertEqual(self.adapter.calls, 0)

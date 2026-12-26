@@ -1,10 +1,10 @@
 import time
 import unittest
 
-from kenpi.core.permissions import Permission
-from kenpi.intelligence.orchestrator import Orchestrator
-from kenpi.intelligence.planner import Planner
-from kenpi.intelligence.tools import Tool, ToolRegistry
+from MISSASI.core.permissions import Permission
+from MISSASI.intelligence.orchestrator import Orchestrator
+from MISSASI.intelligence.planner import Planner
+from MISSASI.intelligence.tools import Tool, ToolRegistry
 
 
 def build(*tools):

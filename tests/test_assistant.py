@@ -7,20 +7,20 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener
 
-from kenpi.api.app import KenpiApiService
-from kenpi.assistant import AssistantService
-from kenpi.core.capabilities import INITIAL_CAPABILITIES
-from kenpi.core.permissions import Permission, validate_permission
-from kenpi.diagnostics.logs import analyze
-from kenpi.diagnostics.models import Status
-from kenpi.diagnostics.remediation import RemediationAction, RemediationRegistry
-from kenpi.features import FeatureStore, main as features_main
-from kenpi.intelligence.planner import Planner
-from kenpi.intelligence.tools import Tool, ToolRegistry
-from kenpi.voice.catalog import ModelCatalog, ModelEntry, sha256_of
-from kenpi.voice.engines import EngineRegistry, EngineUnavailable, OpenVoiceEngine
-from kenpi.voice.profiles import ProfileStore, VoiceProfile, new_consent
-from kenpi.voice.service import VoiceService
+from MISSASI.api.app import MISSASIApiService
+from MISSASI.assistant import AssistantService
+from MISSASI.core.capabilities import INITIAL_CAPABILITIES
+from MISSASI.core.permissions import Permission, validate_permission
+from MISSASI.diagnostics.logs import analyze
+from MISSASI.diagnostics.models import Status
+from MISSASI.diagnostics.remediation import RemediationAction, RemediationRegistry
+from MISSASI.features import FeatureStore, main as features_main
+from MISSASI.intelligence.planner import Planner
+from MISSASI.intelligence.tools import Tool, ToolRegistry
+from MISSASI.voice.catalog import ModelCatalog, ModelEntry, sha256_of
+from MISSASI.voice.engines import EngineRegistry, EngineUnavailable, OpenVoiceEngine
+from MISSASI.voice.profiles import ProfileStore, VoiceProfile, new_consent
+from MISSASI.voice.service import VoiceService
 
 HEALTHY = {
     "memory_total_bytes": 1000,
@@ -93,7 +93,7 @@ class PermissionTests(unittest.TestCase):
 
 class OrchestratorTests(unittest.TestCase):
     def test_recording_status_is_not_invented(self) -> None:
-        reply = make_assistant().orchestrator.handle("Kenpi, are you recording?")
+        reply = make_assistant().orchestrator.handle("MISSASI, are you recording?")
         self.assertIn("can't verify", reply.message)
 
     def test_stop_recording_is_always_refused(self) -> None:
@@ -150,7 +150,7 @@ class OrchestratorTests(unittest.TestCase):
     def test_non_user_initiated_requires_automatic(self) -> None:
         registry = ToolRegistry()
         registry.register(Tool("restart_voice", "x", Permission.ASK, lambda a: {}))
-        from kenpi.intelligence.tools import PolicyEngine
+        from MISSASI.intelligence.tools import PolicyEngine
 
         tool = registry.get("restart_voice")
         self.assertFalse(
@@ -176,7 +176,7 @@ class DiagnosticsTests(unittest.TestCase):
                 "fan_present": True,
             },
         }
-        with unittest.mock.patch("kenpi.assistant.collect_system", lambda: healthy):
+        with unittest.mock.patch("MISSASI.assistant.collect_system", lambda: healthy):
             report = make_assistant().diagnostics.run()
         self.assertEqual(report.fault_ids() - {"voice.no_engine"}, set())
         self.assertEqual(report.subsystem_status["host"], "ok")
@@ -211,8 +211,8 @@ class DiagnosticsTests(unittest.TestCase):
 
     def test_log_analysis(self) -> None:
         lines = [
-            "2026-11-07 10:00:00,123 ERROR kenpi.x Under-voltage detected!",
-            "2026-11-07 10:00:05,000 WARNING kenpi.y request timed out",
+            "2026-11-07 10:00:00,123 ERROR MISSASI.x Under-voltage detected!",
+            "2026-11-07 10:00:05,000 WARNING MISSASI.y request timed out",
             "garbage line",
         ]
         analysis = analyze(lines)
@@ -322,9 +322,9 @@ class VoiceTests(unittest.TestCase):
             store.activate("calm")
             self.assertEqual(ProfileStore(path).active.id, "calm")
             store.delete("calm")
-            self.assertEqual(ProfileStore(path).active.id, "kenpi_default")
+            self.assertEqual(ProfileStore(path).active.id, "MISSASI_default")
             with self.assertRaises(ValueError):
-                store.delete("kenpi_default")
+                store.delete("MISSASI_default")
 
     def test_fallback_to_melotts_when_openvoice_down(self) -> None:
         class Down:
@@ -426,7 +426,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
         return await asyncio.to_thread(fetch)
 
     async def test_disabled_feature_has_no_routes(self) -> None:
-        service = KenpiApiService(
+        service = MISSASIApiService(
             port=0, features_provider=lambda: {"assistant": {"enabled": False}}
         )
         await service.start()
@@ -440,7 +440,7 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_enabled_routes_are_read_only(self) -> None:
         assistant = make_assistant()
-        service = KenpiApiService(port=0, assistant=assistant)
+        service = MISSASIApiService(port=0, assistant=assistant)
         await service.start()
         try:
             for path in (

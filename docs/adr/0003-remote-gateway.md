@@ -1,10 +1,10 @@
 # ADR 0003 — Local-first remote access with WireGuard
 
-Status: Accepted (design). Implementation: policy zones, remote flag, per-device remote permission and WireGuard config rendering/apply implemented and tested (`kenpi/remote/`). No live tunnel has been validated (no `wg` in CI).
+Status: Accepted (design). Implementation: policy zones, remote flag, per-device remote permission and WireGuard config rendering/apply implemented and tested (`MISSASI/remote/`). No live tunnel has been validated (no `wg` in CI).
 
 ## Boundaries
 1. Local (default): MISSASI unit, local dashboard, locally paired devices, LAN API.
-2. Remote (explicitly enabled): WireGuard tunnel, plus Kenpi authentication, per-device
+2. Remote (explicitly enabled): WireGuard tunnel, plus MISSASI authentication, per-device
    authorisation and encrypted WebSocket.
 3. Public internet: disabled. No exposed API/WebSocket, no unauthenticated
    camera endpoints, no UPnP port forwarding.
@@ -16,7 +16,7 @@ Status: Accepted (design). Implementation: policy zones, remote flag, per-device
 - Internal service ports are never exposed. Remote access can be revoked
   without deleting local configuration.
 - No third-party relay, account or subscription is a core dependency.
-- The gateway is a security boundary in front of Kenpi Core, not a second Core.
+- The gateway is a security boundary in front of MISSASI Core, not a second Core.
 - The existing loopback-only unauthenticated API is unchanged.
 
 ## Acceptance

@@ -5,9 +5,9 @@ import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from kenpi.assistant import AssistantService, AssistantSettings
+from MISSASI.assistant import AssistantService, AssistantSettings
 from tests.test_assistant import HEALTHY, INITIAL_CAPABILITIES
-from kenpi.voice.engines import EngineUnavailable, SynthesisRequest, VoiceboxEngine
+from MISSASI.voice.engines import EngineUnavailable, SynthesisRequest, VoiceboxEngine
 
 WAV = b"RIFF....WAVEfake"
 

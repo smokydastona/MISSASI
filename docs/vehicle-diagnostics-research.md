@@ -1,14 +1,14 @@
 # Vehicle diagnostics research notes (K-Line / OBD-II)
 
 **Status: unverified research.** These notes were supplied by the project owner
-from a third-party summary. Kenpi's maintainers have not reviewed the linked
+from a third-party summary. MISSASI's maintainers have not reviewed the linked
 repositories' code or licences, have not opened the cited service manual, and
 have not connected anything to a vehicle. Nothing here is implemented in the
 ESP32 firmware or wired into the Pi service.
 
 ## Scope difference
 
-Kenpi's ESP32-S3 controller currently only reports ignition/power state and
+MISSASI's ESP32-S3 controller currently only reports ignition/power state and
 shutdown handshakes to the Pi over UART (`docs/vehicle-power-management.md`).
 Reading ECU data over a diagnostic bus is a separate, optional capability.
 
@@ -27,9 +27,9 @@ Reading ECU data over a diagnostic bus is a separate, optional capability.
 |---|---|
 | muki01/OBD2_K-line_Reader and its K-Line library | ESP32 ISO 9141-2 / 14230 reader |
 | OBD2 CAN reader/library, ESP32 OBD-II component | CAN (TWAI) and ELM327 variants; probably irrelevant if the car is K-Line |
-| HondaECU, ArduinoHondaOBD, P30OBD, ESP32 Car Tool | Honda-specific protocol research; several target older ECUs or a different connector, and HondaECU includes ROM read/write functions Kenpi must not use |
+| HondaECU, ArduinoHondaOBD, P30OBD, ESP32 Car Tool | Honda-specific protocol research; several target older ECUs or a different connector, and HondaECU includes ROM read/write functions MISSASI must not use |
 
-Check each licence before copying any code. Kenpi's voice catalogue is MIT-only;
+Check each licence before copying any code. MISSASI's voice catalogue is MIT-only;
 no licence rule has been decided for diagnostic code.
 
 ## Hardware cautions
@@ -44,14 +44,14 @@ no licence rule has been decided for diagnostic code.
 
 ## What exists in the repository
 
-`kenpi/vehicle/kline.py` is a transport-free frame codec for ISO 9141-2 and
+`MISSASI/vehicle/kline.py` is a transport-free frame codec for ISO 9141-2 and
 ISO 14230 headers. It encodes only SAE J1979 services 01, 02, 03 and 09 and
 raises for any other service, verifies checksums and lengths, reports ECU
 negative responses as errors and decodes three PIDs (coolant temperature, engine
 speed, vehicle speed). `tests/test_kline.py` covers it with host-only fixtures
 (one known standard request frame and hand-built responses). There is no
 slow-init/fast-init handling, no timing, no serial transport, no C++ port and
-no capability entry: it is not validated against a real ECU and Kenpi does not
+no capability entry: it is not validated against a real ECU and MISSASI does not
 claim vehicle diagnostics.
 
 ## Hardware acceptance (not performed)
@@ -63,8 +63,8 @@ claim vehicle diagnostics.
 
 ## Relay protocol (Pi <-> Heltec controller)
 
-Added to the Kenpi vehicle link, mirrored in Python (`kenpi/vehicle/messages.py`)
-and C++ (`firmware/include/kenpi/messages.h`) and locked by the shared fixtures
+Added to the MISSASI vehicle link, mirrored in Python (`MISSASI/vehicle/messages.py`)
+and C++ (`firmware/include/MISSASI/messages.h`) and locked by the shared fixtures
 in `protocol/vehicle_frames.txt` (7 fixtures, all checked by both test suites):
 
 - `DIAG_REQUEST` (0x05, Pi -> controller): `u16 request_id, u8 service[, u8 pid]`.
@@ -119,16 +119,16 @@ unestablished for every entry.
 
 Not found: `theAgingApprentice/HondaECU-1` (404). The Heltec V3 pin numbers
 quoted in the source summary (including the proposed GPIO4/GPIO5 UART) are
-unverified and are not adopted; Kenpi assigns no pin until the board revision
+unverified and are not adopted; MISSASI assigns no pin until the board revision
 and pinout are verified.
 
-Licensing: GPL-3.0 code cannot be copied into Kenpi without deciding to relicense
-or isolate it; "none stated" means no permission to copy. Kenpi's own K-Line
+Licensing: GPL-3.0 code cannot be copied into MISSASI without deciding to relicense
+or isolate it; "none stated" means no permission to copy. MISSASI's own K-Line
 codec is written from the public SAE J1979 / ISO message formats instead.
 
 ## K-Line session layer (host-simulated only)
 
-`kenpi/vehicle/kline_session.py` is an independent, MIT-compatible implementation of
+`MISSASI/vehicle/kline_session.py` is an independent, MIT-compatible implementation of
 5-baud and fast initialisation, keyword classification (ISO 9141-2 vs ISO 14230),
 request framing with P3/P4 spacing, and response timeouts. It uses an abstract
 `KLinePort`; no real port, UART pins or L9637D wiring exist yet. It sends only the

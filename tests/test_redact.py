@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.tools.redact import REDACTED, redact_file, redact_text
+from MISSASI.tools.redact import REDACTED, redact_file, redact_text
 
 
 class RedactTests(unittest.TestCase):

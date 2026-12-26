@@ -4,11 +4,11 @@ if [[ $EUID -ne 0 || $# -ne 1 || ! $1 =~ ^[0-9a-f]{40}$ ]]; then
     echo "Usage: sudo bash deploy/rollback-status.sh <installed-full-commit-sha>" >&2
     exit 1
 fi
-base=/opt/kenpi
+base=/opt/MISSASI
 release=$base/releases/$1
 if [[ -L $base || -L $base/releases || -L $release ||
       ! -x $release/venv/bin/python ]]; then
-    echo "Release is not an installed Kenpi snapshot." >&2
+    echo "Release is not an installed MISSASI snapshot." >&2
     exit 1
 fi
 if [[ -L $base/.install.lock ]]; then
@@ -28,25 +28,25 @@ if [[ ! $old_target =~ ^releases/[0-9a-f]{40}$ ]]; then
     echo "Refusing unexpected current release target." >&2
     exit 1
 fi
-systemctl stop kenpi-status.service
+systemctl stop MISSASI-status.service
 restore() {
     status=$?
     if [[ $status -ne 0 ]]; then
-        systemctl stop kenpi-status.service ||
+        systemctl stop MISSASI-status.service ||
             echo "Recovery could not stop the status service." >&2
         rm -f "$base/current.new"
         ln -s "$old_target" "$base/current.new"
         mv -Tf "$base/current.new" "$base/current"
-        systemctl start kenpi-status.service ||
+        systemctl start MISSASI-status.service ||
             echo "Recovery could not restart the previous status service." >&2
     fi
 }
 trap restore EXIT
 ln -s "releases/$1" "$base/current.new"
 mv -Tf "$base/current.new" "$base/current"
-systemctl start kenpi-status.service
+systemctl start MISSASI-status.service
 curl --fail --silent --show-error --retry 10 --retry-connrefused \
     --retry-delay 1 --connect-timeout 2 --max-time 5 --retry-max-time 60 \
     http://127.0.0.1:8080/healthz
-systemctl is-active --quiet kenpi-status.service
+systemctl is-active --quiet MISSASI-status.service
 echo

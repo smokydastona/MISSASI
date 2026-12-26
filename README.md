@@ -1,18 +1,18 @@
 # MISSASI
 
-**A safety-first automotive operating system foundation with the Kenpi service.**
+**A safety-first automotive operating system foundation with the MISSASI service.**
 
 MISSASI is the complete custom TrailCurrent Raspberry Pi OS head unit. It vendors
 the TrailCurrent Godwit foundation under [`missasi/godwit/`](missasi/godwit/) for
 the Linux/Automotive Grade Linux OS, deployment, HMI, board layers, dial firmware,
-radio tools, CAD, and image integration. Kenpi remains the Python backend,
+radio tools, CAD, and image integration. MISSASI remains the Python backend,
 package, CLI, and systemd service name integrated into the MISSASI image.
 
 ## Product boundary
 
 MISSASI/Godwit provides an operating-system, deployment, HMI, board, dial, radio,
-voice, and navigation foundation. Kenpi is a separate headless service integrated
-into that foundation. Kenpi-owned code stays outside the vendored
+voice, and navigation foundation. MISSASI is a separate headless service integrated
+into that foundation. MISSASI-owned code stays outside the vendored
 `missasi/godwit/` tree.
 
 The shipped dashboard and resource pack provide visual/UI assets only. They do not
@@ -36,7 +36,7 @@ acceptance.
 
 ## Safety invariants
 
-- **Independent recording:** Camera recording must continue if Kenpi crashes,
+- **Independent recording:** Camera recording must continue if MISSASI crashes,
   loses power, reboots, disconnects, or becomes unavailable.
 - **No invented protocol:** No endpoint, port, command, authentication flow, or
   stream format is supported until observed and reproduced on the target camera.
@@ -53,7 +53,7 @@ acceptance.
 ## MISSASI default PNG resource pack
 
 The shipped visual pack is
-[`kenpi/ui/resource-packs/missasi-default.zip`](kenpi/ui/resource-packs/missasi-default.zip).
+[`MISSASI/ui/resource-packs/missasi-default.zip`](MISSASI/ui/resource-packs/missasi-default.zip).
 It is a UI-only archive with 30 PNG elements, 30 animation frames, and
 `manifest.toml`. It is packaged in the wheel and served at
 `/static/missasi-default.zip`. It does not implement any hardware path.
@@ -64,22 +64,22 @@ Requires Python 3.11 or newer. Install and run the host-only checks:
 
 ```sh
 python -m pip install -e '.[dev]'
-ruff format --check kenpi tests
-ruff check kenpi tests
-python -m compileall -q kenpi tests
+ruff format --check MISSASI tests
+ruff check MISSASI tests
+python -m compileall -q MISSASI tests
 python -m unittest discover -v
 ```
 
 Run the local status dashboard with:
 
 ```sh
-kenpi --config config/kenpi.example.toml
+MISSASI --config config/MISSASI.example.toml
 ```
 
 The read-only Android companion is in [`android/`](android/). See
 [Android companion](docs/android-companion.md). The optional voice/AI assistant
 and diagnostics engine can be enabled with
-`kenpi-features enable assistant`; see [Assistant](docs/assistant.md).
+`MISSASI-features enable assistant`; see [Assistant](docs/assistant.md).
 
 The independent auxiliary controller firmware is in [`firmware/`](firmware/).
 It has no default GPIO assignments; see [`firmware/README.md`](firmware/README.md).
@@ -105,5 +105,5 @@ Physical acceptance gates remain unverified.
 
 ## Project principle
 
-**MISSASI is the head unit. Kenpi adds headless backend services inside MISSASI.
+**MISSASI is the head unit. MISSASI adds headless backend services inside MISSASI.
 The camera records independently.**

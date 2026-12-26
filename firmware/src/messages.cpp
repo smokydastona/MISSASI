@@ -1,6 +1,6 @@
-#include "kenpi/messages.h"
+#include "MISSASI/messages.h"
 
-namespace kenpi {
+namespace MISSASI {
 
 namespace {
 
@@ -90,4 +90,4 @@ bool ParsePowerState(const VehicleMessage& message, PowerState* state, bool* ign
   return true;
 }
 
-}  // namespace kenpi
+}  // namespace MISSASI

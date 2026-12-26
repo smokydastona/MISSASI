@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from kenpi.tools import video_bench
+from MISSASI.tools import video_bench
 
 
 class VideoBenchTests(unittest.TestCase):

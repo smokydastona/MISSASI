@@ -8,8 +8,8 @@ is skipped where `::1` cannot be bound.
 
 | Area | State |
 | --- | --- |
-| `kenpi/main.py`, `services/coordinator.py` | Working. Starts the loopback API, plus the vehicle link when configured; coordinator rolls back on partial startup and publishes lifecycle events. |
-| `kenpi/api/app.py`, `ui/` | Working, GET-only loopback API plus authenticated gateway routes where enabled: `/`, static assets, `/static/missasi-default.zip`, `/healthz` and `/api/v1/{capabilities,status,camera,preview,vehicle,media,diagnostics,events}`. Media routes serve the local library only. No camera command or write route exists. WebSocket push is server-side gateway functionality; the loopback dashboard uses event polling. |
+| `MISSASI/main.py`, `services/coordinator.py` | Working. Starts the loopback API, plus the vehicle link when configured; coordinator rolls back on partial startup and publishes lifecycle events. |
+| `MISSASI/api/app.py`, `ui/` | Working, GET-only loopback API plus authenticated gateway routes where enabled: `/`, static assets, `/static/missasi-default.zip`, `/healthz` and `/api/v1/{capabilities,status,camera,preview,vehicle,media,diagnostics,events}`. Media routes serve the local library only. No camera command or write route exists. WebSocket push is server-side gateway functionality; the loopback dashboard uses event polling. |
 | `core/config.py` | Strict TOML loader. Rejects `camera_enabled` and `vehicle_uart_enabled` as unimplemented and any non-loopback bind. |
 | `core/capabilities.py` | Every hardware capability is `BLOCKED`/`NOT_VERIFIED` at E0. `AVAILABLE` requires E4 or higher. |
 | `camera/lifecycle.py` | State machine that records caller-reported phases only; no I/O. |

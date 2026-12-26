@@ -47,11 +47,11 @@ Run host checks from a clean checkout:
 
 ```sh
 python -m pip install -e '.[dev]'
-ruff format --check kenpi tests
-ruff check kenpi tests
-python -m compileall -q kenpi tests
+ruff format --check MISSASI tests
+ruff check MISSASI tests
+python -m compileall -q MISSASI tests
 python -m unittest discover -v
-python -m pip wheel --no-deps --wheel-dir /tmp/kenpi-wheels .
+python -m pip wheel --no-deps --wheel-dir /tmp/MISSASI-wheels .
 ```
 
 Run Android's real build/test tasks separately as documented in
@@ -109,11 +109,11 @@ firmware, and all three hardware gates remain unverified.
 
 ## Implementation register
 
-`validation/register.toml` lists every capability with implementation status, host test files and evidence level. `python -m kenpi.tools.register` (also run by the test suite) fails if a register entry disagrees with the runtime capabilities, references a missing test, omits what is missing for an incomplete capability, or claims E4+ without `evidence_ref`.
+`validation/register.toml` lists every capability with implementation status, host test files and evidence level. `python -m MISSASI.tools.register` (also run by the test suite) fails if a register entry disagrees with the runtime capabilities, references a missing test, omits what is missing for an incomplete capability, or claims E4+ without `evidence_ref`.
 
 ## Generated reports
 
-`python -m kenpi.tools.report [--output validation] [--skip-tests]` validates the
+`python -m MISSASI.tools.report [--output validation] [--skip-tests]` validates the
 register, then writes `implementation-report.json`, `hardware-readiness.json`
 (every hardware capability is `not_validated` unless E4+ evidence with a
 `evidence_ref` is registered) and, unless skipped, `test-report.json` from a
@@ -124,7 +124,7 @@ dependency-license reports are not generated yet.
 
 ## Integration and dependency audits
 
-`python -m kenpi.tools.audit [--output validation] [--strict]` writes
+`python -m MISSASI.tools.audit [--output validation] [--strict]` writes
 `integration-report.json` (Python modules no entry point can import, i.e. implemented
 but disconnected) and `dependency-licences.json` (installed Python runtime dependency
 licences from package metadata; Android and firmware dependencies are listed with

@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.camera.lifecycle import CameraLifecycleStateMachine, CameraState
+from MISSASI.camera.lifecycle import CameraLifecycleStateMachine, CameraState
 
 
 class CameraLifecycleStateMachineTests(unittest.TestCase):

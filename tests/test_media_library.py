@@ -3,8 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.media.library import LocalMediaLibrary, MediaError, categorize
-from kenpi.media.service import MediaEntry
+from MISSASI.media.library import LocalMediaLibrary, MediaError, categorize
+from MISSASI.media.service import MediaEntry
 
 
 class WritingProvider:

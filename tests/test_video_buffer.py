@@ -1,8 +1,8 @@
 import asyncio
 import unittest
 
-from kenpi.video.buffer import BoundedFrameBuffer, MetricsTracker
-from kenpi.video.pipeline import VideoFrame
+from MISSASI.video.buffer import BoundedFrameBuffer, MetricsTracker
+from MISSASI.video.pipeline import VideoFrame
 
 
 def frame(n: int = 1, received: float = 0.0) -> VideoFrame:

@@ -14,7 +14,7 @@ or mocks.
 
 Shared rules (mandatory for all four):
 
-1. Kenpi Core is the sole owner of state. REST, WebSocket, Android, remote
+1. MISSASI Core is the sole owner of state. REST, WebSocket, Android, remote
    access and backup/restore act only through explicit contracts.
 2. No permanent shared Android credential; no credentials in the APK.
 3. No public API exposure by default; VPN is never a substitute for auth.
@@ -25,5 +25,5 @@ Shared rules (mandatory for all four):
 8. The unauthenticated loopback API stays loopback-only and read-only.
 9. Implementations are independent (MIT); OctoPrint/OctoPi/AppCompanion are concept references only.
 
-Order: event dispatcher (done: `kenpi/core/events.py`) → WebSocket + enrolment →
+Order: event dispatcher (done: `MISSASI/core/events.py`) → WebSocket + enrolment →
 authorization → remote gateway → backup → restore → Android → recovery automation.

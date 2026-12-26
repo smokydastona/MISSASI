@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.intelligence.intents import (
+from MISSASI.intelligence.intents import (
     AutomotiveIntent,
     AutomotiveIntentGateway,
     IntentRequest,

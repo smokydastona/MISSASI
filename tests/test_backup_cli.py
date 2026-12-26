@@ -6,8 +6,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from kenpi.security.devices import DeviceRegistry
-from kenpi.tools import backup as cli
+from MISSASI.security.devices import DeviceRegistry
+from MISSASI.tools import backup as cli
 
 
 class BackupCliTests(unittest.TestCase):
@@ -21,7 +21,7 @@ class BackupCliTests(unittest.TestCase):
         for d in (self.etc, self.state, self.dest):
             d.mkdir()
         self.config = self.etc / "status.toml"
-        self.config.write_text(f'[kenpi]\nstate_directory = "{self.state}"\n')
+        self.config.write_text(f'[MISSASI]\nstate_directory = "{self.state}"\n')
         (self.state / "data.json").write_text("{}")
         (self.state / "gateway").mkdir()
         DeviceRegistry(self.state / "gateway")
@@ -53,7 +53,7 @@ class BackupCliTests(unittest.TestCase):
     def test_bad_destination_and_missing_backup_fail(self):
         with self.assertRaises(cli.BackupError):
             cli.parse_destination("ftp://x", "", "")
-        code, _ = self.run_cli("verify", "kenpi-missing.kbk")
+        code, _ = self.run_cli("verify", "MISSASI-missing.kbk")
         self.assertEqual(code, 1)
 
     def test_confirmed_restore_restarts_and_checks_health(self):

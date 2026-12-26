@@ -1,8 +1,8 @@
 import asyncio
 import unittest
 
-from kenpi.audio.service import AudioFocusService, AudioUnavailable
-from kenpi.platform.contracts import AudioRoute, ServiceStatus
+from MISSASI.audio.service import AudioFocusService, AudioUnavailable
+from MISSASI.platform.contracts import AudioRoute, ServiceStatus
 
 
 class AudioFocusServiceTests(unittest.TestCase):

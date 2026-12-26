@@ -8,7 +8,7 @@ import struct
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
 
-from kenpi.security.devices import (
+from MISSASI.security.devices import (
     COLLECT_CONTEXT,
     REFRESH_CONTEXT,
     b64e,

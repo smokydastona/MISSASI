@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.core import safemode
+from MISSASI.core import safemode
 
 
 class SafeModeTests(unittest.TestCase):

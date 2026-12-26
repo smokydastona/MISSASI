@@ -1,14 +1,14 @@
 // Verifies the firmware encoder/decoder and typed messages against the
 // shared fixtures in `protocol/vehicle_frames.txt`, which the Python test
-// suite checks against `kenpi.vehicle` as well.
+// suite checks against `MISSASI.vehicle` as well.
 #include <cstdio>
 #include <fstream>
 #include <sstream>
 #include <string>
 #include <vector>
 
-#include "kenpi/messages.h"
-#include "kenpi/protocol.h"
+#include "MISSASI/messages.h"
+#include "MISSASI/protocol.h"
 
 namespace {
 
@@ -39,27 +39,27 @@ std::vector<std::string> Split(const std::string& line) {
   return fields;
 }
 
-kenpi::VehicleMessage Typed(const std::string& name, std::uint16_t sequence) {
-  if (name == "heartbeat") return kenpi::MakeHeartbeat(sequence, 123456);
+MISSASI::VehicleMessage Typed(const std::string& name, std::uint16_t sequence) {
+  if (name == "heartbeat") return MISSASI::MakeHeartbeat(sequence, 123456);
   if (name == "power_running") {
-    return kenpi::MakePowerState(sequence, kenpi::PowerState::kRunning, true);
+    return MISSASI::MakePowerState(sequence, MISSASI::PowerState::kRunning, true);
   }
   if (name == "power_fault_no_ignition") {
-    return kenpi::MakePowerState(sequence, kenpi::PowerState::kFault, false);
+    return MISSASI::MakePowerState(sequence, MISSASI::PowerState::kFault, false);
   }
-  if (name == "shutdown_request") return kenpi::MakeShutdownRequest(sequence, 30);
+  if (name == "shutdown_request") return MISSASI::MakeShutdownRequest(sequence, 30);
   if (name == "diag_request") {
-    kenpi::VehicleMessage m;
-    m.message_type = static_cast<std::uint8_t>(kenpi::MessageType::kDiagRequest);
+    MISSASI::VehicleMessage m;
+    m.message_type = static_cast<std::uint8_t>(MISSASI::MessageType::kDiagRequest);
     m.sequence = sequence;
     m.payload = {0x00, 0x07, 0x01, 0x0C};
     return m;
   }
   if (name == "diag_response") {
-    return kenpi::MakeDiagnosticResponse(sequence, 7, kenpi::DiagnosticStatus::kOk,
+    return MISSASI::MakeDiagnosticResponse(sequence, 7, MISSASI::DiagnosticStatus::kOk,
                                          {0x41, 0x0C, 0x1A, 0xF8});
   }
-  return kenpi::MakeShutdownAck(sequence);
+  return MISSASI::MakeShutdownAck(sequence);
 }
 
 }  // namespace
@@ -82,12 +82,12 @@ int main(int argc, char** argv) {
     const auto sequence = static_cast<std::uint16_t>(std::stoi(fields[2]));
     const auto frame = FromHex(fields[4]);
 
-    const kenpi::VehicleMessage built = Typed(fields[0], sequence);
+    const MISSASI::VehicleMessage built = Typed(fields[0], sequence);
     CHECK(built.message_type == std::stoi(fields[1]));
     CHECK(built.payload == FromHex(fields[3]));
-    CHECK(kenpi::EncodeMessage(built) == frame);
+    CHECK(MISSASI::EncodeMessage(built) == frame);
 
-    kenpi::VehicleMessageDecoder decoder;
+    MISSASI::VehicleMessageDecoder decoder;
     const auto decoded = decoder.Feed(frame.data(), frame.size());
     CHECK(decoded.size() == 1);
     if (decoded.size() == 1) {
@@ -100,32 +100,32 @@ int main(int argc, char** argv) {
   std::uint16_t id = 0;
   std::uint8_t service = 0, pid = 0;
   bool has_pid = false;
-  kenpi::VehicleMessage req;
-  req.message_type = static_cast<std::uint8_t>(kenpi::MessageType::kDiagRequest);
+  MISSASI::VehicleMessage req;
+  req.message_type = static_cast<std::uint8_t>(MISSASI::MessageType::kDiagRequest);
   req.payload = {0x00, 0x07, 0x01, 0x0C};
-  CHECK(kenpi::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid));
+  CHECK(MISSASI::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid));
   CHECK(id == 7 && service == 1 && has_pid && pid == 0x0C);
   req.payload = {0x00, 0x07, 0x03};
-  CHECK(kenpi::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid) && !has_pid);
+  CHECK(MISSASI::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid) && !has_pid);
   for (std::uint8_t bad : {0x04, 0x08, 0x10, 0x27, 0x2E, 0x31, 0x34, 0x3B}) {
     req.payload = {0x00, 0x07, bad, 0x00};
-    CHECK(!kenpi::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid));
+    CHECK(!MISSASI::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid));
   }
   req.payload = {0x00, 0x07, 0x01};
-  CHECK(!kenpi::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid));
+  CHECK(!MISSASI::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid));
   req.payload = {0x00, 0x07, 0x03, 0x00};
-  CHECK(!kenpi::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid));
+  CHECK(!MISSASI::ParseDiagnosticRequest(req, &id, &service, &has_pid, &pid));
 
-  kenpi::VehicleMessage bad = kenpi::MakePowerState(1, kenpi::PowerState::kRunning, true);
+  MISSASI::VehicleMessage bad = MISSASI::MakePowerState(1, MISSASI::PowerState::kRunning, true);
   bad.payload[0] = 10;
-  kenpi::PowerState state;
+  MISSASI::PowerState state;
   bool ignition = false;
-  CHECK(!kenpi::ParsePowerState(bad, &state, &ignition));
-  CHECK(kenpi::ParsePowerState(
-      kenpi::MakePowerState(1, kenpi::PowerState::kSleeping, true), &state, &ignition));
-  CHECK(state == kenpi::PowerState::kSleeping && ignition);
-  CHECK(kenpi::IsShutdownAck(kenpi::MakeShutdownAck(9)));
-  CHECK(!kenpi::IsShutdownAck(kenpi::MakeHeartbeat(9, 1)));
+  CHECK(!MISSASI::ParsePowerState(bad, &state, &ignition));
+  CHECK(MISSASI::ParsePowerState(
+      MISSASI::MakePowerState(1, MISSASI::PowerState::kSleeping, true), &state, &ignition));
+  CHECK(state == MISSASI::PowerState::kSleeping && ignition);
+  CHECK(MISSASI::IsShutdownAck(MISSASI::MakeShutdownAck(9)));
+  CHECK(!MISSASI::IsShutdownAck(MISSASI::MakeHeartbeat(9, 1)));
 
   if (g_failures == 0) {
     std::printf("test_shared_fixtures: all checks passed\n");

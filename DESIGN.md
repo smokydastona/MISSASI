@@ -1,6 +1,6 @@
 # MISSASI UI design tokens
 
-MISSASI themes use the Kenpi dashboard token contract. User themes provide TOML values; the service validates them and emits CSS custom properties. Raw user CSS, HTML and JavaScript are never loaded.
+MISSASI themes use the MISSASI dashboard token contract. User themes provide TOML values; the service validates them and emits CSS custom properties. Raw user CSS, HTML and JavaScript are never loaded.
 
 ## Colors
 

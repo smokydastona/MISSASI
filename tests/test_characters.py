@@ -5,30 +5,30 @@ import unittest
 from pathlib import Path
 from urllib.request import ProxyHandler, Request, build_opener
 
-from kenpi.models_cli import main as models_main
-from kenpi.voice.characters import (
+from MISSASI.models_cli import main as models_main
+from MISSASI.voice.characters import (
     CHARACTERS,
     DEFAULT_CHARACTER,
     CharacterVoice,
     get_character,
     resolve_character,
 )
-from kenpi.voice.catalog import ModelCatalog, sha256_of
-from kenpi.voice.engines import (
+from MISSASI.voice.catalog import ModelCatalog, sha256_of
+from MISSASI.voice.engines import (
     EngineRegistry,
     EngineUnavailable,
     OpenVoiceEngine,
     MeloEngine,
     SynthesisRequest,
 )
-from kenpi.voice.pipeline_server import (
+from MISSASI.voice.pipeline_server import (
     BadRequest,
     resolve_embedding,
     serve,
     validate_synthesis,
 )
-from kenpi.voice.profiles import ProfileStore, character_profile_id
-from kenpi.voice.service import VoiceService
+from MISSASI.voice.profiles import ProfileStore, character_profile_id
+from MISSASI.voice.service import VoiceService
 from tests.test_assistant import make_assistant
 
 
@@ -69,7 +69,7 @@ class CharacterTests(unittest.TestCase):
                 self.assertTrue(voice.render(kind, message).endswith(message))
 
     def test_every_character_covers_every_situation(self) -> None:
-        from kenpi.voice.characters import PHRASE_KINDS
+        from MISSASI.voice.characters import PHRASE_KINDS
 
         for character in CHARACTERS:
             self.assertEqual(set(PHRASE_KINDS), set(character.phrases))
@@ -274,7 +274,7 @@ class PinTests(unittest.TestCase):
                 catalog.install_from_file("openvoice-v2-converter-config", bad, True)
 
     def test_only_mit_candidates_in_catalog(self) -> None:
-        from kenpi.voice.catalog import DEFAULT_ENTRIES
+        from MISSASI.voice.catalog import DEFAULT_ENTRIES
 
         ids = {e.id for e in DEFAULT_ENTRIES}
         self.assertFalse(
@@ -284,7 +284,7 @@ class PinTests(unittest.TestCase):
         self.assertTrue(all(e.license.startswith("MIT") for e in DEFAULT_ENTRIES))
 
     def test_no_fabricated_checksums_ship(self) -> None:
-        from kenpi.voice.catalog import DEFAULT_ENTRIES
+        from MISSASI.voice.catalog import DEFAULT_ENTRIES
 
         self.assertTrue(all(e.sha256 == "" for e in DEFAULT_ENTRIES))
 
@@ -396,13 +396,13 @@ if __name__ == "__main__":
 
 class SarcasmTests(unittest.TestCase):
     def test_every_character_has_sarcasm_for_each_kind(self):
-        from kenpi.voice.characters import SARCASM, SARCASM_KINDS
+        from MISSASI.voice.characters import SARCASM, SARCASM_KINDS
 
         for c in CHARACTERS:
             self.assertEqual(set(SARCASM[c.id]), set(SARCASM_KINDS), c.id)
 
     def test_no_sarcasm_on_faults_or_warnings(self):
-        from kenpi.voice.characters import SARCASM_KINDS
+        from MISSASI.voice.characters import SARCASM_KINDS
 
         self.assertNotIn("diagnostic_fault", SARCASM_KINDS)
         self.assertNotIn("notify_warning", SARCASM_KINDS)
@@ -414,7 +414,7 @@ class SarcasmTests(unittest.TestCase):
             self.assertTrue(
                 seen
                 & set(
-                    __import__("kenpi.voice.characters", fromlist=["SARCASM"]).SARCASM[
+                    __import__("MISSASI.voice.characters", fromlist=["SARCASM"]).SARCASM[
                         c.id
                     ]["refusal"]
                 )
@@ -422,7 +422,7 @@ class SarcasmTests(unittest.TestCase):
             self.assertTrue(voice.render("refusal", "Fact.").endswith("Fact."))
 
     def test_sarcasm_can_be_disabled(self):
-        from kenpi.voice.characters import SARCASM
+        from MISSASI.voice.characters import SARCASM
 
         for c in CHARACTERS:
             voice = CharacterVoice(c, sarcasm=False)
@@ -438,7 +438,7 @@ class SarcasmTests(unittest.TestCase):
 
 class SwearingTests(unittest.TestCase):
     def test_every_character_has_levels_and_lines(self):
-        from kenpi.voice.characters import LEVELS, SWEARING, SWEAR_KINDS
+        from MISSASI.voice.characters import LEVELS, SWEARING, SWEAR_KINDS
 
         for c in CHARACTERS:
             self.assertIn(c.id, LEVELS)
@@ -447,12 +447,12 @@ class SwearingTests(unittest.TestCase):
             self.assertTrue(set(SWEARING[c.id]) <= set(SWEAR_KINDS))
 
     def test_levels_differ_between_characters(self):
-        from kenpi.voice.characters import LEVELS
+        from MISSASI.voice.characters import LEVELS
 
         self.assertGreater(len({v for v in LEVELS.values()}), 1)
 
     def test_swearing_off_by_default_and_never_on_warnings(self):
-        from kenpi.voice.characters import SWEARING
+        from MISSASI.voice.characters import SWEARING
 
         for c in CHARACTERS:
             off = CharacterVoice(c)
@@ -462,7 +462,7 @@ class SwearingTests(unittest.TestCase):
             self.assertNotIn("notify_warning", SWEARING[c.id])
 
     def test_swearing_appears_when_on_and_facts_preserved(self):
-        from kenpi.voice.characters import SWEARING
+        from MISSASI.voice.characters import SWEARING
 
         for c in CHARACTERS:
             voice = CharacterVoice(c, sarcasm=False, swearing=True)
@@ -471,7 +471,7 @@ class SwearingTests(unittest.TestCase):
             self.assertTrue(voice.render("refusal", "Fact.").endswith("Fact."))
 
     def test_user_cannot_change_levels(self):
-        from kenpi.intelligence.memory import PreferenceMemory
+        from MISSASI.intelligence.memory import PreferenceMemory
 
         memory = PreferenceMemory()
         for key in ("sarcasm_level", "swearing_level", "levels"):

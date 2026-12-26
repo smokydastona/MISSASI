@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.camera.surround import CameraCalibration, SurroundViewValidator, SynchronizedFrame
+from MISSASI.camera.surround import CameraCalibration, SurroundViewValidator, SynchronizedFrame
 
 
 class SurroundViewTests(unittest.TestCase):

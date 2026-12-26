@@ -1,7 +1,7 @@
 # Firmware inventory
 
 No ESP32 firmware project is currently implemented. The Python-side UART frame
-definition and tests are in `kenpi/vehicle/protocol.py` and
+definition and tests are in `MISSASI/vehicle/protocol.py` and
 `tests/test_vehicle_protocol.py`. Firmware implementation and cross-language
 conformance tests remain required before connecting a physical controller.
 

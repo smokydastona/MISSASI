@@ -1,6 +1,6 @@
 // Framed UART protocol primitives for the independent auxiliary controller.
 //
-// This is a byte-for-byte C++ port of `kenpi/vehicle/protocol.py`. Both
+// This is a byte-for-byte C++ port of `MISSASI/vehicle/protocol.py`. Both
 // implementations must stay in lock-step: the frame layout, CRC algorithm,
 // and sequence-tracking rules are duplicated intentionally so the Pi side
 // and the auxiliary controller side cannot silently drift apart. Any change
@@ -12,15 +12,15 @@
 // hosted C++17 toolchain (see `firmware/tools/run_native_tests.sh`) so the
 // protocol logic can be verified without physical hardware or a
 // device-specific toolchain.
-#ifndef KENPI_PROTOCOL_H_
-#define KENPI_PROTOCOL_H_
+#ifndef MISSASI_PROTOCOL_H_
+#define MISSASI_PROTOCOL_H_
 
 #include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <vector>
 
-namespace kenpi {
+namespace MISSASI {
 
 inline constexpr std::uint8_t kProtocolMagic[2] = {'K', 'P'};
 inline constexpr std::uint8_t kProtocolVersion = 1;
@@ -29,7 +29,7 @@ inline constexpr std::size_t kHeaderSize = 8;
 inline constexpr std::size_t kCrcSize = 2;
 
 // CRC-16/CCITT-FALSE: initial value 0xFFFF, polynomial 0x1021, MSB-first,
-// no final XOR. Matches `kenpi.vehicle.protocol._crc16` exactly.
+// no final XOR. Matches `MISSASI.vehicle.protocol._crc16` exactly.
 std::uint16_t Crc16(const std::uint8_t* data, std::size_t length);
 
 // A single decoded/encodable protocol message.
@@ -52,7 +52,7 @@ bool ValidateMessage(const VehicleMessage& message, const char** error);
 std::vector<std::uint8_t> EncodeMessage(const VehicleMessage& message);
 
 // Incremental decoder tolerating partial input and resynchronizing on the
-// magic bytes, mirroring `kenpi.vehicle.protocol.VehicleMessageDecoder`.
+// magic bytes, mirroring `MISSASI.vehicle.protocol.VehicleMessageDecoder`.
 class VehicleMessageDecoder {
  public:
   // Appends `chunk` to the internal buffer and returns any complete,
@@ -67,7 +67,7 @@ class VehicleMessageDecoder {
 };
 
 // Rejects duplicate or stale sequence numbers using modular (wraparound)
-// ordering, mirroring `kenpi.vehicle.protocol.SequenceTracker`.
+// ordering, mirroring `MISSASI.vehicle.protocol.SequenceTracker`.
 class SequenceTracker {
  public:
   // Returns true if `sequence` is newer than the last accepted sequence
@@ -82,6 +82,6 @@ class SequenceTracker {
   std::optional<std::uint16_t> last_;
 };
 
-}  // namespace kenpi
+}  // namespace MISSASI
 
-#endif  // KENPI_PROTOCOL_H_
+#endif  // MISSASI_PROTOCOL_H_

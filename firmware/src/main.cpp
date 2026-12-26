@@ -6,16 +6,16 @@
 //
 // Per docs/vehicle-power-management.md, this firmware must NEVER control
 // dashcam power, and it refuses to touch any GPIO until a bench-verified
-// `BoardConfig` has been supplied (see kenpi/board_config.h). Until that
+// `BoardConfig` has been supplied (see MISSASI/board_config.h). Until that
 // configuration is provided, the firmware only logs over the native USB
 // serial console and does nothing else — it does not guess pins, does not
 // assert any output, and does not claim to control ignition sensing or Pi
 // power.
 #include <Arduino.h>
 
-#include "kenpi/board_config.h"
-#include "kenpi/power_state_machine.h"
-#include "kenpi/protocol.h"
+#include "MISSASI/board_config.h"
+#include "MISSASI/power_state_machine.h"
+#include "MISSASI/protocol.h"
 
 namespace {
 
@@ -23,12 +23,12 @@ namespace {
 // exact physical board revision and pinout on a bench; see
 // firmware/README.md and docs/vehicle-power-management.md. The firmware
 // deliberately refuses to initialize GPIO/UART while this is unconfigured.
-kenpi::BoardConfig g_board_config;
+MISSASI::BoardConfig g_board_config;
 
 // NOTE: Placeholder timing values. Replace with vehicle- and
 // board-specific figures derived from bench testing before relying on this
 // firmware in a vehicle; see firmware/README.md.
-kenpi::PowerStateMachineConfig g_power_config{
+MISSASI::PowerStateMachineConfig g_power_config{
     /*ignition_debounce_ms=*/250,
     /*startup_delay_ms=*/2000,
     /*shutdown_delay_ms=*/5000,
@@ -36,9 +36,9 @@ kenpi::PowerStateMachineConfig g_power_config{
     /*link_loss_timeout_ms=*/3000,
 };
 
-kenpi::VehiclePowerStateMachine g_power_machine;
-kenpi::VehicleMessageDecoder g_decoder;
-kenpi::SequenceTracker g_sequence_tracker;
+MISSASI::VehiclePowerStateMachine g_power_machine;
+MISSASI::VehicleMessageDecoder g_decoder;
+MISSASI::SequenceTracker g_sequence_tracker;
 bool g_board_ready = false;
 
 }  // namespace
@@ -57,7 +57,7 @@ void setup() {
     return;
   }
 
-  if (!kenpi::VehiclePowerStateMachine::Create(g_power_config, millis(), &g_power_machine,
+  if (!MISSASI::VehiclePowerStateMachine::Create(g_power_config, millis(), &g_power_machine,
                                                 &error)) {
     Serial.print("FAULT: power state machine configuration invalid: ");
     Serial.println(error ? error : "unknown");

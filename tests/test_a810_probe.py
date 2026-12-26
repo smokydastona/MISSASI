@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Unit tests for kenpi/tools/a810_probe.py signing logic (no network)."""
+"""Unit tests for MISSASI/tools/a810_probe.py signing logic (no network)."""
 
 import hashlib
 import unittest
 
 # Import the module under test by path to avoid side effects of importing
-# other kenpi modules that may require configuration.
+# other MISSASI modules that may require configuration.
 import importlib.util
 import sys
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
-    "a810_probe", Path(__file__).resolve().parents[1] / "kenpi" / "tools" / "a810_probe.py"
+    "a810_probe", Path(__file__).resolve().parents[1] / "MISSASI" / "tools" / "a810_probe.py"
 )
 a810_probe = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a810_probe)

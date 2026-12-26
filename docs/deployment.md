@@ -1,7 +1,7 @@
 # Deployment readiness
 
 The local read-only status service can be started with
-`kenpi --config config/kenpi.example.toml`. Supervised installation and rollback
+`MISSASI --config config/MISSASI.example.toml`. Supervised installation and rollback
 resources now exist for this **status service only**. Raspberry Pi/vehicle
 deployment has not been physically validated, and this is not an installation
 of a functioning dashcam gateway.
@@ -12,7 +12,7 @@ package. Installation never enables GPIO, UART, camera access, or camera power
 control.
 
 The MISSASI default visual resource pack is package data in
-`kenpi/ui/resource-packs/missasi-default.zip`. A wheel carries the archive and
+`MISSASI/ui/resource-packs/missasi-default.zip`. A wheel carries the archive and
 the loopback API serves it at `/static/missasi-default.zip`. This is a visual/UI
 asset contract only; installing it does not enable hardware access or establish
 compatibility with a camera, vehicle, display, or touch panel.
@@ -26,25 +26,25 @@ checkout and run these commands from its root:
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
-.venv/bin/ruff format --check kenpi tests
-.venv/bin/ruff check kenpi tests
+.venv/bin/ruff format --check MISSASI tests
+.venv/bin/ruff check MISSASI tests
 .venv/bin/python -m unittest discover -v
 sudo bash "$PWD/deploy/install-status.sh" "$(git rev-parse HEAD)"
-systemctl status kenpi-status.service
+systemctl status MISSASI-status.service
 curl --fail http://127.0.0.1:8080/healthz
 curl --fail http://127.0.0.1:8080/api/v1/capabilities
 ```
 
-The installer archives the exact full commit into `/opt/kenpi/releases/`,
-builds as the unprivileged `kenpi` account, pins setuptools 78.1.1 and installs
+The installer archives the exact full commit into `/opt/MISSASI/releases/`,
+builds as the unprivileged `MISSASI` account, pins setuptools 78.1.1 and installs
 the local standard-library-only package without additional runtime dependencies.
 It then removes source/build scratch and makes the release root-owned and
 non-writable by the service. It refuses unexpected accounts, symlinks, dependency
 manifests, and modified existing status configuration rather than guessing.
 
-First-run configuration is `/etc/kenpi/status.toml`, owned by `root:kenpi` with
+First-run configuration is `/etc/MISSASI/status.toml`, owned by `root:MISSASI` with
 mode `0640` inside a `0750` directory. It contains actual safe loopback settings,
-not credentials. The service runs as `kenpi`, has no capabilities, private device
+not credentials. The service runs as `MISSASI`, has no capabilities, private device
 and temporary namespaces, read-only filesystem protection, and network access
 limited to localhost. It restarts on failure with bounded start attempts. Its
 stdout/stderr and sanitized application logs go to the journal.
@@ -61,8 +61,8 @@ request, and retry-time bounds.
 Existing release directories are retained for rollback:
 
 ```sh
-readlink /opt/kenpi/current
-ls /opt/kenpi/releases
+readlink /opt/MISSASI/current
+ls /opt/MISSASI/releases
 sudo bash "$PWD/deploy/rollback-status.sh" FULL_PREVIOUS_COMMIT_SHA
 ```
 
@@ -73,15 +73,15 @@ Do not edit installed release files or run application builds as root.
 ## Operation and troubleshooting
 
 ```sh
-journalctl -u kenpi-status.service --since today
-systemctl show kenpi-status.service -p ActiveState -p SubState -p NRestarts
-sudo systemctl restart kenpi-status.service
-sudo systemctl stop kenpi-status.service
-systemd-analyze verify "$PWD/deploy/kenpi-status.service"
+journalctl -u MISSASI-status.service --since today
+systemctl show MISSASI-status.service -p ActiveState -p SubState -p NRestarts
+sudo systemctl restart MISSASI-status.service
+sudo systemctl stop MISSASI-status.service
+systemd-analyze verify "$PWD/deploy/MISSASI-status.service"
 ```
 
 Unit verification before installation may report the expected absent
-`/opt/kenpi/current/venv/bin/python`. Physical activation, cgroup network
+`/opt/MISSASI/current/venv/bin/python`. Physical activation, cgroup network
 restriction support, reboot/restart behavior, and Pi thermals still require
 validation on the target OS. Installer source, shell checks, unit validation,
 and a built wheel do not prove an installed hardware service.
@@ -106,11 +106,11 @@ same status service on a fresh Raspberry Pi OS Lite (64-bit) image is in
 ## Release bundle (CI)
 
 `.github/workflows/bundle.yml` runs on every push and uploads one artifact,
-`kenpi-<version>`, which downloads as a single zip containing:
+`MISSASI-<version>`, which downloads as a single zip containing:
 
 | Folder | Contents |
 |---|---|
-| `python/` | kenpi wheel |
+| `python/` | MISSASI wheel |
 | `firmware/` | ESP32-S3 controller binaries (`pio run -e esp32s3`) |
 | `android/` | companion APK (debug-signed; not a Play Store release) |
 | `os-image/` | Raspberry Pi OS image built with pi-gen |
@@ -120,7 +120,7 @@ same status service on a fresh Raspberry Pi OS Lite (64-bit) image is in
 Verify a downloaded bundle before handing it to an installer:
 
 ```sh
-python -m kenpi.tools.release verify kenpi-<version>.zip FULL_COMMIT_SHA
+python -m MISSASI.tools.release verify MISSASI-<version>.zip FULL_COMMIT_SHA
 ```
 
 Verification rejects missing manifests, unsafe member paths, absent manifest members,
@@ -144,7 +144,7 @@ hardware-verified.
 
 ## Safe mode
 
-`kenpi --safe` (or creating `/var/lib/kenpi/safe-mode-once`, which is consumed
+`MISSASI --safe` (or creating `/var/lib/MISSASI/safe-mode-once`, which is consumed
 on the next start so a crash loop cannot persist it) starts only the loopback
 status API. The vehicle UART link and the local media library are not started,
 and `/api/v1/diagnostics` reports `"safe_mode": true`. Use it to recover when a
@@ -156,21 +156,21 @@ safe mode; no OctoPrint or OctoPi code was used (AGPL/GPL).
 
 All of this is off by default; the loopback status API is unchanged.
 
-Gateway (`[kenpi]` keys): `gateway_enabled = true`, `gateway_hosts = ["192.168.x.y"]` (explicit
+Gateway (`[MISSASI]` keys): `gateway_enabled = true`, `gateway_hosts = ["192.168.x.y"]` (explicit
 private addresses, never wildcard/public), `gateway_port = 8443`, `state_directory`,
-`wireguard_network`, `wireguard_port`. Install `deploy/kenpi-gateway.conf` as a systemd drop-in
-(`kenpi-status.service.d/gateway.conf`) so the service may bind private addresses. State lives in
+`wireguard_network`, `wireguard_port`. Install `deploy/MISSASI-gateway.conf` as a systemd drop-in
+(`MISSASI-status.service.d/gateway.conf`) so the service may bind private addresses. State lives in
 `<state_directory>/gateway/` (0600 files; credentials are stored only as keyed hashes).
 
-Pairing: `kenpi-devices pair --name "Phone"` prints a single-use, 5-minute `kenpi://pair` payload
-(QR if `qrencode` is installed); after the device enrols, `kenpi-devices pending` then
+Pairing: `MISSASI-devices pair --name "Phone"` prints a single-use, 5-minute `MISSASI://pair` payload
+(QR if `qrencode` is installed); after the device enrols, `MISSASI-devices pending` then
 `approve <id>`. `list`, `revoke`, `reenroll`, `allow-remote`/`deny-remote` manage devices.
 
-Remote: `kenpi-devices remote init-key|enable|render|apply|disable`. Requires `wireguard-tools`;
-a device also needs `allow-remote`. WireGuard never replaces Kenpi authentication.
+Remote: `MISSASI-devices remote init-key|enable|render|apply|disable`. Requires `wireguard-tools`;
+a device also needs `allow-remote`. WireGuard never replaces MISSASI authentication.
 
-Backups: copy `deploy/backup.env.example` to `/etc/kenpi/backup.env`, install
-`deploy/kenpi-backup.{service,timer}`, then `systemctl enable --now kenpi-backup.timer`. Manual:
-`python -m kenpi.tools.backup --dest local:/media/usb create|list|verify|prune|restore`. Restore is
+Backups: copy `deploy/backup.env.example` to `/etc/MISSASI/backup.env`, install
+`deploy/MISSASI-backup.{service,timer}`, then `systemctl enable --now MISSASI-backup.timer`. Manual:
+`python -m MISSASI.tools.backup --dest local:/media/usb create|list|verify|prune|restore`. Restore is
 a dry run unless `--confirm`; credentials are never restored, and paired devices are revoked after a
 restore so they must re-enrol.

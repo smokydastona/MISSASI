@@ -2,10 +2,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.management.broker import Broker, BrokerError
+from MISSASI.management.broker import Broker, BrokerError
 from tests.test_gateway import GatewayCase
 
-UNITS = frozenset({"kenpi-status.service", "kenpi-backup.timer"})
+UNITS = frozenset({"MISSASI-status.service", "MISSASI-backup.timer"})
 READ = frozenset({"ops.read"})
 BOTH = frozenset({"ops.read", "ops.manage"})
 
@@ -34,7 +34,7 @@ def make(runner=None, proc=None, clock=None):
 class BrokerTests(unittest.TestCase):
     def test_read_needs_scope_and_allowlisted_unit(self):
         broker, _ = make()
-        out = broker.run("d", READ, "service_status", {"unit": "kenpi-status.service"})
+        out = broker.run("d", READ, "service_status", {"unit": "MISSASI-status.service"})
         self.assertEqual(out["result"]["active"], "active")
         for args in ({"unit": "ssh.service"}, {"unit": "a; reboot"}, {}, {"unit": 3}):
             with self.assertRaises(BrokerError) as ctx:
@@ -45,7 +45,7 @@ class BrokerTests(unittest.TestCase):
                 "d",
                 frozenset({"status.read"}),
                 "service_status",
-                {"unit": "kenpi-status.service"},
+                {"unit": "MISSASI-status.service"},
             )
         self.assertEqual(ctx.exception.status, 403)
 
@@ -60,7 +60,7 @@ class BrokerTests(unittest.TestCase):
     def test_restart_requires_manage_and_confirmation(self):
         runner = FakeRunner()
         broker, log = make(runner)
-        args = {"unit": "kenpi-status.service"}
+        args = {"unit": "MISSASI-status.service"}
         with self.assertRaises(BrokerError):
             broker.run("d", READ, "service_restart", args)
         first = broker.run("d", BOTH, "service_restart", args)
@@ -69,7 +69,7 @@ class BrokerTests(unittest.TestCase):
         done = broker.run("d", BOTH, "service_restart", args, first["confirm_token"])
         self.assertEqual(done["status"], "done")
         self.assertEqual(
-            runner.calls, [["systemctl", "restart", "kenpi-status.service"]]
+            runner.calls, [["systemctl", "restart", "MISSASI-status.service"]]
         )
         self.assertIn("op_done", [a for a, _ in log])
 
@@ -95,7 +95,7 @@ class BrokerTests(unittest.TestCase):
         listener.listen(1)
         port = listener.getsockname()[1]
         try:
-            from kenpi.management.broker import probe_desktop
+            from MISSASI.management.broker import probe_desktop
 
             up = probe_desktop(port)
         finally:
@@ -111,22 +111,22 @@ class BrokerTests(unittest.TestCase):
 
     def test_polkit_rule_matches_wired_units(self):
         root = Path(__file__).resolve().parents[1]
-        rule = (root / "deploy/50-kenpi-broker.rules").read_text()
-        main = (root / "kenpi/main.py").read_text()
+        rule = (root / "deploy/50-MISSASI-broker.rules").read_text()
+        main = (root / "MISSASI/main.py").read_text()
         for unit in (
-            "kenpi-status.service",
-            "kenpi-backup.service",
-            "kenpi-backup.timer",
+            "MISSASI-status.service",
+            "MISSASI-backup.service",
+            "MISSASI-backup.timer",
         ):
             self.assertIn(f'"{unit}"', rule)
             self.assertIn(f'"{unit}"', main)
-        self.assertIn('subject.user !== "kenpi"', rule)
+        self.assertIn('subject.user !== "MISSASI"', rule)
 
     def test_token_is_single_use_and_bound(self):
         broker, _ = make()
-        args = {"unit": "kenpi-status.service"}
+        args = {"unit": "MISSASI-status.service"}
         token = broker.run("d", BOTH, "service_restart", args)["confirm_token"]
-        for device, other in (("e", args), ("d", {"unit": "kenpi-backup.timer"})):
+        for device, other in (("e", args), ("d", {"unit": "MISSASI-backup.timer"})):
             with self.assertRaises(BrokerError):
                 broker.run(device, BOTH, "service_restart", other, token)
         token = broker.run("d", BOTH, "service_restart", args)["confirm_token"]
@@ -138,7 +138,7 @@ class BrokerTests(unittest.TestCase):
     def test_token_expires(self):
         now = [1000.0]
         broker, _ = make(clock=lambda: now[0])
-        args = {"unit": "kenpi-status.service"}
+        args = {"unit": "MISSASI-status.service"}
         token = broker.run("d", BOTH, "service_restart", args)["confirm_token"]
         now[0] += 61
         with self.assertRaises(BrokerError):
@@ -146,7 +146,7 @@ class BrokerTests(unittest.TestCase):
 
     def test_failed_restart_is_reported_not_hidden(self):
         broker, _ = make(FakeRunner(1, "Access denied"))
-        args = {"unit": "kenpi-status.service"}
+        args = {"unit": "MISSASI-status.service"}
         token = broker.run("d", BOTH, "service_restart", args)["confirm_token"]
         out = broker.run("d", BOTH, "service_restart", args, token)
         self.assertFalse(out["result"]["ok"])
@@ -198,7 +198,7 @@ class GatewayOpsTests(GatewayCase):
     async def test_confirmed_restart_over_https(self):
         creds = await self.enroll(scopes={"status.read", "ops.read", "ops.manage"})
         h = self.auth(creds)
-        body = {"operation": "service_restart", "args": {"unit": "kenpi-backup.timer"}}
+        body = {"operation": "service_restart", "args": {"unit": "MISSASI-backup.timer"}}
         status, first = await self.request("POST", "/api/v1/ops/run", body, h)
         self.assertEqual((status, first["status"]), (200, "confirmation_required"))
         self.assertEqual(self.runner.calls, [])

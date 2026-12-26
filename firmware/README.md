@@ -1,22 +1,22 @@
-# Kenpi auxiliary controller firmware
+# MISSASI auxiliary controller firmware
 
 This directory contains the source for an independent microcontroller
 ("auxiliary controller", e.g. an ESP32-S3 class board) that speaks the
 framed UART protocol already defined on the Raspberry Pi side in
-`kenpi/vehicle/protocol.py`. It exists to close part of the gap described in
+`MISSASI/vehicle/protocol.py`. It exists to close part of the gap described in
 `docs/vehicle-power-management.md`: "This host-side framing code is not yet
 paired with ESP32 firmware."
 
 ## What is implemented here (verified, hardware-independent)
 
-- `include/kenpi/protocol.h` / `src/protocol.cpp` — a byte-for-byte C++ port
-  of `kenpi/vehicle/protocol.py`: the same magic bytes, header layout,
+- `include/MISSASI/protocol.h` / `src/protocol.cpp` — a byte-for-byte C++ port
+  of `MISSASI/vehicle/protocol.py`: the same magic bytes, header layout,
   CRC-16/CCITT-FALSE algorithm, incremental/resynchronizing decoder, and
   sequence-replay rejection. This is what prevents protocol drift between
   the two sides: both implementations are tested against equivalent
   scenarios (see `tests/test_vehicle_protocol.py` on the Python side and
   `test/test_protocol.cpp` here).
-- `include/kenpi/power_state_machine.h` / `src/power_state_machine.cpp` — a
+- `include/MISSASI/power_state_machine.h` / `src/power_state_machine.cpp` — a
   pure, I/O-free vehicle power coordination state machine implementing the
   states described in the project's design notes (`VEHICLE_OFF`,
   `IGNITION_DETECTED`, `STARTING`, `RUNNING`, `IGNITION_LOST`,
@@ -25,7 +25,7 @@ paired with ESP32 firmware."
   monotonic clock — it never reads GPIO itself and it never controls
   dashcam power, consistent with the safety invariant in
   `docs/vehicle-power-management.md`.
-- `include/kenpi/board_config.h` / `src/board_config.cpp` — a pin
+- `include/MISSASI/board_config.h` / `src/board_config.cpp` — a pin
   configuration structure and validator that ships with **no default or
   guessed GPIO assignments**. It refuses to validate until every required
   pin is explicitly set and non-colliding. This is intentional: assigning

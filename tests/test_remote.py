@@ -6,16 +6,16 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.core.config import KenpiConfig, load_config
-from kenpi.core.errors import ConfigurationError
-from kenpi.remote.wireguard import (
+from MISSASI.core.config import MISSASIConfig, load_config
+from MISSASI.core.errors import ConfigurationError
+from MISSASI.remote.wireguard import (
     RemoteAccess,
     RemoteState,
     render_config,
     valid_wireguard_key,
 )
-from kenpi.security.devices import DeviceRegistry
-from kenpi.tools import devices as cli
+from MISSASI.security.devices import DeviceRegistry
+from MISSASI.tools import devices as cli
 from tests.gateway_helpers import DeviceKey
 
 
@@ -146,7 +146,7 @@ class WireGuardTests(unittest.TestCase):
         self.assertNotIn("PRIV", str(report))
 
     def test_client_parameters_contain_no_secrets(self):
-        from kenpi.remote.wireguard import client_parameters, render_client_config
+        from MISSASI.remote.wireguard import client_parameters, render_client_config
 
         device = self.enrol("a")
         params = client_parameters(self.registry, "10.77.0.0/24", 51820, self.dir / "server.key", device)  # fmt: skip
@@ -154,7 +154,7 @@ class WireGuardTests(unittest.TestCase):
         self.access.write_config()
         params = client_parameters(self.registry, "10.77.0.0/24", 51820, self.dir / "server.key", device)  # fmt: skip
         self.assertEqual(params["allowed_ips"], ["10.77.0.1/32"])
-        text = render_client_config(params, "kenpi.example")
+        text = render_client_config(params, "MISSASI.example")
         self.assertIn("AllowedIPs = 10.77.0.1/32", text)
         self.assertIn("PrivateKey = <PRIVATE_KEY_STAYS_ON_DEVICE>", text)
 
@@ -179,34 +179,34 @@ class WireGuardTests(unittest.TestCase):
 
 class GatewayConfigTests(unittest.TestCase):
     def test_defaults_disabled(self):
-        self.assertFalse(KenpiConfig().gateway_enabled)
+        self.assertFalse(MISSASIConfig().gateway_enabled)
 
     def test_enabled_requires_explicit_private_hosts(self):
         with self.assertRaises(ConfigurationError):
-            KenpiConfig(gateway_enabled=True)
+            MISSASIConfig(gateway_enabled=True)
         for host in ("0.0.0.0", "8.8.8.8"):
             with self.assertRaises(ConfigurationError):
-                KenpiConfig(gateway_enabled=True, gateway_hosts=(host,))
-        config = KenpiConfig(gateway_enabled=True, gateway_hosts=("192.168.1.5",))
+                MISSASIConfig(gateway_enabled=True, gateway_hosts=(host,))
+        config = MISSASIConfig(gateway_enabled=True, gateway_hosts=("192.168.1.5",))
         self.assertEqual(config.gateway_hosts, ("192.168.1.5",))
 
     def test_hosts_without_enable_and_bad_values_rejected(self):
         with self.assertRaises(ConfigurationError):
-            KenpiConfig(gateway_hosts=("192.168.1.5",))
+            MISSASIConfig(gateway_hosts=("192.168.1.5",))
         with self.assertRaises(ConfigurationError):
-            KenpiConfig(wireguard_network="8.8.8.0/24")
+            MISSASIConfig(wireguard_network="8.8.8.0/24")
         with self.assertRaises(ConfigurationError):
-            KenpiConfig(state_directory="relative")
+            MISSASIConfig(state_directory="relative")
 
     def test_unauthenticated_api_still_loopback_only(self):
         with self.assertRaises(ConfigurationError):
-            KenpiConfig(api_host="192.168.1.5")
+            MISSASIConfig(api_host="192.168.1.5")
 
     def test_toml_list_is_accepted(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp, "c.toml")
             path.write_text(
-                '[kenpi]\ngateway_enabled = true\ngateway_hosts = ["10.0.0.5"]\n'
+                '[MISSASI]\ngateway_enabled = true\ngateway_hosts = ["10.0.0.5"]\n'
             )
             self.assertEqual(load_config(path).gateway_hosts, ("10.0.0.5",))
 
@@ -215,9 +215,9 @@ class CliTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
-        self.conf = Path(self._tmp.name, "kenpi.toml")
+        self.conf = Path(self._tmp.name, "MISSASI.toml")
         self.conf.write_text(
-            f'[kenpi]\nstate_directory = "{self._tmp.name}/state"\n'
+            f'[MISSASI]\nstate_directory = "{self._tmp.name}/state"\n'
             'gateway_enabled = true\ngateway_hosts = ["127.0.0.1"]\n'
             'wireguard_network = "10.77.0.0/24"\n'
         )
@@ -231,7 +231,7 @@ class CliTests(unittest.TestCase):
     def test_pair_approve_list_revoke_flow(self):
         code, out = self.run_cli("pair")
         self.assertEqual(code, 0)
-        self.assertTrue(out.startswith("kenpi://pair?d="))
+        self.assertTrue(out.startswith("MISSASI://pair?d="))
         registry = DeviceRegistry(Path(self._tmp.name, "state", "gateway"))
         self.assertEqual(self.run_cli("pending")[1], "")
         key = DeviceKey()

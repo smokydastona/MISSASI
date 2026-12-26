@@ -3,10 +3,10 @@ import threading
 import time
 import unittest
 
-from kenpi.assistant import AssistantService
-from kenpi.core.capabilities import INITIAL_CAPABILITIES
-from kenpi.intelligence.tools import Tool, cancelled
-from kenpi.core.permissions import Permission
+from MISSASI.assistant import AssistantService
+from MISSASI.core.capabilities import INITIAL_CAPABILITIES
+from MISSASI.intelligence.tools import Tool, cancelled
+from MISSASI.core.permissions import Permission
 
 CONNECTED = {"link_state": "connected"}
 

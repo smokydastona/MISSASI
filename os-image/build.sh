@@ -1,14 +1,14 @@
 #!/bin/bash
-# Build a minimal, Lite-based Raspberry Pi OS (64-bit) image for Kenpi.
+# Build a minimal, Lite-based Raspberry Pi OS (64-bit) image for MISSASI.
 #
 # This fetches the official RPi-Distro/pi-gen tool (pinned by commit) and runs
-# it with a single extra stage (stage-kenpi, next to it in this directory)
-# appended after stage2, producing a Lite image with the kenpi status service
+# it with a single extra stage (stage-MISSASI, next to it in this directory)
+# appended after stage2, producing a Lite image with the MISSASI status service
 # preinstalled and enabled (not started) for first boot. No camera, GPIO,
 # UART, or vehicle integration is enabled by this image: it ships exactly the
 # same loopback-only read-only status service documented in deploy/.
 #
-# This has NOT been run to completion in the Kenpi development/CI environment:
+# This has NOT been run to completion in the MISSASI development/CI environment:
 # a full debootstrap+qemu ARM64 build takes a privileged container, loop
 # devices, and a long time, none of which this project asserts are available
 # everywhere this script runs. Treat a successful local build as your own
@@ -22,7 +22,7 @@ PI_GEN_COMMIT="9bf6c9ae27c71a967a78694885e3ead61ca53c28"
 
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo_root=$(cd -- "$here/.." && pwd)
-work_dir="${KENPI_OS_WORK_DIR:-$here/.pi-gen}"
+work_dir="${MISSASI_OS_WORK_DIR:-$here/.pi-gen}"
 commit=$(git -C "$repo_root" rev-parse --verify "${1:-HEAD}^{commit}")
 
 for command in git docker; do
@@ -41,26 +41,26 @@ git -C "$work_dir" clean -xdf
 touch "$work_dir/stage2/SKIP_IMAGES"
 
 cat > "$work_dir/config" <<EOF
-IMG_NAME='kenpi'
-PI_GEN_RELEASE='Kenpi (unofficial, based on Raspberry Pi OS)'
-RELEASE='${KENPI_OS_RELEASE:-trixie}'
-STAGE_LIST='stage0 stage1 stage2 ${here}/stage-kenpi'
-ENABLE_SSH='${KENPI_OS_ENABLE_SSH:-0}'
-LOCALE_DEFAULT='${KENPI_OS_LOCALE:-en_US.UTF-8}'
-TIMEZONE_DEFAULT='${KENPI_OS_TIMEZONE:-Etc/UTC}'
-TARGET_HOSTNAME='${KENPI_OS_HOSTNAME:-kenpi}'
-FIRST_USER_NAME='${KENPI_OS_USER:-pi}'
+IMG_NAME='MISSASI'
+PI_GEN_RELEASE='MISSASI (unofficial, based on Raspberry Pi OS)'
+RELEASE='${MISSASI_OS_RELEASE:-trixie}'
+STAGE_LIST='stage0 stage1 stage2 ${here}/stage-MISSASI'
+ENABLE_SSH='${MISSASI_OS_ENABLE_SSH:-0}'
+LOCALE_DEFAULT='${MISSASI_OS_LOCALE:-en_US.UTF-8}'
+TIMEZONE_DEFAULT='${MISSASI_OS_TIMEZONE:-Etc/UTC}'
+TARGET_HOSTNAME='${MISSASI_OS_HOSTNAME:-MISSASI}'
+FIRST_USER_NAME='${MISSASI_OS_USER:-pi}'
 EOF
 # FIRST_USER_PASS is deliberately left unset: with FIRST_USER_NAME=pi this
 # makes the first boot run Raspberry Pi OS's own setup wizard to choose a
 # password, rather than this pipeline baking one in.
-if [[ -n ${KENPI_OS_FIRST_USER_PASS:-} ]]; then
-	echo "FIRST_USER_PASS='${KENPI_OS_FIRST_USER_PASS}'" >> "$work_dir/config"
+if [[ -n ${MISSASI_OS_FIRST_USER_PASS:-} ]]; then
+	echo "FIRST_USER_PASS='${MISSASI_OS_FIRST_USER_PASS}'" >> "$work_dir/config"
 fi
 
-export KENPI_REPO="$repo_root"
-export KENPI_COMMIT="$commit"
-export PIGEN_DOCKER_OPTS="-e KENPI_REPO=${KENPI_REPO} -e KENPI_COMMIT=${KENPI_COMMIT} -v ${KENPI_REPO}:${KENPI_REPO}:ro ${PIGEN_DOCKER_OPTS:-}"
+export MISSASI_REPO="$repo_root"
+export MISSASI_COMMIT="$commit"
+export PIGEN_DOCKER_OPTS="-e MISSASI_REPO=${MISSASI_REPO} -e MISSASI_COMMIT=${MISSASI_COMMIT} -v ${MISSASI_REPO}:${MISSASI_REPO}:ro ${PIGEN_DOCKER_OPTS:-}"
 
 cd "$work_dir"
 exec ./build-docker.sh

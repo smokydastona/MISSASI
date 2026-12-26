@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.tools.register import load
+from MISSASI.tools.register import load
 
 
 class MissasiCapabilityRegisterTests(unittest.TestCase):

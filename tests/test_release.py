@@ -4,7 +4,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from kenpi.tools import release
+from MISSASI.tools import release
 
 
 class ReleaseTests(unittest.TestCase):
@@ -22,19 +22,19 @@ class ReleaseTests(unittest.TestCase):
     def test_stamp_rewrites_python_versions(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "kenpi").mkdir()
+            (root / "MISSASI").mkdir()
             (root / "pyproject.toml").write_text('[project]\nversion = "0.1.0"\n')
-            (root / "kenpi" / "__init__.py").write_text('__version__ = "0.1.0"\n')
+            (root / "MISSASI" / "__init__.py").write_text('__version__ = "0.1.0"\n')
             release.stamp(root, "0.2.9")
             self.assertIn('version = "0.2.9"', (root / "pyproject.toml").read_text())
-            self.assertIn('"0.2.9"', (root / "kenpi" / "__init__.py").read_text())
+            self.assertIn('"0.2.9"', (root / "MISSASI" / "__init__.py").read_text())
 
     def test_stamp_fails_loudly_without_version_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            (root / "kenpi").mkdir()
+            (root / "MISSASI").mkdir()
             (root / "pyproject.toml").write_text("[project]\n")
-            (root / "kenpi" / "__init__.py").write_text('__version__ = "1"\n')
+            (root / "MISSASI" / "__init__.py").write_text('__version__ = "1"\n')
             with self.assertRaises(ValueError):
                 release.stamp(root, "0.2.9")
 

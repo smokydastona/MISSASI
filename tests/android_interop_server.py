@@ -1,7 +1,7 @@
-"""Real Kenpi gateway on loopback for the Android :core interop tests.
+"""Real MISSASI gateway on loopback for the Android :core interop tests.
 
 Prints one JSON object per command to stdout. Commands (one per stdin line):
-  pair           -> {"payload": "kenpi://pair?d=..."}
+  pair           -> {"payload": "MISSASI://pair?d=..."}
   approve <eid>  -> {"device_id": ...}
   deny <eid>     -> {"ok": true}
   revoke <id>    -> {"ok": true}
@@ -15,11 +15,11 @@ import json
 import sys
 import tempfile
 
-from kenpi.core.events import EventBus, EventType
-from kenpi.gateway.server import GatewayServer
-from kenpi.security.devices import DeviceRegistry
-from kenpi.security.tls import ensure_certificate, server_context
-from kenpi.tools.devices import pairing_payload
+from MISSASI.core.events import EventBus, EventType
+from MISSASI.gateway.server import GatewayServer
+from MISSASI.security.devices import DeviceRegistry
+from MISSASI.security.tls import ensure_certificate, server_context
+from MISSASI.tools.devices import pairing_payload
 
 
 def out(obj):

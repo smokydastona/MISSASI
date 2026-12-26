@@ -9,11 +9,11 @@ is rejected).
 
 ## Sequence
 1. Local administrator starts pairing.
-2. Kenpi creates a random single-use challenge, valid 5 minutes.
+2. MISSASI creates a random single-use challenge, valid 5 minutes.
 3. QR carries pairing address, TLS certificate fingerprint and challenge. No permanent credential.
 4. Android creates a key pair in Android Keystore, submits public key and enrolment proof.
 5. Administrator explicitly approves on the MISSASI unit.
-6. Kenpi issues a device credential; the challenge is invalidated.
+6. MISSASI issues a device credential; the challenge is invalidated.
 
 ## Credentials
 | Item | Design |

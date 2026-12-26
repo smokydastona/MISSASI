@@ -1,0 +1,21 @@
+[Unit]
+Description=MISSASI configuration and metadata backup
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=MISSASI
+Group=MISSASI
+EnvironmentFile=/etc/MISSASI/backup.env
+ExecStart=/opt/MISSASI/current/venv/bin/python -m MISSASI.tools.backup --config /etc/MISSASI/status.toml --dest ${MISSASI_BACKUP_DEST} create --prune ${MISSASI_BACKUP_KEEP}
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=-/media -/mnt
+StateDirectory=MISSASI
+RestrictSUIDSGID=true
+LockPersonality=true

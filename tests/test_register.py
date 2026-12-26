@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.tools import register
+from MISSASI.tools import register
 
 
 class RegisterTests(unittest.TestCase):

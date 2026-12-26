@@ -41,7 +41,7 @@ remaining_tasks = [
 ]
 changed_files = [".github/workflows/headless-artifacts.yml", "tests/test_implementation_ledger.py", "validation/implementation-ledger.toml"]
 tests_added = ["tests/test_implementation_ledger.py"]
-tests_executed = ["python -m unittest tests.test_implementation_ledger tests.test_register tests.test_main tests.test_trailcurrent tests.test_resource_pack -v", "python -m kenpi.tools.register", "python -m compileall -q kenpi tests"]
+tests_executed = ["python -m unittest tests.test_implementation_ledger tests.test_register tests.test_main tests.test_trailcurrent tests.test_resource_pack -v", "python -m MISSASI.tools.register", "python -m compileall -q MISSASI tests"]
 test_results = ["23 tests passed", "register ok", "compileall passed", "ruff unavailable in the execution environment"]
 performance_measurements = []
 security_findings = [
@@ -72,20 +72,20 @@ remaining_tasks = [
   "Add controlled trace activation and measured performance adapters",
 ]
 changed_files = [
-  "kenpi/diagnostics/structured.py",
-  "kenpi/services/health.py",
-  "kenpi/tools/diagnostics.py",
-  "kenpi/main.py",
+  "MISSASI/diagnostics/structured.py",
+  "MISSASI/services/health.py",
+  "MISSASI/tools/diagnostics.py",
+  "MISSASI/main.py",
   "pyproject.toml",
   "tests/test_diagnostics_cli.py",
-  "kenpi/ui/index.html",
-  "kenpi/ui/dashboard.js",
+  "MISSASI/ui/index.html",
+  "MISSASI/ui/dashboard.js",
 ]
 tests_added = ["tests/test_diagnostics_cli.py"]
 tests_executed = [
   "python -m unittest tests.test_diagnostics_cli tests.test_health tests.test_main tests.test_register -v",
-  "python -m compileall -q kenpi tests",
-  "python -m kenpi.tools.diagnostics diagnostics export --output .harness/diagnostic-export-check",
+  "python -m compileall -q MISSASI tests",
+  "python -m MISSASI.tools.diagnostics diagnostics export --output .harness/diagnostic-export-check",
 ]
 test_results = [
   "27 tests passed",
@@ -124,18 +124,18 @@ remaining_tasks = [
   "Add user-controlled retention and deletion controls",
 ]
 changed_files = [
-  "kenpi/diagnostics/recorder.py",
-  "kenpi/main.py",
-  "kenpi/tools/diagnostics.py",
+  "MISSASI/diagnostics/recorder.py",
+  "MISSASI/main.py",
+  "MISSASI/tools/diagnostics.py",
   "tests/test_flight_recorder.py",
-  "kenpi/diagnostics/recorder.py",
-  "kenpi/tools/diagnostics.py",
+  "MISSASI/diagnostics/recorder.py",
+  "MISSASI/tools/diagnostics.py",
 ]
 tests_added = ["tests/test_flight_recorder.py"]
 tests_executed = [
   "python -m unittest tests.test_flight_recorder tests.test_diagnostics_cli tests.test_main -v",
-  "python -m compileall -q kenpi tests",
-  "python -m kenpi.tools.register",
+  "python -m compileall -q MISSASI tests",
+  "python -m MISSASI.tools.register",
 ]
 test_results = [
   "13 tests passed",
@@ -171,17 +171,17 @@ remaining_tasks = [
   "Add measured first-boot, recovery, and filesystem resilience evidence",
 ]
 changed_files = [
-  "os-image/stage-kenpi/00-install-kenpi/01-run.sh",
-  "deploy/kenpi-status.service",
-  "kenpi/recovery/destinations.py",
-  "kenpi/recovery/backup.py",
+  "os-image/stage-MISSASI/00-install-MISSASI/01-run.sh",
+  "deploy/MISSASI-status.service",
+  "MISSASI/recovery/destinations.py",
+  "MISSASI/recovery/backup.py",
   "tests/test_os_image.py",
 ]
 tests_added = ["tests/test_os_image.py"]
 tests_executed = [
   "python -m unittest tests.test_os_image tests.test_recovery -v",
-  "python -m compileall -q kenpi tests",
-  "bash -n os-image/build.sh os-image/stage-kenpi/00-install-kenpi/01-run.sh os-image/stage-kenpi/00-install-kenpi/02-run-chroot.sh",
+  "python -m compileall -q MISSASI tests",
+  "bash -n os-image/build.sh os-image/stage-MISSASI/00-install-MISSASI/01-run.sh os-image/stage-MISSASI/00-install-MISSASI/02-run-chroot.sh",
 ]
 test_results = [
   "40 tests passed",
@@ -189,7 +189,7 @@ test_results = [
   "shell syntax checks passed",
 ]
 performance_measurements = []
-security_findings = ["Systemd write access is limited to /var/lib/kenpi; image defaults remain loopback-only and vehicle integrations disabled"]
+security_findings = ["Systemd write access is limited to /var/lib/MISSASI; image defaults remain loopback-only and vehicle integrations disabled"]
 hardware_evidence = []
 known_limitations = [
   "Image generation requires Docker, loop devices, binfmt, and ARM64-capable host support",
@@ -248,7 +248,7 @@ remaining_tasks = ["Implement and validate all requirements"]
 
 [[phase]]
 id = "phase-11-17"
-name = "Kenpi, CarPlay, updates, surround, AI, plugins, and Android companion"
+name = "MISSASI, CarPlay, updates, surround, AI, plugins, and Android companion"
 status = "IN_PROGRESS"
 requirements = ["A810 Lite evidence-driven integration", "CarPlay feasibility", "Signed updates", "Surround view", "Mordecai integration", "Plugin SDK", "Android companion"]
 completed_tasks = [
@@ -262,9 +262,9 @@ remaining_tasks = [
   "Complete evidence-driven A810 Lite integration when captures/hardware exist",
   "Complete surround-view, Mordecai, and Android companion acceptance work",
 ]
-changed_files = ["kenpi/plugins/__init__.py", "kenpi/plugins/manager.py", "tests/test_plugins.py"]
+changed_files = ["MISSASI/plugins/__init__.py", "MISSASI/plugins/manager.py", "tests/test_plugins.py"]
 tests_added = ["tests/test_plugins.py"]
-tests_executed = ["python -m unittest tests.test_plugins tests.test_register tests.test_diagnostics_cli -v", "python -m compileall -q kenpi tests"]
+tests_executed = ["python -m unittest tests.test_plugins tests.test_register tests.test_diagnostics_cli -v", "python -m compileall -q MISSASI tests"]
 test_results = ["19 tests passed", "register ok", "compileall passed"]
 performance_measurements = []
 security_findings = ["Plugin discovery does not import arbitrary code; forbidden safety permissions are rejected"]

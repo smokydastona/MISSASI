@@ -1,5 +1,5 @@
 [Unit]
-Description=MISSASI Kenpi headless service
+Description=MISSASI MISSASI headless service
 After=local-fs.target network.target
 Wants=network.target
 StartLimitIntervalSec=60
@@ -7,18 +7,18 @@ StartLimitBurst=5
 
 [Service]
 Type=exec
-User=kenpi
-Group=kenpi
-WorkingDirectory=/var/lib/kenpi
-ExecStart=/usr/bin/python3 -m kenpi.main --config /etc/kenpi/status.toml
+User=MISSASI
+Group=MISSASI
+WorkingDirectory=/var/lib/MISSASI
+ExecStart=/usr/bin/python3 -m MISSASI.main --config /etc/MISSASI/status.toml
 Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PYTHONUNBUFFERED=1
 Restart=on-failure
 RestartSec=5
 TimeoutStopSec=10
 UMask=0077
-StateDirectory=kenpi
-ReadWritePaths=/var/lib/kenpi
+StateDirectory=MISSASI
+ReadWritePaths=/var/lib/MISSASI
 NoNewPrivileges=true
 CapabilityBoundingSet=
 AmbientCapabilities=

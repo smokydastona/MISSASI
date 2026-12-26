@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "com.kenpi.companion"
+    namespace = "com.MISSASI.companion"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.kenpi.companion"
+        applicationId = "com.MISSASI.companion"
         minSdk = 26
         targetSdk = 35
-        versionCode = System.getenv("KENPI_VERSION_CODE")?.toIntOrNull() ?: 1
-        versionName = System.getenv("KENPI_VERSION") ?: "0.0.0-dev"
+        versionCode = System.getenv("MISSASI_VERSION_CODE")?.toIntOrNull() ?: 1
+        versionName = System.getenv("MISSASI_VERSION") ?: "0.0.0-dev"
     }
 
     buildFeatures {

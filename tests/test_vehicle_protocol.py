@@ -1,7 +1,7 @@
 import unittest
 
-from kenpi.core.errors import ProtocolError
-from kenpi.vehicle.protocol import (
+from MISSASI.core.errors import ProtocolError
+from MISSASI.vehicle.protocol import (
     MAX_PAYLOAD_LENGTH,
     SequenceTracker,
     VehicleMessage,

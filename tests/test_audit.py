@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 from pathlib import Path
 
-from kenpi.tools import audit
+from MISSASI.tools import audit
 
 
 class AuditTests(unittest.TestCase):
@@ -19,10 +19,10 @@ class AuditTests(unittest.TestCase):
 
     def test_integration_report_reaches_main_and_flags_orphans(self):
         report = audit.integration_report()
-        self.assertIn("kenpi.main", report["entry_points"])
+        self.assertIn("MISSASI.main", report["entry_points"])
         self.assertGreater(report["reachable_count"], 20)
-        self.assertNotIn("kenpi.main", report["unreachable_modules"])
-        self.assertNotIn("kenpi.assistant", report["unreachable_modules"])
+        self.assertNotIn("MISSASI.main", report["unreachable_modules"])
+        self.assertNotIn("MISSASI.assistant", report["unreachable_modules"])
 
     def test_dependency_report_lists_runtime_dependencies(self):
         names = {d["name"].lower() for d in audit.python_dependencies()}

@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.platform.contracts import (
+from MISSASI.platform.contracts import (
     AudioState,
     CameraState,
     NavigationFix,

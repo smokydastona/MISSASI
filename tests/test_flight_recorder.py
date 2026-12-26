@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.diagnostics.recorder import DiagnosticFlightRecorder, validate_bundle
+from MISSASI.diagnostics.recorder import DiagnosticFlightRecorder, validate_bundle
 
 
 class FlightRecorderTests(unittest.TestCase):

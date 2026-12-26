@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from kenpi.services.health import collect_host_health
+from MISSASI.services.health import collect_host_health
 from tests.test_hardware import VirtualFilesystem
 
 
@@ -81,7 +81,7 @@ class HealthTests(unittest.TestCase):
                 side_effect=PermissionError("private/path and secret exception detail"),
             ),
             patch(
-                "kenpi.services.health.shutil.disk_usage",
+                "MISSASI.services.health.shutil.disk_usage",
                 side_effect=OSError("private/path and secret exception detail"),
             ),
         ):
@@ -155,7 +155,7 @@ class HealthTests(unittest.TestCase):
             meminfo = root / "meminfo"
             meminfo.write_text("MemTotal: 10 kB\n")
             with patch(
-                "kenpi.services.health.shutil.disk_usage",
+                "MISSASI.services.health.shutil.disk_usage",
                 side_effect=ValueError("private source details"),
             ):
                 health = collect_host_health(meminfo_path=meminfo)

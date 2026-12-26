@@ -1,7 +1,7 @@
 import asyncio
 import unittest
 
-from kenpi.services.coordinator import ServiceCoordinator
+from MISSASI.services.coordinator import ServiceCoordinator
 
 
 class RecordingService:

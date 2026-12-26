@@ -1,18 +1,18 @@
-// Typed vehicle-link messages carried in `kenpi::VehicleMessage` frames.
-// Mirrors `kenpi/vehicle/messages.py`; shared fixtures in
+// Typed vehicle-link messages carried in `MISSASI::VehicleMessage` frames.
+// Mirrors `MISSASI/vehicle/messages.py`; shared fixtures in
 // `protocol/vehicle_frames.txt` keep the two in lock-step. No message
 // commands dashcam power.
-#ifndef KENPI_MESSAGES_H_
-#define KENPI_MESSAGES_H_
+#ifndef MISSASI_MESSAGES_H_
+#define MISSASI_MESSAGES_H_
 
 #include <cstddef>
 #include <cstdint>
 #include <vector>
 
-#include "kenpi/power_state_machine.h"
-#include "kenpi/protocol.h"
+#include "MISSASI/power_state_machine.h"
+#include "MISSASI/protocol.h"
 
-namespace kenpi {
+namespace MISSASI {
 
 enum class MessageType : std::uint8_t {
   kHeartbeat = 0x01,
@@ -59,6 +59,6 @@ bool IsShutdownAck(const VehicleMessage& message);
 // Returns true only when `message` is a well-formed PowerState report.
 bool ParsePowerState(const VehicleMessage& message, PowerState* state, bool* ignition_on);
 
-}  // namespace kenpi
+}  // namespace MISSASI
 
-#endif  // KENPI_MESSAGES_H_
+#endif  // MISSASI_MESSAGES_H_

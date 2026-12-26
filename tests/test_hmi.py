@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.platform.hmi import (
+from MISSASI.platform.hmi import (
     ControlInputNormalizer,
     HmiAction,
     HmiCommand,

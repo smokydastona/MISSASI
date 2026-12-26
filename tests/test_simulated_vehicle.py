@@ -1,9 +1,9 @@
 import asyncio
 import unittest
 
-from kenpi.vehicle.link import LinkState, VehicleCoordinator, VehicleLinkService
-from kenpi.vehicle.messages import Heartbeat, PowerState, PowerStateReport
-from kenpi.vehicle.simulation import SimulatedVehicle
+from MISSASI.vehicle.link import LinkState, VehicleCoordinator, VehicleLinkService
+from MISSASI.vehicle.messages import Heartbeat, PowerState, PowerStateReport
+from MISSASI.vehicle.simulation import SimulatedVehicle
 
 
 class SimulatedVehicleTests(unittest.IsolatedAsyncioTestCase):

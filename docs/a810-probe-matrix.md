@@ -61,7 +61,7 @@ Post-pairing:
 Run against a unit on its hotspot Wi-Fi (192.168.0.1 reachable):
 
 ```bash
-python -m kenpi.tools.a810_probe --host 192.168.0.1
+python -m MISSASI.tools.a810_probe --host 192.168.0.1
 ```
 
 Expected JSON output includes port scan results, pairing handshake result,

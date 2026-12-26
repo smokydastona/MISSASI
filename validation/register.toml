@@ -1,5 +1,5 @@
 # Machine-readable implementation and validation register, checked by
-# `python -m kenpi.tools.register` and tests/test_register.py.
+# `python -m MISSASI.tools.register` and tests/test_register.py.
 # implementation: complete | partial | blocked
 # hardware: true when the capability needs physical evidence
 # evidence: E0..E5 (docs/evidence-and-validation.md); E4+ requires evidence_ref

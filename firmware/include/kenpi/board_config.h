@@ -10,12 +10,12 @@
 // unset, duplicated, or reserved, so firmware can fail safe (refuse to
 // initialize) until a real, bench-verified configuration is supplied by
 // whoever integrates this controller with a specific board revision.
-#ifndef KENPI_BOARD_CONFIG_H_
-#define KENPI_BOARD_CONFIG_H_
+#ifndef MISSASI_BOARD_CONFIG_H_
+#define MISSASI_BOARD_CONFIG_H_
 
 #include <cstdint>
 
-namespace kenpi {
+namespace MISSASI {
 
 // Sentinel meaning "not configured". No valid GPIO assignment may use this
 // value; `BoardConfig::IsValid` rejects any pin still set to it.
@@ -45,6 +45,6 @@ struct BoardConfig {
   bool IsValid(const char** error) const;
 };
 
-}  // namespace kenpi
+}  // namespace MISSASI
 
-#endif  // KENPI_BOARD_CONFIG_H_
+#endif  // MISSASI_BOARD_CONFIG_H_

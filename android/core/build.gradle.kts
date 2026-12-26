@@ -17,6 +17,6 @@ dependencies {
 
 tasks.test {
     useJUnit()
-    // Interop tests talk to a real Python gateway when KENPI_INTEROP_PORT is exported.
-    environment.putAll(System.getenv().filterKeys { it.startsWith("KENPI_") })
+    // Interop tests talk to a real Python gateway when MISSASI_INTEROP_PORT is exported.
+    environment.putAll(System.getenv().filterKeys { it.startsWith("MISSASI_") })
 }

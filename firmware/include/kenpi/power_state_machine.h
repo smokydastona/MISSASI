@@ -12,12 +12,12 @@
 // sampling physical signals and translating this machine's state into any
 // real output lines only after the board's exact pinout has been verified
 // on a bench (see `firmware/README.md`).
-#ifndef KENPI_POWER_STATE_MACHINE_H_
-#define KENPI_POWER_STATE_MACHINE_H_
+#ifndef MISSASI_POWER_STATE_MACHINE_H_
+#define MISSASI_POWER_STATE_MACHINE_H_
 
 #include <cstdint>
 
-namespace kenpi {
+namespace MISSASI {
 
 enum class PowerState {
   kVehicleOff,
@@ -100,6 +100,6 @@ class VehiclePowerStateMachine {
   bool link_seen_ = false;
 };
 
-}  // namespace kenpi
+}  // namespace MISSASI
 
-#endif  // KENPI_POWER_STATE_MACHINE_H_
+#endif  // MISSASI_POWER_STATE_MACHINE_H_

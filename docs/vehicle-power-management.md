@@ -9,7 +9,7 @@ The current application has no camera power-control API.
 
 ## Host protocol foundation
 
-`kenpi.vehicle.protocol` defines a bounded UART frame: magic `KP`, protocol
+`MISSASI.vehicle.protocol` defines a bounded UART frame: magic `KP`, protocol
 version, message type, 16-bit sequence, 16-bit payload length, payload (maximum
 512 bytes), and CRC-16/CCITT-FALSE (initial value `0xffff`, polynomial
 `0x1021`, transmitted big-endian). The incremental parser supports fragmented
@@ -32,13 +32,13 @@ unaffected.
 
 ## Typed messages and host link
 
-`kenpi.vehicle.messages` (mirrored in `firmware/include/kenpi/messages.h`)
+`MISSASI.vehicle.messages` (mirrored in `firmware/include/MISSASI/messages.h`)
 defines `HEARTBEAT` (0x01), `POWER_STATE` (0x02), `SHUTDOWN_REQUEST` (0x03) and
 `SHUTDOWN_ACK` (0x04). `protocol/vehicle_frames.txt` holds shared byte-exact
 fixtures verified by both the Python tests and
 `firmware/tools/run_native_tests.sh`.
 
-`kenpi.vehicle.link` provides `VehicleCoordinator` (sequence/replay rejection,
+`MISSASI.vehicle.link` provides `VehicleCoordinator` (sequence/replay rejection,
 heartbeat watchdog, snapshot), `VehicleLinkService` and a termios `SerialPort`
 (tested against a pseudo-terminal, not a real controller). Enable with
 `vehicle_uart_enabled`, `vehicle_uart_device` and an explicit

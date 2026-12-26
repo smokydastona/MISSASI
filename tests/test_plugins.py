@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.plugins.manager import PluginManager, PluginState, PluginManifest
+from MISSASI.plugins.manager import PluginManager, PluginState, PluginManifest
 
 
 class PluginTests(unittest.TestCase):

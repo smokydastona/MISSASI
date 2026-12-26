@@ -3,9 +3,9 @@ import json
 import unittest
 import urllib.request
 
-from kenpi.api.app import KenpiApiService
-from kenpi.core.events import EventBus, EventType
-from kenpi.services.coordinator import ServiceCoordinator
+from MISSASI.api.app import MISSASIApiService
+from MISSASI.core.events import EventBus, EventType
+from MISSASI.services.coordinator import ServiceCoordinator
 
 
 class EventBusTests(unittest.TestCase):
@@ -32,7 +32,7 @@ class EventBusTests(unittest.TestCase):
         seen = []
         bus.subscribe(lambda e: 1 / 0)
         bus.subscribe(seen.append)
-        with self.assertLogs("kenpi.core.events", "ERROR"):
+        with self.assertLogs("MISSASI.core.events", "ERROR"):
             bus.publish(EventType.SERVICE_STARTED, "x")
         self.assertEqual(len(seen), 1)
         self.assertEqual(bus.callback_failures, 1)
@@ -105,7 +105,7 @@ class EventsRouteTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         self.bus = EventBus()
         self.bus.publish(EventType.SAFE_MODE_ENTERED, "test")
-        self.service = KenpiApiService(port=0, events=self.bus)
+        self.service = MISSASIApiService(port=0, events=self.bus)
         await self.service.start()
         self.base = f"http://127.0.0.1:{self.service.bound_port}"
 
@@ -135,7 +135,7 @@ class EventsRouteTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(status, 400, q)
 
     async def test_unavailable_without_bus(self):
-        service = KenpiApiService(port=0)
+        service = MISSASIApiService(port=0)
         await service.start()
         try:
 

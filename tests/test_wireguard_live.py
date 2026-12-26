@@ -1,6 +1,6 @@
 """Live WireGuard integration tests: a real tunnel between two network namespaces.
 
-Opt-in (``KENPI_LIVE_WG=1``), needs root, ``ip``, ``wg``, ``wg-quick`` and either the kernel
+Opt-in (``MISSASI_LIVE_WG=1``), needs root, ``ip``, ``wg``, ``wg-quick`` and either the kernel
 WireGuard module or ``wireguard-go`` plus ``/dev/net/tun``. It builds three namespaces
 (Pi, remote phone, unrelated "internet" host) joined by veth pairs, runs the real gateway,
 the real CLI and the real reconcile watcher in the Pi namespace, and drives a reference
@@ -30,7 +30,7 @@ TUN_GW = "10.77.0.1"
 GW_PORT, API_PORT = 8443, 18080
 
 TOOLS = all(shutil.which(t) for t in ("ip", "wg", "wg-quick"))
-ENABLED = os.environ.get("KENPI_LIVE_WG") == "1" and os.geteuid() == 0 and TOOLS
+ENABLED = os.environ.get("MISSASI_LIVE_WG") == "1" and os.geteuid() == 0 and TOOLS
 
 
 def sh(*cmd, ns=None, check=True, env=None, timeout=60, **kw):
@@ -42,9 +42,9 @@ def sh(*cmd, ns=None, check=True, env=None, timeout=60, **kw):
     if check and result.returncode:
         diag = subprocess.run(
             "id; ls -laR " + str(REPO.parent / "x") + " 2>&1 | head -0; "
-            "ls -laZ /tmp/kenpi-livewg-* 2>&1 | head -30; "
-            "ls -la /tmp/kenpi-livewg-*/state/gateway/wireguard 2>&1; "
-            "findmnt -T /tmp 2>&1; aa-status 2>&1 | grep -i -E \"wg|wire|python|bash\"; dmesg 2>&1 | grep -i denied | tail -5; head -c0 /tmp/kenpi-livewg-*/state/gateway/wireguard/wg-kenpi.conf 2>&1; cat /tmp/kenpi-livewg-*/state/gateway/wireguard/wg-kenpi.conf | sed -n 1,3p | cut -c1-12",
+            "ls -laZ /tmp/MISSASI-livewg-* 2>&1 | head -30; "
+            "ls -la /tmp/MISSASI-livewg-*/state/gateway/wireguard 2>&1; "
+            "findmnt -T /tmp 2>&1; aa-status 2>&1 | grep -i -E \"wg|wire|python|bash\"; dmesg 2>&1 | grep -i denied | tail -5; head -c0 /tmp/MISSASI-livewg-*/state/gateway/wireguard/wg-MISSASI.conf 2>&1; cat /tmp/MISSASI-livewg-*/state/gateway/wireguard/wg-MISSASI.conf | sed -n 1,3p | cut -c1-12",
             shell=True, capture_output=True, text=True,
         ).stdout  # fmt: skip
         result.stderr += "\n--- diagnostics ---\n" + diag
@@ -65,7 +65,7 @@ def wait_for(predicate, timeout=20.0, interval=0.4, what="condition"):
 
 
 @unittest.skipUnless(
-    ENABLED, "set KENPI_LIVE_WG=1 and run as root with wg/ip installed"
+    ENABLED, "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed"
 )
 class LiveWireGuardTests(unittest.TestCase):
     """Ordered scenario: later tests rely on state built by earlier ones."""
@@ -78,7 +78,7 @@ class LiveWireGuardTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.tmp = Path(tempfile.mkdtemp(prefix="kenpi-livewg-"))
+        cls.tmp = Path(tempfile.mkdtemp(prefix="MISSASI-livewg-"))
         cls.procs = []
         os.makedirs("/dev/net", exist_ok=True)
         if not os.path.exists("/dev/net/tun"):
@@ -97,7 +97,7 @@ class LiveWireGuardTests(unittest.TestCase):
     @classmethod
     def cleanup_topology(cls):
         for ns in (SRV, PH, PUB):
-            for iface in ("wg-kenpi", "wg-phone"):
+            for iface in ("wg-MISSASI", "wg-phone"):
                 sh("wg-quick", "down", str(cls.tmp / f"{iface}.conf"), ns=ns, check=False,
                    env=cls.env)  # fmt: skip
             sh("ip", "netns", "del", ns, check=False)
@@ -121,9 +121,9 @@ class LiveWireGuardTests(unittest.TestCase):
 
     @classmethod
     def write_config(cls):
-        cfg = cls.tmp / "kenpi.toml"
+        cfg = cls.tmp / "MISSASI.toml"
         cfg.write_text(
-            "[kenpi]\n"
+            "[MISSASI]\n"
             f"api_port = {API_PORT}\n"
             "gateway_enabled = true\n"
             f'gateway_hosts = ["{LAN_SRV}", "{TUN_GW}"]\n'
@@ -141,7 +141,7 @@ class LiveWireGuardTests(unittest.TestCase):
         cls.gateway_log = open(cls.tmp / "gateway.log", "w")
         cls.procs.append(
             subprocess.Popen(
-                ["ip", "netns", "exec", SRV, sys.executable, "-m", "kenpi.main", "--config", str(cls.cfg)],
+                ["ip", "netns", "exec", SRV, sys.executable, "-m", "MISSASI.main", "--config", str(cls.cfg)],
                 cwd=REPO, env={**os.environ, **cls.env}, stdout=cls.gateway_log, stderr=subprocess.STDOUT,
             )
         )  # fmt: skip
@@ -152,7 +152,7 @@ class LiveWireGuardTests(unittest.TestCase):
 
     @classmethod
     def admin(cls, *args, check=True):
-        return sh(sys.executable, "-m", "kenpi.tools.devices", "--config", str(cls.cfg),
+        return sh(sys.executable, "-m", "MISSASI.tools.devices", "--config", str(cls.cfg),
                   *args, ns=SRV, env=cls.env, check=check)  # fmt: skip
 
     @classmethod
@@ -174,7 +174,7 @@ class LiveWireGuardTests(unittest.TestCase):
     @classmethod
     def pair_phone(cls):
         out = cls.admin("pair", "--allow-remote", "--host", LAN_SRV).stdout
-        payload = next(line for line in out.splitlines() if line.startswith("kenpi://"))
+        payload = next(line for line in out.splitlines() if line.startswith("MISSASI://"))
         result = cls.phone("enroll", "--payload", payload, "--name", "live-phone")
         assert result.get("status") == 200, result
         pending = json.loads(cls.admin("pending").stdout.splitlines()[0])
@@ -183,7 +183,7 @@ class LiveWireGuardTests(unittest.TestCase):
         cls.admin("remote", "enable")
         cls.procs.append(
             subprocess.Popen(
-                ["ip", "netns", "exec", SRV, sys.executable, "-m", "kenpi.tools.devices", "--config",
+                ["ip", "netns", "exec", SRV, sys.executable, "-m", "MISSASI.tools.devices", "--config",
                  str(cls.cfg), "remote", "watch", "--interval", "1"],
                 cwd=REPO, env={**os.environ, **cls.env}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
             )
@@ -217,7 +217,7 @@ class LiveWireGuardTests(unittest.TestCase):
             except subprocess.TimeoutExpired:
                 proc.kill()
         cls.tunnel_down() if hasattr(cls, "phone_conf") else None
-        sh("wg-quick", "down", str(cls.tmp / "state/gateway/wireguard/wg-kenpi.conf"), ns=SRV,
+        sh("wg-quick", "down", str(cls.tmp / "state/gateway/wireguard/wg-MISSASI.conf"), ns=SRV,
            env=cls.env, check=False)  # fmt: skip
         for ns in (SRV, PH, PUB):
             sh("ip", "netns", "del", ns, check=False)
@@ -232,7 +232,7 @@ class LiveWireGuardTests(unittest.TestCase):
         return self.phone(cmd, "--host", TUN_GW, *extra)
 
     def handshake_age(self):
-        code, out = self.wg_show(SRV, "wg-kenpi")
+        code, out = self.wg_show(SRV, "wg-MISSASI")
         if code != 0:
             return None
         peers = [row.split("\t") for row in out.strip().splitlines()[1:]]
@@ -246,7 +246,7 @@ class LiveWireGuardTests(unittest.TestCase):
 
     def test_01_watcher_added_peer_and_tunnel_handshakes(self):
         self.assertTrue(
-            wait_for(lambda: self.wg_show(SRV, "wg-kenpi")[0] == 0 and len(self.wg_show(SRV, "wg-kenpi")[1].splitlines()) == 2,
+            wait_for(lambda: self.wg_show(SRV, "wg-MISSASI")[0] == 0 and len(self.wg_show(SRV, "wg-MISSASI")[1].splitlines()) == 2,
                      what="peer added by the watcher"))  # fmt: skip
         sh(
             "ip", "link", "set", "lan1", "down", ns=PH
@@ -339,14 +339,14 @@ class LiveWireGuardTests(unittest.TestCase):
         )
         probe_state = self.tmp / "probe.json"
         done = sh(sys.executable, "-m", "tests.live_client", "enroll", "--state", str(probe_state),
-                  "--payload", f"kenpi://pair?d={encoded}", "--name", "probe", "--host", TUN_GW,
+                  "--payload", f"MISSASI://pair?d={encoded}", "--name", "probe", "--host", TUN_GW,
                   ns=PH, env=self.env, check=False)  # fmt: skip
         reply = json.loads(done.stdout.strip().splitlines()[-1])
         self.assertEqual(reply.get("status"), 403, reply)
 
     def test_07_per_device_remote_permission_and_local_access(self):
         self.admin("deny-remote", self.device_id)
-        wait_for(lambda: self.wg_show(SRV, "wg-kenpi")[1].count("\n") == 1, 15, what="peer removed from the tunnel")  # fmt: skip
+        wait_for(lambda: self.wg_show(SRV, "wg-MISSASI")[1].count("\n") == 1, 15, what="peer removed from the tunnel")  # fmt: skip
         # The tunnel is already cut, so the client cannot see the close frame; the server log proves it closed.
         wait_for(lambda: "WebSocket closed zone=remote code=4403" in self.gateway_text(), 20, what="server closed remote WS")  # fmt: skip
         sh("ip", "link", "set", "lan1", "up", ns=PH)
@@ -356,7 +356,7 @@ class LiveWireGuardTests(unittest.TestCase):
         self.assertNotEqual(self.over_tunnel("snapshot").get("status"), 200)
         self.admin("allow-remote", self.device_id)
         wait_for(
-            lambda: self.wg_show(SRV, "wg-kenpi")[1].count("\n") == 2,
+            lambda: self.wg_show(SRV, "wg-MISSASI")[1].count("\n") == 2,
             15,
             what="peer restored",
         )
@@ -366,7 +366,7 @@ class LiveWireGuardTests(unittest.TestCase):
     def test_08_remote_disabled_drops_the_tunnel_but_not_local_access(self):
         self.admin("remote", "disable")
         wait_for(
-            lambda: self.wg_show(SRV, "wg-kenpi")[0] != 0,
+            lambda: self.wg_show(SRV, "wg-MISSASI")[0] != 0,
             15,
             what="tunnel interface removed",
         )
@@ -375,12 +375,12 @@ class LiveWireGuardTests(unittest.TestCase):
         self.assertEqual(self.phone("snapshot", "--host", LAN_SRV).get("status"), 200)
         sh("ip", "link", "set", "lan1", "down", ns=PH)
         self.admin("remote", "enable")
-        self.assertEqual(self.wg_show(SRV, "wg-kenpi")[0], 0)
+        self.assertEqual(self.wg_show(SRV, "wg-MISSASI")[0], 0)
         wait_for(lambda: self.over_tunnel("snapshot").get("status") == 200, 40, what="remote access re-enabled")  # fmt: skip
 
     def test_09_revocation_is_immediate_everywhere(self):
         self.admin("revoke", self.device_id)
-        wait_for(lambda: self.wg_show(SRV, "wg-kenpi")[1].count("\n") == 1, 15, what="peer removed from the tunnel")  # fmt: skip
+        wait_for(lambda: self.wg_show(SRV, "wg-MISSASI")[1].count("\n") == 1, 15, what="peer removed from the tunnel")  # fmt: skip
         self.assertNotEqual(self.over_tunnel("snapshot").get("status"), 200)
         sh("ip", "link", "set", "lan1", "up", ns=PH)
         for command in ("snapshot", "refresh"):

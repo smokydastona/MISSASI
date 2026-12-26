@@ -8,10 +8,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.assistant import AssistantService
-from kenpi.core.capabilities import INITIAL_CAPABILITIES
-from kenpi.recovery.backup import create_backup, restore_backup
-from kenpi.recovery.destinations import LocalDirectoryDestination
+from MISSASI.assistant import AssistantService
+from MISSASI.core.capabilities import INITIAL_CAPABILITIES
+from MISSASI.recovery.backup import create_backup, restore_backup
+from MISSASI.recovery.destinations import LocalDirectoryDestination
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,7 +37,7 @@ class CleanInstallTests(unittest.TestCase):
                 [
                     sys.executable,
                     "-m",
-                    "kenpi.assistant_cli",
+                    "MISSASI.assistant_cli",
                     "--state-directory",
                     d,
                     "ask",

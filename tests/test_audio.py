@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.voice.audio import (
+from MISSASI.voice.audio import (
     AudioUnavailable,
     WhisperCppTranscriber,
     run_listener,
@@ -56,11 +56,11 @@ class VadTests(unittest.TestCase):
             wav_to_pcm(b"not a wav")
 
     def test_wake_word(self) -> None:
-        words = ["hey kenpi"]
-        self.assertTrue(contains_wake_word("Hey, Kenpi show status", words))
+        words = ["hey MISSASI"]
+        self.assertTrue(contains_wake_word("Hey, MISSASI show status", words))
         self.assertFalse(contains_wake_word("show status", words))
         self.assertEqual(
-            strip_wake_word("Hey Kenpi, show status.", words), "show status"
+            strip_wake_word("Hey MISSASI, show status.", words), "show status"
         )
 
 
@@ -75,7 +75,7 @@ class ListenerTests(unittest.TestCase):
             + tone(15, 4000)
             + tone(30, 0)
         )
-        replies = iter(["hey kenpi status please", "just chatter", None])
+        replies = iter(["hey MISSASI status please", "just chatter", None])
 
         def transcribe(_):
             reply = next(replies)
@@ -84,7 +84,7 @@ class ListenerTests(unittest.TestCase):
             return reply
 
         got = []
-        count = run_listener(stream, transcribe, got.append, ["hey kenpi"])
+        count = run_listener(stream, transcribe, got.append, ["hey MISSASI"])
         self.assertEqual((count, got), (1, ["status please"]))
 
 

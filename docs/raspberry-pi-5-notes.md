@@ -1,11 +1,11 @@
 # Raspberry Pi 5 notes
 
 Every number below comes from third-party published benchmarks (Raspberry Pi, Tom's Hardware,
-Core Electronics, Jeff Geerling) supplied by the project owner. **None were measured on Kenpi's
-Pi.** Treat them as planning inputs, not results. `kenpi.tools.profiler` is the route to real
+Core Electronics, Jeff Geerling) supplied by the project owner. **None were measured on MISSASI's
+Pi.** Treat them as planning inputs, not results. `MISSASI.tools.profiler` is the route to real
 numbers once the hardware is available.
 
-| Topic | Published figure | Consequence for Kenpi |
+| Topic | Published figure | Consequence for MISSASI |
 | --- | --- | --- |
 | CPU | about 2.2-2.4x Pi 4 (Geekbench 6) | Speech models that were too slow on a Pi 4 are candidates, not guarantees; Moonshine/MeloTTS latency is still unmeasured |
 | Video decode | hardware HEVC only; no hardware H.264 decoder | A810 streams that turn out to be H.264 would be decoded in software. Codec is unknown (protocol unverified), so the live-preview budget cannot be set yet |
@@ -14,7 +14,7 @@ numbers once the hardware is available.
 | Cooling | uncooled Pi 5 reaches 80-85 C in under 30 s of sustained load and throttles | Voice inference plus video can sustain load; an active cooler is advisable |
 | Power | 5 V/5 A (27 W) supply needed for full speed with USB peripherals | The vehicle power path must supply this; see `docs/vehicle-power-management.md` |
 
-## What Kenpi checks
+## What MISSASI checks
 
 `board_power` (diagnostics, host subsystem) reads the board model, the supply current the
 firmware advertises, and whether a `pwm-fan` cooling device exists.

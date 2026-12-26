@@ -5,7 +5,7 @@ import stat
 import tempfile
 import unittest
 
-from kenpi.security.devices import (
+from MISSASI.security.devices import (
     ACCESS_TTL_SECONDS,
     CHALLENGE_TTL_SECONDS,
     AuthError,

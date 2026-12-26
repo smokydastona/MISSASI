@@ -3,10 +3,10 @@ import ipaddress
 import tempfile
 import unittest
 
-from kenpi.core.events import EventBus, EventType
-from kenpi.gateway.server import GatewayServer, envelope, validate_bind_host
-from kenpi.security.devices import DeviceRegistry
-from kenpi.security.tls import ensure_certificate, server_context
+from MISSASI.core.events import EventBus, EventType
+from MISSASI.gateway.server import GatewayServer, envelope, validate_bind_host
+from MISSASI.security.devices import DeviceRegistry
+from MISSASI.security.tls import ensure_certificate, server_context
 from tests.gateway_helpers import DeviceKey, WsClient, client_context, http, masked
 
 

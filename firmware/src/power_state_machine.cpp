@@ -1,6 +1,6 @@
-#include "kenpi/power_state_machine.h"
+#include "MISSASI/power_state_machine.h"
 
-namespace kenpi {
+namespace MISSASI {
 
 const char* ToString(PowerState state) {
   switch (state) {
@@ -188,4 +188,4 @@ PowerState VehiclePowerStateMachine::Update(bool ignition_raw, bool link_ok, boo
   return state_;
 }
 
-}  // namespace kenpi
+}  // namespace MISSASI

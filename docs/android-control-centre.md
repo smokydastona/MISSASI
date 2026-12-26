@@ -13,7 +13,7 @@ phone can run operations from a fixed allowlist, only if its device was paired w
 still cannot approve assistant actions. There is no shell, no free-form command and no
 root endpoint.
 
-## Operation broker (`kenpi/management/broker.py`, `GET /api/v1/ops`, `POST /api/v1/ops/run`)
+## Operation broker (`MISSASI/management/broker.py`, `GET /api/v1/ops`, `POST /api/v1/ops/run`)
 
 | Operation | Scope | Risk | Status |
 | --- | --- | --- | --- |
@@ -25,8 +25,8 @@ confirmation token bound to device + operation + arguments and expiring after 60
 bounded pending tokens, per-device rate limit, audit record for every attempt, failures
 reported as failures.
 
-Known limit: `kenpi-status.service` runs with `NoNewPrivileges` and no capabilities, so
-`systemctl restart` will be refused until a polkit rule for the `kenpi` user is installed.
+Known limit: `MISSASI-status.service` runs with `NoNewPrivileges` and no capabilities, so
+`systemctl restart` will be refused until a polkit rule for the `MISSASI` user is installed.
 That rule is not shipped. A refusal is shown to the user, not hidden.
 
 ## Requirement map
@@ -51,7 +51,7 @@ Nothing on this page is hardware-verified.
 - `reboot` and `shutdown` are broker operations (scope `ops.manage`, confirmation token required,
   no arguments). They run `systemctl reboot` / `systemctl poweroff`. Tested with a fake runner only;
   never executed on a real Pi. The dashcam records independently of the Pi.
-- `deploy/50-kenpi-broker.rules` is a polkit rule that lets the `kenpi` user restart only the three
+- `deploy/50-MISSASI-broker.rules` is a polkit rule that lets the `MISSASI` user restart only the three
   allowlisted units and reboot/power off. It uses D-Bus, so it works under `NoNewPrivileges`.
   **Opt-in**: copy it to `/etc/polkit-1/rules.d/` yourself. The installer does not do it, and the
   rule has not been tested against a real polkit daemon.
@@ -63,7 +63,7 @@ Nothing on this page is hardware-verified.
   (port 5900) and looks for `wayvnc`/`x11vnc`. It always reports `streaming_available: false`.
   **Pi Desktop itself is still not built**: no RFB stream, no authenticated tunnel, no Android
   RFB client. The probe only tells the phone whether a server could be tunnelled later.
-- `python -m kenpi.tools.video_bench pipeline|decode` measures Kenpi's frame buffering and, if
+- `python -m MISSASI.tools.video_bench pipeline|decode` measures MISSASI's frame buffering and, if
   ffmpeg is installed, software decode of a supplied file. The pipeline run is synthetic and
   codec-free; neither mode is Gate 2 evidence. Run both on the Pi to get real numbers; the
   figures from this development host are not Pi results and are not recorded.

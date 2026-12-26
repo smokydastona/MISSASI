@@ -1,7 +1,7 @@
 # MISSASI product root
 
 This directory vendors the complete TrailCurrent Godwit source tree used as the
-Linux and Automotive Grade Linux foundation for MISSASI. Kenpi runs inside
+Linux and Automotive Grade Linux foundation for MISSASI. MISSASI runs inside
 MISSASI as a headless Python backend service.
 
 ## Upstream snapshot
@@ -14,13 +14,13 @@ MISSASI as a headless Python backend service.
 
 The vendored tree is intentionally kept under `missasi/godwit/` so its HMI,
 board layers, dial firmware, radio tools, CAD, and image features remain
-traceable to upstream. Kenpi-owned service code must not be added inside that
+traceable to upstream. MISSASI-owned service code must not be added inside that
 tree.
 
-## Kenpi boundary
+## MISSASI boundary
 
 MISSASI uses Godwit as its operating-system, deployment and hardware-integration
-foundation. Kenpi itself is a headless systemd service integrated into the
+foundation. MISSASI itself is a headless systemd service integrated into the
 MISSASI image. The Qt HMI, display, touch, dials, radio, voice and navigation
 components remain optional clients or image features and are not required for
 camera recording or local diagnostics.
@@ -29,16 +29,16 @@ camera recording or local diagnostics.
 
 Review the upstream commit and its license changes before updating this copy.
 Record the new commit here, update the repository's dependency and attribution
-records, then run the headless Kenpi test and image-layer checks.
+records, then run the headless MISSASI test and image-layer checks.
 
 ## Product boundary
 
-MISSASI is the custom TrailCurrent Raspberry Pi OS head unit. Kenpi runs inside
-MISSASI as a headless service. Kenpi-owned code must stay outside
+MISSASI is the custom TrailCurrent Raspberry Pi OS head unit. MISSASI runs inside
+MISSASI as a headless service. MISSASI-owned code must stay outside
 `missasi/godwit/`; changes to the vendored tree must retain upstream attribution
 and license records.
 
-The default Kenpi service is loopback-only and read-only for status. Godwit HMI,
+The default MISSASI service is loopback-only and read-only for status. Godwit HMI,
 display, touch, dials, radio, voice, navigation, gateway, pairing, remote
 access, assistant, diagnostics, camera, and vehicle transports are optional
 clients or features. None is enabled by the default status installation.

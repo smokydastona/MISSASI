@@ -1,6 +1,6 @@
 # ADR 0004 — Backup and restore
 
-Status: Accepted (design). Implementation: engine, local and SFTP destinations, CLI and nightly timer implemented and tested (`kenpi/recovery/`, `kenpi-backup`). SFTP is not validated against a live server; restore has not been exercised on a Pi.
+Status: Accepted (design). Implementation: engine, local and SFTP destinations, CLI and nightly timer implemented and tested (`MISSASI/recovery/`, `MISSASI-backup`). SFTP is not validated against a live server; restore has not been exercised on a Pi.
 
 ## Decision
 Backups are versioned, integrity-checked archives. Restore is a transaction.
@@ -15,7 +15,7 @@ secrets. A restored Pi requires fresh enrolment and credential rotation.
 
 ## Manifest
 ```json
-{"format": "kenpi-backup", "format_version": 1, "kenpi_version": "x.y.z",
+{"format": "MISSASI-backup", "format_version": 1, "MISSASI_version": "x.y.z",
  "created_at": "ISO-8601", "components": [], "checksums": {},
  "includes_media": false}
 ```
@@ -29,7 +29,7 @@ an existing backup, destination adapter interface (first targets: local USB, SFT
 verify integrity → validate manifest/versions → compatibility check →
 pre-restore recovery snapshot → stage → validate staged tree → atomic
 activation → restart services → health checks → report or roll back.
-Dry-run and explicit confirmation are required. A failure never leaves Kenpi
+Dry-run and explicit confirmation are required. A failure never leaves MISSASI
 partially overwritten; revoked credentials are never restored.
 
 ## Acceptance

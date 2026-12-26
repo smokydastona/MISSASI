@@ -4,14 +4,14 @@ import pty
 import unittest
 from pathlib import Path
 
-from kenpi.core.errors import ProtocolError
-from kenpi.vehicle.link import (
+from MISSASI.core.errors import ProtocolError
+from MISSASI.vehicle.link import (
     LinkState,
     SerialPort,
     VehicleCoordinator,
     VehicleLinkService,
 )
-from kenpi.vehicle.messages import (
+from MISSASI.vehicle.messages import (
     DiagnosticRequest,
     DiagnosticResponse,
     DiagnosticStatus,
@@ -23,7 +23,7 @@ from kenpi.vehicle.messages import (
     from_frame_message,
     to_frame_message,
 )
-from kenpi.vehicle.protocol import (
+from MISSASI.vehicle.protocol import (
     VehicleMessage,
     VehicleMessageDecoder,
     encode_message,
@@ -264,8 +264,8 @@ async def _accept() -> bool:
 
 class DiagnosticMessageTests(unittest.TestCase):
     def test_non_read_only_requests_cannot_be_built_or_decoded(self) -> None:
-        from kenpi.core.errors import ProtocolError
-        from kenpi.vehicle.protocol import VehicleMessage
+        from MISSASI.core.errors import ProtocolError
+        from MISSASI.vehicle.protocol import VehicleMessage
 
         for service in (0x04, 0x08, 0x10, 0x27, 0x2E, 0x31, 0x34, 0x3B):
             with self.assertRaises(ProtocolError):
@@ -278,7 +278,7 @@ class DiagnosticMessageTests(unittest.TestCase):
             DiagnosticRequest(1, 1)
 
     def test_response_rules(self) -> None:
-        from kenpi.core.errors import ProtocolError
+        from MISSASI.core.errors import ProtocolError
 
         with self.assertRaises(ProtocolError):
             DiagnosticResponse(1, DiagnosticStatus.OK)
@@ -335,7 +335,7 @@ class DiagnoseTests(unittest.IsolatedAsyncioTestCase):
         await service.stop()
 
     async def test_refuses_without_connection_and_non_read_only(self) -> None:
-        from kenpi.core.errors import ProtocolError
+        from MISSASI.core.errors import ProtocolError
 
         stopped = VehicleLinkService(VehicleCoordinator(), lambda: FakeStream())
         with self.assertRaises(ProtocolError):

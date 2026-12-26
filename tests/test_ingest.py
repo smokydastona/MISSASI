@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.diagnostics.ingest import JournalUnavailable, LogStore, read_journal
+from MISSASI.diagnostics.ingest import JournalUnavailable, LogStore, read_journal
 from tests.test_assistant import make_assistant
 
 FAKE_JOURNALCTL = """
@@ -49,7 +49,7 @@ class JournalTests(unittest.TestCase):
         self.command = (sys.executable, str(script))
 
     def test_real_subprocess_parsed_and_redacted(self):
-        records = read_journal(["kenpi-status.service"], 50, self.command)
+        records = read_journal(["MISSASI-status.service"], 50, self.command)
         self.assertEqual([r.level for r in records], ["ERROR", "INFO"])
         self.assertNotIn("SECRET99", records[0].message)
         self.assertEqual(records[0].timestamp, 1700000000.0)

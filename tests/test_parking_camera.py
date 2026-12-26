@@ -1,6 +1,6 @@
 import unittest
 
-from kenpi.camera.parking import IndependentParkingCamera, ParkingCameraStatus
+from MISSASI.camera.parking import IndependentParkingCamera, ParkingCameraStatus
 
 
 class ParkingCameraTests(unittest.TestCase):

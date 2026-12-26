@@ -7,7 +7,7 @@ pluginManagement {
     plugins {
         id("org.jetbrains.kotlin.jvm") version "2.1.20"
         // Android plugins are only resolvable where the Google repository is reachable.
-        if (System.getenv("KENPI_CORE_ONLY") == null) {
+        if (System.getenv("MISSASI_CORE_ONLY") == null) {
             id("com.android.application") version "8.7.2"
             id("org.jetbrains.kotlin.android") version "2.1.20"
             id("org.jetbrains.kotlin.plugin.compose") version "2.1.20"
@@ -23,6 +23,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "kenpi-companion"
+rootProject.name = "MISSASI-companion"
 include(":core")
-if (System.getenv("KENPI_CORE_ONLY") == null) include(":app")
+if (System.getenv("MISSASI_CORE_ONLY") == null) include(":app")

@@ -1,141 +1,141 @@
 # Why each module is not reachable from a pyproject entry point.
-# Checked by `python -m kenpi.tools.audit --strict`.
+# Checked by `python -m MISSASI.tools.audit --strict`.
 # `blocked:<capability_id> reason` is valid only while that capability is not complete.
 
-[module."kenpi.camera"]
+[module."MISSASI.camera"]
 reason = "blocked:camera_control Package for the unverified A810 Lite adapter; no transport exists"
 
-[module."kenpi.camera.adapter"]
+[module."MISSASI.camera.adapter"]
 reason = "blocked:camera_control No A810 Lite protocol evidence; adapter contract only"
 
-[module."kenpi.camera.commands"]
+[module."MISSASI.camera.commands"]
 reason = "blocked:camera_control Command table has no verified commands"
 
-[module."kenpi.camera.control"]
+[module."MISSASI.camera.control"]
 reason = "blocked:camera_control Needs a verified adapter before it can be composed"
 
-[module."kenpi.camera.lifecycle"]
+[module."MISSASI.camera.lifecycle"]
 reason = "blocked:camera_control Records caller-reported phases; no device to report them"
 
-[module."kenpi.camera.session"]
+[module."MISSASI.camera.session"]
 reason = "blocked:camera_control Session/auth procedure unknown"
 
-[module."kenpi.video"]
+[module."MISSASI.video"]
 reason = "blocked:live_preview No verified camera stream source"
 
-[module."kenpi.video.buffer"]
+[module."MISSASI.video.buffer"]
 reason = "blocked:live_preview Buffer is exercised by tests only until a stream exists"
 
-[module."kenpi.video.pipeline"]
+[module."MISSASI.video.pipeline"]
 reason = "blocked:live_preview No verified camera stream source"
 
-[module."kenpi.vehicle.kline_session"]
+[module."MISSASI.vehicle.kline_session"]
 reason = "blocked:vehicle_power_coordination Simulated-ECU only; no verified vehicle interface"
 
-[module."kenpi.vehicle.simulation"]
+[module."MISSASI.vehicle.simulation"]
 reason = "test-only deterministic controller stream; not imported by the production service"
 
-[module."kenpi.platform"]
+[module."MISSASI.platform"]
 reason = "deterministic service contracts are staged for explicit composition; no default adapter is enabled"
 
-[module."kenpi.platform.contracts"]
+[module."MISSASI.platform.contracts"]
 reason = "deterministic service state models are consumed by future platform adapters; no default adapter is enabled"
 
-[module."kenpi.voice.chatterbox_backend"]
+[module."MISSASI.voice.chatterbox_backend"]
 reason = "isolated inference process: launched by the GPU-host pipeline server, never imported by the gateway"
 
-[module."kenpi.voice.openvoice_backend"]
+[module."MISSASI.voice.openvoice_backend"]
 reason = "isolated inference process: launched by the GPU-host pipeline server, never imported by the gateway"
 
-[module."kenpi.voice.pipeline_server"]
+[module."MISSASI.voice.pipeline_server"]
 reason = "isolated inference process: run on a separate inference host"
 
-[module."kenpi.tools.audit"]
+[module."MISSASI.tools.audit"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.gps_log"]
+[module."MISSASI.tools.gps_log"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.profiler"]
+[module."MISSASI.tools.profiler"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.capture_summary"]
+[module."MISSASI.tools.capture_summary"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.video_bench"]
+[module."MISSASI.tools.video_bench"]
 reason = "operator benchmark run with python -m; not imported by the service"
 
-[module."kenpi.tools.redact"]
+[module."MISSASI.tools.redact"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.register"]
+[module."MISSASI.tools.register"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.release"]
+[module."MISSASI.tools.release"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.report"]
+[module."MISSASI.tools.report"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.research_corpus"]
+[module."MISSASI.tools.research_corpus"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."kenpi.tools.resource_pack"]
+[module."MISSASI.tools.resource_pack"]
 reason = "operator asset generator run with python -m; packaged data is served without importing the generator"
 
-[module."kenpi.trailcurrent"]
+[module."MISSASI.trailcurrent"]
 reason = "headless integration package; composed only when a TrailCurrent transport is configured"
 
-[module."kenpi.trailcurrent.bus"]
+[module."MISSASI.trailcurrent.bus"]
 reason = "transport-neutral publisher boundary; no default transport is enabled"
 
-[module."kenpi.trailcurrent.can"]
+[module."MISSASI.trailcurrent.can"]
 reason = "SocketCAN boundary awaiting vehicle-specific signal mappings and bench evidence"
 
-[module."kenpi.trailcurrent.events"]
+[module."MISSASI.trailcurrent.events"]
 reason = "versioned event serialization used by optional TrailCurrent transports"
 
-[module."kenpi.trailcurrent.mqtt"]
+[module."MISSASI.trailcurrent.mqtt"]
 reason = "MQTT boundary awaiting an explicitly configured broker client"
 
-[module."kenpi.trailcurrent.signals"]
+[module."MISSASI.trailcurrent.signals"]
 reason = "transport-neutral signal schema used by optional TrailCurrent adapters"
 
-[module."kenpi.ui.themes"]
+[module."MISSASI.ui.themes"]
 reason = "packaged resource-pack namespace; themes are loaded through the validated loader"
 
-[module."kenpi.ui.themes.default"]
+[module."MISSASI.ui.themes.default"]
 reason = "packaged default theme data used as the safe fallback"
 
-[module."kenpi.audio"]
+[module."MISSASI.audio"]
 reason = "audio_routing policy package is staged for explicit composition; PipeWire adapter is not attached"
 
-[module."kenpi.audio.service"]
+[module."MISSASI.audio.service"]
 reason = "audio_routing focus policy is unit-tested but remains disconnected until a backend adapter is selected"
 
-[module."kenpi.camera.parking"]
+[module."MISSASI.camera.parking"]
 reason = "blocked:parking_camera Independent reverse-camera policy awaits physical input and signal validation"
 
-[module."kenpi.camera.surround"]
+[module."MISSASI.camera.surround"]
 reason = "blocked:surround_view Calibration and synchronization validator awaits four-camera hardware evidence"
 
-[module."kenpi.intelligence.intents"]
+[module."MISSASI.intelligence.intents"]
 reason = "ai_intent_gateway typed validation boundary is staged for authenticated optional-computer composition"
 
-[module."kenpi.navigation"]
+[module."MISSASI.navigation"]
 reason = "blocked:offline_navigation Offline navigation package awaits selected map, routing, and GNSS adapters"
 
-[module."kenpi.navigation.service"]
+[module."MISSASI.navigation.service"]
 reason = "blocked:offline_navigation GNSS freshness and route policy are contracts until a native adapter is selected"
 
-[module."kenpi.platform.hmi"]
+[module."MISSASI.platform.hmi"]
 reason = "blocked:physical_controls HMI commands and debounce policy await physical input integration"
 
-[module."kenpi.platform.projection"]
+[module."MISSASI.platform.projection"]
 reason = "blocked:phone_projection Projection and telephony state models await vendor transport selection"
 
-[module."kenpi.vehicle.diagnostics"]
+[module."MISSASI.vehicle.diagnostics"]
 reason = "blocked:vehicle_observation Read-only diagnostic models await vehicle-specific decoding and bench evidence"
 
-[module."kenpi.vehicle.power"]
+[module."MISSASI.vehicle.power"]
 reason = "blocked:power_supervision Power policy awaits ESP32 firmware, protected circuitry, and bench evidence"

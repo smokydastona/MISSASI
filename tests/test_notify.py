@@ -4,9 +4,9 @@ import time
 import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from kenpi.core.errors import ConfigurationError
-from kenpi.core.events import Event, EventBus, EventType
-from kenpi.notify.notifier import Notifier, validate_url
+from MISSASI.core.errors import ConfigurationError
+from MISSASI.core.events import Event, EventBus, EventType
+from MISSASI.notify.notifier import Notifier, validate_url
 
 
 class Sink(BaseHTTPRequestHandler):
@@ -69,13 +69,13 @@ class NotifierTests(unittest.TestCase):
         for bad in ("ftp://x/y", "http://", "http://u:p@host/t", "nonsense"):
             with self.assertRaises(ValueError):
                 validate_url(bad)
-        self.assertEqual(validate_url("https://ntfy.sh/kenpi"), "https://ntfy.sh/kenpi")
+        self.assertEqual(validate_url("https://ntfy.sh/MISSASI"), "https://ntfy.sh/MISSASI")
 
     def test_config_rejects_bad_url(self):
-        from kenpi.core.config import KenpiConfig
+        from MISSASI.core.config import MISSASIConfig
 
         with self.assertRaises(ConfigurationError):
-            KenpiConfig(notify_ntfy_url="file:///etc/passwd")
+            MISSASIConfig(notify_ntfy_url="file:///etc/passwd")
 
 
 if __name__ == "__main__":
