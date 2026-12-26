@@ -46,6 +46,7 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [CaringCaribou/caringcaribou](https://github.com/CaringCaribou/caringcaribou) | none/unknown | unknown | reference-only (license unclear) | CAN security tooling: Reference: CAN fuzzing and security testing reference |
 | [GENIVI/CANdevStudio](https://github.com/GENIVI/CANdevStudio) | none/unknown | unknown | reference-only (license unclear) | CAN development tool: Candidate diagnostic tooling; reference only |
 | [Ircama/ELM327-emulator](https://github.com/Ircama/ELM327-emulator) | none/unknown | unknown | reference-only (license unclear) | ELM327 simulation: Simulation target for OBD-II development without a vehicle |
+| [Pbartek/pyobd-pi](https://github.com/Pbartek/pyobd-pi) | none/unknown | unknown | reference-only (license unclear) | Pi OBD-II tooling: Reference: OBD-II data retrieval and decoding reference |
 | [PiCCANTE](https://github.com/PiCCANTE) | none/unknown | unknown | reference-only (license unclear) | Pi CAN development board reference: Hardware interface reference |
 | [bgunson/onboardpi](https://github.com/bgunson/onboardpi) | none/unknown | unknown | reference-only (license unclear) | Pi CAN vehicle interface reference: Hardware wiring reference for Pi-to-vehicle boundary |
 | [brendan-w/python-OBD](https://github.com/brendan-w/python-OBD) | none/unknown | unknown | reference-only (license unclear) | Generic OBD-II Python library: Candidate OBD-II decoder for read-only observation |
@@ -56,6 +57,7 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [commaai/openpilot](https://github.com/commaai/openpilot) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | Vehicle integration stack: Architecture reference only; out of scope |
 | [commaai/panda](https://github.com/commaai/panda) | none/unknown | unknown | reference-only (license unclear) | CAN hardware interface: Reference: CAN hardware interface and bridge reference |
 | [danielhrisca/asammdf](https://github.com/danielhrisca/asammdf) | none/unknown | unknown | reference-only (license unclear) | Measurement data recording: Candidate trip telemetry recording format |
+| [fr3ts0n/AndrOBD](https://github.com/fr3ts0n/AndrOBD) | none/unknown | unknown | reference-only (license unclear) | Android OBD-II application: Reference: Android OBD-II client reference |
 | [hardbyte/python-can](https://github.com/hardbyte/python-can) | LGPL-3.0 | 2026-07-01 | reference-only (copyleft) | CAN interface library: Only if vehicle CAN access is added; LGPL |
 | [iDoka/awesome-canbus](https://github.com/iDoka/awesome-canbus) | none/unknown | unknown | reference-only (license unclear) | CAN ecosystem catalog: Reference for CAN tools and license review |
 | [keatsane/can-logger](https://github.com/keatsane/can-logger) | none/unknown | unknown | reference-only (license unclear) | CAN logging: Candidate passive CAN capture tool |
@@ -282,6 +284,7 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [iovisor/bcc](https://github.com/iovisor/bcc) | none/unknown | unknown | reference-only (license unclear) | eBPF toolset: Reference: kernel and performance tooling reference |
 | [memfault/memfault-firmware-sdk](https://github.com/memfault/memfault-firmware-sdk) | none/unknown | unknown | reference-only (license unclear) | Firmware observability SDK: Reference: crash and telemetry collection reference |
 | [mendersoftware/mender](https://github.com/mendersoftware/mender) | none/unknown | unknown | reference-only (license unclear) | Device update and inventory platform: Reference: fleet update and remote management reference |
+| [netdata/netdata](https://github.com/netdata/netdata) | none/unknown | unknown | reference-only (license unclear) | Real-time system monitoring: Reference: live system monitoring and alerting reference |
 | [prometheus/prometheus](https://github.com/prometheus/prometheus) | none/unknown | unknown | reference-only (license unclear) | Metrics and alerting: Reference: metrics and alerting reference |
 | [rauc/rauc](https://github.com/rauc/rauc) | none/unknown | unknown | reference-only (license unclear) | Signed embedded Linux update and rollback system: Phase 0 comparative source audit target; platform dependency candidate |
 | [sbabic/swupdate](https://github.com/sbabic/swupdate) | none/unknown | unknown | reference-only (license unclear) | Software update framework: Reference: firmware update and rollback reference |

@@ -1495,3 +1495,21 @@ slug = "FreeRTOS/FreeRTOS"
 category = "hardware"
 role = "Real-time operating system"
 kenpi_use = "Reference: RTOS kernel and scheduling reference"
+
+[[project]]
+slug = "fr3ts0n/AndrOBD"
+category = "can"
+role = "Android OBD-II application"
+kenpi_use = "Reference: Android OBD-II client reference"
+
+[[project]]
+slug = "Pbartek/pyobd-pi"
+category = "can"
+role = "Pi OBD-II tooling"
+kenpi_use = "Reference: OBD-II data retrieval and decoding reference"
+
+[[project]]
+slug = "netdata/netdata"
+category = "quality"
+role = "Real-time system monitoring"
+kenpi_use = "Reference: live system monitoring and alerting reference"
