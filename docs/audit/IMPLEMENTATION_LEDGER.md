@@ -60,6 +60,23 @@ Validation:
 - `python -m compileall -q MISSASI tests`: passed.
 - Integration into the service composition root is not yet claimed; it is the next lifecycle step.
 
+## Milestone 2: bounded service lifecycle
+
+Status: `SOFTWARE_VALIDATED`.
+
+Completed:
+
+- Added configurable positive start and stop timeouts to `ServiceCoordinator`.
+- Preserved reverse-order cleanup and cancellation shielding while bounding hung lifecycle operations.
+- Exposed lifecycle timeout policy in the coordinator diagnostic snapshot.
+- Added regression tests for startup rollback and shutdown timeout failures.
+
+Validation:
+
+- `python -m unittest tests.test_coordinator tests.test_task_supervisor -v`: passed, 13 tests.
+- `python -m compileall -q MISSASI tests`: passed.
+- Strict integration audit and capability register: passed.
+
 ## Commit log
 
 | Commit | Branch / remote | Scope | Verification |

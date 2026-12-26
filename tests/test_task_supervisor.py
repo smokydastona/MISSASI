@@ -26,7 +26,9 @@ class TaskSupervisorTests(unittest.IsolatedAsyncioTestCase):
 
         first = self.supervisor.submit("first", blocked)
         await started.wait()
-        second = self.supervisor.submit("second", lambda: asyncio.sleep(0, result="second"))
+        second = self.supervisor.submit(
+            "second", lambda: asyncio.sleep(0, result="second")
+        )
         with self.assertRaises(TaskQueueFull):
             self.supervisor.submit("third", lambda: asyncio.sleep(0, result="third"))
         release.set()

@@ -19,7 +19,43 @@ class RecordingService:
         self.events.append(f"stop:{self.name}")
 
 
+class SlowService(RecordingService):
+    def __init__(
+        self, name: str, events: list[str], *, slow_start: bool = False
+    ) -> None:
+        super().__init__(name, events)
+        self.slow_start = slow_start
+
+    async def start(self) -> None:
+        if self.slow_start:
+            await asyncio.sleep(1)
+        await super().start()
+
+    async def stop(self) -> None:
+        await asyncio.sleep(1)
+        await super().stop()
+
+
 class CoordinatorTests(unittest.IsolatedAsyncioTestCase):
+    async def test_start_timeout_rolls_back_and_records_failure(self) -> None:
+        coordinator = ServiceCoordinator(
+            (SlowService("slow", [], slow_start=True),), start_timeout=0.01
+        )
+        with self.assertRaises(asyncio.TimeoutError):
+            await coordinator.start()
+        self.assertEqual(
+            coordinator.describe()["failures"], {"SlowService": "TimeoutError"}
+        )
+
+    async def test_stop_timeout_is_bounded_and_records_failure(self) -> None:
+        coordinator = ServiceCoordinator((SlowService("slow", []),), stop_timeout=0.01)
+        await coordinator.start()
+        with self.assertRaises(BaseExceptionGroup):
+            await coordinator.stop()
+        self.assertEqual(
+            coordinator.describe()["failures"], {"SlowService": "TimeoutError"}
+        )
+
     async def test_describe_reports_order_and_all_started(self) -> None:
         events: list[str] = []
         coordinator = ServiceCoordinator((RecordingService("a", events),))
