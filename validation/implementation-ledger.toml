@@ -149,10 +149,10 @@ known_limitations = [
   "Archive sections for unconfigured camera, audio, vehicle, firmware, and hardware adapters are explicit unavailable states",
   "Physical power and performance histories require their real event publishers",
 ]
-commit_sha = "ed98b2a"
-remote_push_verification = "verified: origin/main=ed98b2a"
+commit_sha = "02f116e"
+remote_push_verification = "verified: origin/main=02f116e"
 ci_status = "pending: GitHub workflows not yet observed"
-next_action = "Add archive validation and retention controls"
+next_action = "Add real power/performance event publishers and retention policy controls"
 
 [[phase]]
 id = "phase-3"
