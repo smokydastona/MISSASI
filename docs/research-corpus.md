@@ -74,7 +74,10 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [350d/70Mai_A800S_Firmware](https://github.com/350d/70Mai_A800S_Firmware) | MIT | 2026-08-24 | may-depend (permissive; confirm per component) | Custom firmware for A800S: Related-model lead only |
 | [350d/70Mai_A810S_Firmware](https://github.com/350d/70Mai_A810S_Firmware) | none/unknown | 2026-08-12 | reference-only (license unclear) | Custom firmware for A810S (not Lite): Evidence lead: HTTP control with signature validation, RTSP preview, FTP/telnet in this fork; do NOT assume A810 Lite parity |
 | [ClanSlum/Kino](https://github.com/ClanSlum/Kino) | none/unknown | 2026-03-06 | reference-only (license unclear) | A810 viewer (React Native): BLE pairing, signed HTTP CGI, RTSP live: Strongest protocol lead found; no license, so observe only; target is A810, not Lite |
+| [Sr-bgb/70mai_http_to_sftp](https://github.com/Sr-bgb/70mai_http_to_sftp) | none/unknown | unknown | reference-only (license unclear) | Android app for 70mai HTTP file backup with protocol docs: CGI endpoint and signing reference; GPL-3.0, reference-only |
+| [Tooelite/70mai_dash_cam_a800s_kitchen](https://github.com/Tooelite/70mai_dash_cam_a800s_kitchen) | none/unknown | unknown | reference-only (license unclear) | Linux shell pipeline for A800S firmware patching: Firmware unpack/repack reference for DR2800; do not flash to A810 Lite |
 | [XuZhen86/70MaiM300Toolbox](https://github.com/XuZhen86/70MaiM300Toolbox) | none/unknown | 2024-06-29 | reference-only (license unclear) | Python CLI for M300: Different model; protocol cross-check only |
+| [geo-chen/70mai](https://github.com/geo-chen/70mai) | none/unknown | unknown | reference-only (license unclear) | Community protocol research on 70mai Dash Cam 1S: Read-only probing patterns (RTSP, HTTP file listing, pairing bypass); unverified against A810 Lite |
 | [sparkcyf/70mai-gps-log-viasualizer](https://github.com/sparkcyf/70mai-gps-log-viasualizer) | none/unknown | 2026-07-14 | reference-only (license unclear) | A810 GPS log visualizer: Related to kenpi/tools/gps_log.py |
 | [vlw/70mai-a810-cn-mod](https://github.com/vlw/70mai-a810-cn-mod) | MIT | 2026-11-03 | may-depend (permissive; confirm per component) | Firmware builder for A810 PRO (CN): Lead on firmware structure; different model |
 
@@ -345,4 +348,5 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [http://linux-chenxing.org/boards/dashcamlite.html](https://github.com/http://linux-chenxing.org/boards/dashcamlite.html) | none/unknown | unknown | reference-only (license unclear) | 70mai Dash Cam Lite SD-card boot documentation: Older SigmaStar Mercury5 hardware reference; unrelated to A810 Lite |
 | [https://www.openroadcode.org/](https://github.com/https://www.openroadcode.org/) | none/unknown | unknown | reference-only (license unclear) | Automotive code resource: Web research reference only |

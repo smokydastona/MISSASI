@@ -392,6 +392,24 @@ role = "Python CLI for M300"
 kenpi_use = "Different model; protocol cross-check only"
 
 [[project]]
+slug = "geo-chen/70mai"
+category = "dashcam"
+role = "Community protocol research on 70mai Dash Cam 1S"
+kenpi_use = "Read-only probing patterns (RTSP, HTTP file listing, pairing bypass); unverified against A810 Lite"
+
+[[project]]
+slug = "Sr-bgb/70mai_http_to_sftp"
+category = "dashcam"
+role = "Android app for 70mai HTTP file backup with protocol docs"
+kenpi_use = "CGI endpoint and signing reference; GPL-3.0, reference-only"
+
+[[project]]
+slug = "Tooelite/70mai_dash_cam_a800s_kitchen"
+category = "dashcam"
+role = "Linux shell pipeline for A800S firmware patching"
+kenpi_use = "Firmware unpack/repack reference for DR2800; do not flash to A810 Lite"
+
+[[project]]
 slug = "guysoft/OctoPi"
 category = "pi"
 role = "Pi image builder for OctoPrint (GPL-3.0 shell/config)"
@@ -733,6 +751,12 @@ slug = "https://www.openroadcode.org/"
 category = "web"
 role = "Automotive code resource"
 kenpi_use = "Web research reference only"
+
+[[project]]
+slug = "http://linux-chenxing.org/boards/dashcamlite.html"
+category = "web"
+role = "70mai Dash Cam Lite SD-card boot documentation"
+kenpi_use = "Older SigmaStar Mercury5 hardware reference; unrelated to A810 Lite"
 
 [[project]]
 slug = "https://gpsd.gitlab.io/gpsd/"
