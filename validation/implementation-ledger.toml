@@ -249,9 +249,31 @@ remaining_tasks = ["Implement and validate all requirements"]
 [[phase]]
 id = "phase-11-17"
 name = "Kenpi, CarPlay, updates, surround, AI, plugins, and Android companion"
-status = "NOT_STARTED"
+status = "IN_PROGRESS"
 requirements = ["A810 Lite evidence-driven integration", "CarPlay feasibility", "Signed updates", "Surround view", "Mordecai integration", "Plugin SDK", "Android companion"]
-remaining_tasks = ["Implement and validate all requirements"]
+completed_tasks = [
+  "Implemented metadata-only versioned plugin manifests",
+  "Implemented plugin compatibility discovery and persistent enable/disable state",
+  "Rejected unsafe vehicle-write, shell, power-control, and firmware-flash permissions",
+  "Added plugin lifecycle and invalid/incompatible manifest tests",
+]
+remaining_tasks = [
+  "Implement signed update transaction and rollback",
+  "Complete evidence-driven A810 Lite integration when captures/hardware exist",
+  "Complete surround-view, Mordecai, and Android companion acceptance work",
+]
+changed_files = ["kenpi/plugins/__init__.py", "kenpi/plugins/manager.py", "tests/test_plugins.py"]
+tests_added = ["tests/test_plugins.py"]
+tests_executed = ["python -m unittest tests.test_plugins tests.test_register tests.test_diagnostics_cli -v", "python -m compileall -q kenpi tests"]
+test_results = ["19 tests passed", "register ok", "compileall passed"]
+performance_measurements = []
+security_findings = ["Plugin discovery does not import arbitrary code; forbidden safety permissions are rejected"]
+hardware_evidence = []
+known_limitations = ["Reference plugin adapters and physical hardware validation remain pending"]
+commit_sha = ""
+remote_push_verification = "pending"
+ci_status = "pending"
+next_action = "Continue feasible signed-update and release validation work"
 
 [[phase]]
 id = "phase-18-21"
