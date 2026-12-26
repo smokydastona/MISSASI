@@ -67,14 +67,17 @@ def http_get(url: str, timeout: float = 5.0) -> str:
 
 def port_open(host: str, port: int, timeout: float = 1.0) -> bool:
     """Return True if TCP ``port`` on ``host`` is reachable."""
+    s: socket.socket | None = None
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         s.settimeout(timeout)
         s.connect((host, port))
-        s.close()
         return True
     except OSError:
         return False
+    finally:
+        if s is not None:
+            s.close()
 
 
 def signkey_for_bind(user_id: str) -> str:
