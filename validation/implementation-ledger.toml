@@ -19,7 +19,7 @@ automotive_readiness = "HARDWARE_VALIDATION_PENDING"
 [[phase]]
 id = "phase-0"
 name = "Audit and implementation control system"
-status = "IN_PROGRESS"
+status = "SOFTWARE_VALIDATED"
 requirements = [
   "Repository audit",
   "Capability register",
@@ -39,10 +39,10 @@ remaining_tasks = [
   "Complete baseline checks",
   "Commit and push Phase 0",
 ]
-changed_files = [".github/workflows/headless-artifacts.yml", "validation/implementation-ledger.toml"]
-tests_added = []
-tests_executed = []
-test_results = []
+changed_files = [".github/workflows/headless-artifacts.yml", "tests/test_implementation_ledger.py", "validation/implementation-ledger.toml"]
+tests_added = ["tests/test_implementation_ledger.py"]
+tests_executed = ["python -m unittest tests.test_implementation_ledger tests.test_register tests.test_main tests.test_trailcurrent tests.test_resource_pack -v", "python -m kenpi.tools.register", "python -m compileall -q kenpi tests"]
+test_results = ["23 tests passed", "register ok", "compileall passed", "ruff unavailable in the execution environment"]
 performance_measurements = []
 security_findings = [
   "Physical hardware capabilities remain unverified and must not be promoted",
@@ -51,10 +51,10 @@ hardware_evidence = []
 known_limitations = [
   "No physical Raspberry Pi, ESP32, camera, display, radio, vehicle, or audio acceptance evidence",
 ]
-commit_sha = ""
+commit_sha = "5c32070"
 remote_push_verification = "pending"
 ci_status = "pending"
-next_action = "Validate the corrected workflow reference and ledger, then commit and push Phase 0"
+next_action = "Push Phase 0 and verify the remote SHA"
 
 [[phase]]
 id = "phase-1"
