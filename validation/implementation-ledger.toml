@@ -100,10 +100,10 @@ known_limitations = [
   "Hardware-specific readings remain unavailable on the Android-host execution environment",
   "Trace and hardware adapter commands report explicit unavailable state until real adapters exist",
 ]
-commit_sha = "cfb69f6"
-remote_push_verification = "verified: origin/main=cfb69f6"
+commit_sha = "158f596"
+remote_push_verification = "verified: origin/main=158f596"
 ci_status = "pending: GitHub workflows not yet observed"
-next_action = "Continue with the remaining Diagnostic Centre integration"
+next_action = "Begin Phase 2 diagnostic flight recorder"
 
 [[phase]]
 id = "phase-2"
