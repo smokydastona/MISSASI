@@ -234,10 +234,10 @@ known_limitations = [
   "ESP32-S3 firmware remains intentionally idle until BoardConfig is bench verified",
   "No vehicle electrical or hardware acceptance evidence exists",
 ]
-commit_sha = ""
-remote_push_verification = "pending"
-ci_status = "pending"
-next_action = "Commit the Phase 4 software boundary and continue with independent HMI/media implementation while hardware evidence is pending"
+commit_sha = "855ccd4"
+remote_push_verification = "verified: origin/main=855ccd4"
+ci_status = "pending: GitHub workflows not yet observed"
+next_action = "Continue Phase 4 heartbeat/watchdog adapter work; hardware evidence remains pending"
 
 [[phase]]
 id = "phase-5-10"
