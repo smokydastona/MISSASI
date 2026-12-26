@@ -208,7 +208,7 @@ requirements = ["Power state machine", "ESP32 supervision", "Safe shutdown", "Fi
 completed_tasks = [
   "Preserved the fail-safe unconfigured BoardConfig behavior",
   "Kept Pi-to-controller typed messages and power state machine bounded and read-only",
-  "Made the native firmware test compiler selectable through CXX"
+  "Made the native firmware test compiler selectable through CXX",
   "Added software recovery portability for restricted runtimes",
 ]
 remaining_tasks = [

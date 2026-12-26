@@ -2,6 +2,15 @@
 # Checked by `python -m MISSASI.tools.audit --strict`.
 # `blocked:<capability_id> reason` is valid only while that capability is not complete.
 
+[module."MISSASI.plugins"]
+reason = "plugin manifests and lifecycle are operator-managed; no default plugin is enabled"
+
+[module."MISSASI.plugins.manager"]
+reason = "plugin manager is invoked by explicit configuration and tests; it is not a default service dependency"
+
+[module."MISSASI.tools.a810_probe"]
+reason = "operator read-only probe run with python -m; target-camera evidence is unavailable"
+
 [module."MISSASI.camera"]
 reason = "blocked:camera_control Package for the unverified A810 Lite adapter; no transport exists"
 
