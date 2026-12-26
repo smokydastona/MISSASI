@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from kenpi.diagnostics.recorder import DiagnosticFlightRecorder
+from kenpi.diagnostics.recorder import DiagnosticFlightRecorder, validate_bundle
 
 
 class FlightRecorderTests(unittest.TestCase):
@@ -48,6 +48,17 @@ class FlightRecorderTests(unittest.TestCase):
             self.assertTrue((output / "event-timeline.jsonl").read_text().strip())
             camera = json.loads((output / "camera-health.json").read_text())
             self.assertFalse(camera["available"])
+            validation = validate_bundle(output)
+            self.assertTrue(validation["valid"])
+            self.assertGreater(validation["files_checked"], 3)
+
+    def test_validation_rejects_modified_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            recorder = DiagnosticFlightRecorder(Path(directory) / "state")
+            output = recorder.export_bundle(Path(directory) / "bundle")
+            (output / "manifest.json").write_text("{}", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                validate_bundle(output)
 
 
 if __name__ == "__main__":

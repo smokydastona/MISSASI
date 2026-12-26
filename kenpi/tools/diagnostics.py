@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from kenpi.diagnostics.recorder import DiagnosticFlightRecorder
+from kenpi.diagnostics.recorder import DiagnosticFlightRecorder, validate_bundle
 from kenpi.diagnostics.system import collect_network
 from kenpi.services.health import collect_host_health
 
@@ -74,6 +74,18 @@ def _export(arguments: argparse.Namespace) -> dict[str, Any]:
     return {"available": True, "output": str(output), "files": files}
 
 
+def _delete_bundle(arguments: argparse.Namespace) -> dict[str, Any]:
+    if not arguments.confirm:
+        raise ValueError("deletion requires --confirm")
+    path = Path(arguments.path)
+    if not path.is_dir():
+        raise ValueError("diagnostic bundle directory does not exist")
+    import shutil
+
+    shutil.rmtree(path)
+    return {"deleted": True, "path": str(path)}
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="missasi", description="MISSASI Diagnostic Centre")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -104,6 +116,19 @@ def build_parser() -> argparse.ArgumentParser:
     export_parser = export_sub.add_parser("export")
     export_parser.add_argument("--output", required=True)
     export_parser.set_defaults(handler=_export)
+    validate_parser = export_sub.add_parser("validate")
+    validate_parser.add_argument("bundle")
+    validate_parser.set_defaults(handler=lambda args: validate_bundle(Path(args.bundle)))
+    inspect_parser = export_sub.add_parser("inspect")
+    inspect_parser.add_argument("bundle")
+    inspect_parser.set_defaults(handler=lambda args: {
+        "manifest": json.loads((Path(args.bundle) / "manifest.json").read_text(encoding="utf-8")),
+        "files": sorted(str(path.relative_to(Path(args.bundle))) for path in Path(args.bundle).rglob("*") if path.is_file()),
+    })
+    delete_parser = export_sub.add_parser("delete")
+    delete_parser.add_argument("path")
+    delete_parser.add_argument("--confirm", action="store_true")
+    delete_parser.set_defaults(handler=lambda args: _delete_bundle(args))
     return parser
 
 

@@ -16,6 +16,29 @@ from pathlib import Path
 from typing import Any, Callable, Mapping
 
 
+def validate_bundle(bundle: Path) -> dict[str, Any]:
+    """Validate a bundle manifest and every recorded checksum."""
+    manifest_path = bundle / "manifest.json"
+    checksum_path = bundle / "SHA256SUMS"
+    if not manifest_path.is_file() or not checksum_path.is_file():
+        raise ValueError("diagnostic bundle is missing manifest.json or SHA256SUMS")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("format") != "missasi-diagnostic-bundle":
+        raise ValueError("unsupported diagnostic bundle format")
+    checked = 0
+    for line in checksum_path.read_text(encoding="utf-8").splitlines():
+        digest, separator, relative = line.partition("  ")
+        if not separator or len(digest) != 64:
+            raise ValueError("invalid checksum entry")
+        target = (bundle / relative).resolve()
+        if bundle.resolve() not in target.parents or not target.is_file():
+            raise ValueError("checksum references a file outside the bundle")
+        if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"checksum mismatch: {relative}")
+        checked += 1
+    return {"valid": True, "format": manifest["format"], "files_checked": checked, "manifest": manifest}
+
+
 class DiagnosticFlightRecorder:
     """Record observed events and preserve a bounded pre/post-failure window."""
 
@@ -121,6 +144,15 @@ class DiagnosticFlightRecorder:
             raise ValueError("limit must be positive")
         with self._lock:
             return list(self._events)[-limit:]
+
+    def clear(self) -> None:
+        with self._lock:
+            self._events.clear()
+            self._active_capture = None
+            try:
+                self._events_path.unlink(missing_ok=True)
+            except OSError as error:
+                self._persistence_error = type(error).__name__
 
     def export_bundle(
         self,
