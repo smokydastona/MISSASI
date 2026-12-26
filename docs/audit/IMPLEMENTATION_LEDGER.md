@@ -42,6 +42,24 @@ Remaining:
 - Continue implementation from the next coherent subsystem, beginning with typed lifecycle/health/task boundaries.
 - Commit and push this milestone after the verification set is complete.
 
+## Milestone 1: bounded asynchronous task supervisor
+
+Status: `SOFTWARE_VALIDATED` for the reusable primitive; production service wiring remains in progress.
+
+Completed:
+
+- Added a fixed-worker, bounded-queue task supervisor.
+- Added explicit backpressure rejection without creating leaked coroutine objects.
+- Added per-task timeout, cancellation, failure accounting and shutdown cancellation.
+- Added an observable supervisor snapshot for diagnostics.
+- Added focused tests for queue capacity, timeout, failure, cancellation and post-close rejection.
+
+Validation:
+
+- `python -m unittest tests.test_task_supervisor -v`: passed, 3 tests.
+- `python -m compileall -q MISSASI tests`: passed.
+- Integration into the service composition root is not yet claimed; it is the next lifecycle step.
+
 ## Commit log
 
 | Commit | Branch / remote | Scope | Verification |

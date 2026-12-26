@@ -94,6 +94,9 @@ It has no default GPIO assignments; see [`firmware/README.md`](firmware/README.m
 - [Security](docs/security.md)
 - [Android companion](docs/android-companion.md)
 - [Testing](docs/testing.md)
+- [Full system audit](docs/audit/FULL_SYSTEM_AUDIT.md)
+- [Feature matrix](docs/audit/FEATURE_MATRIX.md)
+- [Hardware validation](docs/audit/HARDWARE_VALIDATION.md)
 
 ## CI and evidence
 

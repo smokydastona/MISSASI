@@ -2,6 +2,9 @@
 # Checked by `python -m MISSASI.tools.audit --strict`.
 # `blocked:<capability_id> reason` is valid only while that capability is not complete.
 
+[module."MISSASI.services.tasks"]
+reason = "bounded task supervisor is a reusable service primitive exercised by focused tests; service wiring is staged for the lifecycle integration milestone"
+
 [module."MISSASI.plugins"]
 reason = "plugin manifests and lifecycle are operator-managed; no default plugin is enabled"
 
