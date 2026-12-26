@@ -30,6 +30,12 @@ CATEGORIES = frozenset(
         "quality",
         "api",
         "dashcam",
+        "navigation",
+        "camera",
+        "os",
+        "web",
+        "voice",
+        "phone",
     }
 )
 # Licenses whose code must not be copied into this MIT project.

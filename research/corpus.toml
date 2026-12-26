@@ -474,3 +474,286 @@ slug = "rauc/rauc"
 category = "quality"
 role = "Signed embedded Linux update and rollback system"
 kenpi_use = "Phase 0 comparative source audit target; platform dependency candidate"
+
+
+[[project]]
+slug = "lamemakes/pilot-drive"
+category = "headunit"
+role = "Infotainment web frontend reference"
+kenpi_use = "UI reference only; no automotive transport integration claim"
+
+[[project]]
+slug = "viktorgino/headunit-desktop"
+category = "headunit"
+role = "Raspberry Pi headunit desktop reference"
+kenpi_use = "UI/kiosk reference only"
+
+[[project]]
+slug = "blakereuben/pi-auto-headunit"
+category = "headunit"
+role = "Pi headunit reference"
+kenpi_use = "UI/reference only"
+
+[[project]]
+slug = "average-web-dev/openhu"
+category = "headunit"
+role = "Open headunit web UI reference"
+kenpi_use = "UI reference only"
+
+[[project]]
+slug = "rish3119/Vehicle-Infotainment-System"
+category = "headunit"
+role = "Vehicle infotainment dashboard reference"
+kenpi_use = "UI/reference only"
+
+[[project]]
+slug = "AKJ7/CANExplorer"
+category = "can"
+role = "CAN traffic analyzer"
+kenpi_use = "Diagnostic tooling; reference only"
+
+[[project]]
+slug = "bgunson/onboardpi"
+category = "can"
+role = "Pi CAN vehicle interface reference"
+kenpi_use = "Hardware wiring reference for Pi-to-vehicle boundary"
+
+[[project]]
+slug = "brendan-w/python-OBD"
+category = "can"
+role = "Generic OBD-II Python library"
+kenpi_use = "Candidate OBD-II decoder for read-only observation"
+
+[[project]]
+slug = "pylessard/python-udsoncan"
+category = "can"
+role = "UDS diagnostic transport"
+kenpi_use = "Candidate ISO-14229/UDS transport for diagnostic sessions"
+
+[[project]]
+slug = "danielhrisca/asammdf"
+category = "can"
+role = "Measurement data recording"
+kenpi_use = "Candidate trip telemetry recording format"
+
+[[project]]
+slug = "Ircama/ELM327-emulator"
+category = "can"
+role = "ELM327 simulation"
+kenpi_use = "Simulation target for OBD-II development without a vehicle"
+
+[[project]]
+slug = "PiCCANTE"
+category = "can"
+role = "Pi CAN development board reference"
+kenpi_use = "Hardware interface reference"
+
+[[project]]
+slug = "keatsane/can-logger"
+category = "can"
+role = "CAN logging"
+kenpi_use = "Candidate passive CAN capture tool"
+
+[[project]]
+slug = "iDoka/awesome-canbus"
+category = "can"
+role = "CAN ecosystem catalog"
+kenpi_use = "Reference for CAN tools and license review"
+
+[[project]]
+slug = "GENIVI/CANdevStudio"
+category = "can"
+role = "CAN development tool"
+kenpi_use = "Candidate diagnostic tooling; reference only"
+
+[[project]]
+slug = "berry-audio/berryaudio"
+category = "media"
+role = "Pi audio system reference"
+kenpi_use = "Audio stack reference for Raspberry Pi"
+
+[[project]]
+slug = "RASPIAUDIOadmin/Digital-Radio-for-Raspberry-Pi"
+category = "media"
+role = "AM/FM radio hardware reference"
+kenpi_use = "Tuner hardware and reference implementation for Pi"
+
+[[project]]
+slug = "HEnquist/camilladsp"
+category = "media"
+role = "Advanced speaker DSP"
+kenpi_use = "Candidate DSP for speaker crossover, time alignment, and equalizer"
+
+[[project]]
+slug = "HEnquist/camillagui"
+category = "media"
+role = "CamillaDSP configuration UI"
+kenpi_use = "UI reference for audio settings only"
+
+[[project]]
+slug = "music-assistant/server"
+category = "media"
+role = "Extensible music server"
+kenpi_use = "Candidate music service reference"
+
+[[project]]
+slug = "SREERAJSVT/SiSeriesRadio"
+category = "media"
+role = "Si-series radio tuner reference"
+kenpi_use = "Tuner driver reference"
+
+[[project]]
+slug = "theori-io/nrsc5"
+category = "media"
+role = "NRSC-5 HD Radio demodulator"
+kenpi_use = "HD Radio reference where supported"
+
+[[project]]
+slug = "jackaudio/jack2"
+category = "media"
+role = "Audio routing reference"
+kenpi_use = "Architecture reference for low-latency routing"
+
+[[project]]
+slug = "bobrathbone/piradio6"
+category = "media"
+role = "Pi radio implementation"
+kenpi_use = "AM/FM implementation reference"
+
+[[project]]
+slug = "maplibre/maplibre-native-qt"
+category = "navigation"
+role = "Qt map rendering"
+kenpi_use = "Candidate Qt map renderer for native navigation"
+
+[[project]]
+slug = "graphhopper/graphhopper"
+category = "navigation"
+role = "Offline routing engine"
+kenpi_use = "Candidate offline routing engine"
+
+[[project]]
+slug = "osmandapp/OsmAnd"
+category = "navigation"
+role = "Offline navigation reference"
+kenpi_use = "Navigation UX reference"
+
+[[project]]
+slug = "navit-gps/navit"
+category = "navigation"
+role = "Native automotive navigation"
+kenpi_use = "Candidate offline navigation stack"
+
+[[project]]
+slug = "Framstag/libosmscout"
+category = "navigation"
+role = "Offline map search"
+kenpi_use = "Candidate address/POI search library"
+
+[[project]]
+slug = "onthegomap/planetiler"
+category = "navigation"
+role = "Offline vector map generation"
+kenpi_use = "Candidate regional offline map generator"
+
+[[project]]
+slug = "opencv/opencv"
+category = "camera"
+role = "Image processing and calibration"
+kenpi_use = "Candidate camera calibration and image processing library"
+
+[[project]]
+slug = "libcamera-org/libcamera"
+category = "camera"
+role = "Linux camera interfaces"
+kenpi_use = "Candidate camera interface abstraction"
+
+[[project]]
+slug = "raspberrypi/picamera2"
+category = "camera"
+role = "Raspberry Pi camera support"
+kenpi_use = "Candidate Pi camera driver integration"
+
+[[project]]
+slug = "neozhaoliang/surround-view-system-introduction"
+category = "camera"
+role = "Surround view research candidate"
+kenpi_use = "Surround view design reference; URL needs verification"
+
+[[project]]
+slug = "github.com/buildroot/buildroot"
+category = "os"
+role = "Embedded Linux build system"
+kenpi_use = "Candidate image build system reference"
+
+[[project]]
+slug = "github.com/openembedded/openembedded-core"
+category = "os"
+role = "Embedded Linux build system"
+kenpi_use = "Candidate AGL-derived build reference"
+
+[[project]]
+slug = "lvgl/lvgl"
+category = "os"
+role = "Embedded GUI library"
+kenpi_use = "Candidate lightweight HMI rendering reference"
+
+[[project]]
+slug = "candle-usb/candleLight_fw"
+category = "os"
+role = "ESP32 USB-CAN firmware reference"
+kenpi_use = "Firmware transport reference for ESP32-CAN boundary"
+
+[[project]]
+slug = "google/oss-fuzz"
+category = "test"
+role = "Continuous fuzzing"
+kenpi_use = "Candidate fuzz testing infrastructure"
+
+[[project]]
+slug = "catchorg/Catch2"
+category = "test"
+role = "C++ unit tests"
+kenpi_use = "Candidate C++ test framework for firmware"
+
+[[project]]
+slug = "qemu/qemu"
+category = "test"
+role = "Hardware emulation"
+kenpi_use = "Candidate firmware simulation environment"
+
+[[project]]
+slug = "snakers4/silero-vad"
+category = "voice"
+role = "Voice activity detection"
+kenpi_use = "Candidate offline voice activity detection"
+
+[[project]]
+slug = "https://www.openroadcode.org/"
+category = "web"
+role = "Automotive code resource"
+kenpi_use = "Web research reference only"
+
+[[project]]
+slug = "https://gpsd.gitlab.io/gpsd/"
+category = "navigation"
+role = "GNSS receiver service"
+kenpi_use = "Candidate GNSS service integration"
+
+[[project]]
+slug = "https://www.automotivelinux.org/"
+category = "os"
+role = "Automotive Grade Linux project"
+kenpi_use = "AGL design reference; Raspberry Pi OS remains the deployment target"
+
+[[project]]
+slug = "rhysmorgan134/react-carplay"
+category = "phone"
+role = "CarPlay integration reference"
+kenpi_use = "Candidate CarPlay integration architecture"
+
+[[project]]
+slug = "f1xpl/aasdk"
+category = "phone"
+role = "Android Auto protocol infrastructure"
+kenpi_use = "Candidate Android Auto protocol infrastructure"

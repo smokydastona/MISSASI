@@ -20,7 +20,7 @@ This document records source-level review of candidate projects before MISSASI a
 
 | Rank | Project | MISSASI decision question | Initial reuse posture | Audit status |
 |---:|---|---|---|---|
-| 1 | [f-io/LIVI](https://github.com/f-io/LIVI) | Does its projection, audio, video, and multi-display design fit the selected Pi hardware and licenses? | source audit required | pending |
+| 1 | [f-io/LIVI](https://github.com/f-io/LIVI) | Does its projection, audio, video, and multi-display design fit the selected Pi hardware and licenses? | source audit required | reviewed |
 | 2 | [mrmees/openauto-prodigy](https://github.com/mrmees/openauto-prodigy) | Which Qt/QML, wireless Android Auto, Bluetooth calling, and plugin boundaries are reusable or only referential? | source audit required | pending |
 | 3 | [trailcurrentoss/TrailCurrentGodwit](https://github.com/trailcurrentoss/TrailCurrentGodwit) | Which HMI, board, dial, radio, and image layers are already present in the pinned vendored snapshot? | vendored snapshot; preserve attribution | pending |
 | 4 | [RobDeGeorge/OCTAVE](https://github.com/RobDeGeorge/OCTAVE) | Can telemetry, trip recording, simulation, and dashboard patterns inform Kenpi without importing UI ownership? | design reference first | pending |
@@ -58,6 +58,60 @@ Each completed review must add a subsection with this structure:
 - **Reference-only:** source may be inspected, but code is not copied or linked into the MIT-oriented product.
 - **Rejected:** unsuitable for license, security, maintenance, platform, or product-boundary reasons.
 
+## Audit: LIVI
+
+Reviewed commit or release:
+- Repository `https://github.com/f-io/LIVI`, branch `main` as retrieved on 2026-12-25.
+
+License and relevant notices:
+- GPL-3.0 license declared in the repository header and `LICENSE`. Copyleft: reference-only under MISSASI's MIT-oriented policy. A separate integration strategy would be required before any code is copied or linked.
+
+Build system and target architecture:
+- Rust application built with Cargo, packaged with `cargo xtask`.
+- Native binaries for Linux x86_64/arm64, macOS arm64/x64, Android arm64, iOS arm64.
+- Raspberry Pi OS Trixie (Debian 13) listed as tested for Pi Zero 2 W, Pi 3, Pi 4, CM 4, Pi 5 and CM 5.
+- Build dependencies include GStreamer, OpenSSL, Wayland, libseat/libinput/libgbm, BlueZ, hostapd, nftables, iw, rfkill, Avahi, PulseAudio utilities.
+
+Relevant files and symbols:
+- `native/` — Rust core, audio pipeline, projection, and API.
+- `android/` — Android application package.
+- `scripts/install/install.sh` — distribution installer.
+- `API.md` — COVESA VSS 6.1 over VISS 3.3 vehicle API over WebSocket and HTTPS with JWT tokens.
+- `LIVI-OS.md` — embedded LIVI OS build.
+
+Runtime and IPC boundary:
+- Native CarPlay and Android Auto implementation with wired and wireless sessions.
+- Vehicle API publishes/submits COVESA VSS signals over WebSocket and HTTPS.
+- Multi-session support for multiple connected phones.
+- HTTP update endpoint at `http://livi.local` and `:8080`.
+
+Hardware assumptions:
+- Bluetooth and Wi-Fi interfaces for wireless CarPlay/Android Auto.
+- USB port for wired sessions.
+- GNSS receiver on serial port, NMEA-0183, optional u-blox UBX polling.
+- RTL-SDR (RTL2832U with R820T2) or Raontech DAB+ sticks.
+- VA-API driver for optional hardware video decode.
+
+Security and failure behavior:
+- MFi authentication required for CarPlay accessory side; certificate import is not bundled or distributed.
+- AirPlay PTP ports are bound only while streaming, with local-clock fallback.
+- Wireless Android Auto internet sharing is over Bluetooth because Google limits Wi-Fi internet during wireless Auto.
+
+MISSASI integration location:
+- Design reference for projection, radio, GPS, multi-display, and DSP architecture.
+- Not a MISSASI dependency; GPL-3.0 prevents code adoption under the current policy.
+
+Reuse classification:
+- Reference-only.
+
+Tests or evidence required:
+- Raspberry Pi 5 bench test for projection latency, audio underrun, radio reception, and GPS fix.
+- Wireless session pairing and reconnection with actual phones.
+- MFi authentication path and certificate handling.
+
+Rejected alternatives:
+- None yet.
+
 ## Current decision
 
-Phase 0 does not add runtime dependencies. The existing Kenpi contracts, capability register, Godwit vendoring boundary, and host-only verification remain the controlling architecture until the ten reviews and the hardware bill of materials are complete.
+Phase 0 does not add runtime dependencies. The existing Kenpi contracts, capability register, Godwit vendoring boundary, and host-only verification remain the controlling architecture until the remaining nine reviews and the hardware bill of materials are complete.

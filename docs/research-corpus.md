@@ -12,17 +12,36 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [hoppscotch/hoppscotch](https://github.com/hoppscotch/hoppscotch) | MIT | 2026-11-05 | may-depend (permissive; confirm per component) | API client: Alternative |
 | [usebruno/bruno](https://github.com/usebruno/bruno) | MIT | 2026-11-06 | may-depend (permissive; confirm per component) | API client: Capture/replay collections for the camera contract |
 
+## camera
+
+| Project | License | Last push | Reuse policy | Role / Kenpi use |
+|---|---|---|---|---|
+| [libcamera-org/libcamera](https://github.com/libcamera-org/libcamera) | none/unknown | unknown | reference-only (license unclear) | Linux camera interfaces: Candidate camera interface abstraction |
+| [neozhaoliang/surround-view-system-introduction](https://github.com/neozhaoliang/surround-view-system-introduction) | none/unknown | unknown | reference-only (license unclear) | Surround view research candidate: Surround view design reference; URL needs verification |
+| [opencv/opencv](https://github.com/opencv/opencv) | none/unknown | unknown | reference-only (license unclear) | Image processing and calibration: Candidate camera calibration and image processing library |
+| [raspberrypi/picamera2](https://github.com/raspberrypi/picamera2) | none/unknown | unknown | reference-only (license unclear) | Raspberry Pi camera support: Candidate Pi camera driver integration |
+
 ## can
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [AKJ7/CANExplorer](https://github.com/AKJ7/CANExplorer) | none/unknown | unknown | reference-only (license unclear) | CAN traffic analyzer: Diagnostic tooling; reference only |
+| [GENIVI/CANdevStudio](https://github.com/GENIVI/CANdevStudio) | none/unknown | unknown | reference-only (license unclear) | CAN development tool: Candidate diagnostic tooling; reference only |
+| [Ircama/ELM327-emulator](https://github.com/Ircama/ELM327-emulator) | none/unknown | unknown | reference-only (license unclear) | ELM327 simulation: Simulation target for OBD-II development without a vehicle |
+| [PiCCANTE](https://github.com/PiCCANTE) | none/unknown | unknown | reference-only (license unclear) | Pi CAN development board reference: Hardware interface reference |
+| [bgunson/onboardpi](https://github.com/bgunson/onboardpi) | none/unknown | unknown | reference-only (license unclear) | Pi CAN vehicle interface reference: Hardware wiring reference for Pi-to-vehicle boundary |
+| [brendan-w/python-OBD](https://github.com/brendan-w/python-OBD) | none/unknown | unknown | reference-only (license unclear) | Generic OBD-II Python library: Candidate OBD-II decoder for read-only observation |
 | [cantools/cantools](https://github.com/cantools/cantools) | MIT | 2026-11-04 | may-depend (permissive; confirm per component) | CAN DBC codec: Only if CAN is added |
 | [collin80/SavvyCAN](https://github.com/collin80/SavvyCAN) | MIT | 2026-11-04 | may-depend (permissive; confirm per component) | CAN analyzer: Diagnostic tooling |
 | [commaai/opendbc](https://github.com/commaai/opendbc) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | CAN databases: Reference; vehicle-specific |
 | [commaai/openpilot](https://github.com/commaai/openpilot) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | Vehicle integration stack: Architecture reference only; out of scope |
+| [danielhrisca/asammdf](https://github.com/danielhrisca/asammdf) | none/unknown | unknown | reference-only (license unclear) | Measurement data recording: Candidate trip telemetry recording format |
 | [hardbyte/python-can](https://github.com/hardbyte/python-can) | LGPL-3.0 | 2026-07-01 | reference-only (copyleft) | CAN interface library: Only if vehicle CAN access is added; LGPL |
+| [iDoka/awesome-canbus](https://github.com/iDoka/awesome-canbus) | none/unknown | unknown | reference-only (license unclear) | CAN ecosystem catalog: Reference for CAN tools and license review |
+| [keatsane/can-logger](https://github.com/keatsane/can-logger) | none/unknown | unknown | reference-only (license unclear) | CAN logging: Candidate passive CAN capture tool |
 | [linux-can/can-utils](https://github.com/linux-can/can-utils) | none/unknown | 2026-10-14 | reference-only (license unclear) | SocketCAN tools: Diagnostic tooling |
 | [openvehicles/Open-Vehicle-Monitoring-System-3](https://github.com/openvehicles/Open-Vehicle-Monitoring-System-3) | NOASSERTION | 2026-11-01 | reference-only (license unclear) | Vehicle monitoring firmware: Reference for ignition/12V monitoring design |
+| [pylessard/python-udsoncan](https://github.com/pylessard/python-udsoncan) | none/unknown | unknown | reference-only (license unclear) | UDS diagnostic transport: Candidate ISO-14229/UDS transport for diagnostic sessions |
 
 ## dashcam
 
@@ -54,14 +73,19 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [PiDashLab/EMU-PiDashboard](https://github.com/PiDashLab/EMU-PiDashboard) | GPL-3.0 | 2025-12-08 | reference-only (copyleft) | Qt/QML Pi dashboard with SocketCAN: UI/kiosk reference; GPL |
 | [RobDeGeorge/OCTAVE](https://github.com/RobDeGeorge/OCTAVE) | none/unknown | unknown | reference-only (license unclear) | Automotive telemetry and dashboard reference: Phase 0 comparative source audit target; design reference until reviewed |
 | [aa-proxy/aa-proxy-rs](https://github.com/aa-proxy/aa-proxy-rs) | GPL-2.0 | 2026-11-05 | reference-only (copyleft) | Android Auto protocol proxy (Rust): Protocol reference only; Kenpi is not an Android Auto receiver |
+| [average-web-dev/openhu](https://github.com/average-web-dev/openhu) | none/unknown | unknown | reference-only (license unclear) | Open headunit web UI reference: UI reference only |
+| [blakereuben/pi-auto-headunit](https://github.com/blakereuben/pi-auto-headunit) | none/unknown | unknown | reference-only (license unclear) | Pi headunit reference: UI/reference only |
 | [f-io/LIVI](https://github.com/f-io/LIVI) | none/unknown | unknown | reference-only (license unclear) | Linux in-vehicle infotainment reference: Phase 0 comparative source audit target; no compatibility or adoption claim |
 | [f1xpl/openauto](https://github.com/f1xpl/openauto) | none/unknown | 2024-12-12 | reference-only (license unclear) | Original OpenAuto: Upstream of OpenCarDev fork; no license declared |
+| [lamemakes/pilot-drive](https://github.com/lamemakes/pilot-drive) | none/unknown | unknown | reference-only (license unclear) | Infotainment web frontend reference: UI reference only; no automotive transport integration claim |
 | [mrmees/openauto-prodigy](https://github.com/mrmees/openauto-prodigy) | none/unknown | unknown | reference-only (license unclear) | Qt/QML Android Auto and infotainment reference: Phase 0 comparative source audit target; no compatibility or adoption claim |
 | [nisargjhaveri/WirelessAndroidAutoDongle](https://github.com/nisargjhaveri/WirelessAndroidAutoDongle) | MIT | 2025-07-27 | may-depend (permissive; confirm per component) | Pi wireless Android Auto dongle: Reference for Pi USB gadget/Bluetooth handoff |
 | [openDsh/dash](https://github.com/openDsh/dash) | GPL-3.0 | 2024-10-25 | reference-only (copyleft) | Qt/QML Android Auto + vehicle dashboard: Reference for touchscreen navigation and camera/media tabs; GPL, do not copy code |
 | [opencardev/crankshaft](https://github.com/opencardev/crankshaft) | GPL-3.0 | 2026-10-04 | reference-only (copyleft) | Pi Android Auto distribution: Reference for Pi image/boot/kiosk integration |
 | [opencardev/openauto](https://github.com/opencardev/openauto) | GPL-3.0 | 2026-02-10 | reference-only (copyleft) | Android Auto head unit (Qt): Reference only; needs phone projection, not a Pi-as-source path |
+| [rish3119/Vehicle-Infotainment-System](https://github.com/rish3119/Vehicle-Infotainment-System) | none/unknown | unknown | reference-only (license unclear) | Vehicle infotainment dashboard reference: UI/reference only |
 | [trailcurrentoss/TrailCurrentGodwit](https://github.com/trailcurrentoss/TrailCurrentGodwit) | none/unknown | unknown | reference-only (license unclear) | TrailCurrent Godwit upstream foundation: Pinned vendored snapshot is under missasi/godwit; audit upstream changes before updates |
+| [viktorgino/headunit-desktop](https://github.com/viktorgino/headunit-desktop) | none/unknown | unknown | reference-only (license unclear) | Raspberry Pi headunit desktop reference: UI/kiosk reference only |
 
 ## integration
 
@@ -85,10 +109,48 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 | [AlexxIT/go2rtc](https://github.com/AlexxIT/go2rtc) | MIT | 2026-11-05 | may-depend (permissive; confirm per component) | Stream bridge: Candidate bridge for RTSP to MSE/WebRTC/MJPEG in the dashboard |
 | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | NOASSERTION | 2026-11-07 | reference-only (license unclear) | Decode/transcode: Candidate decoder via subprocess; verify build license flags |
 | [GStreamer/gstreamer](https://github.com/GStreamer/gstreamer) | NOASSERTION | 2026-11-06 | reference-only (license unclear) | Media pipeline framework: Candidate RTSP/H.264 decode path on Pi (hardware decode) |
+| [HEnquist/camilladsp](https://github.com/HEnquist/camilladsp) | none/unknown | unknown | reference-only (license unclear) | Advanced speaker DSP: Candidate DSP for speaker crossover, time alignment, and equalizer |
+| [HEnquist/camillagui](https://github.com/HEnquist/camillagui) | none/unknown | unknown | reference-only (license unclear) | CamillaDSP configuration UI: UI reference for audio settings only |
+| [RASPIAUDIOadmin/Digital-Radio-for-Raspberry-Pi](https://github.com/RASPIAUDIOadmin/Digital-Radio-for-Raspberry-Pi) | none/unknown | unknown | reference-only (license unclear) | AM/FM radio hardware reference: Tuner hardware and reference implementation for Pi |
+| [SREERAJSVT/SiSeriesRadio](https://github.com/SREERAJSVT/SiSeriesRadio) | none/unknown | unknown | reference-only (license unclear) | Si-series radio tuner reference: Tuner driver reference |
+| [berry-audio/berryaudio](https://github.com/berry-audio/berryaudio) | none/unknown | unknown | reference-only (license unclear) | Pi audio system reference: Audio stack reference for Raspberry Pi |
 | [bluenviron/mediamtx](https://github.com/bluenviron/mediamtx) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | RTSP/WebRTC/HLS server: Candidate bridge: camera RTSP to browser-friendly stream |
+| [bobrathbone/piradio6](https://github.com/bobrathbone/piradio6) | none/unknown | unknown | reference-only (license unclear) | Pi radio implementation: AM/FM implementation reference |
+| [jackaudio/jack2](https://github.com/jackaudio/jack2) | none/unknown | unknown | reference-only (license unclear) | Audio routing reference: Architecture reference for low-latency routing |
 | [mpv-player/mpv](https://github.com/mpv-player/mpv) | NOASSERTION | 2026-11-07 | reference-only (license unclear) | Media player: Candidate local playback of downloaded clips |
+| [music-assistant/server](https://github.com/music-assistant/server) | none/unknown | unknown | reference-only (license unclear) | Extensible music server: Candidate music service reference |
 | [pipewire/pipewire](https://github.com/pipewire/pipewire) | none/unknown | unknown | reference-only (license unclear) | Central Linux audio and media graph: Phase 0 comparative source audit target; platform dependency candidate |
 | [pipewire/wireplumber](https://github.com/pipewire/wireplumber) | none/unknown | unknown | reference-only (license unclear) | PipeWire session and policy manager: Phase 0 comparative source audit target; platform dependency candidate |
+| [theori-io/nrsc5](https://github.com/theori-io/nrsc5) | none/unknown | unknown | reference-only (license unclear) | NRSC-5 HD Radio demodulator: HD Radio reference where supported |
+
+## navigation
+
+| Project | License | Last push | Reuse policy | Role / Kenpi use |
+|---|---|---|---|---|
+| [Framstag/libosmscout](https://github.com/Framstag/libosmscout) | none/unknown | unknown | reference-only (license unclear) | Offline map search: Candidate address/POI search library |
+| [graphhopper/graphhopper](https://github.com/graphhopper/graphhopper) | none/unknown | unknown | reference-only (license unclear) | Offline routing engine: Candidate offline routing engine |
+| [https://gpsd.gitlab.io/gpsd/](https://github.com/https://gpsd.gitlab.io/gpsd/) | none/unknown | unknown | reference-only (license unclear) | GNSS receiver service: Candidate GNSS service integration |
+| [maplibre/maplibre-native-qt](https://github.com/maplibre/maplibre-native-qt) | none/unknown | unknown | reference-only (license unclear) | Qt map rendering: Candidate Qt map renderer for native navigation |
+| [navit-gps/navit](https://github.com/navit-gps/navit) | none/unknown | unknown | reference-only (license unclear) | Native automotive navigation: Candidate offline navigation stack |
+| [onthegomap/planetiler](https://github.com/onthegomap/planetiler) | none/unknown | unknown | reference-only (license unclear) | Offline vector map generation: Candidate regional offline map generator |
+| [osmandapp/OsmAnd](https://github.com/osmandapp/OsmAnd) | none/unknown | unknown | reference-only (license unclear) | Offline navigation reference: Navigation UX reference |
+
+## os
+
+| Project | License | Last push | Reuse policy | Role / Kenpi use |
+|---|---|---|---|---|
+| [candle-usb/candleLight_fw](https://github.com/candle-usb/candleLight_fw) | none/unknown | unknown | reference-only (license unclear) | ESP32 USB-CAN firmware reference: Firmware transport reference for ESP32-CAN boundary |
+| [github.com/buildroot/buildroot](https://github.com/github.com/buildroot/buildroot) | none/unknown | unknown | reference-only (license unclear) | Embedded Linux build system: Candidate image build system reference |
+| [github.com/openembedded/openembedded-core](https://github.com/github.com/openembedded/openembedded-core) | none/unknown | unknown | reference-only (license unclear) | Embedded Linux build system: Candidate AGL-derived build reference |
+| [https://www.automotivelinux.org/](https://github.com/https://www.automotivelinux.org/) | none/unknown | unknown | reference-only (license unclear) | Automotive Grade Linux project: AGL design reference; Raspberry Pi OS remains the deployment target |
+| [lvgl/lvgl](https://github.com/lvgl/lvgl) | none/unknown | unknown | reference-only (license unclear) | Embedded GUI library: Candidate lightweight HMI rendering reference |
+
+## phone
+
+| Project | License | Last push | Reuse policy | Role / Kenpi use |
+|---|---|---|---|---|
+| [f1xpl/aasdk](https://github.com/f1xpl/aasdk) | none/unknown | unknown | reference-only (license unclear) | Android Auto protocol infrastructure: Candidate Android Auto protocol infrastructure |
+| [rhysmorgan134/react-carplay](https://github.com/rhysmorgan134/react-carplay) | none/unknown | unknown | reference-only (license unclear) | CarPlay integration reference: Candidate CarPlay integration architecture |
 
 ## pi
 
@@ -132,9 +194,24 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 |---|---|---|---|---|
 | [HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis) | NOASSERTION | 2026-11-06 | reference-only (license unclear) | Property tests: Candidate for protocol decoder fuzzing |
 | [ThrowTheSwitch/Unity](https://github.com/ThrowTheSwitch/Unity) | MIT | 2026-10-31 | may-depend (permissive; confirm per component) | Embedded C tests: Already referenced in platformio.ini |
+| [catchorg/Catch2](https://github.com/catchorg/Catch2) | none/unknown | unknown | reference-only (license unclear) | C++ unit tests: Candidate C++ test framework for firmware |
 | [google/googletest](https://github.com/google/googletest) | BSD-3-Clause | 2026-11-07 | may-depend (permissive; confirm per component) | C++ tests: Alternative to the current assertion macros |
+| [google/oss-fuzz](https://github.com/google/oss-fuzz) | none/unknown | unknown | reference-only (license unclear) | Continuous fuzzing: Candidate fuzz testing infrastructure |
 | [microsoft/playwright](https://github.com/microsoft/playwright) | Apache-2.0 | 2026-11-07 | may-depend (permissive; confirm per component) | Browser automation: Candidate for dashboard browser tests |
 | [niwciu/PY_MICRO_HIL](https://github.com/niwciu/PY_MICRO_HIL) | NOASSERTION | 2026-05-11 | reference-only (license unclear) | Pi hardware-in-the-loop framework: Candidate for bench acceptance automation |
 | [pytest-dev/pytest](https://github.com/pytest-dev/pytest) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | Python tests: Not adopted: suite uses unittest with no deps |
+| [qemu/qemu](https://github.com/qemu/qemu) | none/unknown | unknown | reference-only (license unclear) | Hardware emulation: Candidate firmware simulation environment |
 | [renode/renode](https://github.com/renode/renode) | NOASSERTION | 2026-11-06 | reference-only (license unclear) | Embedded simulation: Possible firmware simulation; evaluate ESP32-S3 support first |
 | [robotframework/robotframework](https://github.com/robotframework/robotframework) | Apache-2.0 | 2026-11-03 | may-depend (permissive; confirm per component) | Acceptance tests: Optional for hardware acceptance procedures |
+
+## voice
+
+| Project | License | Last push | Reuse policy | Role / Kenpi use |
+|---|---|---|---|---|
+| [snakers4/silero-vad](https://github.com/snakers4/silero-vad) | none/unknown | unknown | reference-only (license unclear) | Voice activity detection: Candidate offline voice activity detection |
+
+## web
+
+| Project | License | Last push | Reuse policy | Role / Kenpi use |
+|---|---|---|---|---|
+| [https://www.openroadcode.org/](https://github.com/https://www.openroadcode.org/) | none/unknown | unknown | reference-only (license unclear) | Automotive code resource: Web research reference only |
