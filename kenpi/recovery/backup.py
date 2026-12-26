@@ -490,7 +490,13 @@ def _restore_media(archive: Path, root: Path, manifest: Manifest) -> list[Path]:
                     shutil.copyfileobj(handle, out, 1 << 20)
                     out.flush()
                     os.fsync(out.fileno())
-                os.link(tmp, dest)
+                if hasattr(os, "link"):
+                    os.link(tmp, dest)
+                else:
+                    with open(dest, "xb") as out, open(tmp, "rb") as source:
+                        shutil.copyfileobj(source, out, 1 << 20)
+                        out.flush()
+                        os.fsync(out.fileno())
                 added.append(dest)
             except FileExistsError:
                 pass

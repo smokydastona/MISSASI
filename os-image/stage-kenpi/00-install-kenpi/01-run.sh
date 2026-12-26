@@ -31,3 +31,19 @@ install -d -m 0755 "${ROOTFS_DIR}/etc/systemd/system"
 install -m 0644 "$release/source/deploy/kenpi-status.service" \
 	"${ROOTFS_DIR}/etc/systemd/system/kenpi-status.service"
 echo "$KENPI_COMMIT" > "${ROOTFS_DIR}/opt/kenpi/KENPI_COMMIT"
+install -d -m 0755 "${ROOTFS_DIR}/opt/kenpi/manifests"
+cat > "${ROOTFS_DIR}/opt/kenpi/manifests/release-manifest.json" <<EOF
+{
+  "product": "MISSASI",
+  "component": "kenpi",
+  "commit": "${KENPI_COMMIT}",
+  "architecture": "arm64",
+  "image_pipeline": "RPi-Distro/pi-gen",
+  "hardware_validation": "pending",
+  "safe_defaults": {
+    "camera_enabled": false,
+    "vehicle_uart_enabled": false,
+    "api_host": "127.0.0.1"
+  }
+}
+EOF

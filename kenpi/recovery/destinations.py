@@ -82,9 +82,15 @@ class LocalDirectoryDestination(BackupDestination):
                 shutil.copyfileobj(src, dst, 1 << 20)
                 dst.flush()
                 os.fsync(dst.fileno())
-            os.link(
-                partial, final
-            )  # fails if the name appeared meanwhile: no overwrite
+            if hasattr(os, "link"):
+                os.link(partial, final)  # fails if the name appeared meanwhile: no overwrite
+            else:
+                # Some restricted Python runtimes omit hard-link support. Keep
+                # the same no-overwrite guarantee with an exclusive destination.
+                with open(final, "xb") as dst, open(partial, "rb") as src:
+                    shutil.copyfileobj(src, dst, 1 << 20)
+                    dst.flush()
+                    os.fsync(dst.fileno())
         except FileExistsError:
             raise BackupError(f"{name} already exists; refusing to overwrite") from None
         finally:

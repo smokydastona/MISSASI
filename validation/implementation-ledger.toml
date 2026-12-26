@@ -157,9 +157,48 @@ next_action = "Add real power/performance event publishers and retention policy 
 [[phase]]
 id = "phase-3"
 name = "Production Raspberry Pi operating system"
-status = "NOT_STARTED"
+status = "SOFTWARE_VALIDATED"
 requirements = ["Reproducible image", "Boot and recovery", "Hardware discovery", "Backup and restore"]
-remaining_tasks = ["Implement and validate all requirements"]
+completed_tasks = [
+  "Added deterministic MISSASI release manifest to the pinned pi-gen stage",
+  "Allowed the service to persist diagnostics under its bounded state directory",
+  "Added image pipeline safety and manifest tests",
+  "Fixed recovery media and backup destination portability when os.link is unavailable",
+]
+remaining_tasks = [
+  "Build the image in a privileged ARM64-capable environment",
+  "Boot and validate the image on Raspberry Pi 4 and Pi 5 hardware",
+  "Add measured first-boot, recovery, and filesystem resilience evidence",
+]
+changed_files = [
+  "os-image/stage-kenpi/00-install-kenpi/01-run.sh",
+  "deploy/kenpi-status.service",
+  "kenpi/recovery/destinations.py",
+  "kenpi/recovery/backup.py",
+  "tests/test_os_image.py",
+]
+tests_added = ["tests/test_os_image.py"]
+tests_executed = [
+  "python -m unittest tests.test_os_image tests.test_recovery -v",
+  "python -m compileall -q kenpi tests",
+  "bash -n os-image/build.sh os-image/stage-kenpi/00-install-kenpi/01-run.sh os-image/stage-kenpi/00-install-kenpi/02-run-chroot.sh",
+]
+test_results = [
+  "40 tests passed",
+  "compileall passed",
+  "shell syntax checks passed",
+]
+performance_measurements = []
+security_findings = ["Systemd write access is limited to /var/lib/kenpi; image defaults remain loopback-only and vehicle integrations disabled"]
+hardware_evidence = []
+known_limitations = [
+  "Image generation requires Docker, loop devices, binfmt, and ARM64-capable host support",
+  "No physical Raspberry Pi boot evidence is available",
+]
+commit_sha = ""
+remote_push_verification = "pending"
+ci_status = "pending"
+next_action = "Commit and push Phase 3 software improvements; hardware boot validation remains pending"
 
 [[phase]]
 id = "phase-4"
