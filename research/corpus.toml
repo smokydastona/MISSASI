@@ -859,3 +859,213 @@ slug = "android.googlesource.com/platform/packages/modules/adb/"
 category = "phone"
 role = "Android Debug Bridge"
 kenpi_use = "Reference: Android device tooling and device-control reference"
+
+[[project]]
+slug = "alsa-project"
+category = "media"
+role = "ALSA sound framework"
+kenpi_use = "Reference: Linux audio stack and device access"
+
+[[project]]
+slug = "arkq/bluez-alsa"
+category = "media"
+role = "Bluetooth Audio ALSA backend"
+kenpi_use = "Reference: Bluetooth audio playback reference"
+
+[[project]]
+slug = "wwmm/easyeffects"
+category = "media"
+role = "Audio effects processor"
+kenpi_use = "Reference: audio effects and filtering reference"
+
+[[project]]
+slug = "jaakkopasanen/AutoEq"
+category = "media"
+role = "Headphone equalization data"
+kenpi_use = "Reference: equalizer profile reference"
+
+[[project]]
+slug = "lsp-plugins/lsp-plugins"
+category = "media"
+role = "Linux audio plugin framework"
+kenpi_use = "Reference: audio plugin and effects reference"
+
+[[project]]
+slug = "xiph/rnnoise"
+category = "media"
+role = "Noise suppression"
+kenpi_use = "Reference: noise reduction for voice capture"
+
+[[project]]
+slug = "xiph/speexdsp"
+category = "media"
+role = "Speex DSP library"
+kenpi_use = "Reference: speech signal processing reference"
+
+[[project]]
+slug = "MusicPlayerDaemon/MPD"
+category = "media"
+role = "Music player daemon"
+kenpi_use = "Reference: headless music server reference"
+
+[[project]]
+slug = "mopidy/mopidy"
+category = "media"
+role = "Extensible music server"
+kenpi_use = "Reference: extensible music server reference"
+
+[[project]]
+slug = "librespot-org/librespot"
+category = "media"
+role = "Spotify client library"
+kenpi_use = "Reference: streaming client library reference"
+
+[[project]]
+slug = "badaix/snapcast"
+category = "media"
+role = "Synced multi-room audio"
+kenpi_use = "Reference: synchronized audio output reference"
+
+[[project]]
+slug = "videolan/vlc"
+category = "media"
+role = "Media player"
+kenpi_use = "Reference: media playback and format support reference"
+
+[[project]]
+slug = "taglib/taglib"
+category = "media"
+role = "Audio metadata library"
+kenpi_use = "Reference: metadata reading and writing reference"
+
+[[project]]
+slug = "acoustid/chromaprint"
+category = "media"
+role = "Audio fingerprinting"
+kenpi_use = "Reference: audio fingerprinting reference"
+
+[[project]]
+slug = "osmocom/rtl-sdr"
+category = "media"
+role = "RTL-SDR driver and tools"
+kenpi_use = "Reference: SDR hardware and capture reference"
+
+[[project]]
+slug = "AlexandreRouma/SDRPlusPlus"
+category = "media"
+role = "SDR GUI application"
+kenpi_use = "Reference: SDR application UI reference"
+
+[[project]]
+slug = "f4exb/sdrangel"
+category = "media"
+role = "SDR software platform"
+kenpi_use = "Reference: SDR software architecture reference"
+
+[[project]]
+slug = "gnuradio/gnuradio"
+category = "media"
+role = "Software radio framework"
+kenpi_use = "Reference: SDR signal processing framework reference"
+
+[[project]]
+slug = "pothosware/SoapySDR"
+category = "media"
+role = "SDR abstraction layer"
+kenpi_use = "Reference: portable SDR device abstraction reference"
+
+[[project]]
+slug = "windytan/redsea"
+category = "media"
+role = "FM and RDS decoder"
+kenpi_use = "Reference: FM demodulation and RDS decoding reference"
+
+[[project]]
+slug = "AlbrechtL/welle.io"
+category = "media"
+role = "DAB and DAB+ decoder"
+kenpi_use = "Reference: digital audio broadcast decoding reference"
+
+[[project]]
+slug = "pu2clr/SI4735"
+category = "media"
+role = "SI4735 radio library"
+kenpi_use = "Reference: radio tuner library reference"
+
+[[project]]
+slug = "segler-alex/radiobrowser-api-rust"
+category = "media"
+role = "Radio directory API client"
+kenpi_use = "Reference: radio station directory integration reference"
+
+[[project]]
+slug = "organicmaps/organicmaps"
+category = "navigation"
+role = "Offline maps and navigation app"
+kenpi_use = "Reference: offline maps and turn-by-turn navigation reference"
+
+[[project]]
+slug = "maplibre/maplibre-native"
+category = "navigation"
+role = "Map rendering library"
+kenpi_use = "Reference: native map rendering reference"
+
+[[project]]
+slug = "maplibre/maplibre-gl-js"
+category = "navigation"
+role = "Web map renderer"
+kenpi_use = "Reference: web map rendering reference"
+
+[[project]]
+slug = "valhalla/valhalla"
+category = "navigation"
+role = "Routing engine"
+kenpi_use = "Reference: offline routing engine reference"
+
+[[project]]
+slug = "Project-OSRM/osrm-backend"
+category = "navigation"
+role = "Routing backend"
+kenpi_use = "Reference: routing engine and tile reference"
+
+[[project]]
+slug = "abrensch/brouter"
+category = "navigation"
+role = "Offline routing engine"
+kenpi_use = "Reference: routing profile and algorithm reference"
+
+[[project]]
+slug = "openmaptiles/openmaptiles"
+category = "navigation"
+role = "OpenMapTiles vector tile schema"
+kenpi_use = "Reference: vector map tile schema reference"
+
+[[project]]
+slug = "maptiler/tileserver-gl"
+category = "navigation"
+role = "Map tile server"
+kenpi_use = "Reference: tile serving and rendering reference"
+
+[[project]]
+slug = "osm-search/Nominatim"
+category = "navigation"
+role = "OpenStreetMap geocoder"
+kenpi_use = "Reference: geocoding and search integration reference"
+
+[[project]]
+slug = "komoot/photon"
+category = "navigation"
+role = "OpenStreetMap geocoder"
+kenpi_use = "Reference: geocoding service reference"
+
+[[project]]
+slug = "traccar/traccar"
+category = "navigation"
+role = "GPS tracking server"
+kenpi_use = "Reference: GPS tracking and telemetry server reference"
+
+[[project]]
+slug = "www.openstreetmap.org/"
+category = "navigation"
+role = "OpenStreetMap map data"
+kenpi_use = "Reference: map data and tile provenance reference"

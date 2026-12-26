@@ -109,34 +109,69 @@ Copyleft or unclear-license projects are reference-only: do not copy their code.
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
+| [AlbrechtL/welle.io](https://github.com/AlbrechtL/welle.io) | none/unknown | unknown | reference-only (license unclear) | DAB and DAB+ decoder: Reference: digital audio broadcast decoding reference |
+| [AlexandreRouma/SDRPlusPlus](https://github.com/AlexandreRouma/SDRPlusPlus) | none/unknown | unknown | reference-only (license unclear) | SDR GUI application: Reference: SDR application UI reference |
 | [AlexxIT/go2rtc](https://github.com/AlexxIT/go2rtc) | MIT | 2026-11-05 | may-depend (permissive; confirm per component) | Stream bridge: Candidate bridge for RTSP to MSE/WebRTC/MJPEG in the dashboard |
 | [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | NOASSERTION | 2026-11-07 | reference-only (license unclear) | Decode/transcode: Candidate decoder via subprocess; verify build license flags |
 | [GStreamer/gstreamer](https://github.com/GStreamer/gstreamer) | NOASSERTION | 2026-11-06 | reference-only (license unclear) | Media pipeline framework: Candidate RTSP/H.264 decode path on Pi (hardware decode) |
 | [HEnquist/camilladsp](https://github.com/HEnquist/camilladsp) | none/unknown | unknown | reference-only (license unclear) | Advanced speaker DSP: Candidate DSP for speaker crossover, time alignment, and equalizer |
 | [HEnquist/camillagui](https://github.com/HEnquist/camillagui) | none/unknown | unknown | reference-only (license unclear) | CamillaDSP configuration UI: UI reference for audio settings only |
+| [MusicPlayerDaemon/MPD](https://github.com/MusicPlayerDaemon/MPD) | none/unknown | unknown | reference-only (license unclear) | Music player daemon: Reference: headless music server reference |
 | [RASPIAUDIOadmin/Digital-Radio-for-Raspberry-Pi](https://github.com/RASPIAUDIOadmin/Digital-Radio-for-Raspberry-Pi) | none/unknown | unknown | reference-only (license unclear) | AM/FM radio hardware reference: Tuner hardware and reference implementation for Pi |
 | [SREERAJSVT/SiSeriesRadio](https://github.com/SREERAJSVT/SiSeriesRadio) | none/unknown | unknown | reference-only (license unclear) | Si-series radio tuner reference: Tuner driver reference |
+| [acoustid/chromaprint](https://github.com/acoustid/chromaprint) | none/unknown | unknown | reference-only (license unclear) | Audio fingerprinting: Reference: audio fingerprinting reference |
+| [alsa-project](https://github.com/alsa-project) | none/unknown | unknown | reference-only (license unclear) | ALSA sound framework: Reference: Linux audio stack and device access |
+| [arkq/bluez-alsa](https://github.com/arkq/bluez-alsa) | none/unknown | unknown | reference-only (license unclear) | Bluetooth Audio ALSA backend: Reference: Bluetooth audio playback reference |
+| [badaix/snapcast](https://github.com/badaix/snapcast) | none/unknown | unknown | reference-only (license unclear) | Synced multi-room audio: Reference: synchronized audio output reference |
 | [berry-audio/berryaudio](https://github.com/berry-audio/berryaudio) | none/unknown | unknown | reference-only (license unclear) | Pi audio system reference: Audio stack reference for Raspberry Pi |
 | [bluenviron/mediamtx](https://github.com/bluenviron/mediamtx) | MIT | 2026-11-07 | may-depend (permissive; confirm per component) | RTSP/WebRTC/HLS server: Candidate bridge: camera RTSP to browser-friendly stream |
 | [bobrathbone/piradio6](https://github.com/bobrathbone/piradio6) | none/unknown | unknown | reference-only (license unclear) | Pi radio implementation: AM/FM implementation reference |
+| [f4exb/sdrangel](https://github.com/f4exb/sdrangel) | none/unknown | unknown | reference-only (license unclear) | SDR software platform: Reference: SDR software architecture reference |
+| [gnuradio/gnuradio](https://github.com/gnuradio/gnuradio) | none/unknown | unknown | reference-only (license unclear) | Software radio framework: Reference: SDR signal processing framework reference |
+| [jaakkopasanen/AutoEq](https://github.com/jaakkopasanen/AutoEq) | none/unknown | unknown | reference-only (license unclear) | Headphone equalization data: Reference: equalizer profile reference |
 | [jackaudio/jack2](https://github.com/jackaudio/jack2) | none/unknown | unknown | reference-only (license unclear) | Audio routing reference: Architecture reference for low-latency routing |
+| [librespot-org/librespot](https://github.com/librespot-org/librespot) | none/unknown | unknown | reference-only (license unclear) | Spotify client library: Reference: streaming client library reference |
+| [lsp-plugins/lsp-plugins](https://github.com/lsp-plugins/lsp-plugins) | none/unknown | unknown | reference-only (license unclear) | Linux audio plugin framework: Reference: audio plugin and effects reference |
+| [mopidy/mopidy](https://github.com/mopidy/mopidy) | none/unknown | unknown | reference-only (license unclear) | Extensible music server: Reference: extensible music server reference |
 | [mpv-player/mpv](https://github.com/mpv-player/mpv) | NOASSERTION | 2026-11-07 | reference-only (license unclear) | Media player: Candidate local playback of downloaded clips |
 | [music-assistant/server](https://github.com/music-assistant/server) | none/unknown | unknown | reference-only (license unclear) | Extensible music server: Candidate music service reference |
+| [osmocom/rtl-sdr](https://github.com/osmocom/rtl-sdr) | none/unknown | unknown | reference-only (license unclear) | RTL-SDR driver and tools: Reference: SDR hardware and capture reference |
 | [pipewire/pipewire](https://github.com/pipewire/pipewire) | none/unknown | unknown | reference-only (license unclear) | Central Linux audio and media graph: Phase 0 comparative source audit target; platform dependency candidate |
 | [pipewire/wireplumber](https://github.com/pipewire/wireplumber) | none/unknown | unknown | reference-only (license unclear) | PipeWire session and policy manager: Phase 0 comparative source audit target; platform dependency candidate |
+| [pothosware/SoapySDR](https://github.com/pothosware/SoapySDR) | none/unknown | unknown | reference-only (license unclear) | SDR abstraction layer: Reference: portable SDR device abstraction reference |
+| [pu2clr/SI4735](https://github.com/pu2clr/SI4735) | none/unknown | unknown | reference-only (license unclear) | SI4735 radio library: Reference: radio tuner library reference |
+| [segler-alex/radiobrowser-api-rust](https://github.com/segler-alex/radiobrowser-api-rust) | none/unknown | unknown | reference-only (license unclear) | Radio directory API client: Reference: radio station directory integration reference |
+| [taglib/taglib](https://github.com/taglib/taglib) | none/unknown | unknown | reference-only (license unclear) | Audio metadata library: Reference: metadata reading and writing reference |
 | [theori-io/nrsc5](https://github.com/theori-io/nrsc5) | none/unknown | unknown | reference-only (license unclear) | NRSC-5 HD Radio demodulator: HD Radio reference where supported |
+| [videolan/vlc](https://github.com/videolan/vlc) | none/unknown | unknown | reference-only (license unclear) | Media player: Reference: media playback and format support reference |
+| [windytan/redsea](https://github.com/windytan/redsea) | none/unknown | unknown | reference-only (license unclear) | FM and RDS decoder: Reference: FM demodulation and RDS decoding reference |
+| [wwmm/easyeffects](https://github.com/wwmm/easyeffects) | none/unknown | unknown | reference-only (license unclear) | Audio effects processor: Reference: audio effects and filtering reference |
+| [xiph/rnnoise](https://github.com/xiph/rnnoise) | none/unknown | unknown | reference-only (license unclear) | Noise suppression: Reference: noise reduction for voice capture |
+| [xiph/speexdsp](https://github.com/xiph/speexdsp) | none/unknown | unknown | reference-only (license unclear) | Speex DSP library: Reference: speech signal processing reference |
 
 ## navigation
 
 | Project | License | Last push | Reuse policy | Role / Kenpi use |
 |---|---|---|---|---|
 | [Framstag/libosmscout](https://github.com/Framstag/libosmscout) | none/unknown | unknown | reference-only (license unclear) | Offline map search: Candidate address/POI search library |
+| [Project-OSRM/osrm-backend](https://github.com/Project-OSRM/osrm-backend) | none/unknown | unknown | reference-only (license unclear) | Routing backend: Reference: routing engine and tile reference |
+| [abrensch/brouter](https://github.com/abrensch/brouter) | none/unknown | unknown | reference-only (license unclear) | Offline routing engine: Reference: routing profile and algorithm reference |
 | [graphhopper/graphhopper](https://github.com/graphhopper/graphhopper) | none/unknown | unknown | reference-only (license unclear) | Offline routing engine: Candidate offline routing engine |
 | [https://gpsd.gitlab.io/gpsd/](https://github.com/https://gpsd.gitlab.io/gpsd/) | none/unknown | unknown | reference-only (license unclear) | GNSS receiver service: Candidate GNSS service integration |
+| [komoot/photon](https://github.com/komoot/photon) | none/unknown | unknown | reference-only (license unclear) | OpenStreetMap geocoder: Reference: geocoding service reference |
+| [maplibre/maplibre-gl-js](https://github.com/maplibre/maplibre-gl-js) | none/unknown | unknown | reference-only (license unclear) | Web map renderer: Reference: web map rendering reference |
+| [maplibre/maplibre-native](https://github.com/maplibre/maplibre-native) | none/unknown | unknown | reference-only (license unclear) | Map rendering library: Reference: native map rendering reference |
 | [maplibre/maplibre-native-qt](https://github.com/maplibre/maplibre-native-qt) | none/unknown | unknown | reference-only (license unclear) | Qt map rendering: Candidate Qt map renderer for native navigation |
+| [maptiler/tileserver-gl](https://github.com/maptiler/tileserver-gl) | none/unknown | unknown | reference-only (license unclear) | Map tile server: Reference: tile serving and rendering reference |
 | [navit-gps/navit](https://github.com/navit-gps/navit) | none/unknown | unknown | reference-only (license unclear) | Native automotive navigation: Candidate offline navigation stack |
 | [onthegomap/planetiler](https://github.com/onthegomap/planetiler) | none/unknown | unknown | reference-only (license unclear) | Offline vector map generation: Candidate regional offline map generator |
+| [openmaptiles/openmaptiles](https://github.com/openmaptiles/openmaptiles) | none/unknown | unknown | reference-only (license unclear) | OpenMapTiles vector tile schema: Reference: vector map tile schema reference |
+| [organicmaps/organicmaps](https://github.com/organicmaps/organicmaps) | none/unknown | unknown | reference-only (license unclear) | Offline maps and navigation app: Reference: offline maps and turn-by-turn navigation reference |
+| [osm-search/Nominatim](https://github.com/osm-search/Nominatim) | none/unknown | unknown | reference-only (license unclear) | OpenStreetMap geocoder: Reference: geocoding and search integration reference |
 | [osmandapp/OsmAnd](https://github.com/osmandapp/OsmAnd) | none/unknown | unknown | reference-only (license unclear) | Offline navigation reference: Navigation UX reference |
+| [traccar/traccar](https://github.com/traccar/traccar) | none/unknown | unknown | reference-only (license unclear) | GPS tracking server: Reference: GPS tracking and telemetry server reference |
+| [valhalla/valhalla](https://github.com/valhalla/valhalla) | none/unknown | unknown | reference-only (license unclear) | Routing engine: Reference: offline routing engine reference |
+| [www.openstreetmap.org/](https://github.com/www.openstreetmap.org/) | none/unknown | unknown | reference-only (license unclear) | OpenStreetMap map data: Reference: map data and tile provenance reference |
 
 ## os
 
