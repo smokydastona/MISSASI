@@ -20,6 +20,7 @@ from kenpi.management.broker import Broker
 from kenpi.services.coordinator import ServiceCoordinator
 from kenpi.services.health import collect_host_health
 from kenpi.vehicle.link import SerialPort, VehicleCoordinator, VehicleLinkService
+from kenpi.diagnostics.recorder import DiagnosticFlightRecorder
 from kenpi.diagnostics.structured import configure_logging
 
 logger = logging.getLogger(__name__)
@@ -134,6 +135,10 @@ def _build_assistant(config, events, library, link, coordinator_status):
 async def _serve(config_path: Path, safe_mode: bool = False) -> None:
     config = load_config(config_path)
     events = EventBus()
+    recorder = DiagnosticFlightRecorder(Path(config.state_directory) / "diagnostics")
+    unsubscribe_recorder = events.subscribe(
+        lambda event: recorder.record(event.describe())
+    )
     if safe_mode:
         logger.warning("Safe mode: vehicle link and media library are not started")
         events.publish(EventType.SAFE_MODE_ENTERED, "main")
@@ -208,6 +213,7 @@ async def _serve(config_path: Path, safe_mode: bool = False) -> None:
             if assistant is not None:
                 await assistant.stop()
             await coordinator.stop()
+            unsubscribe_recorder()
             events.close()
             logger.info("Local status service stopped")
         finally:

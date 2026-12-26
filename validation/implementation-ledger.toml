@@ -108,9 +108,49 @@ next_action = "Begin Phase 2 diagnostic flight recorder"
 [[phase]]
 id = "phase-2"
 name = "Diagnostic flight recorder"
-status = "NOT_STARTED"
+status = "SOFTWARE_VALIDATED"
 requirements = ["Persistent event recording", "Bounded buffers", "Diagnostic archive generation and validation"]
-remaining_tasks = ["Implement and validate all requirements"]
+completed_tasks = [
+  "Added bounded persistent event timeline recorder",
+  "Added pre-failure and post-failure capture windows",
+  "Integrated event recording with the service event bus",
+  "Added diagnostic bundle generation with manifest and SHA256SUMS",
+  "Added explicit unavailable states for unconfigured hardware sections",
+  "Added persistence failure status without dropping in-memory events",
+]
+remaining_tasks = [
+  "Add archive import and validation command",
+  "Add power and performance CSV population from real event sources",
+  "Add user-controlled retention and deletion controls",
+]
+changed_files = [
+  "kenpi/diagnostics/recorder.py",
+  "kenpi/main.py",
+  "kenpi/tools/diagnostics.py",
+  "tests/test_flight_recorder.py",
+]
+tests_added = ["tests/test_flight_recorder.py"]
+tests_executed = [
+  "python -m unittest tests.test_flight_recorder tests.test_diagnostics_cli tests.test_main -v",
+  "python -m compileall -q kenpi tests",
+  "python -m kenpi.tools.register",
+]
+test_results = [
+  "13 tests passed",
+  "compileall passed",
+  "register ok",
+]
+performance_measurements = []
+security_findings = ["Recorder files are written with mode 0600; archive content is redacted by input contracts"]
+hardware_evidence = []
+known_limitations = [
+  "Archive sections for unconfigured camera, audio, vehicle, firmware, and hardware adapters are explicit unavailable states",
+  "Physical power and performance histories require their real event publishers",
+]
+commit_sha = ""
+remote_push_verification = "pending"
+ci_status = "pending"
+next_action = "Commit and push Phase 2, then add archive validation and retention controls"
 
 [[phase]]
 id = "phase-3"

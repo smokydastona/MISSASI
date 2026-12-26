@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
+from kenpi.diagnostics.recorder import DiagnosticFlightRecorder
 from kenpi.diagnostics.system import collect_network
 from kenpi.services.health import collect_host_health
 
@@ -63,15 +64,14 @@ def _logs(arguments: argparse.Namespace) -> dict[str, Any]:
 
 def _export(arguments: argparse.Namespace) -> dict[str, Any]:
     destination = Path(arguments.output)
-    destination.mkdir(parents=True, exist_ok=True)
-    bundle = {
-        "manifest.json": {"format": "missasi-diagnostic-bundle", "version": 1},
-        "system-info.json": collect_host_health(),
-        "network.json": collect_network(),
-    }
-    for name, payload in bundle.items():
-        (destination / name).write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"available": True, "output": str(destination), "files": sorted(bundle)}
+    recorder = DiagnosticFlightRecorder(destination.parent / ".flight-recorder")
+    recorder.record({"component": "diagnostics-cli", "kind": "archive_export_requested"})
+    output = recorder.export_bundle(
+        destination,
+        system_info={"health": collect_host_health(), "network": collect_network()},
+    )
+    files = sorted(str(path.relative_to(output)) for path in output.rglob("*") if path.is_file())
+    return {"available": True, "output": str(output), "files": files}
 
 
 def build_parser() -> argparse.ArgumentParser:
