@@ -59,9 +59,51 @@ next_action = "Begin Phase 1 observability implementation"
 [[phase]]
 id = "phase-1"
 name = "Unified observability and Diagnostic Centre"
-status = "NOT_STARTED"
+status = "SOFTWARE_VALIDATED"
 requirements = ["Structured logging", "System monitoring", "Diagnostic Centre UI", "Diagnostic CLI"]
-remaining_tasks = ["Implement and validate all requirements"]
+completed_tasks = [
+  "Added redacted JSON logging with monotonic and wall-clock timestamps",
+  "Integrated structured logging into the service entry point",
+  "Added measured host and system health output with degraded states",
+  "Added missasi diagnostic CLI and diagnostic bundle export",
+  "Added tests for logging, CLI exit codes, health output, and export",
+]
+remaining_tasks = [
+  "Add live Diagnostic Centre UI screens",
+  "Add service health and event-stream integration",
+  "Add controlled trace activation",
+]
+changed_files = [
+  "kenpi/diagnostics/structured.py",
+  "kenpi/services/health.py",
+  "kenpi/tools/diagnostics.py",
+  "kenpi/main.py",
+  "pyproject.toml",
+  "tests/test_diagnostics_cli.py",
+]
+tests_added = ["tests/test_diagnostics_cli.py"]
+tests_executed = [
+  "python -m unittest tests.test_diagnostics_cli tests.test_health tests.test_main tests.test_register -v",
+  "python -m compileall -q kenpi tests",
+  "python -m kenpi.tools.diagnostics diagnostics export --output .harness/diagnostic-export-check",
+]
+test_results = [
+  "27 tests passed",
+  "compileall passed",
+  "diagnostic export created and validated required files",
+  "full related suite remains blocked by pre-existing cryptography/OpenSSL symbol failure in tests.test_system_memory.NetworkTests",
+]
+performance_measurements = []
+security_findings = ["Credential-like values are redacted in structured log fields and messages"]
+hardware_evidence = []
+known_limitations = [
+  "Hardware-specific readings remain unavailable on the Android-host execution environment",
+  "Trace and hardware adapter commands report explicit unavailable state until real adapters exist",
+]
+commit_sha = ""
+remote_push_verification = "pending"
+ci_status = "pending"
+next_action = "Commit and push Phase 1, then continue with the remaining Diagnostic Centre integration"
 
 [[phase]]
 id = "phase-2"

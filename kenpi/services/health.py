@@ -6,6 +6,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+from kenpi.diagnostics.system import collect_system
 from kenpi.hardware.platform import (
     collect_network_health,
     collect_platform_health,
@@ -83,9 +84,11 @@ def collect_host_health(
     network = collect_network_health(network_root=network_root)
     errors.extend(network["collection_errors"])
 
+    system = collect_system()
     return {
-        "application_status": "ok",
+        "application_status": "ok" if not errors else "degraded",
         "cpu_temperature_c": hardware["cpu_temperature_c"],
+        "system": system,
         "hardware": hardware,
         "network": network,
         "collection_status": "partial" if errors else "complete",

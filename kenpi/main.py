@@ -20,6 +20,7 @@ from kenpi.management.broker import Broker
 from kenpi.services.coordinator import ServiceCoordinator
 from kenpi.services.health import collect_host_health
 from kenpi.vehicle.link import SerialPort, VehicleCoordinator, VehicleLinkService
+from kenpi.diagnostics.structured import configure_logging
 
 logger = logging.getLogger(__name__)
 
@@ -234,10 +235,7 @@ def main() -> None:
         help="marker file that requests safe mode for exactly one start",
     )
     arguments = parser.parse_args()
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s %(levelname)s %(name)s %(message)s",
-    )
+    configure_logging(level=logging.INFO)
     asyncio.run(
         _serve(
             arguments.config,

@@ -18,6 +18,7 @@ kenpi-backup = "kenpi.tools.backup:main"
 kenpi-features = "kenpi.features:main"
 kenpi-assist = "kenpi.assistant_cli:main"
 kenpi-models = "kenpi.models_cli:main"
+missasi = "kenpi.tools.diagnostics:main"
 
 [project.optional-dependencies]
 dev = ["ruff==0.11.2"]
@@ -27,4 +28,5 @@ include = ["kenpi*"]
 
 [tool.setuptools.package-data]
 "kenpi.ui" = ["*.html", "*.css", "*.js", "resource-packs/*.zip"]
+"kenpi.diagnostics" = ["*.json"]
 "kenpi.ui.themes.default" = ["*.toml"]
