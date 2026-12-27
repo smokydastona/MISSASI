@@ -19,8 +19,9 @@ The shipped dashboard and resource pack provide visual/UI assets only. They do n
 establish compatibility with a camera, vehicle, display, touch panel, GPIO,
 UART, or any other hardware.
 
-The optional Android application is a diagnostic and control companion for the
-authenticated gateway.
+The optional Android application is **MISSASI Remote**, a secure remote companion
+and recovery client for the authenticated gateway. It is not a second head unit;
+the Raspberry Pi owns the complete in-vehicle experience.
 
 ## Current status
 
@@ -76,8 +77,9 @@ Run the local status dashboard with:
 MISSASI --config config/MISSASI.example.toml
 ```
 
-The read-only Android companion is in [`android/`](android/). See
-[Android companion](docs/android-companion.md). The optional voice/AI assistant
+The Android remote client is in [`android/`](android/). See
+[Android companion](docs/android-companion.md). It should remain a focused
+secure remote and recovery client, not a full dashboard. The optional voice/AI assistant
 and diagnostics engine can be enabled with
 `MISSASI-features enable assistant`; see [Assistant](docs/assistant.md).
 

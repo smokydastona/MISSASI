@@ -104,6 +104,80 @@ driver solely from software tests. Independent platform observation, safety,
 status, lifecycle, and deployment work is implemented without enabling those
 blocked paths.
 
+## Product boundary: Pi-first head unit
+
+MISSASI is the primary head unit. It owns the complete in-vehicle experience:
+
+- touchscreen UI;
+- camera and media surfaces;
+- vehicle state and diagnostics;
+- navigation;
+- local voice assistant;
+- health and recovery;
+- local pairing approval;
+- local safety interlocks.
+
+The Pi must operate without the Android app, without a network, and without an
+AI model. The Android companion is not a prerequisite for recording, camera
+control, vehicle observation, or safety.
+
+## MISSASI Remote
+
+The Android app is not a second head unit. It is the secure remote companion
+and recovery client. Its retained responsibilities are:
+
+- pairing and re-pairing;
+- Android Keystore P-256 device identity;
+- encrypted credential storage;
+- pinned TLS;
+- WireGuard setup and status;
+- remote status and health;
+- alerts;
+- remote diagnostics;
+- assistant access;
+- emergency and recovery actions;
+- device revocation and local unpairing.
+
+The Android app should not grow new full dashboard screens for camera, vehicle,
+navigation, or media. It consumes the authenticated gateway schemas and does not
+contain vehicle or camera business logic.
+
+## MISSASI Core service ownership
+
+Shared behavior belongs in Python/core services, not directly in the Pi UI or
+Android UI:
+
+- vehicle state and diagnostics;
+- camera/media adapters;
+- assistant;
+- health and recovery;
+- pairing and device registry;
+- gateway/API;
+- operation broker and event schemas.
+
+The Pi touchscreen UI and the Android remote client are presentation adapters
+over these core services. The gateway remains the security boundary.
+
+## MISSASI MCP
+
+A controlled MCP server is the automation and AI/operator boundary. It is not
+an unrestricted shell or hardware control surface. It starts in stdio mode and
+must not bypass device scopes, gateway authentication, operation classification,
+explicit confirmation, rate limits, safe mode, audit logging, or secret redaction.
+
+Initial tool groups:
+
+- status and diagnostics;
+- WireGuard status;
+- device registry inspection;
+- backup status and verification;
+- assistant queries;
+- safe operation invocation.
+
+Development-only tools may run targeted tests, lint, compile checks, audits, SBOM
+generation, and validation report inspection. They must not silently modify
+source files, commit, push, install packages, or flash hardware.
+
 See also [research corpus](research-corpus.md).
 
 ## Decision records
