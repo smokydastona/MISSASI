@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Python `cryptography>=43` | `pyproject.toml` | authenticated keys, TLS/gateway support | retain; pin/verify in CI and deployment | Android-host ABI mismatch observed locally; validate on supported Linux |
 | vendored TrailCurrent/Godwit | `missasi/godwit/` | OS, HMI, boards, dial, radio and image foundation | retain as vendored boundary | upstream changes must be adapted, not duplicated |
-| Kotlin/Gradle/AndroidX Compose | `android/` | companion app and gateway core | retain | local JDK 17 unavailable; CI/device evidence required |
+| Kotlin/Gradle/AndroidX Compose | `android/` | companion app and gateway core | retain; `security-crypto` migrated from `1.1.0-alpha06` to stable `1.0.0` | local JDK 17 unavailable; CI/device evidence required |
 | OkHttp/coroutines/serialization | `android/core` | typed gateway transport and async state | retain | dependency audit and device interoperability pending |
 | ZXing | `android/app` | QR pairing | retain if license audit remains clear | verify release artifact dependency report |
 | OpenSSL/cryptography native ABI | host runtime | build/test platform interaction | fix environment/package matrix, not application contract | verify against Python 3.11/3.12 CI |
