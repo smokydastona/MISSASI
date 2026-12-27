@@ -14,6 +14,12 @@ media_directory = ""
 # vehicle_uart_baud = 115200
 vehicle_heartbeat_timeout_seconds = 5.0
 
+# Notification sinks must be public by default (SSRF protection). Only enable
+# the private-network opt-in for an explicitly trusted local sink.
+# notify_ntfy_url = "https://ntfy.sh/MISSASI"
+# notify_webhook_url = ""
+# notify_allow_private_urls = false
+
 # Authenticated gateway (disabled by default; see docs/deployment.md).
 # gateway_enabled = true
 # gateway_hosts = ["192.168.1.50"]

@@ -191,7 +191,12 @@ async def _serve(config_path: Path, safe_mode: bool = False) -> None:
         services.append(gateway)
     # The link starts first so the API never reports a link that is not running.
     coordinator = ServiceCoordinator(tuple(services), events=events)
-    notifier = Notifier(events, config.notify_ntfy_url, config.notify_webhook_url)
+    notifier = Notifier(
+        events,
+        config.notify_ntfy_url,
+        config.notify_webhook_url,
+        allow_private_urls=config.notify_allow_private_urls,
+    )
     coordinator_ref.append(coordinator)
     stopped = asyncio.Event()
     loop = asyncio.get_running_loop()

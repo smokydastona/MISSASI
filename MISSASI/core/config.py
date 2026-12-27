@@ -31,6 +31,9 @@ class MISSASIConfig:
     wireguard_port: int = 51820
     notify_ntfy_url: str = ""
     notify_webhook_url: str = ""
+    # Opt-in only: notification destinations on loopback/private networks.
+    # Leaving this false blocks SSRF through metadata and internal services.
+    notify_allow_private_urls: bool = False
     theme: str = "default"
     theme_directory: str = "/var/lib/MISSASI/themes"
 
@@ -103,7 +106,9 @@ def _validate_notify(config: MISSASIConfig) -> None:
             raise ConfigurationError("notification URLs must be strings")
         if value:
             try:
-                validate_url(value)
+                validate_url(
+                    value, allow_private=config.notify_allow_private_urls
+                )
             except ValueError as exc:
                 raise ConfigurationError(str(exc)) from exc
 
