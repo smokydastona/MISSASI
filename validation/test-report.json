@@ -1,12 +1,12 @@
 {
-  "commit": "bb4ec60ae5b4ac693890e12e5d8efc35e4b2a3ac",
+  "commit": "15e43cab4182c1947f5ee5d0356bbe636a591313",
   "counts": {
     "error": 7,
-    "passed": 562,
+    "passed": 565,
     "skipped": 17
   },
-  "duration_seconds": 40.4,
-  "generated_at": "2026-12-27T03:42:47Z",
+  "duration_seconds": 39.9,
+  "generated_at": "2026-12-27T03:44:14Z",
   "python": "3.14.10",
   "successful": false,
   "tests": [
@@ -1609,6 +1609,21 @@
       "detail": "",
       "outcome": "passed",
       "test": "tests.test_mcp.McpServerTests.test_unknown_tool_returns_error"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp_policy.McpPolicyTests.test_redact_list"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp_policy.McpPolicyTests.test_redact_removes_secret_keys"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp_policy.McpPolicyTests.test_safe_path_rejects_outside_root"
     },
     {
       "detail": "",
