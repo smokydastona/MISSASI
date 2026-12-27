@@ -150,7 +150,7 @@ jobs:
           for c in python firmware android os-image; do
             if [ -d "parts/component-$c" ]; then mv "parts/component-$c" "artifacts/$c"; fi
           done
-          cp deploy/install-status.sh deploy/rollback-status.sh deploy/MISSASI-status.service deploy/status.toml artifacts/deploy/
+          cp deploy/install-status.sh deploy/rollback-status.sh deploy/collect-target-acceptance.sh deploy/MISSASI-status.service deploy/status.toml artifacts/deploy/
           cp config/MISSASI.example.toml artifacts/deploy/
           cp README.md LICENSE artifacts/deploy/
           cp -a missasi artifacts/
