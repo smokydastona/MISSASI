@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import stat
 import sys
 import zipfile
 from pathlib import Path
@@ -130,25 +131,141 @@ def missing(manifest: dict) -> list[str]:
     ]
 
 
+_HEX = frozenset("0123456789abcdef")
+
+
+def _manifest_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("manifest contains a duplicate key")
+        result[key] = value
+    return result
+
+
+def _validate_manifest_file(entry: object, component: str) -> str:
+    if not isinstance(entry, dict):
+        raise ValueError(f"component {component} file entry must be an object")
+    path = entry.get("path")
+    digest = entry.get("sha256")
+    size = entry.get("bytes")
+    if not isinstance(path, str) or not path:
+        raise ValueError(f"component {component} file has no path")
+    if Path(path).is_absolute() or ".." in Path(path).parts:
+        raise ValueError(f"component {component} path is unsafe: {path}")
+    if (
+        not isinstance(digest, str)
+        or len(digest) != 64
+        or any(c not in _HEX for c in digest)
+    ):
+        raise ValueError(f"component {component} file has an invalid checksum: {path}")
+    if type(size) is not int or size < 0:
+        raise ValueError(f"component {component} file has an invalid size: {path}")
+    return path
+
+
+def _validate_manifest(manifest: object) -> dict[str, str]:
+    if not isinstance(manifest, dict):
+        raise ValueError("bundle manifest must be an object")
+    for key in ("name", "version", "commit", "components"):
+        if key not in manifest:
+            raise ValueError(f"bundle manifest is missing {key}")
+    if not isinstance(manifest["name"], str) or not manifest["name"]:
+        raise ValueError("bundle manifest name is invalid")
+    if not isinstance(manifest["version"], str) or not manifest["version"]:
+        raise ValueError("bundle manifest version is invalid")
+    if not isinstance(manifest["commit"], str) or not manifest["commit"]:
+        raise ValueError("bundle manifest commit is invalid")
+    components = manifest["components"]
+    if not isinstance(components, dict) or not components:
+        raise ValueError("bundle manifest has no components")
+    files: dict[str, str] = {}
+    for component, entry in components.items():
+        if not isinstance(component, str) or not component:
+            raise ValueError("bundle manifest component name is invalid")
+        if not isinstance(entry, dict):
+            raise ValueError(f"component {component} is not an object")
+        if entry.get("status") not in ("present", "missing"):
+            raise ValueError(f"component {component} has an invalid status")
+        if not isinstance(entry.get("description"), str):
+            raise ValueError(f"component {component} has no description")
+        component_files = entry.get("files")
+        if not isinstance(component_files, list):
+            raise ValueError(f"component {component} has no file list")
+        if entry["status"] == "missing" and component_files:
+            raise ValueError(f"missing component {component} still lists files")
+        for item in component_files:
+            path = _validate_manifest_file(item, component)
+            if path in files:
+                raise ValueError(f"manifest lists {path} twice")
+            files[path] = item["sha256"]
+    return files
+
+
+def _parse_sums(text: str) -> dict[str, str]:
+    sums: dict[str, str] = {}
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split("  ", 1)
+        if len(parts) != 2:
+            raise ValueError("SHA256SUMS contains a malformed line")
+        digest, path = parts
+        if (
+            not isinstance(digest, str)
+            or len(digest) != 64
+            or any(c not in _HEX for c in digest)
+        ):
+            raise ValueError("SHA256SUMS contains an invalid checksum")
+        if path in sums:
+            raise ValueError(f"SHA256SUMS lists {path} twice")
+        sums[path] = digest
+    return sums
+
+
+def _zip_members(bundle: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
+    members: list[zipfile.ZipInfo] = []
+    seen: set[str] = set()
+    for info in bundle.infolist():
+        if info.filename in seen:
+            raise ValueError(f"bundle contains a duplicate member: {info.filename}")
+        seen.add(info.filename)
+        members.append(info)
+        if stat.S_ISLNK(info.external_attr >> 16):
+            raise ValueError(f"bundle contains a symlink member: {info.filename}")
+    return members
+
+
 def verify_bundle(bundle_path: Path, expected_commit: str | None = None) -> dict[str, Any]:
-    """Verify bundle paths, manifest hashes, and an optional immutable commit."""
+    """Verify bundle paths, manifest hashes, member completeness, and an optional commit.
+
+    The bundle must contain exactly the manifest-listed files plus
+    manifest.json and SHA256SUMS. Extra members, duplicate members, symlinks,
+    unsafe paths, or checksum mismatches are rejected.
+    """
     with zipfile.ZipFile(bundle_path) as bundle:
+        _zip_members(bundle)
         names = set(bundle.namelist())
         if "manifest.json" not in names or "SHA256SUMS" not in names:
             raise ValueError("bundle is missing manifest.json or SHA256SUMS")
-        manifest = json.loads(bundle.read("manifest.json"))
+        manifest = json.loads(
+            bundle.read("manifest.json"),
+            object_pairs_hook=_manifest_pairs,  # type: ignore[arg-type]
+        )
         if expected_commit is not None and manifest.get("commit") != expected_commit:
             raise ValueError("bundle commit does not match expected commit")
-        entries = {
-            entry["path"]: entry["sha256"]
-            for component in manifest.get("components", {}).values()
-            for entry in component.get("files", [])
-        }
-        if set(entries) - names:
-            raise ValueError("manifest references a file absent from the bundle")
-        if any(Path(name).is_absolute() or ".." in Path(name).parts for name in entries):
-            raise ValueError("manifest contains an unsafe path")
-        for name, expected_hash in entries.items():
+        files = _validate_manifest(manifest)
+        required = set(files) | {"manifest.json", "SHA256SUMS"}
+        missing = required - names
+        extra = names - required
+        if missing:
+            raise ValueError(f"bundle is missing manifest-listed files: {sorted(missing)}")
+        if extra:
+            raise ValueError(f"bundle contains untracked files: {sorted(extra)}")
+        sums = _parse_sums(bundle.read("SHA256SUMS").decode("utf-8"))
+        if sums != files:
+            raise ValueError("SHA256SUMS does not match the bundle manifest")
+        for name, expected_hash in files.items():
             actual_hash = hashlib.sha256(bundle.read(name)).hexdigest()
             if actual_hash != expected_hash:
                 raise ValueError(f"checksum mismatch: {name}")

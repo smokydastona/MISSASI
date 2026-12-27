@@ -62,6 +62,53 @@ def _version(text: str) -> tuple[int, ...]:
         raise BackupError(f"unparseable MISSASI_version {text!r}") from None
 
 
+def _manifest_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise BackupError("duplicate manifest key")
+        result[key] = value
+    return result
+
+
+def _validate_manifest_body(raw: dict[str, object], comps: object, sums: object) -> None:
+    if not isinstance(comps, dict) or not comps:
+        raise BackupError("manifest has no components")
+    if not isinstance(sums, dict):
+        raise BackupError("manifest checksums must be an object")
+    for name, component in comps.items():
+        if not isinstance(name, str) or not name or "/" in name or "\\" in name:
+            raise BackupError("invalid component name")
+        if name in (".", ".."):
+            raise BackupError("invalid component name")
+        if not isinstance(component, dict):
+            raise BackupError(f"component {name} must be an object")
+        files = component.get("files")
+        size = component.get("bytes")
+        if type(files) is not int or type(size) is not int:
+            raise BackupError(f"component {name} needs integer files/bytes")
+        if files < 0 or size < 0:
+            raise BackupError(f"component {name} has negative counters")
+    for name in sums:
+        parts = name.split("/")
+        if (
+            len(parts) < 3
+            or parts[0] != "payload"
+            or parts[1] not in comps
+            or any(part in ("", ".", "..") for part in parts[2:])
+        ):
+            raise BackupError("manifest checksum references an unsafe or unknown path")
+        if len(name) > 4096 or any(c in "\r\n\x00" for c in name):
+            raise BackupError("manifest checksum path is invalid")
+        digest = sums[name]
+        if (
+            not isinstance(digest, str)
+            or len(digest) != 64
+            or any(c not in "0123456789abcdef" for c in digest)
+        ):
+            raise BackupError("manifest checksum is not a lowercase SHA-256 hex digest")
+
+
 @dataclass(slots=True)
 class Manifest:
     MISSASI_version: str
@@ -79,7 +126,9 @@ class Manifest:
     @classmethod
     def parse(cls, data: bytes) -> "Manifest":
         try:
-            raw = json.loads(data)
+            raw = json.loads(
+                data, object_pairs_hook=_manifest_pairs  # type: ignore[arg-type]
+            )
             if not isinstance(raw, dict) or raw.get("format") != FORMAT:
                 raise BackupError("not a MISSASI backup")
             if (
@@ -88,6 +137,7 @@ class Manifest:
             ):
                 raise BackupError("unsupported backup format version")
             comps, sums = raw["components"], raw["checksums"]
+            _validate_manifest_body(raw, comps, sums)
             if (
                 not isinstance(comps, dict) or not isinstance(sums, dict)
                 or not all(isinstance(v, str) and len(v) == 64 for v in sums.values())
