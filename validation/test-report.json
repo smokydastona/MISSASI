@@ -1,0 +1,2910 @@
+{
+  "commit": "3f8fed343ac126e15e6ecae6a90173ac9c283fbf",
+  "counts": {
+    "error": 7,
+    "passed": 555,
+    "skipped": 17
+  },
+  "duration_seconds": 39.8,
+  "generated_at": "2026-12-27T03:00:01Z",
+  "python": "3.14.10",
+  "successful": false,
+  "tests": [
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_a810_probe.TestSigningLogic.test_md5_hex_lowercase"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_a810_probe.TestSigningLogic.test_port_open_returns_bool"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_a810_probe.TestSigningLogic.test_signkey_for_bind_matches_magic"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_a810_probe.TestSigningLogic.test_signkey_for_cgipart"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_a810_probe.TestSigningLogic.test_signkey_for_confirm_matches_magic"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_api_refuses_non_loopback_bind"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_default_health_reports_unavailable_metrics_as_null_or_real_values"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_health_failure_is_degraded_not_success"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_idle_connections_are_bounded_and_slots_recover"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_ipv6_loopback_status_and_restart"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_rejects_non_integer_port"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_shutdown_closes_idle_clients"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_status_route_reports_collection_failure_without_crashing"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_status_route_reports_version_uptime_and_coordinator_state"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_status_route_without_status_provider_omits_coordinator"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api.ApiTests.test_status_routes_serve_live_capability_and_health_data"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api_routes.RouteTests.test_diagnostics_route"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api_routes.RouteTests.test_disabled_capabilities_are_structured_not_fabricated"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api_routes.RouteTests.test_media_listing_and_download"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api_routes.RouteTests.test_media_rejects_traversal_and_unknown"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api_routes.RouteTests.test_media_route_without_library"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api_routes.RouteTests.test_rate_limit_returns_429"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api_routes.RouteTests.test_vehicle_disabled_without_provider"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_api_routes.RouteTests.test_vehicle_route_reports_link"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_approvals.ApprovalTests.test_approval_expires"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_approvals.ApprovalTests.test_approval_is_single_use"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_approvals.ApprovalTests.test_describe_does_not_leak_approval_id"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_approvals.ApprovalTests.test_never_tools_get_no_approval"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_approvals.ApprovalTests.test_request_creates_binding_and_does_not_run"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_approvals.ApprovalTests.test_unknown_id_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.ApiTests.test_disabled_feature_has_no_routes"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.ApiTests.test_enabled_routes_are_read_only"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_cache_precondition_blocks_when_nothing_to_clear"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_cache_symlink_is_refused"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_cannot_register_weak_recording_action"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_detects_hot_low_memory_with_corroboration"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_failing_check_does_not_abort"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_guide_includes_permissions"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_healthy_host_has_no_faults_and_camera_unverified"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_log_analysis"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_lost_vehicle_link"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_never_actions_do_not_run"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_remediation_needs_approval_and_is_verified"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.DiagnosticsTests.test_verification_records_targeted_faults"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.FeatureToggleTests.test_cli_enable_disable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.FeatureToggleTests.test_corrupt_state_means_disabled"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.FeatureToggleTests.test_disabled_by_default_and_toggles"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.FeatureToggleTests.test_unknown_feature_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.OrchestratorTests.test_clarification_flow"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.OrchestratorTests.test_non_user_initiated_requires_automatic"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.OrchestratorTests.test_preferences_set_and_forget"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.OrchestratorTests.test_preview_blocked_without_evidence"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.OrchestratorTests.test_provider_output_is_validated"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.OrchestratorTests.test_recording_status_is_not_invented"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.OrchestratorTests.test_stop_recording_is_always_refused"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.PermissionTests.test_recording_changes_cannot_be_weak"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.PermissionTests.test_strict_tools_need_gate"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.VoiceTests.test_catalog_checksum_install"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.VoiceTests.test_custom_voice_requires_consent"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.VoiceTests.test_default_catalog_cannot_install_unpinned"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.VoiceTests.test_fallback_to_melotts_when_openvoice_down"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.VoiceTests.test_no_engine_reports_reason_without_raising"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.VoiceTests.test_openvoice_remote_requires_opt_in"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.VoiceTests.test_profile_store_roundtrip"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant.VoiceTests.test_profile_validation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant_vehicle.CancellationTests.test_cancel_running_with_nothing_active"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant_vehicle.CancellationTests.test_timeout_signals_cooperative_handler"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant_vehicle.VehicleToolTests.test_ecu_failure_is_not_reported_as_a_value"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant_vehicle.VehicleToolTests.test_reads_engine_speed_through_policy"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant_vehicle.VehicleToolTests.test_refused_when_controller_disconnected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant_vehicle.VehicleToolTests.test_stop_cancels_in_flight_read"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_assistant_vehicle.VehicleToolTests.test_unconfigured_vehicle_is_refused"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio.ListenerTests.test_wake_word_gates_commands_and_failures_are_skipped"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio.ToolTests.test_missing_arecord_is_unavailable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio.ToolTests.test_play_wav_pipes_audio_to_real_subprocess"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio.ToolTests.test_whisper_runs_real_subprocess"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio.VadTests.test_segments_speech_between_silence"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio.VadTests.test_silence_and_blips_produce_nothing"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio.VadTests.test_wake_word"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio.VadTests.test_wav_roundtrip_and_validation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio_service.AudioFocusServiceTests.test_release_restores_lower_priority_source"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio_service.AudioFocusServiceTests.test_requires_start_and_prioritizes_alerts"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audio_service.AudioFocusServiceTests.test_volume_is_bounded_and_stop_clears_focus"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audit.AuditTests.test_classification_never_assumes_permissive"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audit.AuditTests.test_cli_writes_reports_and_strict_flags_copyleft"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audit.AuditTests.test_committed_reports_match_current_commit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audit.AuditTests.test_dependency_report_lists_runtime_dependencies"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audit.AuditTests.test_integration_report_reaches_main_and_flags_orphans"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audit.AuditTests.test_justification_rules"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audit.AuditTests.test_repository_has_no_unjustified_modules"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_audit.AuditTests.test_strict_fails_on_unjustified"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_cli.BackupCliTests.test_bad_destination_and_missing_backup_fail"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_cli.BackupCliTests.test_confirmed_restore_restarts_and_checks_health"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_cli.BackupCliTests.test_create_list_verify_and_dry_run_restore"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_lifecycle.AssistantBackupRestoreTests.test_preferences_and_history_survive_restore_but_voice_material_does_not"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_lifecycle.AssistantBackupRestoreTests.test_restore_over_modified_state_returns_original_preferences"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_lifecycle.CleanInstallTests.test_assistant_starts_on_empty_state_without_writing_secrets"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_lifecycle.CleanInstallTests.test_cli_refuses_when_feature_disabled_on_clean_machine"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_checksum_for_unknown_component_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_checksum_with_parent_path_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_duplicate_keys_are_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_empty_component_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_negative_component_counters_are_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_non_hex_checksum_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_non_integer_component_counters_are_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_restore_rejects_malformed_manifest"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_backup_manifest.BackupManifestTests.test_valid_manifest_parses"
+    },
+    {
+      "detail": "ImportError: Failed to import test module: tests.test_broker\nTraceback (most recent call last):\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 433, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 374, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_broker.py\", line 6, in <module>\n    from tests.test_gateway import GatewayCase\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_gateway.py\", line 10, in <module>\n    from tests.gateway_helpers import DeviceKey, WsClient, client_context, http, masked\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/gateway_helpers.py\", line 8, in <module>\n    from cryptography.hazmat.primitives import hashes, serialization\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/primitives/hashes.py\", line 10, in <module>\n    from cryptography.hazmat.bindings._rust import openssl as rust_openssl\nImportError: dlopen failed: cannot locate symbol \"EVP_PKEY_cmp\" referenced by \"/data/data/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\"...\n\n",
+      "outcome": "error",
+      "test": "unittest.loader._FailedTest.tests.test_broker"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_active_session_is_allowed_without_authentication"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_cancelling_queued_request_never_transmits"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_decode_failures_preserve_only_observed_milestones"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_encode_failures_never_transmit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_malformed_transport_response_fails_closed"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_payload_validation_is_operation_specific"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_production_evidence_threshold_and_test_opt_in"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_queued_request_gets_fresh_session_snapshot"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_requests_are_serialized_and_cancellation_releases_lock"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_response_does_not_imply_camera_ack_or_state_change"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_runtime_inputs_fail_closed"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_session_expiry_is_rechecked_after_encoding"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_session_snapshot_rejects_inactive_expired_or_malformed"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_snapshot_timeout_failure_and_cancellation_fail_closed"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_stricter_production_threshold"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_timeout_cancels_transport_without_retry"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_transport_failure_does_not_infer_transmission_or_retry"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_unknown_and_unsupported_classifications_never_transmit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_unknown_command_is_never_transmitted"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_validator_must_explicitly_approve_and_not_raise"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CameraControlTests.test_write_requires_user_initiation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CommandConfigurationTests.test_configuration_cannot_weaken_production_or_use_truthy_test_mode"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_camera.CommandConfigurationTests.test_definition_types_and_duplicate_names_are_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_capability_register.MissasiCapabilityRegisterTests.test_hardware_capabilities_start_without_claimed_evidence"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_capability_register.MissasiCapabilityRegisterTests.test_platform_capabilities_are_declared"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_capture_summary.CaptureSummaryTests.test_cli_error_exit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_capture_summary.CaptureSummaryTests.test_groups_and_never_claims_verification"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_capture_summary.CaptureSummaryTests.test_malformed_inputs_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_capture_summary.CaptureSummaryTests.test_redacted_values_accepted"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_capture_summary.CaptureSummaryTests.test_unredacted_capture_is_refused"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_diagnostics_use_character_wording_without_changing_facts"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_every_character_covers_every_situation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_four_characters_brooklyn_default"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_notification_phrasing"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_refusal_stays_a_refusal_in_every_voice"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_rendering_keeps_facts_verbatim"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_resolve_by_spoken_name"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_switch_by_voice_keeps_history_and_context"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_unknown_character_asks"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterTests.test_unknown_id_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterVoiceRoutingTests.test_each_character_gets_its_own_profile_and_base_speaker"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterVoiceRoutingTests.test_enroll_requires_authorization_and_is_reversible"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterVoiceRoutingTests.test_falls_back_to_melotts"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterVoiceRoutingTests.test_melo_engine_never_sends_an_embedding"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.CharacterVoiceRoutingTests.test_request_carries_base_speaker"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PinTests.test_cli"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PinTests.test_no_fabricated_checksums_ship"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PinTests.test_only_mit_candidates_in_catalog"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PinTests.test_pin_then_install_and_tamper_detection"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PinTests.test_pins_file_ignores_junk"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PinTests.test_wrong_file_rejected_after_pin"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PipelineServerTests.test_backend_failure_is_500_not_a_crash"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PipelineServerTests.test_embedding_outside_root_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PipelineServerTests.test_engine_client_round_trip"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PipelineServerTests.test_loopback_only"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PipelineServerTests.test_unknown_path_and_bad_json"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.PipelineServerTests.test_validation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SarcasmTests.test_assistant_toggle"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SarcasmTests.test_every_character_has_sarcasm_for_each_kind"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SarcasmTests.test_no_sarcasm_on_faults_or_warnings"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SarcasmTests.test_sarcasm_can_be_disabled"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SarcasmTests.test_sarcasm_used_and_facts_preserved"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SwearingTests.test_assistant_swearing_toggle_persists"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SwearingTests.test_every_character_has_levels_and_lines"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SwearingTests.test_levels_differ_between_characters"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SwearingTests.test_swearing_appears_when_on_and_facts_preserved"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SwearingTests.test_swearing_off_by_default_and_never_on_warnings"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SwearingTests.test_user_cannot_change_levels"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_characters.SwearingTests.test_user_profanity_does_not_change_the_plan"
+    },
+    {
+      "detail": "ImportError: Failed to import test module: tests.test_companion\nTraceback (most recent call last):\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 433, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 374, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_companion.py\", line 14, in <module>\n    from tests.test_gateway import GatewayCase\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_gateway.py\", line 10, in <module>\n    from tests.gateway_helpers import DeviceKey, WsClient, client_context, http, masked\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/gateway_helpers.py\", line 8, in <module>\n    from cryptography.hazmat.primitives import hashes, serialization\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/primitives/hashes.py\", line 10, in <module>\n    from cryptography.hazmat.bindings._rust import openssl as rust_openssl\nImportError: dlopen failed: cannot locate symbol \"EVP_PKEY_cmp\" referenced by \"/data/data/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\"...\n\n",
+      "outcome": "error",
+      "test": "unittest.loader._FailedTest.tests.test_companion"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_cancellation_during_stop_finishes_all_cleanup"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_cancelled_partial_startup_rolls_back"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_cleanup_failures_preserve_startup_failure"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_describe_records_start_failure"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_describe_reports_configured_and_started_services"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_describe_reports_order_and_all_started"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_start_failure_stops_started_services_in_reverse_order"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_start_stop_and_restart"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_start_timeout_rolls_back_and_records_failure"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_coordinator.CoordinatorTests.test_stop_timeout_is_bounded_and_records_failure"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.ConfigurationTests.test_available_capability_requires_reproduced_evidence"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.ConfigurationTests.test_initial_device_capabilities_are_not_claimed_available"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.ConfigurationTests.test_production_binds_loopback_by_default"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.ConfigurationTests.test_production_rejects_public_bind"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.ConfigurationTests.test_rejects_non_loopback_bind"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.ConfigurationTests.test_rejects_unknown_configuration_sections"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.ConfigurationTests.test_rejects_wrong_toml_value_type"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.ConfigurationTests.test_vehicle_uart_requires_explicit_device_and_baud"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.OperationResultTests.test_does_not_infer_acknowledgement_or_verification"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_core.OperationResultTests.test_rejects_response_without_transmission"
+    },
+    {
+      "detail": "ImportError: Failed to import test module: tests.test_devices\nTraceback (most recent call last):\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 433, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 374, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_devices.py\", line 17, in <module>\n    from tests.gateway_helpers import DeviceKey, b64d\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/gateway_helpers.py\", line 8, in <module>\n    from cryptography.hazmat.primitives import hashes, serialization\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/primitives/hashes.py\", line 10, in <module>\n    from cryptography.hazmat.bindings._rust import openssl as rust_openssl\nImportError: dlopen failed: cannot locate symbol \"EVP_PKEY_cmp\" referenced by \"/data/data/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\"...\n\n",
+      "outcome": "error",
+      "test": "unittest.loader._FailedTest.tests.test_devices"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_diagnostics_cli.DiagnosticCliTests.test_export_writes_measured_bundle"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_diagnostics_cli.DiagnosticCliTests.test_health_is_structured_json"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_diagnostics_cli.DiagnosticCliTests.test_unavailable_hardware_reports_non_success"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_diagnostics_cli.StructuredDiagnosticsTests.test_configure_logging_is_idempotent"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_diagnostics_cli.StructuredDiagnosticsTests.test_formatter_contains_measurement_context"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_diagnostics_cli.StructuredDiagnosticsTests.test_redacts_credentials_recursively"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.CoordinatorEventTests.test_lifecycle_events"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.CoordinatorEventTests.test_start_failure_event_and_rollback"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventBusTests.test_callback_failure_is_isolated"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventBusTests.test_closed_bus_publishes_nothing"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventBusTests.test_filter_and_unsubscribe"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventBusTests.test_invalid_sizes_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventBusTests.test_queue_drops_oldest_and_counts"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventBusTests.test_replay_ring_is_bounded_and_reports_gap"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventBusTests.test_sequence_is_monotonic_and_ids_unique"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventsRouteTests.test_bad_query_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventsRouteTests.test_events_route"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_events.EventsRouteTests.test_unavailable_without_bus"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_execution.ExecutionTests.test_exception_is_failure"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_execution.ExecutionTests.test_history_has_arg_names_not_values"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_execution.ExecutionTests.test_timeout_does_not_block_and_is_recorded"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_execution.ExecutionTests.test_verification_failure_is_not_success"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_flight_recorder.FlightRecorderTests.test_export_contains_manifest_checksums_and_safe_unavailable_states"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_flight_recorder.FlightRecorderTests.test_records_bounded_events_and_reloads"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_flight_recorder.FlightRecorderTests.test_trigger_captures_pre_and_post_events"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_flight_recorder.FlightRecorderTests.test_unwritable_storage_is_reported_without_losing_memory_events"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_flight_recorder.FlightRecorderTests.test_validation_rejects_modified_file"
+    },
+    {
+      "detail": "ImportError: Failed to import test module: tests.test_gateway\nTraceback (most recent call last):\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 433, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 374, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_gateway.py\", line 10, in <module>\n    from tests.gateway_helpers import DeviceKey, WsClient, client_context, http, masked\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/gateway_helpers.py\", line 8, in <module>\n    from cryptography.hazmat.primitives import hashes, serialization\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/primitives/hashes.py\", line 10, in <module>\n    from cryptography.hazmat.bindings._rust import openssl as rust_openssl\nImportError: dlopen failed: cannot locate symbol \"EVP_PKEY_cmp\" referenced by \"/data/data/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\"...\n\n",
+      "outcome": "error",
+      "test": "unittest.loader._FailedTest.tests.test_gateway"
+    },
+    {
+      "detail": "ImportError: Failed to import test module: tests.test_gateway_adversarial\nTraceback (most recent call last):\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 433, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 374, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_gateway_adversarial.py\", line 4, in <module>\n    from tests.gateway_helpers import WsClient, http, masked\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/gateway_helpers.py\", line 8, in <module>\n    from cryptography.hazmat.primitives import hashes, serialization\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/primitives/hashes.py\", line 10, in <module>\n    from cryptography.hazmat.bindings._rust import openssl as rust_openssl\nImportError: dlopen failed: cannot locate symbol \"EVP_PKEY_cmp\" referenced by \"/data/data/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\"...\n\n",
+      "outcome": "error",
+      "test": "unittest.loader._FailedTest.tests.test_gateway_adversarial"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gateway_ports.GatewayBoundPortTests.test_bound_ports_cleared_on_stop"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gateway_ports.GatewayBoundPortTests.test_stop_before_start_is_safe"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_blank_lines_are_ignored"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_invalid_fix_is_preserved_not_dropped"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_parse_gps_log_file_reads_from_disk"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_parses_blocks_as_trips"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_rejects_bad_fix_status"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_rejects_data_before_any_marker"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_rejects_non_numeric_field"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_rejects_wrong_field_count"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_reserved_fields_preserved_verbatim"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_scales_heading_speed_and_accel"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_summarize_excludes_location_fields"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_gps_log.GpsLogTests.test_summarize_handles_no_valid_fixes"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.DeploymentTests.test_builder_cannot_precreate_privileged_leaf_directory_symlinks"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.DeploymentTests.test_builder_mutations_cannot_change_privileged_metadata"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.DeploymentTests.test_metadata_validator_rejects_unsafe_unit_and_config"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.DeploymentTests.test_root_install_sources_are_protected_before_any_builder_runs"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_both_pi_generations_use_device_tree_compatibility"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_complete_platform_readings_have_no_collection_errors"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_falls_back_to_proc_device_tree"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_invalid_device_tree_encoding_is_unavailable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_malformed_readings_remain_unavailable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_missing_or_unsupported_platform_is_explicit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_model_name_alone_does_not_claim_support"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_only_identified_cpu_sensor_is_used"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.HardwareTests.test_sensor_discovery_permission_failure_is_explicit_and_sanitized"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.NetworkHealthTests.test_interfaces_are_reported_in_name_order"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.NetworkHealthTests.test_invalid_counters_are_reported_as_collection_errors"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.NetworkHealthTests.test_loopback_is_excluded_and_real_interfaces_are_reported"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.NetworkHealthTests.test_mac_address_is_never_read_or_exposed"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.NetworkHealthTests.test_missing_network_root_is_explicit_not_fatal"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hardware.NetworkHealthTests.test_missing_operstate_is_reported_without_crashing"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_health.HealthTests.test_collects_present_metrics_and_leaves_missing_temperature_null"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_health.HealthTests.test_complete_health_has_empty_diagnostics"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_health.HealthTests.test_explicit_temperature_path_keeps_telemetry_consistent"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_health.HealthTests.test_failed_reads_expose_sanitized_diagnostics"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_health.HealthTests.test_hardware_telemetry_is_used_by_host_health"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_health.HealthTests.test_invalid_memory_units_and_negative_values_are_not_reported"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_health.HealthTests.test_missing_memory_field_and_invalid_storage_source_are_explicit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_health.HealthTests.test_valid_metric_survives_other_invalid_memory_metric"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hmi.HmiBoundaryTests.test_commands_are_typed_and_serializable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hmi.HmiBoundaryTests.test_control_debounce_is_per_control"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_hmi.HmiBoundaryTests.test_hmi_state_bounds"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_implementation_ledger.ImplementationLedgerTests.test_ledger_has_required_metadata_and_phases"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_implementation_ledger.ImplementationLedgerTests.test_phase_ids_are_unique_and_statuses_are_known"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_implementation_ledger.ImplementationLedgerTests.test_phase_zero_records_baseline"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_incidents.IncidentTimelineTests.test_correlates_power_audio_and_usb_events"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_incidents.IncidentTimelineTests.test_does_not_correlate_across_boots_or_outside_window"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_incidents.IncidentTimelineTests.test_persistence_is_bounded_and_reloads"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_ingest.AssistantIntegration.test_search_logs_tool_and_phone_ingest"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_ingest.JournalTests.test_missing_binary_is_reported_not_empty"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_ingest.JournalTests.test_real_subprocess_parsed_and_redacted"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_ingest.JournalTests.test_unit_names_validated"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_ingest.StoreTests.test_dedupe"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_ingest.StoreTests.test_phone_logs_never_reach_analyzer"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_ingest.StoreTests.test_redaction_bounds_and_search"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_intents.AutomotiveIntentTests.test_arbitrary_transport_and_vehicle_writes_are_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_intents.AutomotiveIntentTests.test_missing_or_invalid_arguments_are_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_intents.AutomotiveIntentTests.test_valid_intent_is_only_validated_not_executed"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline.KLineTests.test_decode_values"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline.KLineTests.test_known_request_frames"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline.KLineTests.test_only_read_only_services_can_be_encoded"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline.KLineTests.test_rejects_bad_frames"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline.KLineTests.test_undecoded_pid_is_an_error_not_a_guess"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline_session.SessionTests.test_fast_init_and_read_14230"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline_session.SessionTests.test_five_baud_init_and_read_9141"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline_session.SessionTests.test_keyword_classification"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline_session.SessionTests.test_request_needs_init_and_stays_read_only"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_kline_session.SessionTests.test_silent_ecu_fails_init"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_callback_failure_does_not_undo_transition"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_connection_failure_can_restart_discovery"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_degraded_transport_can_recover_to_prior_operating_phase"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_failure_state_can_reset_then_restart_from_disconnected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_initial_state_is_disconnected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_initialization_failures_and_session_expiry_are_recoverable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_invalid_transition_does_not_change_state"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_non_state_input_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_repeating_current_state_is_idempotent"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_shutdown_cannot_skip_graceful_phase"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_shutdown_is_graceful_and_terminal"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_lifecycle.CameraLifecycleStateMachineTests.test_valid_transitions_reach_streaming"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_main.MainTests.test_signal_stops_service_and_removes_handlers"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_main.MainTests.test_start_failure_rolls_back_and_removes_handlers"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_main.SafeModeWiringTests.test_safe_mode_skips_vehicle_link_and_media"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_categories"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_delete_removes_only_local_copy"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_download_is_atomic_and_listed"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_failed_download_leaves_no_partial_or_final_file"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_insufficient_space_refuses_before_download"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_never_overwrites_existing_media"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_recovery_removes_only_partials"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_size_mismatch_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_symlinks_are_neither_listed_nor_served"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_media_library.LibraryTests.test_unsafe_names_are_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_moonshine.SelectionTests.test_modes"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_moonshine.TTSTests.test_disabled_by_default"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_moonshine.TTSTests.test_synthesize_returns_clipped_wav_and_caches_engine"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_moonshine.TTSTests.test_unsupported_language_and_backend_error"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_moonshine.TranscriberTests.test_backend_error_becomes_unavailable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_moonshine.TranscriberTests.test_too_long_audio_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_moonshine.TranscriberTests.test_transcribes_wav_to_joined_text"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_moonshine.TranscriberTests.test_unconfigured_is_unavailable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_navigation_service.NavigationServiceTests.test_destination_is_required"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_navigation_service.NavigationServiceTests.test_fix_and_route_are_offline_state"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_navigation_service.NavigationServiceTests.test_gnss_fix_becomes_stale"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_notify.NotifierTests.test_config_rejects_bad_url"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_notify.NotifierTests.test_config_rejects_private_notification_url"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_notify.NotifierTests.test_failure_reaches_ntfy_and_webhook_over_real_http"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_notify.NotifierTests.test_inactive_without_urls"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_notify.NotifierTests.test_private_destinations_are_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_notify.NotifierTests.test_private_destinations_need_explicit_opt_in"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_notify.NotifierTests.test_unreachable_sink_is_counted_not_raised"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_notify.NotifierTests.test_url_validation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_os_image.OsImageTests.test_image_pipeline_is_pinned_and_safe_by_default"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_os_image.OsImageTests.test_release_manifest_is_deterministic_and_marks_hardware_pending"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_os_image.OsImageTests.test_service_allows_only_state_directory_writes"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_parking_camera.ParkingCameraTests.test_frozen_frame_becomes_stale"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_parking_camera.ParkingCameraTests.test_reverse_path_is_independent_and_live"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_parking_camera.ParkingCameraTests.test_signal_loss_is_not_reported_as_stale_live_video"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_platform_contracts.PlatformContractTests.test_audio_volume_bounds_are_explicit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_platform_contracts.PlatformContractTests.test_camera_live_state_rejects_missing_frame_metadata"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_platform_contracts.PlatformContractTests.test_navigation_fix_requires_coordinates"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_platform_contracts.PlatformContractTests.test_power_acknowledgement_requires_request"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_platform_contracts.PlatformContractTests.test_snapshot_requires_failure_detail"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_platform_contracts.PlatformContractTests.test_stale_state_cannot_be_ready"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_plugins.PluginTests.test_discovery_is_metadata_only_and_enable_is_persistent"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_plugins.PluginTests.test_forbidden_permission_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_plugins.PluginTests.test_invalid_and_incompatible_plugins_are_explicit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_profiler.ProfilerTests.test_argument_validation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_profiler.ProfilerTests.test_cli_rejects_public_target"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_profiler.ProfilerTests.test_open_and_closed_without_sending_data"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_profiler.ProfilerTests.test_rejects_public_and_non_literal_targets"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_projection.ProjectionContractTests.test_connected_projection_requires_protocol_and_transport"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_projection.ProjectionContractTests.test_disconnected_projection_is_explicitly_unavailable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_projection.ProjectionContractTests.test_idle_telephony_does_not_leak_number"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_provider.ProviderTests.test_garbage_and_unknown_tools_fall_back"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_provider.ProviderTests.test_health"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_provider.ProviderTests.test_model_cannot_self_authorize"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_provider.ProviderTests.test_model_proposal_runs_through_policy"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_provider.ProviderTests.test_remote_requires_https_and_opt_in"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_provider.ProviderTests.test_unreachable_model_falls_back_to_rules"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_provider.ProviderTests.test_user_text_is_bounded_and_marked_untrusted"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.BackupTests.test_credentials_and_keys_never_archived"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.BackupTests.test_excluded_paths_and_symlinks_skipped"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.BackupTests.test_insufficient_space_refused"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.BackupTests.test_interrupted_upload_detected_not_listed_as_complete"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.BackupTests.test_missing_destination"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.BackupTests.test_names_unique_and_never_overwritten"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.BackupTests.test_retention"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.BackupTests.test_roundtrip_and_manifest"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_checksum_mismatch_detected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_corrupt_bytes_detected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_credentials_smuggled_into_archive_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_manifest_validation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_missing_manifest_detected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_path_traversal_member_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_symlink_member_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_truncated_archive_detected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.IntegrityTests.test_version_compatibility"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_activation_failure_rolls_back_partial_swap"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_confirmation_required"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_corrupt_archive_aborts_before_any_change"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_dry_run_changes_nothing"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_health_exception_rolls_back"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_health_failure_rolls_back_everything"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_media_added_by_failed_restore_is_removed"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_media_never_overwritten_and_only_when_requested"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_newer_backup_refused"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_recovery_dir_inside_root_refused"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_restore_to_fresh_machine_has_no_credentials"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_staged_validation_failure_never_touches_live_files"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.RestoreTests.test_successful_restore_snapshot_and_credential_policy"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.SftpTests.test_free_space_parse_and_unknown"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.SftpTests.test_listing_and_failure"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.SftpTests.test_put_refuses_existing_name"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.SftpTests.test_put_uses_partial_then_nonoverwriting_rename"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.SftpTests.test_strict_host_checking_and_no_password"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.SftpTests.test_unsafe_inputs_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_recovery.VoiceAssetProtectionTests.test_enrolled_voice_material_is_protected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_redact.RedactTests.test_benign_text_unchanged"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_redact.RedactTests.test_file_rules"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_redact.RedactTests.test_headers_and_bearer"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_redact.RedactTests.test_key_values_json_and_query"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_redact.RedactTests.test_mac_gps_and_nmea"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_redact.RedactTests.test_marker_present"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_complete_hardware_needs_e4"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_complete_runtime_blocked_mismatch"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_evidence_ref_must_exist"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_hardware_evidence_cannot_be_promoted_without_reference"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_incomplete_must_state_gap_and_tests_must_exist"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_repository_register_is_consistent"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_schema_errors_are_reported_not_raised"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_stale_status_doc_detected_and_rewritten"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_status_doc_matches_register"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_register.RegisterTests.test_unknown_hardware_id_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release.ReleaseTests.test_assemble_single_zip_with_manifest_and_checksums"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release.ReleaseTests.test_missing_component_is_reported_not_hidden"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release.ReleaseTests.test_repository_version_file_is_valid"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release.ReleaseTests.test_stamp_fails_loudly_without_version_line"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release.ReleaseTests.test_stamp_rewrites_python_versions"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release.ReleaseTests.test_verify_bundle_checks_manifest_hashes_and_commit"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release.ReleaseTests.test_verify_bundle_rejects_tampered_member"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release.ReleaseTests.test_version_increments_with_commit_count"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release_strict.ReleaseStrictTests.test_duplicate_member_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release_strict.ReleaseStrictTests.test_extra_untracked_file_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release_strict.ReleaseStrictTests.test_manifest_with_unknown_status_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release_strict.ReleaseStrictTests.test_manifest_with_unsafe_path_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release_strict.ReleaseStrictTests.test_missing_manifest_file_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release_strict.ReleaseStrictTests.test_sha256sums_mismatch_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release_strict.ReleaseStrictTests.test_symlink_member_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_release_strict.ReleaseStrictTests.test_valid_bundle_verifies"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_remediation.RemediationTests.test_approval_still_required"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_remediation.RemediationTests.test_precondition_blocks"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_remediation.RemediationTests.test_timeout_and_exception"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_remediation.RemediationTests.test_verified_success"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_remediation.RemediationTests.test_verify_failure_rolls_back"
+    },
+    {
+      "detail": "ImportError: Failed to import test module: tests.test_remote\nTraceback (most recent call last):\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 433, in _find_test_path\n    module = self._get_module_from_name(name)\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/unittest/loader.py\", line 374, in _get_module_from_name\n    __import__(name)\n    ~~~~~~~~~~^^^^^^\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_remote.py\", line 22, in <module>\n    from tests.gateway_helpers import DeviceKey\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/gateway_helpers.py\", line 8, in <module>\n    from cryptography.hazmat.primitives import hashes, serialization\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/primitives/hashes.py\", line 10, in <module>\n    from cryptography.hazmat.bindings._rust import openssl as rust_openssl\nImportError: dlopen failed: cannot locate symbol \"EVP_PKEY_cmp\" referenced by \"/data/data/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\"...\n\n",
+      "outcome": "error",
+      "test": "unittest.loader._FailedTest.tests.test_remote"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_report.ReportTests.test_collector_records_failures_and_skips"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_report.ReportTests.test_reports_reflect_register_and_never_claim_hardware"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_report.ReportTests.test_unvalidated_without_evidence_ref"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_research_corpus.ResearchCorpusTests.test_corpus_valid"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_research_corpus.ResearchCorpusTests.test_dashcam_entries_never_claim_lite_parity"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_research_corpus.ResearchCorpusTests.test_policy"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_research_corpus.ResearchCorpusTests.test_render_marks_unverified"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_resource_pack.ResourcePackApiTests.test_shipped_zip_is_downloadable"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_resource_pack.ResourcePackTests.test_default_pack_contains_every_element_and_animation_frame"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_safemode.SafeModeTests.test_flag_still_consumes_marker"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_safemode.SafeModeTests.test_marker_is_one_shot"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_sbom.SbomTests.test_native_components_have_descriptions"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_sbom.SbomTests.test_sbom_is_valid_cyclonedx_with_native_components"
+    },
+    {
+      "detail": "openssh-server (sshd) is not installed",
+      "outcome": "skipped",
+      "test": "tests.test_sftp_live.SftpLiveTests.test_authentication_and_host_key_failures"
+    },
+    {
+      "detail": "openssh-server (sshd) is not installed",
+      "outcome": "skipped",
+      "test": "tests.test_sftp_live.SftpLiveTests.test_backup_then_restore_into_separate_installation"
+    },
+    {
+      "detail": "openssh-server (sshd) is not installed",
+      "outcome": "skipped",
+      "test": "tests.test_sftp_live.SftpLiveTests.test_interrupted_upload_leaves_partial_not_a_backup"
+    },
+    {
+      "detail": "openssh-server (sshd) is not installed",
+      "outcome": "skipped",
+      "test": "tests.test_sftp_live.SftpLiveTests.test_refuses_to_overwrite_existing_backup"
+    },
+    {
+      "detail": "openssh-server (sshd) is not installed",
+      "outcome": "skipped",
+      "test": "tests.test_sftp_live.SftpLiveTests.test_server_down_and_missing_directory_fail_cleanly"
+    },
+    {
+      "detail": "openssh-server (sshd) is not installed",
+      "outcome": "skipped",
+      "test": "tests.test_sftp_live.SftpLiveTests.test_tampered_remote_backup_is_rejected_before_restore"
+    },
+    {
+      "detail": "openssh-server (sshd) is not installed",
+      "outcome": "skipped",
+      "test": "tests.test_sftp_live.SftpLiveTests.test_truncated_upload_is_detected_before_publish"
+    },
+    {
+      "detail": "openssh-server (sshd) is not installed",
+      "outcome": "skipped",
+      "test": "tests.test_sftp_live.SftpLiveTests.test_upload_list_download_round_trip"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_simulated_vehicle.SimulatedVehicleFailureTests.test_opener_failure_is_not_hidden_by_service_start"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_simulated_vehicle.SimulatedVehicleFailureTests.test_repeated_start_is_rejected_and_stop_is_idempotent"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_simulated_vehicle.SimulatedVehicleTests.test_disconnect_reports_loss_without_requesting_shutdown"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_simulated_vehicle.SimulatedVehicleTests.test_partial_frame_reaches_vehicle_snapshot"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_simulated_vehicle.SimulatedVehicleTests.test_power_state_is_observed_without_control_side_effects"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_surround.SurroundViewTests.test_rejects_skewed_frames"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_surround.SurroundViewTests.test_requires_four_calibrated_synchronized_frames"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.BoardTests.test_full_supply_ok_and_missing_evidence_unknown"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.BoardTests.test_reads_model_psu_and_fan"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.BoardTests.test_weak_supply_warns_and_maps_to_fault"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.ConversationTests.test_corrupt_file_is_empty"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.ConversationTests.test_persist_redact_isolate_expire_delete"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.FilesystemTests.test_readonly_mounts_and_check"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.HostnameResolutionTests.test_check_statuses"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.HostnameResolutionTests.test_resolves_fails_and_hangs"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.ListenCommandTests.test_listen_reports_unavailable_without_audio_tools"
+    },
+    {
+      "detail": "Traceback (most recent call last):\n  File \"/data/data/com.androidharness.app/files/github-projects/Kenpi-cf6709d0/tests/test_system_memory.py\", line 87, in test_collects_route_dns_wireguard_and_cert\n    from cryptography import x509\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/x509/__init__.py\", line 7, in <module>\n    from cryptography.x509 import certificate_transparency, oid, verification\n  File \"/data/user/0/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/x509/certificate_transparency.py\", line 8, in <module>\n    from cryptography.hazmat.bindings._rust import x509 as rust_x509\nImportError: dlopen failed: cannot locate symbol \"EVP_PKEY_cmp\" referenced by \"/data/data/com.androidharness.app/files/linux/lib/python3.14/site-packages/cryptography/hazmat/bindings/_rust.abi3.so\"...\n",
+      "outcome": "error",
+      "test": "tests.test_system_memory.NetworkTests.test_collects_route_dns_wireguard_and_cert"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.SystemTests.test_checks_flag_undervoltage_and_report_unknown"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.SystemTests.test_reads_real_files_and_unknown_when_missing"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.UsbTests.test_reads_devices_and_flags_unbound"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.UsbTests.test_unbound_maps_to_fault"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.UsbTests.test_unreadable_bus_is_none"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_system_memory.WireGuardHandshakeTests.test_handshake_age_from_real_subprocess"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_target_acceptance.TargetAcceptanceTests.test_collect_target_acceptance_script_exists"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_target_acceptance.TargetAcceptanceTests.test_install_and_rollback_scripts_are_included_in_bundle"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_target_acceptance.TargetAcceptanceTests.test_script_does_not_claim_hardware_validated"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_target_acceptance.TargetAcceptanceTests.test_script_records_upgrade_and_rollback"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_target_acceptance.TargetAcceptanceTests.test_script_requires_root"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_target_acceptance.TargetAcceptanceTests.test_script_writes_json_evidence"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_task_supervisor.TaskSupervisorTests.test_bounded_queue_rejects_without_creating_work"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_task_supervisor.TaskSupervisorTests.test_close_cancels_queued_work_and_rejects_new_work"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_task_supervisor.TaskSupervisorTests.test_timeout_and_failure_are_reported"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_theme.ThemeApiTests.test_theme_metadata_and_css_routes"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_theme.ThemeLoaderTests.test_config_rejects_unsafe_theme_directory"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_theme.ThemeLoaderTests.test_invalid_theme_falls_back_to_packaged_default"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_theme.ThemeLoaderTests.test_loads_user_theme_and_generates_css_variables"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_theme.ThemeLoaderTests.test_rejects_unsafe_theme_id"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_trailcurrent.TrailCurrentTests.test_bus_publishes_local_event_and_transport_event"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_trailcurrent.TrailCurrentTests.test_can_adapter_stays_blocked_until_mapping_exists"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_trailcurrent.TrailCurrentTests.test_can_frame_validates_classic_id_and_payload"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_trailcurrent.TrailCurrentTests.test_mqtt_requires_connection_and_uses_qos_one"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_trailcurrent.TrailCurrentTests.test_signal_and_event_encoding_are_versioned"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_diagnostics_power.PowerSupervisorTests.test_emergency_and_shutdown_decisions"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_diagnostics_power.VehicleDiagnosticsTests.test_can_frame_and_pid_validation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_diagnostics_power.VehicleDiagnosticsTests.test_session_is_read_only_and_collects_evidence"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.CoordinatorTests.test_invalid_timeout_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.CoordinatorTests.test_link_loss_never_requests_shutdown"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.CoordinatorTests.test_link_state_follows_message_freshness"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.CoordinatorTests.test_replayed_and_corrupt_frames_are_counted_not_applied"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.CoordinatorTests.test_unknown_message_type_counts_as_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.DiagnoseTests.test_controller_error_and_timeout_are_not_values"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.DiagnoseTests.test_refuses_without_connection_and_non_read_only"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.DiagnoseTests.test_round_trip_decodes_and_matches_request_id"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.DiagnosticMessageTests.test_non_read_only_requests_cannot_be_built_or_decoded"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.DiagnosticMessageTests.test_response_rules"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.LinkServiceTests.test_acknowledges_only_after_handler_accepts"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.LinkServiceTests.test_double_start_and_idempotent_stop"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.LinkServiceTests.test_no_handler_and_failing_handler_do_not_acknowledge"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.MessageValidationTests.test_rejects_out_of_range_fields"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.MessageValidationTests.test_rejects_unknown_type_state_flags_and_lengths"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.ReconnectTests.test_reconnects_after_stream_close_and_resets_sequence"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.ReconnectTests.test_shutdown_request_clears_after_acknowledgement"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.ReconnectTests.test_shutdown_request_stays_pending_until_acknowledged"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.ReconnectTests.test_shutdown_state_clears_on_controller_reconnect"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.SerialPortTests.test_reads_frames_and_writes_ack_over_real_tty"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.SerialPortTests.test_rejects_unsupported_baud"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_link.SharedFixtureTests.test_fixtures_match_python_encoder_and_decoder"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_corrupt_frame_is_discarded_and_next_valid_frame_survives"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_crc16_ccitt_false_known_vectors"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_every_uart_split_including_crc_and_magic"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_invalid_sequence_is_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_noise_and_multiple_frames_resynchronize"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_oversize_header_and_bad_crc_resynchronize"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_payload_and_integer_boundaries"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_round_trip_across_partial_uart_reads"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_sequence_half_range_boundary_does_not_advance_on_rejection"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_sequence_tracker_handles_wraparound_and_rejects_replay"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_truncated_frame_waits_for_payload_and_crc"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_vehicle_protocol.VehicleProtocolTests.test_unsupported_version_with_valid_crc_is_discarded"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_bench.VideoBenchTests.test_cli_runs"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_bench.VideoBenchTests.test_decode_missing_file"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_bench.VideoBenchTests.test_decode_unavailable_without_ffmpeg"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_bench.VideoBenchTests.test_pipeline_accounts_for_every_frame_and_bounds_memory"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_bench.VideoBenchTests.test_rejects_bad_parameters"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_buffer.BufferTests.test_capacity_validated"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_buffer.BufferTests.test_close_drains_then_returns_none_and_rejects_put"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_buffer.BufferTests.test_close_wakes_waiting_reader"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_buffer.BufferTests.test_drops_oldest_when_full"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_buffer.BufferTests.test_get_waits_then_receives"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_buffer.MetricsTests.test_fps_latency_resolution_from_real_arrivals"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_video_buffer.MetricsTests.test_window_expires_old_frames"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_voicebox_engine.VoiceboxMappingTests.test_mapping_applies_and_is_not_persisted"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_voicebox_engine.VoiceboxMappingTests.test_mapping_needs_attestation"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_voicebox_engine.VoiceboxTests.test_availability"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_voicebox_engine.VoiceboxTests.test_default_profile_and_missing_profile"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_voicebox_engine.VoiceboxTests.test_failed_generation_raises_and_cancels"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_voicebox_engine.VoiceboxTests.test_remote_requires_opt_in"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_voicebox_engine.VoiceboxTests.test_synthesize_flow_sends_only_text_profile_language"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_01_watcher_added_peer_and_tunnel_handshakes"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_02_gateway_not_reachable_without_the_tunnel"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_03_websocket_over_tunnel_snapshot_and_heartbeat"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_04_tunnel_interruption_reconnects_with_resume"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_05_wan_link_flap_recovers"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_06_no_public_exposure"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_07_per_device_remote_permission_and_local_access"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_08_remote_disabled_drops_the_tunnel_but_not_local_access"
+    },
+    {
+      "detail": "set MISSASI_LIVE_WG=1 and run as root with wg/ip installed",
+      "outcome": "skipped",
+      "test": "tests.test_wireguard_live.LiveWireGuardTests.test_09_revocation_is_immediate_everywhere"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_wireguard_paths.WireGuardPathTests.test_remote_access_accepts_paths_inside_state_directory"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_wireguard_paths.WireGuardPathTests.test_remote_access_rejects_key_outside_approved_roots"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_wireguard_paths.WireGuardPathTests.test_render_config_embeds_validated_key_path"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_wireguard_paths.WireGuardPathTests.test_render_config_rejects_injection_in_key_path"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_wireguard_paths.WireGuardPathTests.test_validated_under_rejects_paths_outside_roots"
+    }
+  ],
+  "uncommitted_changes": true
+}
