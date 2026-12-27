@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: bundle-${{ github.ref }}
@@ -158,12 +159,49 @@ jobs:
         run: |
           v="${{ needs.version.outputs.version }}"
           python -m MISSASI.tools.release assemble artifacts "dist/MISSASI-$v.zip" "$v" "$GITHUB_SHA"
-      - name: Unpack so the artifact download is one zip
-        if: ${{ always() && hashFiles('dist/*.zip') != '' }}
-        run: unzip -q dist/MISSASI-*.zip -d "bundle"
+      - name: Verify assembled bundle before signing
+        run: |
+          python -m MISSASI.tools.release verify "dist/MISSASI-${{ needs.version.outputs.version }}.zip" "${GITHUB_SHA}"
       - uses: actions/upload-artifact@v6
         if: ${{ always() && hashFiles('dist/*.zip') != '' }}
         with:
           name: MISSASI-${{ needs.version.outputs.version }}
-          path: bundle
+          path: dist/MISSASI-*.zip
+          retention-days: 90
+
+  sign-and-attest:
+    needs: [bundle]
+    runs-on: ubuntu-24.04
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v6
+        with:
+          name: MISSASI-${{ needs.version.outputs.version }}
+          path: signed
+      - name: Install cosign
+        uses: sigstore/cosign-installer@v3
+      - name: Generate external checksums for the signed bundle
+        run: |
+          cd signed
+          sha256sum MISSASI-*.zip > MISSASI-${{ needs.version.outputs.version }}.sha256
+      - name: Sign bundle with keyless Sigstore (OIDC)
+        id: sign
+        run: |
+          ZIP=$(ls signed/MISSASI-*.zip | head -1)
+          cosign sign-blob \
+            --output-certificate signed/MISSASI-${{ needs.version.outputs.version }}.pem \
+            --output-signature signed/MISSASI-${{ needs.version.outputs.version }}.sig \
+            "$ZIP"
+      - name: Attest build provenance for the signed bundle
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-path: signed/MISSASI-*.zip
+      - uses: actions/upload-artifact@v6
+        with:
+          name: MISSASI-signed-${{ needs.version.outputs.version }}
+          path: signed/*
           retention-days: 90
