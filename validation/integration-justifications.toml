@@ -80,9 +80,6 @@ reason = "operator benchmark run with python -m; not imported by the service"
 [module."MISSASI.tools.redact"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."MISSASI.tools.register"]
-reason = "operator tool run with python -m; not imported by the service"
-
 [module."MISSASI.tools.release"]
 reason = "operator tool run with python -m; not imported by the service"
 

@@ -18,6 +18,7 @@ MISSASI-backup = "MISSASI.tools.backup:main"
 MISSASI-features = "MISSASI.features:main"
 MISSASI-assist = "MISSASI.assistant_cli:main"
 MISSASI-models = "MISSASI.models_cli:main"
+MISSASI-mcp = "MISSASI.mcp.server:main"
 missasi = "MISSASI.tools.diagnostics:main"
 
 [project.optional-dependencies]

@@ -1,12 +1,12 @@
 {
-  "commit": "3f8fed343ac126e15e6ecae6a90173ac9c283fbf",
+  "commit": "b534d5819f07a4e27ff3840663434ce2d561f9f4",
   "counts": {
     "error": 7,
-    "passed": 555,
+    "passed": 562,
     "skipped": 17
   },
-  "duration_seconds": 39.8,
-  "generated_at": "2026-12-27T03:00:01Z",
+  "duration_seconds": 42.7,
+  "generated_at": "2026-12-27T03:41:24Z",
   "python": "3.14.10",
   "successful": false,
   "tests": [
@@ -1574,6 +1574,41 @@
       "detail": "",
       "outcome": "passed",
       "test": "tests.test_main.SafeModeWiringTests.test_safe_mode_skips_vehicle_link_and_media"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp.McpServerTests.test_initialize"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp.McpServerTests.test_malformed_tool_args_rejected"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp.McpServerTests.test_notification_returns_none"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp.McpServerTests.test_ping"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp.McpServerTests.test_tool_call_returns_content"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp.McpServerTests.test_tools_list_is_sorted_and_nonempty"
+    },
+    {
+      "detail": "",
+      "outcome": "passed",
+      "test": "tests.test_mcp.McpServerTests.test_unknown_tool_returns_error"
     },
     {
       "detail": "",

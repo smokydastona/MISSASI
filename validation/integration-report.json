@@ -1,24 +1,25 @@
 {
-  "commit": "3f8fed343ac126e15e6ecae6a90173ac9c283fbf",
+  "commit": "b534d5819f07a4e27ff3840663434ce2d561f9f4",
   "entry_points": [
     "MISSASI.assistant_cli",
     "MISSASI.features",
     "MISSASI.main",
+    "MISSASI.mcp.server",
     "MISSASI.models_cli",
     "MISSASI.tools.backup",
     "MISSASI.tools.devices",
     "MISSASI.tools.diagnostics"
   ],
-  "generated_at": "2026-12-27T02:59:21Z",
+  "generated_at": "2026-12-27T03:40:40Z",
   "justification_problems": {
     "invalid": [],
     "stale": [],
     "unjustified": []
   },
-  "module_count": 133,
+  "module_count": 143,
   "python": "3.14.10",
-  "reachable_count": 82,
-  "uncommitted_changes": false,
+  "reachable_count": 93,
+  "uncommitted_changes": true,
   "unreachable_modules": [
     "MISSASI.audio",
     "MISSASI.audio.service",
@@ -46,7 +47,6 @@
     "MISSASI.tools.gps_log",
     "MISSASI.tools.profiler",
     "MISSASI.tools.redact",
-    "MISSASI.tools.register",
     "MISSASI.tools.release",
     "MISSASI.tools.report",
     "MISSASI.tools.research_corpus",
