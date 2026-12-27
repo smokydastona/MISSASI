@@ -163,6 +163,14 @@ executed test or marked as requiring an authorized fuzz run.
   app process. Physical-device evidence for the Keystore round trip is pending
   and must be recorded (device API, ABI, Android version, ROM).
 
+### MCP
+
+- **Assets:** repository contents, validation reports, and (in runtime mode) device status and diagnostics.
+- **Trust boundary:** the MCP client process and the MISSASI service.
+- **Modes:** development mode (stdio, local developer process, repository-scoped) and runtime Pi mode (disabled by default, loopback-only, authenticated).
+- **Controls:** read-only by default; write tools require explicit confirmation; device scopes enforced; secrets redacted; malformed arguments rejected; no arbitrary shell execution; all calls audited; MCP never bypasses the gateway or operation broker.
+- **Residual risk:** a compromised MCP client with write access could invoke approved operations; runtime mode must stay disabled unless explicitly enabled and authenticated.
+
 ### Authorized fuzzing and negative testing
 
 Crypto-bearing endpoints: gateway HTTP/WebSocket, pairing/collection/refresh,
