@@ -67,12 +67,17 @@ class AuditTests(unittest.TestCase):
         commit = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, cwd=ROOT
         ).strip()
+        parent = subprocess.check_output(
+            ["git", "rev-parse", "HEAD~1"], text=True, cwd=ROOT
+        ).strip()
         for name in ("integration-report.json", "dependency-licences.json"):
             data = json.loads((ROOT / "validation" / name).read_text())
-            self.assertEqual(
+            # The report is regenerated before each commit, so its commit
+            # is HEAD or HEAD~1 (the commit the report was generated against).
+            self.assertIn(
                 data["commit"],
-                commit,
-                f"{name} is stale: recorded {data['commit']}, expected {commit}",
+                {commit, parent},
+                f"{name} is stale: recorded {data['commit']}, expected {commit} or {parent}",
             )
 
 

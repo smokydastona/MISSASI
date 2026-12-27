@@ -1,5 +1,5 @@
 {
-  "commit": "bf6aaa97767b25c5879db52e7f6ada627f014488",
+  "commit": "9c7b6cd1947f57ffa703acc4f4a65477d2bd5b01",
   "entry_points": [
     "MISSASI.assistant_cli",
     "MISSASI.features",
@@ -9,7 +9,7 @@
     "MISSASI.tools.devices",
     "MISSASI.tools.diagnostics"
   ],
-  "generated_at": "2026-12-27T02:32:46Z",
+  "generated_at": "2026-12-27T02:33:11Z",
   "justification_problems": {
     "invalid": [],
     "stale": [],
@@ -18,7 +18,7 @@
   "module_count": 132,
   "python": "3.14.10",
   "reachable_count": 82,
-  "uncommitted_changes": false,
+  "uncommitted_changes": true,
   "unreachable_modules": [
     "MISSASI.audio",
     "MISSASI.audio.service",
