@@ -6,6 +6,8 @@ from pathlib import Path
 
 from MISSASI.tools import audit
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 class AuditTests(unittest.TestCase):
     def test_classification_never_assumes_permissive(self):
@@ -58,6 +60,20 @@ class AuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with mock.patch.object(audit, "load_justifications", return_value={}):
                 self.assertEqual(audit.main(["--output", d, "--strict"]), 1)
+
+    def test_committed_reports_match_current_commit(self):
+        import subprocess
+
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, cwd=ROOT
+        ).strip()
+        for name in ("integration-report.json", "dependency-licences.json"):
+            data = json.loads((ROOT / "validation" / name).read_text())
+            self.assertEqual(
+                data["commit"],
+                commit,
+                f"{name} is stale: recorded {data['commit']}, expected {commit}",
+            )
 
 
 if __name__ == "__main__":

@@ -76,37 +76,31 @@
       "verdict": "unknown"
     }
   ],
-  "commit": "16b2403c1e17672c3aec45a4d21f7bce9baa550e",
-  "generated_at": "2026-11-08T02:35:00Z",
+  "commit": "209837141b59ea75d9db03b2f168d34a5e40f733",
+  "generated_at": "2026-12-27T02:28:51Z",
   "needs_review": [
-    "typing-extensions"
+    "cffi"
   ],
   "note": "Android and firmware licences are not audited here; verdict is unknown.",
   "python": [
     {
-      "license": "MIT-0",
+      "license": "not installed",
       "name": "cffi",
-      "verdict": "permissive",
-      "version": "2.1.1"
+      "verdict": "unknown",
+      "version": null
     },
     {
       "license": "Apache-2.0 OR BSD-3-Clause",
       "name": "cryptography",
       "verdict": "permissive",
-      "version": "50.0.2"
+      "version": "51.0.1"
     },
     {
-      "license": "BSD-3-Clause",
-      "name": "pycparser",
+      "license": "PSF-2.0",
+      "name": "typing_extensions",
       "verdict": "permissive",
-      "version": "3.12"
-    },
-    {
-      "license": "not installed",
-      "name": "typing-extensions",
-      "verdict": "unknown",
-      "version": null
+      "version": "4.16.0"
     }
   ],
-  "uncommitted_changes": true
+  "uncommitted_changes": false
 }

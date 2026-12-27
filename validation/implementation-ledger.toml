@@ -9,8 +9,8 @@ product = "MISSASI"
 repository = "https://github.com/smokydastona/MISSASI"
 authoritative_branch = "main"
 starting_commit = "b613297477864acd3b22ee13284967d8928b6999"
-current_commit = "b613297477864acd3b22ee13284967d8928b6999"
-current_remote_commit = "b613297477864acd3b22ee13284967d8928b6999"
+current_commit = "209837141b59ea75d9db03b2f168d34a5e40f733"
+current_remote_commit = "209837141b59ea75d9db03b2f168d34a5e40f733"
 working_tree = "clean"
 software_readiness = "IN_PROGRESS"
 hardware_readiness = "HARDWARE_VALIDATION_PENDING"
@@ -278,9 +278,19 @@ next_action = "Continue feasible signed-update and release validation work"
 [[phase]]
 id = "phase-18-21"
 name = "Performance, security, HIL testing, and CI/CD"
-status = "NOT_STARTED"
+status = "IN_PROGRESS"
 requirements = ["Performance budgets", "Security audit", "Fault injection", "Hardware-in-the-loop", "Release automation"]
-remaining_tasks = ["Implement and validate all requirements"]
+completed_tasks = [
+    "Added signed and provenance-backed release artifacts to bundle workflow",
+    "Added target acceptance evidence collection script",
+    "Made Android CI the authoritative build evidence in bundle workflow",
+    "Regenerated validation reports against current release commit",
+]
+remaining_tasks = [
+    "Run CI to verify build evidence on GitHub",
+    "Collect physical hardware acceptance evidence",
+    "Complete performance budgets and fault injection tests",
+]
 
 [[phase]]
 id = "phase-22"
