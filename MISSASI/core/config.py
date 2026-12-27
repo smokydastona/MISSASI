@@ -13,11 +13,8 @@ from MISSASI.core.errors import ConfigurationError
 
 @dataclass(frozen=True, slots=True)
 class MISSASIConfig:
-    environment: str = "production"
     api_host: str = "127.0.0.1"
     api_port: int = 8080
-    camera_enabled: bool = False
-    camera_request_timeout_seconds: float = 3.0
     vehicle_uart_enabled: bool = False
     vehicle_uart_device: str = ""
     vehicle_uart_baud: int = 0
@@ -41,12 +38,6 @@ class MISSASIConfig:
         _validate_vehicle_link_fields(self)
 
     def __post_init__(self) -> None:
-        if not isinstance(self.environment, str):
-            raise ConfigurationError("environment must be a string")
-        if self.environment not in {"production", "development", "test"}:
-            raise ConfigurationError(
-                "environment must be production, development, or test"
-            )
         if not isinstance(self.api_host, str):
             raise ConfigurationError("api_host must be an IP address")
         try:
@@ -55,21 +46,8 @@ class MISSASIConfig:
             raise ConfigurationError("api_host must be an IP address") from exc
         if type(self.api_port) is not int or not 1 <= self.api_port <= 65535:
             raise ConfigurationError("api_port must be between 1 and 65535")
-        if (
-            isinstance(self.camera_request_timeout_seconds, bool)
-            or not isinstance(self.camera_request_timeout_seconds, (int, float))
-            or not 0.1 <= self.camera_request_timeout_seconds <= 60
-        ):
-            raise ConfigurationError(
-                "camera request timeout must be between 0.1 and 60 seconds"
-            )
-        if (
-            type(self.camera_enabled) is not bool
-            or type(self.vehicle_uart_enabled) is not bool
-        ):
-            raise ConfigurationError("feature flags must be booleans")
-        if self.camera_enabled:
-            raise ConfigurationError("camera transport is not implemented")
+        if type(self.vehicle_uart_enabled) is not bool:
+            raise ConfigurationError("vehicle_uart_enabled must be a boolean")
         self._validate_vehicle_link()
         if not isinstance(self.media_directory, str) or (
             self.media_directory

@@ -11,7 +11,6 @@ class OsImageTests(unittest.TestCase):
         self.assertIn("PI_GEN_COMMIT=", script)
         self.assertIn("STAGE_LIST='stage0 stage1 stage2 ${here}/stage-MISSASI'", script)
         stage = (ROOT / "os-image" / "stage-MISSASI" / "00-install-MISSASI" / "01-run.sh").read_text()
-        self.assertIn('"camera_enabled": false', stage)
         self.assertIn('"vehicle_uart_enabled": false', stage)
 
     def test_release_manifest_is_deterministic_and_marks_hardware_pending(self):

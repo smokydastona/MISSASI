@@ -16,11 +16,9 @@ class ConfigurationTests(unittest.TestCase):
         with self.assertRaises(ConfigurationError):
             MISSASIConfig(api_host="0.0.0.0")
 
-    def test_all_environments_reject_non_loopback_bind(self) -> None:
-        for environment in ("production", "development", "test"):
-            with self.subTest(environment=environment):
-                with self.assertRaises(ConfigurationError):
-                    MISSASIConfig(environment=environment, api_host="192.168.1.2")
+    def test_rejects_non_loopback_bind(self) -> None:
+        with self.assertRaises(ConfigurationError):
+            MISSASIConfig(api_host="192.168.1.2")
 
     def test_rejects_wrong_toml_value_type(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -35,10 +33,6 @@ class ConfigurationTests(unittest.TestCase):
             path.write_text("[camera]\nenabled = true\n", encoding="utf-8")
             with self.assertRaises(ConfigurationError):
                 load_config(path)
-
-    def test_rejects_unimplemented_hardware_transports(self) -> None:
-        with self.assertRaises(ConfigurationError):
-            MISSASIConfig(camera_enabled=True)
 
     def test_vehicle_uart_requires_explicit_device_and_baud(self) -> None:
         for kwargs in (

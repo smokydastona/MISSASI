@@ -140,10 +140,9 @@ python3 -I -c '
 import configparser, pathlib, sys, tomllib
 data = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
 assert data == {"MISSASI": {
-    "environment": "production", "api_host": "127.0.0.1", "api_port": 8080,
-    "camera_enabled": False, "vehicle_uart_enabled": False,
+    "api_host": "127.0.0.1", "api_port": 8080,
+    "vehicle_uart_enabled": False,
 }}, "deployment configuration must retain the safe production defaults"
-assert data["MISSASI"]["camera_enabled"] is False
 assert data["MISSASI"]["vehicle_uart_enabled"] is False
 unit = configparser.ConfigParser(interpolation=None, strict=False)
 unit.optionxform = str
