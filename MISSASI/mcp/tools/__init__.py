@@ -6,6 +6,7 @@ def register_all(server) -> None:
         assistant,
         backups,
         devices,
+        devtools,
         diagnostics,
         operations,
         status,
@@ -17,3 +18,4 @@ def register_all(server) -> None:
     backups.register(server)
     assistant.register(server)
     operations.register(server)
+    devtools.register(server)

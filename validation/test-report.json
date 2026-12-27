@@ -1,12 +1,12 @@
 {
-  "commit": "b534d5819f07a4e27ff3840663434ce2d561f9f4",
+  "commit": "bb4ec60ae5b4ac693890e12e5d8efc35e4b2a3ac",
   "counts": {
     "error": 7,
     "passed": 562,
     "skipped": 17
   },
-  "duration_seconds": 42.7,
-  "generated_at": "2026-12-27T03:41:24Z",
+  "duration_seconds": 40.4,
+  "generated_at": "2026-12-27T03:42:47Z",
   "python": "3.14.10",
   "successful": false,
   "tests": [
