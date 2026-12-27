@@ -238,6 +238,12 @@ class LiveChannel(
                 "event" -> {
                     val event = parseEvent(message["event"] as? JsonObject ?: return null)
                     if (event.sequence > lastSequence) {
+                        if (lastSequence >= 0 && event.sequence != lastSequence + 1) {
+                            // Event sequence gap: we missed at least one event.
+                            // Reset sequence so reconnect forces a fresh snapshot instead of resuming.
+                            lastSequence = -1
+                            return null
+                        }
                         lastSequence = event.sequence
                         _events.emit(event)
                         publish(resumed = (_state.value as? LiveState.Live)?.resumed ?: false)
