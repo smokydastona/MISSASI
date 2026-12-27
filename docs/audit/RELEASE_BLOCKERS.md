@@ -12,6 +12,7 @@ These blockers prevent a commercial production-ready designation. They are not h
 8. Local Android build cannot select the requested Java 17 toolchain on this Android host; CI and a compatible build environment must provide build evidence.
 9. No selected signed image-update system with interrupted-update rollback and recovery evidence.
 10. No final threat-model closure, authorized fuzzing report, reproducible release bundle verification, or complete SBOM/license audit for all production dependencies.
+    - Partial: a CycloneDX 1.5 SBOM generator (`MISSASI.tools.sbom`) and a CI step are added, and the crypto threat-model section is documented in `docs/security.md`. Still open: the fuzzing record has not been run (malformed DER/ECDSA, replay, manifest/archive traversal, WireGuard config inputs), native OpenSSL/Rust versions inside the `cryptography` wheel are not yet captured from a build, and the SBOM has not been validated in a real CI run.
 
 ## Exit rule
 
