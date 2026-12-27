@@ -28,4 +28,21 @@ The repository's existing license and attribution files remain authoritative. No
 - Do not integrate a framework solely to create a menu entry or placeholder.
 - Preserve upstream copyright and license notices.
 - Treat unsupported hardware as unavailable, not simulated.
+
+## Supported Python crypto environment
+
+The `cryptography` native extension must be built for the same OpenSSL generation it runs against. The local Android host ships OpenSSL 3.6.5 with a `cryptography` wheel compiled for OpenSSL 1.x, so `dlopen` fails on `EVP_PKEY_cmp` (removed in OpenSSL 3.0). This host cannot collect or run the eight cryptography-blocked test modules.
+
+CI must provide:
+
+| Component | Requirement |
+|---|---|
+| Runner | ubuntu-24.04 |
+| Python | 3.11 and 3.12 (matrix) |
+| `cryptography` | PyPI wheel built for OpenSSL 3.x, `>=43` |
+| `cffi` | Installed alongside `cryptography` |
+| OpenSSL | System OpenSSL 3.x (ubuntu-24.04 default) |
+
+The CI `python` job reports `python`, `openssl`, `cryptography`, and `cffi` versions, then runs the eight blocked modules explicitly before the full suite. A module is verified only when it both collects and passes in this environment.
+
 - Re-run this review when a candidate framework is actually integrated.
