@@ -1,3 +1,4 @@
+import base64
 import json
 import os
 import pathlib
@@ -11,8 +12,12 @@ from MISSASI.security.devices import (
     AuthError,
     DeviceRegistry,
     RateLimiter,
+    verify_signature,
 )
-from tests.gateway_helpers import DeviceKey
+from tests.gateway_helpers import DeviceKey, b64d
+
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec
 
 
 class Clock:
@@ -204,6 +209,43 @@ class RateLimiterTests(unittest.TestCase):
         self.assertTrue(limiter.allow("b"))
         now[0] = 11
         self.assertTrue(limiter.allow("a"))
+
+
+class EcdsaSignatureTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.key = DeviceKey()
+
+    def test_public_key_is_p256_der_subject_public_key_info(self):
+        decoded = b64d(self.key.public)
+        key = serialization.load_der_public_key(decoded)
+        self.assertIsInstance(key, ec.EllipticCurvePublicKey)
+        self.assertIsInstance(key.curve, ec.SECP256R1)
+
+    def test_enrollment_signature_verifies_with_registered_public_key(self):
+        message = b"MISSASI-enroll-v1\neid-1\nchallenge-1\nPhone\n" + self.key.public
+        signature = self.key.sign(message)
+        self.assertTrue(
+            verify_signature(self.key.public, message, signature)
+        )
+
+    def test_tampered_signature_is_rejected(self):
+        message = b"some message"
+        signature = self.key.sign(message)
+        tampered = bytearray(base64.b64decode(signature))
+        tampered[0] ^= 0x01
+        self.assertFalse(
+            verify_signature(
+                self.key.public, message, base64.b64encode(tampered).decode()
+            )
+        )
+
+    def test_wrong_public_key_rejects_valid_signature(self):
+        other = DeviceKey()
+        message = b"some message"
+        signature = self.key.sign(message)
+        self.assertFalse(verify_signature(other.public, message, signature))
 
 
 if __name__ == "__main__":
