@@ -36,7 +36,7 @@
       "verdict": "unknown"
     },
     {
-      "dependency": "androidx.security:security-crypto:1.1.0-alpha06",
+      "dependency": "androidx.security:security-crypto:1.0.0",
       "source": "android/app/build.gradle.kts",
       "verdict": "unknown"
     },
@@ -76,19 +76,19 @@
       "verdict": "unknown"
     }
   ],
-  "commit": "9c7b6cd1947f57ffa703acc4f4a65477d2bd5b01",
-  "generated_at": "2026-12-27T02:33:11Z",
+  "commit": "6e5ffc302284fcbcecbb72c2a0dc97f3cc5539db",
+  "generated_at": "2026-12-27T02:55:35Z",
   "needs_review": [
     "cffi"
   ],
-  "note": "Android and firmware licences are not audited here; verdict is unknown. The local Android host cannot load cryptography 51.0.1 against OpenSSL 3.6.5 (missing EVP_PKEY_cmp); CI (ubuntu-24.04, Python 3.11/3.12) must install cffi and cryptography and report the exact OpenSSL/cryptography/cffi pairing before the eight cryptography-blocked test modules are considered verified.",
+  "note": "Android and firmware licences are not audited here; verdict is unknown.",
   "python": [
     {
-      "license": "not installed in this host environment",
+      "license": "MIT",
       "name": "cffi",
-      "verdict": "unknown",
-      "version": null,
-      "note": "Transitive dependency of cryptography; required for the CFFI backend. CI must install cffi alongside cryptography and verify the OpenSSL/cryptography/cffi pairing."
+      "verdict": "permissive",
+      "version": "installed in CI (not installed in this host)",
+      "note": "Transitive dependency of cryptography; the CI python job installs cffi alongside cryptography and verifies the OpenSSL/cryptography/cffi pairing."
     },
     {
       "license": "Apache-2.0 OR BSD-3-Clause",

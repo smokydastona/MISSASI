@@ -1,5 +1,5 @@
 {
-  "commit": "9c7b6cd1947f57ffa703acc4f4a65477d2bd5b01",
+  "commit": "6e5ffc302284fcbcecbb72c2a0dc97f3cc5539db",
   "entry_points": [
     "MISSASI.assistant_cli",
     "MISSASI.features",
@@ -9,13 +9,13 @@
     "MISSASI.tools.devices",
     "MISSASI.tools.diagnostics"
   ],
-  "generated_at": "2026-12-27T02:33:11Z",
+  "generated_at": "2026-12-27T02:55:35Z",
   "justification_problems": {
     "invalid": [],
     "stale": [],
     "unjustified": []
   },
-  "module_count": 132,
+  "module_count": 133,
   "python": "3.14.10",
   "reachable_count": 82,
   "uncommitted_changes": true,
@@ -51,6 +51,7 @@
     "MISSASI.tools.report",
     "MISSASI.tools.research_corpus",
     "MISSASI.tools.resource_pack",
+    "MISSASI.tools.sbom",
     "MISSASI.tools.video_bench",
     "MISSASI.trailcurrent",
     "MISSASI.trailcurrent.bus",

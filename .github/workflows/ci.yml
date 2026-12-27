@@ -54,6 +54,8 @@ jobs:
         run: python -m MISSASI.tools.register
       - name: Disconnected modules are justified; no copyleft dependencies
         run: python -m MISSASI.tools.audit --strict --output "$RUNNER_TEMP/audit"
+      - name: Generate CycloneDX SBOM
+        run: python -m MISSASI.tools.sbom --output "$RUNNER_TEMP/audit"
       - name: Build wheel
         run: python -m pip wheel --no-deps --wheel-dir /tmp/MISSASI-wheels .
 

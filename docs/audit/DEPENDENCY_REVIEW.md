@@ -45,4 +45,11 @@ CI must provide:
 
 The CI `python` job reports `python`, `openssl`, `cryptography`, and `cffi` versions, then runs the eight blocked modules explicitly before the full suite. A module is verified only when it both collects and passes in this environment.
 
+## SBOM
+
+`python -m MISSASI.tools.sbom` produces a CycloneDX 1.5 SBOM (`validation/sbom.json`, or the CI `--output` directory) from the same installed-package metadata as the licence audit. It lists each Python dependency with a PyPI purl and licence expression, records a component for any dependency not installed in the build environment, and records the native OpenSSL and Rust components bundled inside the `cryptography` wheel as explicit components with a note that their exact version comes from the wheel build.
+
+The SBOM describes the artifact; it does not clear any licence. The `needs_review` set and `validation/dependency-licences.json` remain the licence decision source, and release requires an SBOM with no production `unknown` verdict for a dependency that is actually installed.
+
+
 - Re-run this review when a candidate framework is actually integrated.

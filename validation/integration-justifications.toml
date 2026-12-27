@@ -151,3 +151,6 @@ reason = "blocked:vehicle_observation Read-only diagnostic models await vehicle-
 
 [module."MISSASI.vehicle.power"]
 reason = "blocked:power_supervision Power policy awaits ESP32 firmware, protected circuitry, and bench evidence"
+
+[module."MISSASI.tools.sbom"]
+reason = "SBOM generator runs explicitly via `python -m MISSASI.tools.sbom` to produce the CycloneDX artifact reviewed in release tooling, so it has no default entry point"
