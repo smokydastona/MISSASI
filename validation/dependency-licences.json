@@ -76,18 +76,30 @@
       "verdict": "unknown"
     }
   ],
-  "commit": "068ce51d46c4c201ab8c665754d073a4bf6d3fa6",
-  "generated_at": "2026-12-29T04:38:34Z",
+  "commit": "d41922eed466d0cb5431854faf24cdefa2d49f98",
+  "generated_at": "2026-12-29T22:29:26Z",
   "needs_review": [
-    "cffi"
+    "exceptiongroup"
   ],
   "note": "Android and firmware licences are not audited here; verdict is unknown.",
   "python": [
     {
-      "license": "not installed",
+      "license": "MIT",
+      "name": "anyio",
+      "verdict": "permissive",
+      "version": "4.16.0"
+    },
+    {
+      "license": "Mozilla Public License 2.0 (MPL 2.0)",
+      "name": "certifi",
+      "verdict": "permissive",
+      "version": "2026.11.20"
+    },
+    {
+      "license": "MIT-0",
       "name": "cffi",
-      "verdict": "unknown",
-      "version": null
+      "verdict": "permissive",
+      "version": "2.1.1"
     },
     {
       "license": "Apache-2.0 OR BSD-3-Clause",
@@ -96,11 +108,47 @@
       "version": "51.0.1"
     },
     {
+      "license": "not installed",
+      "name": "exceptiongroup",
+      "verdict": "unknown",
+      "version": null
+    },
+    {
+      "license": "MIT License",
+      "name": "h11",
+      "verdict": "permissive",
+      "version": "0.16.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "httpcore",
+      "verdict": "permissive",
+      "version": "1.0.9"
+    },
+    {
+      "license": "BSD License",
+      "name": "httpx",
+      "verdict": "permissive",
+      "version": "0.28.1"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "idna",
+      "verdict": "permissive",
+      "version": "3.22"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "pycparser",
+      "verdict": "permissive",
+      "version": "3.12"
+    },
+    {
       "license": "PSF-2.0",
       "name": "typing_extensions",
       "verdict": "permissive",
       "version": "4.16.0"
     }
   ],
-  "uncommitted_changes": false
+  "uncommitted_changes": true
 }
