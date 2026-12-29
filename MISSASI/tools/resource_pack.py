@@ -7,6 +7,7 @@ import math
 import struct
 import tempfile
 import zlib
+from itertools import pairwise
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -207,13 +208,13 @@ def validate_decoded_animation(
     expected_size = width * height * 4
     if any(len(payload) != expected_size for _, _, payload in frames):
         raise ValueError("animation frames must be RGBA8 pixel buffers")
-    if any(previous == current for previous, current in zip(frames, frames[1:])):
+    if any(previous == current for previous, current in pairwise(frames)):
         raise ValueError("animation contains an exact duplicate consecutive frame")
     x0, y0, x1, y1 = character_region or (0, 0, width, height)
     if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
         raise ValueError("character region is outside the frame")
     changed = []
-    for (_, _, previous), (_, _, current) in zip(frames, frames[1:]):
+    for (_, _, previous), (_, _, current) in pairwise(frames):
         count = 0
         for y in range(y0, y1):
             row = y * width * 4

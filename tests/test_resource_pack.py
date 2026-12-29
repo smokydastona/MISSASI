@@ -32,10 +32,16 @@ def decode_png(payload: bytes) -> tuple[int, int, bytes]:
         data = payload[offset + 8 : offset + 8 + length]
         offset += 12 + length
         if kind == b"IHDR":
-            width, height, depth, color_type, compression, filter_method, interlace = struct.unpack(
-                ">IIBBBBB", data
+            width, height, depth, color_type, compression, filter_method, interlace = (
+                struct.unpack(">IIBBBBB", data)
             )
-            if (depth, color_type, compression, filter_method, interlace) != (8, 6, 0, 0, 0):
+            if (depth, color_type, compression, filter_method, interlace) != (
+                8,
+                6,
+                0,
+                0,
+                0,
+            ):
                 raise AssertionError("unsupported PNG format")
         elif kind == b"IDAT":
             compressed.extend(data)
