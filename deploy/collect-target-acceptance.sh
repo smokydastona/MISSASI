@@ -23,7 +23,7 @@ fi
 
 output="${1:-/dev/stdout}"
 base=/opt/MISSASI
-installed_commit=$(cat "$base/MISSASI_COMMIT" 2>/dev/null || echo "")
+installed_commit=$(cat "$base/current/MISSASI_COMMIT" 2>/dev/null || echo "")
 [[ $installed_commit =~ ^[0-9a-f]{40}$ ]] || {
     echo "No installed MISSASI commit found" >&2
     exit 1
@@ -39,7 +39,7 @@ upgrade_commit="${MISSASI_UPGRADE_COMMIT:-}"
 upgrade_result="not_attempted"
 upgrade_health=""
 if [[ -n $upgrade_commit ]]; then
-    if bash /usr/local/lib/MISSASI/install-status.sh "$upgrade_commit" >/tmp/missasi-upgrade.log 2>&1; then
+    if bash "$base/current/deploy/install-status.sh" "$upgrade_commit" >/tmp/missasi-upgrade.log 2>&1; then
         upgrade_result="success"
         upgrade_health=$(curl --silent --fail --max-time 5 http://127.0.0.1:8080/healthz 2>/dev/null || echo "")
     else
@@ -53,7 +53,7 @@ rollback_commit="${MISSASI_ROLLBACK_COMMIT:-}"
 rollback_result="not_attempted"
 rollback_health=""
 if [[ -n $rollback_commit ]]; then
-    if bash /usr/local/lib/MISSASI/rollback-status.sh "$rollback_commit" >/tmp/missasi-rollback.log 2>&1; then
+    if bash "$base/current/deploy/rollback-status.sh" "$rollback_commit" >/tmp/missasi-rollback.log 2>&1; then
         rollback_result="success"
         rollback_health=$(curl --silent --fail --max-time 5 http://127.0.0.1:8080/healthz 2>/dev/null || echo "")
     else
@@ -63,7 +63,7 @@ if [[ -n $rollback_commit ]]; then
 fi
 
 # --- Final state ---
-final_commit=$(cat "$base/MISSASI_COMMIT" 2>/dev/null || echo "")
+final_commit=$(cat "$base/current/MISSASI_COMMIT" 2>/dev/null || echo "")
 service_after=$(systemctl is-active MISSASI-status.service 2>/dev/null || echo "inactive")
 health_after=$(curl --silent --fail --max-time 5 http://127.0.0.1:8080/healthz 2>/dev/null || echo "")
 

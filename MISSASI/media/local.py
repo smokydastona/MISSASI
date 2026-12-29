@@ -58,6 +58,8 @@ class LocalFilePlayer:
         if self._process is not None:
             raise LocalPlayerError("a local track is already running")
         resolved = Path(path).expanduser()
+        if resolved.is_symlink():
+            raise LocalPlayerError("symbolic links are not served")
         if not resolved.is_file():
             raise LocalPlayerError(f"media file does not exist: {resolved}")
         process = await asyncio.create_subprocess_exec(

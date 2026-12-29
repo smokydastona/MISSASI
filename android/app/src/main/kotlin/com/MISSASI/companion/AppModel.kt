@@ -316,10 +316,15 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         watch = null
         channel?.stop()
         channel = null
+        // Revoke through Session's Mutex-serialised boundary so an in-flight refresh cannot
+        // resurrect credentials after store.clear() runs. Capture session before nulling it.
+        val s = session
         session = null
         api = null
+        viewModelScope.launch {
+            s?.markRevoked()
+        }
         Pairer.cancelCurrent()
-        store?.clear()
         KeystoreDeviceKey.delete()
         lastReported = null
         _live.value = LiveState.Idle
@@ -335,7 +340,6 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         if (_ui.value.screen != Screen.Paired) return
         if (visible) channel?.start() else channel?.stop()
     }
-
 
     override fun onCleared() {
         channel?.stop()

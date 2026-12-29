@@ -79,8 +79,6 @@ class MISSASIConfig:
 def _validate_notify(config: MISSASIConfig) -> None:
     from MISSASI.notify.notifier import validate_url
 
-    if type(config.notify_allow_private_urls) is not bool:
-        raise ConfigurationError("notify_allow_private_urls must be a boolean")
     for value in (config.notify_ntfy_url, config.notify_webhook_url):
         if not isinstance(value, str):
             raise ConfigurationError("notification URLs must be strings")

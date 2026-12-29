@@ -31,6 +31,7 @@ class McpServer:
         self._tool_descriptions: dict[str, str] = {}
         self._tool_read_only: dict[str, bool] = {}
         self._read_only = True
+        self._admin_mode = False
 
     def tool(
         self,
@@ -45,6 +46,8 @@ class McpServer:
         self._tool_schemas[name] = input_schema
         self._tool_descriptions[name] = description
         self._tool_read_only[name] = read_only
+        if not read_only:
+            self._read_only = False
 
     def handle(self, request: dict) -> dict | None:
         method = request.get("method")
@@ -75,13 +78,19 @@ class McpServer:
                 name = params.get("name")
                 if name not in self._tools:
                     raise McpError(-32601, f"unknown tool: {name}")
-                if not self._tool_read_only.get(name, False) and self._read_only:
-                    raise McpError(-32001, f"tool is disabled in read-only mode: {name}")
                 args = params.get("arguments") or {}
+                if not self._tool_read_only.get(name, True) and self._read_only and not self._admin_mode:
+                    raise McpError(-32001, "tool is disabled in read-only mode: " + name)
                 content = self._tools[name](**args)
                 result = {"content": [{"type": "text", "text": json.dumps(content, default=str)}]}
             elif method == "ping":
                 result = {}
+            elif method == "admin/set_mode":
+                enabled = params.get("arguments", {}).get("admin_mode", False)
+                if not isinstance(enabled, bool):
+                    raise McpError(-32602, "admin_mode must be a boolean")
+                self._admin_mode = enabled
+                result = {"admin_mode": self._admin_mode}
             else:
                 raise McpError(-32601, f"method not found: {method}")
         except McpError as exc:

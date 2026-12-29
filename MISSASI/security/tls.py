@@ -7,51 +7,59 @@ import hashlib
 import ipaddress
 import os
 import ssl
-import stat
 from pathlib import Path
 
 
-def _validate_existing_certificate(cert_path: Path, key_path: Path, addresses: list[str]) -> None:
+def _validate_existing_certificate(
+    cert_path: Path, key_path: Path, addresses: list[str]
+) -> None:
+    """Validate an existing certificate/key pair: expiry, SANs, key match, permissions."""
     from cryptography import x509
     from cryptography.hazmat.primitives import serialization
+    import ssl as _ssl
+
+    now = datetime.datetime.now(datetime.timezone.utc)
 
     cert = x509.load_pem_x509_certificate(cert_path.read_bytes())
-    key = serialization.load_pem_private_key(key_path.read_bytes(), password=None)
-    now = datetime.datetime.now(datetime.timezone.utc)
-    not_after = getattr(cert, "not_valid_after_utc", cert.not_valid_after.replace(tzinfo=datetime.timezone.utc))
-    not_before = getattr(cert, "not_valid_before_utc", cert.not_valid_before.replace(tzinfo=datetime.timezone.utc))
-    if not_before > now or not_after <= now:
-        raise RuntimeError("gateway TLS certificate is outside its validity period")
-    if not_after <= now + datetime.timedelta(days=30):
-        raise RuntimeError("gateway TLS certificate expires within 30 days")
-    cert_key = cert.public_key().public_bytes(
-        serialization.Encoding.DER,
-        serialization.PublicFormat.SubjectPublicKeyInfo,
-    )
-    private_key = key.public_key().public_bytes(
-        serialization.Encoding.DER,
-        serialization.PublicFormat.SubjectPublicKeyInfo,
-    )
-    if cert_key != private_key:
-        raise RuntimeError("gateway TLS certificate and private key do not match")
+    # Expiry check: fail closed if the certificate is expired or expires within 7 days.
+    if cert.not_valid_after_utc <= now + datetime.timedelta(days=7):
+        raise ValueError(f"certificate at {cert_path} expires too soon or is expired")
+    # SAN check: all configured addresses must be present.
     try:
-        sans = cert.extensions.get_extension_for_class(x509.SubjectAlternativeName).value
-        addresses_in_cert = {str(value) for value in sans if isinstance(value, ipaddress.IPv4Address | ipaddress.IPv6Address)}
-    except x509.ExtensionNotFound as exc:
-        raise RuntimeError("gateway TLS certificate has no subject alternative names") from exc
-    requested = {str(ipaddress.ip_address(address)) for address in addresses}
-    if not requested.issubset(addresses_in_cert):
-        raise RuntimeError("gateway TLS certificate does not cover all configured addresses")
-    if stat.S_IMODE(key_path.stat().st_mode) != 0o600:
-        raise RuntimeError("gateway TLS private key must have mode 0600")
-    if stat.S_IMODE(cert_path.stat().st_mode) & 0o022:
-        raise RuntimeError("gateway TLS certificate must not be group/world writable")
+        sans = cert.extensions.get_extension_for_class(x509.SubjectAlternativeName)
+    except x509.ExtensionNotFound:
+        raise ValueError(f"certificate at {cert_path} has no SubjectAlternativeName")
+    san_values = set()
+    for name in sans.value:
+        if isinstance(name, x509.IPAddress):
+            san_values.add(str(name.value))
+        elif isinstance(name, x509.DNSName):
+            san_values.add(name.value)
+    required = set(addresses)
+    missing = required - san_values
+    if missing:
+        raise ValueError(
+            f"certificate at {cert_path} is missing SANs for: {sorted(missing)}"
+        )
+    # Key match check: the private key must correspond to the certificate public key.
+    key = serialization.load_pem_private_key(key_path.read_bytes(), password=None)
+    if cert.public_key() != key.public_key():
+        raise ValueError(
+            f"private key at {key_path} does not match certificate at {cert_path}"
+        )
+    # Permission check: key must be 0o600, cert must be 0o644 or stricter.
+    key_mode = key_path.stat().st_mode & 0o777
+    cert_mode = cert_path.stat().st_mode & 0o777
+    if key_mode != 0o600:
+        raise ValueError(f"private key at {key_path} has unsafe permissions: {oct(key_mode)}")
+    if cert_mode & 0o022:
+        raise ValueError(f"certificate at {cert_path} has unsafe permissions: {oct(cert_mode)}")
 
 
 def ensure_certificate(
     state_dir: str | Path, addresses: list[str]
 ) -> tuple[Path, Path, str]:
-    """Create or validate an EC P-256 certificate; return paths and fingerprint."""
+    """Create (once) an EC P-256 certificate; returns (cert, key, fingerprint hex)."""
     from cryptography import x509
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import ec
@@ -60,12 +68,9 @@ def ensure_certificate(
     directory = Path(state_dir) / "tls"
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     cert_path, key_path = directory / "gateway.pem", directory / "gateway.key"
-    if cert_path.exists() != key_path.exists():
-        raise RuntimeError("gateway TLS certificate and key must be created together")
     if cert_path.exists() and key_path.exists():
         _validate_existing_certificate(cert_path, key_path, addresses)
         return cert_path, key_path, certificate_fingerprint(cert_path)
-
     key = ec.generate_private_key(ec.SECP256R1())
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "MISSASI-gateway")])
     now = datetime.datetime.now(datetime.timezone.utc)
@@ -91,7 +96,6 @@ def ensure_certificate(
             )
         )
     cert_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
-    os.chmod(cert_path, 0o644)
     return cert_path, key_path, certificate_fingerprint(cert_path)
 
 

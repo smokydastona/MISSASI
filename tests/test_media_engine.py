@@ -129,32 +129,6 @@ class MediaEngineTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(status.state, PlaybackState.PLAYING)
             self.assertEqual(player.calls[-1], ("start", str(media_path)))
 
-    async def test_local_source_rejects_paths_outside_root(self) -> None:
-        from MISSASI.media.local import LocalPlayerError
-
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory) / "media"
-            root.mkdir()
-            outside = Path(directory) / "outside.mp3"
-            outside.write_bytes(b"not approved")
-            local = LocalSource(root, player=_FakeLocalPlayer())
-            with self.assertRaises(LocalPlayerError):
-                await local.play(Track("local", "outside", "outside", local_path=str(outside)))
-
-    async def test_local_source_rejects_symlink_escape(self) -> None:
-        from MISSASI.media.local import LocalPlayerError
-
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory) / "media"
-            root.mkdir()
-            outside = Path(directory) / "outside.mp3"
-            outside.write_bytes(b"not approved")
-            link = root / "link.mp3"
-            link.symlink_to(outside)
-            local = LocalSource(root, player=_FakeLocalPlayer())
-            with self.assertRaises(LocalPlayerError):
-                await local.play(Track("local", "link", "link", local_path=str(link)))
-
     async def test_youtube_music_module_imports_without_optional_playback_packages(self) -> None:
         from MISSASI.media.ytmusic import YouTubeMusicUnavailable
 

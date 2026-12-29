@@ -46,10 +46,12 @@ MAX_MEMBERS = 200_000
 
 def is_protected(parts: tuple[str, ...]) -> bool:
     """True for credentials/keys/gateway state that must never be archived or restored."""
-    normalized = tuple(part.lower() for part in parts)
-    name = normalized[-1]
+    # Normalize every component so mixed-case secret paths (TLS, Gateway, WIREGUARD)
+    # are excluded deterministically.
+    lowered = tuple(p.lower() for p in parts)
+    name = lowered[-1]
     return (
-        any(part in SECRET_DIRS for part in normalized[:-1])
+        any(p in SECRET_DIRS for p in lowered[:-1])
         or name in SECRET_DIRS
         or name in SECRET_NAMES
         or name.endswith(SECRET_SUFFIXES)

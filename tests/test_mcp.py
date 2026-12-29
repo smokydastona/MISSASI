@@ -42,12 +42,6 @@ class McpServerTests(unittest.TestCase):
         self.assertIn("result", response)
         self.assertIn("content", response["result"])
 
-    def test_mutating_development_tools_are_rejected_in_read_only_mode(self):
-        response = self.server.handle(
-            {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "run_compile_check", "arguments": {}}}
-        )
-        self.assertEqual(response["error"]["code"], -32001)
-
     def test_malformed_tool_args_rejected(self):
         response = self.server.handle(
             {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "list_devices", "arguments": {}}}

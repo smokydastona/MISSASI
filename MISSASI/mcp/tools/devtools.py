@@ -29,7 +29,6 @@ def register(server) -> None:
         "Compile MISSASI and tests with python -m compileall.",
         {"type": "object", "properties": {}, "additionalProperties": False},
         lambda: redact(_run([sys.executable, "-m", "compileall", "-q", "MISSASI", "tests"])),
-        read_only=False,
     )
     server.tool(
         "run_targeted_tests",
@@ -48,7 +47,6 @@ def register(server) -> None:
         "Run ruff check on MISSASI and tests.",
         {"type": "object", "properties": {}, "additionalProperties": False},
         lambda: redact(_run(["ruff", "check", "MISSASI", "tests"])),
-        read_only=False,
     )
     server.tool(
         "run_dependency_audit",

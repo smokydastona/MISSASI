@@ -44,10 +44,6 @@ restore() {
 trap restore EXIT
 ln -s "releases/$1" "$base/current.new"
 mv -Tf "$base/current.new" "$base/current"
-printf '%s\n' "$1" > "$base/.commit.new"
-chown root:root "$base/.commit.new"
-chmod 0644 "$base/.commit.new"
-mv -Tf "$base/.commit.new" "$base/MISSASI_COMMIT"
 systemctl start MISSASI-status.service
 curl --fail --silent --show-error --retry 10 --retry-connrefused \
     --retry-delay 1 --connect-timeout 2 --max-time 5 --retry-max-time 60 \

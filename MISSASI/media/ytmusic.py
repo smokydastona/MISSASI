@@ -282,8 +282,3 @@ class YouTubeMusicClient:
         if parts and parts[-1] <= 59:
             return float(parts[-1])
         return None
-
-    @staticmethod
-    def _thumbnail(node: object) -> str | None:
-        data = YouTubeMusicClient._text(node)
-        return None

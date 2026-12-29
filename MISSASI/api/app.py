@@ -72,7 +72,9 @@ def _track_from_payload(payload: dict[str, object]) -> Track | None:
         artwork_url=payload.get("artwork_url")
         if isinstance(payload.get("artwork_url"), str)
         else None,
-        local_path=payload.get("local_path") if isinstance(payload.get("local_path"), str) else None,
+        # local_path is never accepted from an untrusted client payload; it is
+        # resolved server-side from the trusted media registry in the play handler.
+        local_path=None,
     )
 
 
@@ -357,15 +359,17 @@ class MISSASIApiService:
                     self._send_json(404, {"error": "not_found"})
 
             def do_POST(self) -> None:
-                raw_length = self.headers.get("Content-Length")
-                try:
-                    length = int(raw_length) if raw_length is not None else 0
-                except (TypeError, ValueError):
-                    self._send_json(400, {"error": "invalid_content_length"})
-                    return
-                if length < 0:
-                    self._send_json(400, {"error": "invalid_content_length"})
-                    return
+                length = 0
+                raw = self.headers.get("Content-Length")
+                if raw is not None:
+                    try:
+                        length = int(raw)
+                    except ValueError:
+                        self._send_json(400, {"error": "invalid_content_length"})
+                        return
+                    if length < 0:
+                        self._send_json(400, {"error": "invalid_content_length"})
+                        return
                 if length > 256 * 1024:
                     self._send_json(413, {"error": "body_too_large"})
                     return

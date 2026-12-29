@@ -186,8 +186,6 @@ jobs:
           cp deploy/install-status.sh deploy/rollback-status.sh deploy/collect-target-acceptance.sh deploy/MISSASI-status.service deploy/status.toml artifacts/deploy/
           cp config/MISSASI.example.toml artifacts/deploy/
           cp README.md LICENSE artifacts/deploy/
-          cp deploy/MISSASI-backup.service deploy/MISSASI-backup.timer deploy/MISSASI-gateway.conf deploy/backup.env.example artifacts/deploy/
-          git archive --format=tar "$GITHUB_SHA" > artifacts/source.tar
           cp -a missasi artifacts/
       - name: Assemble single bundle
         id: assemble
@@ -205,7 +203,7 @@ jobs:
           retention-days: 90
 
   sign-and-attest:
-    needs: [version, bundle]
+    needs: [bundle, version]
     runs-on: ubuntu-24.04
     if: ${{ !cancelled() }}
     permissions:

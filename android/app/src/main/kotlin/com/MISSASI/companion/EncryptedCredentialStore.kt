@@ -22,17 +22,16 @@ class EncryptedCredentialStore(private val prefs: SharedPreferences) : Credentia
     }
 
     override fun save(credentials: Credentials) {
-        check(
-            prefs.edit()
-                .putString("host", credentials.host)
-                .putInt("port", credentials.port)
-                .putString("fingerprint", credentials.fingerprint)
-                .putString("device_id", credentials.deviceId)
-                .putString("access", credentials.accessToken)
-                .putLong("access_expires", credentials.accessExpiresAtMillis)
-                .putString("refresh", credentials.refreshToken)
-                .commit(),
-        ) { "credential write failed" }
+        val wrote = prefs.edit()
+            .putString("host", credentials.host)
+            .putInt("port", credentials.port)
+            .putString("fingerprint", credentials.fingerprint)
+            .putString("device_id", credentials.deviceId)
+            .putString("access", credentials.accessToken)
+            .putLong("access_expires", credentials.accessExpiresAtMillis)
+            .putString("refresh", credentials.refreshToken)
+            .commit()
+        check(wrote) { "credential write failed" }
     }
 
     override fun clear() {

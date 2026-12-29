@@ -74,31 +74,39 @@ class LocalSource(MediaSource):
         return SearchResult(query=query, source="local", tracks=tuple(matches[:limit]))
 
     async def play(self, track: Track) -> None:
-        if track.local_path is None:
-            raise LocalPlayerError("track has no local path")
-        root_path = self._root.expanduser()
-        root = root_path.resolve(strict=False)
-        candidate = Path(track.local_path).expanduser()
-        candidate_absolute = candidate.absolute()
-        try:
-            candidate_absolute.relative_to(root_path.absolute())
-        except ValueError as exc:
-            raise LocalPlayerError("track is outside the local media root") from exc
-        current = candidate_absolute
-        while current != root_path.absolute():
-            if current.is_symlink():
-                raise LocalPlayerError("local playback does not allow symlink paths")
-            current = current.parent
-        try:
-            resolved = candidate.resolve(strict=True)
-            resolved.relative_to(root)
-        except (OSError, ValueError) as exc:
-            raise LocalPlayerError("track is outside the local media root") from exc
-        if resolved.suffix.lower() not in self._extensions:
-            raise LocalPlayerError("track has an unsupported media extension")
-        await self._player.start(str(candidate))
+        # Resolve the track through the trusted local registry. Client payloads
+        # never carry a local_path; it is resolved server-side from discovered files.
+        local_path = track.local_path
+        if local_path is None:
+            for known in self._files:
+                if known.track_id == track.track_id and known.source == track.source:
+                    local_path = known.local_path
+                    break
+        if local_path is None:
+            raise LocalPlayerError("track not found in local media registry")
+        self._validate_playback_path(local_path)
+        await self._player.start(local_path)
         self._state = PlaybackState.PLAYING
         self._error = None
+
+    def _validate_playback_path(self, local_path: str) -> None:
+        """Resolve and contain a playback path under the media root.
+
+        Rejects symlink escapes, paths outside the root, and unsupported extensions.
+        """
+        root = self._root.expanduser().resolve()
+        requested = Path(local_path).expanduser()
+        if requested.is_symlink():
+            raise LocalPlayerError("symbolic links are not served")
+        resolved = requested.resolve()
+        try:
+            resolved.relative_to(root)
+        except ValueError:
+            raise LocalPlayerError("media path outside the approved root")
+        if resolved.suffix.lower() not in self._extensions:
+            raise LocalPlayerError(f"unsupported media type: {resolved.suffix}")
+        if not resolved.is_file():
+            raise LocalPlayerError(f"media file does not exist: {resolved}")
 
     async def pause(self) -> None:
         await self._player.pause()
