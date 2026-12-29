@@ -85,7 +85,7 @@ jobs:
 
   android:
     needs: version
-    uses: ./.github/workflows/reusable/android-build.yml
+    uses: ./.github/workflows/android-build.yml
     with:
       version: ${{ needs.version.outputs.version }}
       version-code: ${{ needs.version.outputs.count }}

@@ -18,7 +18,7 @@ env:
 
 jobs:
   python:
-    uses: ./.github/workflows/reusable/python-checks.yml
+    uses: ./.github/workflows/python-checks.yml
     strategy:
       matrix:
         python-version: ["3.11", "3.12"]

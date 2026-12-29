@@ -2,9 +2,9 @@ name: Android
 
 on:
   push:
-    paths: ["android/**", "MISSASI/gateway/**", "MISSASI/security/**", ".github/workflows/android.yml", ".github/workflows/reusable/android-build.yml"]
+    paths: ["android/**", "MISSASI/gateway/**", "MISSASI/security/**", ".github/workflows/android.yml", ".github/workflows/android-build.yml"]
   pull_request:
-    paths: ["android/**", "MISSASI/gateway/**", "MISSASI/security/**", ".github/workflows/android.yml", ".github/workflows/reusable/android-build.yml"]
+    paths: ["android/**", "MISSASI/gateway/**", "MISSASI/security/**", ".github/workflows/android.yml", ".github/workflows/android-build.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    uses: ./.github/workflows/reusable/android-build.yml
+    uses: ./.github/workflows/android-build.yml
     with:
       version: "0.0.0-dev"
       version-code: "1"
