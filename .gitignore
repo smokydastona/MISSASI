@@ -7,6 +7,8 @@ __pycache__/
 dist/
 build/
 .gradle/
+android/.gradle-home/
+android/.gradle-tmp/
 local.properties
 *.iml
 captures/*

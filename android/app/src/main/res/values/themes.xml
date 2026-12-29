@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.MISSASI" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/missasi_sassy_pink</item>
+        <item name="android:navigationBarColor">@color/missasi_midnight</item>
+        <item name="android:statusBarColor">@color/missasi_midnight</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

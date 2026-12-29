@@ -33,9 +33,8 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -68,14 +67,52 @@ class MainActivity : ComponentActivity() {
     override fun onStop() { super.onStop(); model.foreground(false) }
 }
 
+private val PigletPink = Color(0xFFFFB6D5)
+private val SassyPink = Color(0xFFFF4FA3)
+private val NeonMagenta = Color(0xFFE92789)
+private val RoyalViolet = Color(0xFF9271E8)
+private val Midnight = Color(0xFF101222)
+private val DeepPlum = Color(0xFF35132F)
+private val GlassNavy = Color(0xFF242940)
+private val SoftWhite = Color(0xFFFFF4FA)
+private val SuccessGreen = Color(0xFF42D99B)
+private val WarningGold = Color(0xFFFFBF47)
+
 @Composable
 fun MISSASITheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
-    val context = LocalContext.current
-    val scheme = when {
-        Build.VERSION.SDK_INT >= 31 -> if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        dark -> darkColorScheme()
-        else -> lightColorScheme()
+    val scheme = if (dark) {
+        darkColorScheme(
+            primary = SassyPink,
+            onPrimary = DeepPlum,
+            secondary = RoyalViolet,
+            onSecondary = SoftWhite,
+            tertiary = PigletPink,
+            background = Midnight,
+            onBackground = SoftWhite,
+            surface = GlassNavy,
+            onSurface = SoftWhite,
+            surfaceVariant = DeepPlum,
+            onSurfaceVariant = PigletPink,
+            error = Color(0xFFFF525F),
+            onError = SoftWhite,
+        )
+    } else {
+        lightColorScheme(
+            primary = NeonMagenta,
+            onPrimary = SoftWhite,
+            secondary = RoyalViolet,
+            onSecondary = SoftWhite,
+            tertiary = NeonMagenta,
+            background = SoftWhite,
+            onBackground = DeepPlum,
+            surface = Color(0xFFF4E6F6),
+            onSurface = DeepPlum,
+            surfaceVariant = PigletPink.copy(alpha = .35f),
+            onSurfaceVariant = DeepPlum,
+            error = Color(0xFFB3261E),
+            onError = SoftWhite,
+        )
     }
     MaterialTheme(colorScheme = scheme, content = content)
 }
