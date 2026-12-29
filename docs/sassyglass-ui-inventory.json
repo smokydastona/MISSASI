@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "product": "MISSASI",
+  "design_system": "SassyGlass",
+  "baseline": {
+    "branch": "main",
+    "commit": "6d77b3e1d3a6cd230374e808271618cf7b251ae6",
+    "implementation_branch": "feat/sassyglass-overhaul",
+    "capability_register": "validation/register.toml",
+    "classification": "NOT PRODUCTION READY"
+  },
+  "boundaries": {
+    "godwit_vendor": "missasi/godwit/",
+    "missasi_owned_ui": "MISSASI/ui/",
+    "dashboard_default": "loopback-only read-only status",
+    "android": "authenticated companion, not a second head unit",
+    "resource_packs": "visual-only; never encode hardware control"
+  },
+  "surfaces": [
+    {"id":"dashboard-shell","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.css","MISSASI/ui/dashboard.js"],"status":"redesign","dependencies":["/api/v1/capabilities","/healthz","/api/v1/status"],"acceptance":["semantic HTML","CSP","bounded polling","stale-state handling","accessible focus"]},
+    {"id":"dashboard-main","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"main","dependencies":["capabilities","health","status"],"acceptance":["truthful summary","mascot does not obstruct critical information"]},
+    {"id":"dashboard-camera","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"camera","dependencies":["camera_control"],"acceptance":["explicit blocked and not-verified states","no invented camera protocol"]},
+    {"id":"dashboard-media","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"media","dependencies":["media_access","/api/v1/media"],"acceptance":["real data only","unsupported state remains explicit"]},
+    {"id":"dashboard-system","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"system","dependencies":["health","status"],"acceptance":["degraded and stale states"]},
+    {"id":"dashboard-vehicle","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"vehicle","dependencies":["vehicle_power_coordination","/api/v1/vehicle"],"acceptance":["measured versus unavailable distinction"]},
+    {"id":"dashboard-diagnostics","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"diagnostics","dependencies":["health","status","/api/v1/events","/api/v1/diagnostics/report"],"acceptance":["structured events","secret redaction"]},
+    {"id":"dashboard-assistant","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"assistant","dependencies":["optional voice routes"],"acceptance":["feature-gated","no assistant prerequisite"]},
+    {"id":"theme-loader","platform":"browser/backend","paths":["MISSASI/ui/theme.py","MISSASI/ui/themes/default/theme.toml","DESIGN.md"],"status":"redesign","dependencies":["TOML theme manifests"],"acceptance":["legacy token compatibility","safe fallback","no raw CSS/HTML/JS"]},
+    {"id":"resource-generator","platform":"python","paths":["MISSASI/tools/resource_pack.py","tests/test_resource_pack.py"],"status":"defective","dependencies":["PNG encoder","ZIP packaging"],"acceptance":["meaningful animation frames","decoded-pixel checks","reproducible archive"]},
+    {"id":"resource-delivery","platform":"python","paths":["MISSASI/api/app.py","MISSASI/ui/resource-packs/missasi-default.zip","pyproject.toml"],"status":"redesign","dependencies":["/static/missasi-default.zip"],"acceptance":["wheel inclusion","safe paths","visual-only contract"]},
+    {"id":"android-shell","platform":"android","paths":["android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt","android/app/src/main/kotlin/com/MISSASI/companion/AppModel.kt"],"status":"redesign","dependencies":["authenticated gateway","Compose Material 3"],"acceptance":["native UI","companion boundary","lifecycle-aware rendering"]},
+    {"id":"android-core","platform":"android-pure-jvm","paths":["android/core/src/main/kotlin/com/MISSASI/gateway/","android/core/src/test/kotlin/com/MISSASI/gateway/"],"status":"existing-compliant","dependencies":["HTTPS","WebSocket","Keystore-backed app adapter"],"acceptance":["no Android UI dependencies","pairing/TLS/session/replay tests remain green"]},
+    {"id":"godwit-vendor","platform":"os/hmi","paths":["missasi/godwit/","missasi/README.md"],"status":"existing-compliant","dependencies":["upstream TrailCurrent Godwit snapshot"],"acceptance":["no MISSASI-owned code inside vendor","attribution preserved"]},
+    {"id":"godwit-overlay-seam","platform":"os/image","paths":["os-image/stage-MISSASI/","missasi/godwit/os/meta-godwit/recipes-missasi/"],"status":"redesign","dependencies":["pi-gen","Yocto/AGL where available"],"acceptance":["MISSASI-owned overlay only","no hardware activation by install"]},
+    {"id":"capability-register","platform":"cross-platform","paths":["validation/register.toml"],"status":"existing-compliant","dependencies":["evidence register"],"acceptance":["visual changes never promote evidence"]},
+    {"id":"packaging-ci","platform":"cross-platform","paths":["pyproject.toml",".github/workflows/","os-image/","deploy/"],"status":"redesign","dependencies":["wheel","APK","pi-gen","release bundle"],"acceptance":["resource integrity","theme validation","existing gates preserved"]},
+    {"id":"documentation","platform":"cross-platform","paths":["DESIGN.md","docs/","README.md"],"status":"redesign","dependencies":["implementation evidence"],"acceptance":["accurate architecture","limitations documented","no production-readiness inflation"]}
+  ],
+  "known_defects": [
+    {"id":"animation-fallback","path":"MISSASI/tools/resource_pack.py","lines":"58-63, 263-269","description":"Declared status-pulse, loading-spinner, stale-pulse, and tab-glow identifiers are passed to draw(), which has no dedicated animation branches and falls back to the static renderer."},
+    {"id":"non-reproducible-zip-risk","path":"MISSASI/tools/resource_pack.py","lines":"278-281","description":"ZipFile.write() obtains timestamps and metadata from temporary source files; deterministic output must be tested and fixed with explicit ZipInfo metadata."},
+    {"id":"pack-not-consumed","path":"MISSASI/ui/index.html, MISSASI/ui/dashboard.css, MISSASI/ui/dashboard.js","description":"The shipped resource archive is delivered but no live dashboard code references its element or animation paths."},
+    {"id":"single-theme","path":"MISSASI/ui/themes/default/theme.toml","description":"Only the packaged default theme exists; the loader has no built-in theme collection or theme studio contract."}
+  ],
+  "external_blockers": [
+    "No physical head unit, camera, vehicle, or reverse-camera bench is available for hardware evidence.",
+    "Android runtime validation depends on SDK, dependency resolution, and an available device/emulator.",
+    "No approved mascot source/rig/art package exists in the repository; production-quality multi-view artwork requires an editable source and human visual review.",
+    "The current pi-gen image path has a dependency metadata mismatch: pyproject declares httpx but the chroot assertion/install path only handles cryptography."
+  ]
+}
