@@ -18,10 +18,14 @@ _CORRELATION_ID: contextvars.ContextVar[str | None] = contextvars.ContextVar(
 _TRACE_ID: contextvars.ContextVar[str | None] = contextvars.ContextVar(
     "MISSASI_trace_id", default=None
 )
-_SECRET = re.compile(r"(?i)(token|password|secret|api[_-]?key|authorization)([=:]\s*)([^,\s]+)")
+_SECRET = re.compile(
+    r"(?i)(token|password|secret|api[_-]?key|authorization)([=:]\s*)([^,\s]+)"
+)
 
 
-def set_context(*, correlation_id: str | None = None, trace_id: str | None = None) -> tuple[object, object]:
+def set_context(
+    *, correlation_id: str | None = None, trace_id: str | None = None
+) -> tuple[object, object]:
     """Set request context and return tokens suitable for reset."""
     return (
         _CORRELATION_ID.set(correlation_id or str(uuid.uuid4())),
@@ -79,7 +83,8 @@ def configure_logging(
     if not any(isinstance(handler, JsonFormatterHandler) for handler in root.handlers):
         root.addHandler(JsonFormatterHandler())
     if log_path is not None and not any(
-        isinstance(handler, RotatingFileHandler) and Path(handler.baseFilename) == log_path
+        isinstance(handler, RotatingFileHandler)
+        and Path(handler.baseFilename) == log_path
         for handler in root.handlers
     ):
         log_path.parent.mkdir(parents=True, exist_ok=True)

@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(
-    "a810_probe", Path(__file__).resolve().parents[1] / "MISSASI" / "tools" / "a810_probe.py"
+    "a810_probe",
+    Path(__file__).resolve().parents[1] / "MISSASI" / "tools" / "a810_probe.py",
 )
 a810_probe = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(a810_probe)
@@ -41,9 +42,7 @@ class TestSigningLogic(unittest.TestCase):
         cgi_part = "getdeviceattr.cgi?-timestamp=1609430587"
         token = "abcd1234efgh5678"
         expected = hashlib.md5((cgi_part + token).encode("utf-8")).hexdigest()
-        self.assertEqual(
-            a810_probe.signkey_for_cgipart(cgi_part, token), expected
-        )
+        self.assertEqual(a810_probe.signkey_for_cgipart(cgi_part, token), expected)
 
     def test_port_open_returns_bool(self):
         self.assertIsInstance(a810_probe.port_open("127.0.0.1", 1), bool)

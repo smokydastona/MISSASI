@@ -236,7 +236,9 @@ def _zip_members(bundle: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
     return members
 
 
-def verify_bundle(bundle_path: Path, expected_commit: str | None = None) -> dict[str, Any]:
+def verify_bundle(
+    bundle_path: Path, expected_commit: str | None = None
+) -> dict[str, Any]:
     """Verify bundle paths, manifest hashes, member completeness, and an optional commit.
 
     The bundle must contain exactly the manifest-listed files plus
@@ -259,7 +261,9 @@ def verify_bundle(bundle_path: Path, expected_commit: str | None = None) -> dict
         missing = required - names
         extra = names - required
         if missing:
-            raise ValueError(f"bundle is missing manifest-listed files: {sorted(missing)}")
+            raise ValueError(
+                f"bundle is missing manifest-listed files: {sorted(missing)}"
+            )
         if extra:
             raise ValueError(f"bundle contains untracked files: {sorted(extra)}")
         sums = _parse_sums(bundle.read("SHA256SUMS").decode("utf-8"))

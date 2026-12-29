@@ -67,9 +67,7 @@ class LocalFilePlayer:
             stdout=asyncio.subprocess.DEVNULL,
             stderr=asyncio.subprocess.DEVNULL,
         )
-        self._process = PlayerProcess(
-            str(resolved), process, self._clock(), False
-        )
+        self._process = PlayerProcess(str(resolved), process, self._clock(), False)
 
     def _command(self, path: Path, position_seconds: float) -> list[str]:
         offset = max(0.0, position_seconds)
@@ -152,9 +150,7 @@ class LocalFilePlayer:
             raise ValueError("volume must be between 0 and 100")
         if self._process is None:
             return
-        raise LocalPlayerError(
-            f"live volume control is unavailable for {self._player}"
-        )
+        raise LocalPlayerError(f"live volume control is unavailable for {self._player}")
 
     async def close(self) -> None:
         await self.stop()

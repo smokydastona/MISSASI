@@ -226,9 +226,7 @@ class EcdsaSignatureTests(unittest.TestCase):
     def test_enrollment_signature_verifies_with_registered_public_key(self):
         message = b"MISSASI-enroll-v1\neid-1\nchallenge-1\nPhone\n" + self.key.public
         signature = self.key.sign(message)
-        self.assertTrue(
-            verify_signature(self.key.public, message, signature)
-        )
+        self.assertTrue(verify_signature(self.key.public, message, signature))
 
     def test_tampered_signature_is_rejected(self):
         message = b"some message"

@@ -199,7 +199,9 @@ class WireGuardHandshakeTests(unittest.TestCase):
             net.mkdir(parents=True)
             (net / "uevent").write_text("DEVTYPE=wireguard\n")
             fake = root / "wg"
-            fake.write_text('#!/bin/sh\nprintf "PEERKEY\\t%s\\n" "$MISSASI_TEST_STAMP"\n')
+            fake.write_text(
+                '#!/bin/sh\nprintf "PEERKEY\\t%s\\n" "$MISSASI_TEST_STAMP"\n'
+            )
             fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
             import os
 

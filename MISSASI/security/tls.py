@@ -51,9 +51,13 @@ def _validate_existing_certificate(
     key_mode = key_path.stat().st_mode & 0o777
     cert_mode = cert_path.stat().st_mode & 0o777
     if key_mode != 0o600:
-        raise ValueError(f"private key at {key_path} has unsafe permissions: {oct(key_mode)}")
+        raise ValueError(
+            f"private key at {key_path} has unsafe permissions: {oct(key_mode)}"
+        )
     if cert_mode & 0o022:
-        raise ValueError(f"certificate at {cert_path} has unsafe permissions: {oct(cert_mode)}")
+        raise ValueError(
+            f"certificate at {cert_path} has unsafe permissions: {oct(cert_mode)}"
+        )
 
 
 def ensure_certificate(

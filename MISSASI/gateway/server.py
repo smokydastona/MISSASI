@@ -30,7 +30,13 @@ from MISSASI.gateway.websocket import (
     encode_frame,
     read_frame,
 )
-from MISSASI.security.devices import AuthError, Device, DeviceRegistry, RateLimiter, b64d
+from MISSASI.security.devices import (
+    AuthError,
+    Device,
+    DeviceRegistry,
+    RateLimiter,
+    b64d,
+)
 
 logger = logging.getLogger(__name__)
 SCHEMA_VERSION = 1

@@ -42,9 +42,7 @@ def validate_secret_path(path: str | Path) -> Path:
     return Path(text)
 
 
-def validated_under(
-    path: str | Path, roots: Sequence[str | Path]
-) -> Path:
+def validated_under(path: str | Path, roots: Sequence[str | Path]) -> Path:
     """Return *path* when it resolves inside one of *roots*."""
     candidate = validate_secret_path(path)
     resolved = candidate.resolve()

@@ -34,7 +34,9 @@ def make(runner=None, proc=None, clock=None):
 class BrokerTests(unittest.TestCase):
     def test_read_needs_scope_and_allowlisted_unit(self):
         broker, _ = make()
-        out = broker.run("d", READ, "service_status", {"unit": "MISSASI-status.service"})
+        out = broker.run(
+            "d", READ, "service_status", {"unit": "MISSASI-status.service"}
+        )
         self.assertEqual(out["result"]["active"], "active")
         for args in ({"unit": "ssh.service"}, {"unit": "a; reboot"}, {}, {"unit": 3}):
             with self.assertRaises(BrokerError) as ctx:
@@ -198,7 +200,10 @@ class GatewayOpsTests(GatewayCase):
     async def test_confirmed_restart_over_https(self):
         creds = await self.enroll(scopes={"status.read", "ops.read", "ops.manage"})
         h = self.auth(creds)
-        body = {"operation": "service_restart", "args": {"unit": "MISSASI-backup.timer"}}
+        body = {
+            "operation": "service_restart",
+            "args": {"unit": "MISSASI-backup.timer"},
+        }
         status, first = await self.request("POST", "/api/v1/ops/run", body, h)
         self.assertEqual((status, first["status"]), (200, "confirmation_required"))
         self.assertEqual(self.runner.calls, [])

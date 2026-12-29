@@ -30,7 +30,9 @@ class PowerReading:
 class PowerSupervisorPolicy:
     """Decide safe power transitions; an ESP32 adapter must enforce them."""
 
-    def __init__(self, cutoff_voltage: float = 11.5, emergency_voltage: float = 10.5) -> None:
+    def __init__(
+        self, cutoff_voltage: float = 11.5, emergency_voltage: float = 10.5
+    ) -> None:
         if not 0 < emergency_voltage < cutoff_voltage:
             raise ValueError("emergency voltage must be below cutoff voltage")
         self.cutoff_voltage = cutoff_voltage
@@ -39,8 +41,10 @@ class PowerSupervisorPolicy:
     def decide(self, reading: PowerReading, parked_seconds: float = 0) -> PowerDecision:
         if reading.voltage <= self.emergency_voltage:
             return PowerDecision.EMERGENCY_ISOLATION
-        if not reading.ignition and not reading.cranking and (
-            reading.voltage <= self.cutoff_voltage or parked_seconds > 300
+        if (
+            not reading.ignition
+            and not reading.cranking
+            and (reading.voltage <= self.cutoff_voltage or parked_seconds > 300)
         ):
             return PowerDecision.REQUEST_SHUTDOWN
         return PowerDecision.KEEP_RUNNING

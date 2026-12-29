@@ -23,7 +23,9 @@ def register(server) -> None:
         "inspect_release_blockers",
         "Return the release blockers document.",
         {"type": "object", "properties": {}, "additionalProperties": False},
-        lambda: {"text": Path("docs/audit/RELEASE_BLOCKERS.md").read_text(encoding="utf-8")},
+        lambda: {
+            "text": Path("docs/audit/RELEASE_BLOCKERS.md").read_text(encoding="utf-8")
+        },
     )
     server.tool(
         "get_dependency_licences",

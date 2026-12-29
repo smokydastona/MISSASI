@@ -17,7 +17,9 @@ class StructuredDiagnosticsTests(unittest.TestCase):
         self.assertEqual(value["nested"][0], "password=[REDACTED]")
 
     def test_formatter_contains_measurement_context(self):
-        record = logging.LogRecord("MISSASI.test", logging.INFO, __file__, 1, "ready", (), None)
+        record = logging.LogRecord(
+            "MISSASI.test", logging.INFO, __file__, 1, "ready", (), None
+        )
         payload = json.loads(JsonFormatter().format(record))
         self.assertEqual(payload["severity"], "INFO")
         self.assertEqual(payload["message"], "ready")

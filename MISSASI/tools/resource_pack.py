@@ -64,31 +64,61 @@ ANIMATIONS: dict[str, tuple[int, bool, int]] = {
 
 
 def _chunk(kind: bytes, data: bytes) -> bytes:
-    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    return (
+        struct.pack(">I", len(data))
+        + kind
+        + data
+        + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+    )
 
 
 def png(width: int, height: int, pixels: list[tuple[int, int, int, int]]) -> bytes:
     raw = b"".join(
-        b"\x00" + b"".join(bytes(pixel) for pixel in pixels[row * width : (row + 1) * width])
+        b"\x00"
+        + b"".join(bytes(pixel) for pixel in pixels[row * width : (row + 1) * width])
         for row in range(height)
     )
     header = b"\x89PNG\r\n\x1a\n"
     ihdr = struct.pack(">IIBBBBB", width, height, 8, 6, 0, 0, 0)
-    return header + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", zlib.compress(raw, 9)) + _chunk(b"IEND", b"")
+    return (
+        header
+        + _chunk(b"IHDR", ihdr)
+        + _chunk(b"IDAT", zlib.compress(raw, 9))
+        + _chunk(b"IEND", b"")
+    )
 
 
-def canvas(width: int, height: int, color: tuple[int, int, int, int] = BG) -> list[tuple[int, int, int, int]]:
+def canvas(
+    width: int, height: int, color: tuple[int, int, int, int] = BG
+) -> list[tuple[int, int, int, int]]:
     return [color] * (width * height)
 
 
-def rect(pixels: list[tuple[int, int, int, int]], width: int, height: int, x: int, y: int, w: int, h: int, color: tuple[int, int, int, int]) -> None:
+def rect(
+    pixels: list[tuple[int, int, int, int]],
+    width: int,
+    height: int,
+    x: int,
+    y: int,
+    w: int,
+    h: int,
+    color: tuple[int, int, int, int],
+) -> None:
     for yy in range(max(0, y), min(height, y + h)):
         start = yy * width + max(0, x)
         end = yy * width + min(width, x + w)
         pixels[start:end] = [color] * max(0, end - start)
 
 
-def circle(pixels: list[tuple[int, int, int, int]], width: int, height: int, cx: int, cy: int, radius: int, color: tuple[int, int, int, int]) -> None:
+def circle(
+    pixels: list[tuple[int, int, int, int]],
+    width: int,
+    height: int,
+    cx: int,
+    cy: int,
+    radius: int,
+    color: tuple[int, int, int, int],
+) -> None:
     r2 = radius * radius
     for y in range(max(0, cy - radius), min(height, cy + radius + 1)):
         for x in range(max(0, cx - radius), min(width, cx + radius + 1)):
@@ -96,7 +126,16 @@ def circle(pixels: list[tuple[int, int, int, int]], width: int, height: int, cx:
                 pixels[y * width + x] = color
 
 
-def ring(pixels: list[tuple[int, int, int, int]], width: int, height: int, cx: int, cy: int, radius: int, thickness: int, color: tuple[int, int, int, int]) -> None:
+def ring(
+    pixels: list[tuple[int, int, int, int]],
+    width: int,
+    height: int,
+    cx: int,
+    cy: int,
+    radius: int,
+    thickness: int,
+    color: tuple[int, int, int, int],
+) -> None:
     outer = radius * radius
     inner = max(0, radius - thickness) ** 2
     for y in range(max(0, cy - radius), min(height, cy + radius + 1)):
@@ -113,7 +152,9 @@ def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
         rect(pixels, width, height, 0, 0, width, max(2, height // 32), BORDER)
     elif kind in {"card", "preview", "button", "tab", "tab-active", "tab-focus"}:
         rect(pixels, width, height, 0, 0, width, height, SURFACE)
-        rect(pixels, width, height, 0, 0, width, 3, ACCENT if kind != "card" else BORDER)
+        rect(
+            pixels, width, height, 0, 0, width, 3, ACCENT if kind != "card" else BORDER
+        )
         rect(pixels, width, height, 0, height - 3, width, 3, BORDER)
     elif kind == "status":
         rect(pixels, width, height, 0, 0, width, height, ACTIVE)
@@ -127,7 +168,13 @@ def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
         ring(pixels, width, height, height // 2, height // 2, height // 3, 5, ACCENT)
         circle(pixels, width, height, height // 2, height // 2, height // 8, SUCCESS)
     elif kind in {"blocked", "attention", "success"}:
-        color = WARNING if kind == "blocked" else ATTENTION if kind == "attention" else SUCCESS
+        color = (
+            WARNING
+            if kind == "blocked"
+            else ATTENTION
+            if kind == "attention"
+            else SUCCESS
+        )
         rect(pixels, width, height, 0, 0, width, height, color)
         rect(pixels, width, height, 4, 4, width - 8, height - 8, BG)
         circle(pixels, width, height, 24, height // 2, 12, color)
@@ -165,37 +212,44 @@ def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
 def manifest() -> str:
     lines = [
         "schema_version = 1",
-        "id = \"missasi-default\"",
-        "name = \"MISSASI Default PNG Resource Pack\"",
-        "version = \"1.0.0\"",
-        "author = \"MISSASI\"",
-        "license = \"MIT\"",
+        'id = "missasi-default"',
+        'name = "MISSASI Default PNG Resource Pack"',
+        'version = "1.0.0"',
+        'author = "MISSASI"',
+        'license = "MIT"',
         "",
         "[pack]",
-        "description = \"Complete visual dashboard skin with PNG elements and animation frames.\"",
-        "text_policy = \"Semantic labels remain HTML for accessibility; visual surfaces are replaceable PNG assets.\"",
+        'description = "Complete visual dashboard skin with PNG elements and animation frames."',
+        'text_policy = "Semantic labels remain HTML for accessibility; visual surfaces are replaceable PNG assets."',
         "",
     ]
     for name, (width, height, _) in ELEMENTS.items():
-        lines.extend([
-            f'[elements."{name}"]',
-            f'path = "elements/{name}.png"',
-            f"width = {width}",
-            f"height = {height}",
-            "format = \"png\"",
-            "",
-        ])
+        lines.extend(
+            [
+                f'[elements."{name}"]',
+                f'path = "elements/{name}.png"',
+                f"width = {width}",
+                f"height = {height}",
+                'format = "png"',
+                "",
+            ]
+        )
     for name, (count, loop, fps) in ANIMATIONS.items():
-        lines.extend([
-            f'[animations."{name}"]',
-            f"loop = {str(loop).lower()}",
-            f"fps = {fps}",
-            "format = \"png-sequence\"",
-            "frames = [",
-            *[f'  "animations/{name}/frame-{index:02d}.png",' for index in range(count)],
-            "]",
-            "",
-        ])
+        lines.extend(
+            [
+                f'[animations."{name}"]',
+                f"loop = {str(loop).lower()}",
+                f"fps = {fps}",
+                'format = "png-sequence"',
+                "frames = [",
+                *[
+                    f'  "animations/{name}/frame-{index:02d}.png",'
+                    for index in range(count)
+                ],
+                "]",
+                "",
+            ]
+        )
     return "\n".join(lines)
 
 
@@ -210,7 +264,9 @@ def build(output: Path) -> None:
             directory = root / "animations" / name
             directory.mkdir(parents=True)
             for frame in range(count):
-                directory.joinpath(f"frame-{frame:02d}.png").write_bytes(draw(WIDTH, HEIGHT, name, frame))
+                directory.joinpath(f"frame-{frame:02d}.png").write_bytes(
+                    draw(WIDTH, HEIGHT, name, frame)
+                )
         (root / "manifest.toml").write_text(manifest(), encoding="utf-8")
         (root / "README.md").write_text(
             "# MISSASI Default PNG Resource Pack\n\n"

@@ -111,9 +111,7 @@ class ServiceCoordinator:
         failures: list[BaseException] = []
         while self._started:
             service = self._started.pop()
-            task = asyncio.create_task(
-                self._invoke(service.stop, self._stop_timeout)
-            )
+            task = asyncio.create_task(self._invoke(service.stop, self._stop_timeout))
             while not task.done():
                 try:
                     await asyncio.shield(task)

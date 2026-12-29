@@ -78,7 +78,10 @@ class ReleaseTests(unittest.TestCase):
             bundle_path = tmp / "out.zip"
             release.assemble(tmp / "a", bundle_path, "0.2.3", "abc")
             rewritten = tmp / "tampered.zip"
-            with zipfile.ZipFile(bundle_path) as source, zipfile.ZipFile(rewritten, "w") as target:
+            with (
+                zipfile.ZipFile(bundle_path) as source,
+                zipfile.ZipFile(rewritten, "w") as target,
+            ):
                 for item in source.infolist():
                     data = source.read(item.filename)
                     if item.filename == "python/file.bin":

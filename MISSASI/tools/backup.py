@@ -77,7 +77,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="MISSASI-backup")
     parser.add_argument("--config", type=Path, default=Path("/etc/MISSASI/status.toml"))
     parser.add_argument("--dest", required=True)
-    parser.add_argument("--identity", default=os.environ.get("MISSASI_SFTP_IDENTITY", ""))
+    parser.add_argument(
+        "--identity", default=os.environ.get("MISSASI_SFTP_IDENTITY", "")
+    )
     parser.add_argument(
         "--known-hosts", default=os.environ.get("MISSASI_SFTP_KNOWN_HOSTS", "")
     )

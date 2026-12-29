@@ -168,7 +168,9 @@ class IntegrityTests(Base):
     def test_checksum_mismatch_detected(self):
         forged = self._rewrite(
             self.backup(),
-            lambda m, d: (m, b"tampered") if m.name.endswith("MISSASI.toml") else (m, d),
+            lambda m, d: (m, b"tampered")
+            if m.name.endswith("MISSASI.toml")
+            else (m, d),
         )
         with self.assertRaises(BackupError):
             verify_archive(forged)
@@ -435,7 +437,12 @@ class SftpTests(unittest.TestCase):
 
     def test_listing_and_failure(self):
         dest = self.make(
-            {"ls -a1": (0, "MISSASI-backup-1.kbk\nother\n.MISSASI-backup-3.kbk.partial\n")}
+            {
+                "ls -a1": (
+                    0,
+                    "MISSASI-backup-1.kbk\nother\n.MISSASI-backup-3.kbk.partial\n",
+                )
+            }
         )
         self.assertEqual(dest.list_names(), ["MISSASI-backup-1.kbk"])
         self.assertEqual(len(dest.list_partials()), 1)

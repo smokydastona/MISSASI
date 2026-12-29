@@ -74,7 +74,9 @@ def _manifest_pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
-def _validate_manifest_body(raw: dict[str, object], comps: object, sums: object) -> None:
+def _validate_manifest_body(
+    raw: dict[str, object], comps: object, sums: object
+) -> None:
     if not isinstance(comps, dict) or not comps:
         raise BackupError("manifest has no components")
     if not isinstance(sums, dict):
@@ -130,7 +132,8 @@ class Manifest:
     def parse(cls, data: bytes) -> "Manifest":
         try:
             raw = json.loads(
-                data, object_pairs_hook=_manifest_pairs  # type: ignore[arg-type]
+                data,
+                object_pairs_hook=_manifest_pairs,  # type: ignore[arg-type]
             )
             if not isinstance(raw, dict) or raw.get("format") != FORMAT:
                 raise BackupError("not a MISSASI backup")

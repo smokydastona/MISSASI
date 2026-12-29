@@ -1,13 +1,19 @@
 import unittest
 
-from MISSASI.camera.surround import CameraCalibration, SurroundViewValidator, SynchronizedFrame
+from MISSASI.camera.surround import (
+    CameraCalibration,
+    SurroundViewValidator,
+    SynchronizedFrame,
+)
 
 
 class SurroundViewTests(unittest.TestCase):
     def _validator(self):
         validator = SurroundViewValidator(max_skew_seconds=0.02)
         for camera_id in ("front", "rear", "left", "right"):
-            validator.add_calibration(CameraCalibration(camera_id, (1.0,) * 9, (0.0,) * 5))
+            validator.add_calibration(
+                CameraCalibration(camera_id, (1.0,) * 9, (0.0,) * 5)
+            )
         return validator
 
     def test_requires_four_calibrated_synchronized_frames(self):
@@ -16,7 +22,10 @@ class SurroundViewTests(unittest.TestCase):
             SynchronizedFrame(camera_id, 10.0 + index * 0.001, 1)
             for index, camera_id in enumerate(("front", "rear", "left", "right"))
         )
-        self.assertEqual(validator.validate(frames), (True, "four calibrated frames are synchronized"))
+        self.assertEqual(
+            validator.validate(frames),
+            (True, "four calibrated frames are synchronized"),
+        )
 
     def test_rejects_skewed_frames(self):
         validator = self._validator()

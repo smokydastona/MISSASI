@@ -206,7 +206,12 @@ class SpotifyClient:
         return {"Authorization": f"Bearer {self._token_provider()}"}
 
     def _request(
-        self, method: str, path: str, *, params: dict | None = None, json_body: dict | None = None
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict | None = None,
+        json_body: dict | None = None,
     ) -> httpx.Response:
         headers = self._headers()
         response = self._client.request(
@@ -214,7 +219,9 @@ class SpotifyClient:
         )
         if response.status_code == 401 and self._token_refresher is not None:
             if self._refresh_lock:
-                raise SpotifyError("Spotify token refresh already in progress", status=401)
+                raise SpotifyError(
+                    "Spotify token refresh already in progress", status=401
+                )
             self._refresh_lock = True
             try:
                 self._token_refresher()
@@ -265,7 +272,11 @@ class SpotifyClient:
     async def seek(self, position_seconds: float) -> None:
         if not 0 <= position_seconds:
             raise ValueError("seek position must be non-negative")
-        self._request("PUT", "/me/player/seek", params={"position_ms": int(position_seconds * 1000)})
+        self._request(
+            "PUT",
+            "/me/player/seek",
+            params={"position_ms": int(position_seconds * 1000)},
+        )
 
     async def set_volume(self, percent: int) -> None:
         if not 0 <= percent <= 100:
@@ -294,9 +305,13 @@ def _spotify_track(item: dict) -> Track:
         title=str(item.get("name") or "Untitled"),
         artist=", ".join(str(a.get("name")) for a in artists if a.get("name")) or None,
         album=str(album.get("name")) if album.get("name") else None,
-        duration_seconds=(float(item.get("duration_ms")) / 1000.0) if item.get("duration_ms") else None,
+        duration_seconds=(float(item.get("duration_ms")) / 1000.0)
+        if item.get("duration_ms")
+        else None,
         uri=item.get("uri"),
-        artwork_url=((album.get("images") or [{}])[0].get("url")) if album.get("images") else None,
+        artwork_url=((album.get("images") or [{}])[0].get("url"))
+        if album.get("images")
+        else None,
     )
 
 

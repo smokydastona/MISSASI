@@ -99,7 +99,11 @@ def _build_gateway(config, events, library, link, get_coordinator, assistant=Non
         broker=Broker(
             registry.audit,
             frozenset(
-                {"MISSASI-status.service", "MISSASI-backup.service", "MISSASI-backup.timer"}
+                {
+                    "MISSASI-status.service",
+                    "MISSASI-backup.service",
+                    "MISSASI-backup.timer",
+                }
             ),
         ),
         assistant_handler=(
@@ -153,7 +157,9 @@ async def _serve(config_path: Path, safe_mode: bool = False) -> None:
         device, baud = config.vehicle_uart_device, config.vehicle_uart_baud
 
         async def _shutdown_handler(grace_seconds: int) -> bool:
-            logger.info("Vehicle shutdown requested with %d seconds grace", grace_seconds)
+            logger.info(
+                "Vehicle shutdown requested with %d seconds grace", grace_seconds
+            )
             stopped.set()
             return True
 
@@ -234,7 +240,9 @@ async def _serve(config_path: Path, safe_mode: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the MISSASI local status dashboard")
+    parser = argparse.ArgumentParser(
+        description="Run the MISSASI local status dashboard"
+    )
     parser.add_argument(
         "--config",
         type=Path,

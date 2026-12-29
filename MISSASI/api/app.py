@@ -58,16 +58,24 @@ def _track_from_payload(payload: dict[str, object]) -> Track | None:
     source = payload.get("source")
     track_id = payload.get("id") or payload.get("track_id")
     title = payload.get("title")
-    if not isinstance(source, str) or not isinstance(track_id, str) or not isinstance(title, str):
+    if (
+        not isinstance(source, str)
+        or not isinstance(track_id, str)
+        or not isinstance(title, str)
+    ):
         return None
     duration = payload.get("duration_seconds")
     return Track(
         source=source,
         track_id=track_id,
         title=title,
-        artist=payload.get("artist") if isinstance(payload.get("artist"), str) else None,
+        artist=payload.get("artist")
+        if isinstance(payload.get("artist"), str)
+        else None,
         album=payload.get("album") if isinstance(payload.get("album"), str) else None,
-        duration_seconds=float(duration) if isinstance(duration, (int, float)) else None,
+        duration_seconds=float(duration)
+        if isinstance(duration, (int, float))
+        else None,
         uri=payload.get("uri") if isinstance(payload.get("uri"), str) else None,
         artwork_url=payload.get("artwork_url")
         if isinstance(payload.get("artwork_url"), str)
@@ -239,7 +247,10 @@ class MISSASIApiService:
                     if media_engine is None:
                         self._send_json(
                             503,
-                            {"error": "playback_unavailable", "reason": "media engine is not attached"},
+                            {
+                                "error": "playback_unavailable",
+                                "reason": "media engine is not attached",
+                            },
                         )
                         return
                     self._send_json(200, media_engine.status().describe())
@@ -385,12 +396,16 @@ class MISSASIApiService:
                     self._send_json(503, {"error": "playback_unavailable"})
                     return
                 try:
-                    status = self._control_engine(media_engine, body.get("action"), body)
+                    status = self._control_engine(
+                        media_engine, body.get("action"), body
+                    )
                 except ValueError as exc:
                     self._send_json(400, {"error": "bad_request", "reason": str(exc)})
                     return
                 except Exception as exc:
-                    self._send_json(409, {"error": "playback_failed", "reason": str(exc)})
+                    self._send_json(
+                        409, {"error": "playback_failed", "reason": str(exc)}
+                    )
                     return
                 self._send_json(status[0], status[1])
 
@@ -436,13 +451,17 @@ class MISSASIApiService:
                     return 200, self._describe(status)
                 if action == "seek":
                     position = body.get("position")
-                    if not isinstance(position, (int, float)) or isinstance(position, bool):
+                    if not isinstance(position, (int, float)) or isinstance(
+                        position, bool
+                    ):
                         raise ValueError("seek requires a numeric position")
                     status = self._await_engine(engine.seek(float(position)))
                     return 200, self._describe(status)
                 if action == "volume":
                     percent = body.get("percent")
-                    if not isinstance(percent, (int, float)) or isinstance(percent, bool):
+                    if not isinstance(percent, (int, float)) or isinstance(
+                        percent, bool
+                    ):
                         raise ValueError("volume requires a numeric percent")
                     status = self._await_engine(engine.set_volume(int(percent)))
                     return 200, self._describe(status)
@@ -541,9 +560,7 @@ class MISSASIApiService:
                     # instead of waiting for a socket read timeout, so idle
                     # slots recover promptly for new clients.
                     try:
-                        peek = request.recv(
-                            1, socket.MSG_PEEK | socket.MSG_DONTWAIT
-                        )
+                        peek = request.recv(1, socket.MSG_PEEK | socket.MSG_DONTWAIT)
                         if not peek:
                             request.close()
                             return

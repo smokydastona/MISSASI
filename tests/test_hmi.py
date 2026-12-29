@@ -12,11 +12,14 @@ from MISSASI.platform.hmi import (
 class HmiBoundaryTests(unittest.TestCase):
     def test_commands_are_typed_and_serializable(self):
         command = HmiCommand(HmiAction.VOLUME_UP, PhysicalControl.VOLUME_ENCODER, 2)
-        self.assertEqual(command.describe(), {
-            "action": "volume.up",
-            "source": "volume_encoder",
-            "value": 2,
-        })
+        self.assertEqual(
+            command.describe(),
+            {
+                "action": "volume.up",
+                "source": "volume_encoder",
+                "value": 2,
+            },
+        )
 
     def test_hmi_state_bounds(self):
         self.assertEqual(HmiState("home", True, 80, False).brightness, 80)

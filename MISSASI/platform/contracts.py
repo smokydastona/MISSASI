@@ -36,7 +36,10 @@ class ServiceSnapshot:
             raise ValueError("service name must be non-empty")
         if self.observed_at < 0:
             raise ValueError("observed_at must be non-negative")
-        if self.status in (ServiceStatus.DEGRADED, ServiceStatus.FAILED) and not self.detail.strip():
+        if (
+            self.status in (ServiceStatus.DEGRADED, ServiceStatus.FAILED)
+            and not self.detail.strip()
+        ):
             raise ValueError("degraded or failed services require detail")
         if self.stale and self.status is ServiceStatus.READY:
             raise ValueError("stale state cannot be reported as ready")

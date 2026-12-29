@@ -59,9 +59,7 @@ class _PinnedHTTPSConnection(http.client.HTTPSConnection):
         self.sock = self._create_connection(  # type: ignore[attr-defined]
             (self._pinned_ip, self.port), self.timeout, self.source_address
         )
-        self.sock = self._context.wrap_socket(
-            self.sock, server_hostname=self.host
-        )
+        self.sock = self._context.wrap_socket(self.sock, server_hostname=self.host)
 
 
 def _post(
@@ -130,9 +128,7 @@ class Notifier:
     ) -> None:
         self._events = events
         self._ntfy = (
-            validate_url(ntfy_url, allow_private=allow_private_urls)
-            if ntfy_url
-            else ""
+            validate_url(ntfy_url, allow_private=allow_private_urls) if ntfy_url else ""
         )
         self._webhook = (
             validate_url(webhook_url, allow_private=allow_private_urls)

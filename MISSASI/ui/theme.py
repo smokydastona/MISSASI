@@ -90,7 +90,8 @@ class Theme:
 
     def css(self) -> str:
         t = self.tokens
-        return """/* Generated from a validated MISSASI theme pack. */
+        return (
+            """/* Generated from a validated MISSASI theme pack. */
 :root {
   color-scheme: dark;
   --MISSASI-color-surface: %(surface)s;
@@ -114,7 +115,9 @@ class Theme:
   --MISSASI-grid-gap: %(gap_rem)srem;
   --MISSASI-card-padding: %(card_padding_rem)srem;
 }
-""" % t
+"""
+            % t
+        )
 
     def describe(self) -> dict[str, object]:
         return {
@@ -132,12 +135,25 @@ def _parse(path: Path, source: str) -> Theme:
         root = tomllib.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
         raise ThemeError("theme manifest cannot be read") from exc
-    if set(root) - {"schema_version", "id", "name", "version", "author", "colors", "typography", "shape", "spacing"}:
+    if set(root) - {
+        "schema_version",
+        "id",
+        "name",
+        "version",
+        "author",
+        "colors",
+        "typography",
+        "shape",
+        "spacing",
+    }:
         raise ThemeError("theme manifest contains unknown sections")
     if root.get("schema_version") != 1:
         raise ThemeError("unsupported theme schema version")
     theme_id = validate_theme_id(root.get("id", ""))
-    if not all(isinstance(root.get(key), str) and root[key].strip() for key in ("name", "version")):
+    if not all(
+        isinstance(root.get(key), str) and root[key].strip()
+        for key in ("name", "version")
+    ):
         raise ThemeError("theme name and version are required")
     colors = _table(root, "colors")
     if set(colors) - set(COLOR_KEYS):

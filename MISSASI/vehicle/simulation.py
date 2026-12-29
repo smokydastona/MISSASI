@@ -44,7 +44,11 @@ class SimulatedVehicle:
         self._inbox.put_nowait(encode_message(to_frame_message(message, sequence)))
 
     def emit_chunks(
-        self, message: TypedMessage, splits: Iterable[int], *, sequence: int | None = None
+        self,
+        message: TypedMessage,
+        splits: Iterable[int],
+        *,
+        sequence: int | None = None,
     ) -> None:
         """Queue one frame as deterministic partial reads."""
         if sequence is None:

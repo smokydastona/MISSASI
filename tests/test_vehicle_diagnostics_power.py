@@ -43,7 +43,8 @@ class PowerSupervisorTests(unittest.TestCase):
             policy.decide(PowerReading(11.4, False)), PowerDecision.REQUEST_SHUTDOWN
         )
         self.assertEqual(
-            policy.decide(PowerReading(12.2, True, cranking=True)), PowerDecision.KEEP_RUNNING
+            policy.decide(PowerReading(12.2, True, cranking=True)),
+            PowerDecision.KEEP_RUNNING,
         )
 
 

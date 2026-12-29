@@ -42,7 +42,9 @@ class YouTubeMusicUnavailable(RuntimeError):
 class YouTubeMusicSession:
     api_key: str
     cookies: dict[str, str]
-    context: dict = field(default_factory=lambda: json.loads(json.dumps(WEB_CLIENT_CONTEXT)))
+    context: dict = field(
+        default_factory=lambda: json.loads(json.dumps(WEB_CLIENT_CONTEXT))
+    )
 
     def __post_init__(self) -> None:
         if not self.api_key:
@@ -115,7 +117,9 @@ class YouTubeMusicClient:
         }
         response = await self._async_post("/youtubei/v1/search", body)
         tracks = self._parse_tracks(response.get("contents") or {})
-        return SearchResult(query=query, source="youtube_music", tracks=tuple(tracks[:limit]))
+        return SearchResult(
+            query=query, source="youtube_music", tracks=tuple(tracks[:limit])
+        )
 
     async def playlist(self, playlist_id: str) -> SearchResult:
         if not playlist_id.startswith(("RD", "PL", "OL")):
@@ -137,25 +141,39 @@ class YouTubeMusicClient:
         )
 
     async def pause(self) -> None:
-        raise YouTubeMusicUnavailable("no public pause API is available for YouTube Music")
+        raise YouTubeMusicUnavailable(
+            "no public pause API is available for YouTube Music"
+        )
 
     async def resume(self) -> None:
-        raise YouTubeMusicUnavailable("no public resume API is available for YouTube Music")
+        raise YouTubeMusicUnavailable(
+            "no public resume API is available for YouTube Music"
+        )
 
     async def stop(self) -> None:
-        raise YouTubeMusicUnavailable("no public stop API is available for YouTube Music")
+        raise YouTubeMusicUnavailable(
+            "no public stop API is available for YouTube Music"
+        )
 
     async def next(self) -> Track | None:
-        raise YouTubeMusicUnavailable("no public next API is available for YouTube Music")
+        raise YouTubeMusicUnavailable(
+            "no public next API is available for YouTube Music"
+        )
 
     async def previous(self) -> Track | None:
-        raise YouTubeMusicUnavailable("no public previous API is available for YouTube Music")
+        raise YouTubeMusicUnavailable(
+            "no public previous API is available for YouTube Music"
+        )
 
     async def seek(self, position_seconds: float) -> None:
-        raise YouTubeMusicUnavailable("no public seek API is available for YouTube Music")
+        raise YouTubeMusicUnavailable(
+            "no public seek API is available for YouTube Music"
+        )
 
     async def set_volume(self, percent: int) -> None:
-        raise YouTubeMusicUnavailable("no public volume API is available for YouTube Music")
+        raise YouTubeMusicUnavailable(
+            "no public volume API is available for YouTube Music"
+        )
 
     async def _async_post(self, path: str, body: dict) -> dict:
         response = await self._client.post(path, json=body, headers=self._headers())
@@ -206,7 +224,9 @@ class YouTubeMusicClient:
 
     def _renderer_track(self, renderer: dict) -> Track | None:
         if "musicPlaylistRenderer" in renderer or "playlistRenderer" in renderer:
-            playlist = renderer.get("musicPlaylistRenderer") or renderer.get("playlistRenderer")
+            playlist = renderer.get("musicPlaylistRenderer") or renderer.get(
+                "playlistRenderer"
+            )
             if not isinstance(playlist, dict):
                 return None
             header = playlist.get("header") or {}
@@ -221,7 +241,9 @@ class YouTubeMusicClient:
                 duration_seconds=None,
                 uri=f"youtubem://playlist/{playlist.get('playlistId')}",
             )
-        video = renderer.get("musicVideoRenderer") or renderer.get("musicVideoThumbnailRenderer")
+        video = renderer.get("musicVideoRenderer") or renderer.get(
+            "musicVideoThumbnailRenderer"
+        )
         if not isinstance(video, dict):
             return None
         video_id = video.get("videoId")
@@ -258,9 +280,14 @@ class YouTubeMusicClient:
         if isinstance(node, dict):
             runs = node.get("runs")
             if isinstance(runs, list):
-                return "".join(
-                    str(run.get("text", "")) for run in runs if isinstance(run, dict)
-                ) or None
+                return (
+                    "".join(
+                        str(run.get("text", ""))
+                        for run in runs
+                        if isinstance(run, dict)
+                    )
+                    or None
+                )
             simple = node.get("simpleText")
             return str(simple) if simple else None
         if isinstance(node, str):
@@ -272,7 +299,11 @@ class YouTubeMusicClient:
         text = YouTubeMusicClient._text(node)
         if not text:
             return None
-        parts = [int(part) for part in str(text).replace(".", ":").split(":") if part.isdigit()]
+        parts = [
+            int(part)
+            for part in str(text).replace(".", ":").split(":")
+            if part.isdigit()
+        ]
         if len(parts) == 3:
             hours, minutes, seconds = parts
             return hours * 3600 + minutes * 60 + seconds

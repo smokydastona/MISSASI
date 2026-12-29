@@ -95,9 +95,9 @@ def signkey_for_cgipart(cgi_part: str, token: str) -> str:
     return md5_hex(cgi_part + token)
 
 
-def probe_bind(user_id: str = "1935132",
-               host: str = "192.168.0.1",
-               port: int = 80) -> dict:
+def probe_bind(
+    user_id: str = "1935132", host: str = "192.168.0.1", port: int = 80
+) -> dict:
     """Execute the BindByBanya pairing handshake (read-only)."""
     ts = str(int(time.time()))
     key1 = signkey_for_bind(user_id)
@@ -120,9 +120,7 @@ def probe_bind(user_id: str = "1935132",
     }
 
 
-def probe_confirm(timestamp: str,
-                  host: str = "192.168.0.1",
-                  port: int = 80) -> dict:
+def probe_confirm(timestamp: str, host: str = "192.168.0.1", port: int = 80) -> dict:
     """Poll UserconfirmByBanya.cgi until pairing confirmed (read-only)."""
     key2 = signkey_for_confirm(timestamp)
     url = f"http://{host}:{port}/cgi-bin/UserconfirmByBanya.cgi?-timestamp={timestamp}&-signkey={key2}"
@@ -136,9 +134,9 @@ def probe_confirm(timestamp: str,
     return {"status": body, "result_code": rc}
 
 
-def probe_getdeviceattr(token: str, timestamp: str,
-                        host: str = "192.168.0.1",
-                        port: int = 80) -> dict:
+def probe_getdeviceattr(
+    token: str, timestamp: str, host: str = "192.168.0.1", port: int = 80
+) -> dict:
     """GET /cgi-bin/getdeviceattr.cgi (read-only) after pairing."""
     cgi_part = f"getdeviceattr.cgi?-timestamp={timestamp}"
     sk = signkey_for_cgipart(cgi_part, token)
@@ -152,9 +150,9 @@ def probe_getdeviceattr(token: str, timestamp: str,
     return {"status": body, "data": data}
 
 
-def probe_getallmenu(token: str, timestamp: str,
-                     host: str = "192.168.0.1",
-                     port: int = 80) -> dict:
+def probe_getallmenu(
+    token: str, timestamp: str, host: str = "192.168.0.1", port: int = 80
+) -> dict:
     """GET /cgi-bin/getAllMenu.cgi (read-only) after pairing."""
     cgi_part = f"getAllMenu.cgi?-timestamp={timestamp}"
     sk = signkey_for_cgipart(cgi_part, token)
@@ -168,9 +166,9 @@ def probe_getallmenu(token: str, timestamp: str,
     return {"status": body, "data": data}
 
 
-def probe_getsdstate(token: str, timestamp: str,
-                     host: str = "192.168.0.1",
-                     port: int = 80) -> dict:
+def probe_getsdstate(
+    token: str, timestamp: str, host: str = "192.168.0.1", port: int = 80
+) -> dict:
     """GET /cgi-bin/getsdstate.cgi (read-only) after pairing."""
     cgi_part = f"getsdstate.cgi?-timestamp={timestamp}"
     sk = signkey_for_cgipart(cgi_part, token)
@@ -184,9 +182,9 @@ def probe_getsdstate(token: str, timestamp: str,
     return {"status": body, "data": data}
 
 
-def probe_getfilecount(token: str, timestamp: str,
-                       host: str = "192.168.0.1",
-                       port: int = 80) -> dict:
+def probe_getfilecount(
+    token: str, timestamp: str, host: str = "192.168.0.1", port: int = 80
+) -> dict:
     """GET /cgi-bin/getfilecount.cgi (read-only) after pairing."""
     cgi_part = f"getfilecount.cgi?-timestamp={timestamp}"
     sk = signkey_for_cgipart(cgi_part, token)
@@ -200,9 +198,9 @@ def probe_getfilecount(token: str, timestamp: str,
     return {"status": body, "data": data}
 
 
-def probe_rtsp_options(host: str = "192.168.0.1",
-                       port: int = 554,
-                       timeout: float = 3.0) -> str:
+def probe_rtsp_options(
+    host: str = "192.168.0.1", port: int = 554, timeout: float = 3.0
+) -> str:
     """Send a minimal RTSP OPTIONS request and return the response text."""
     try:
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -219,17 +217,20 @@ def probe_rtsp_options(host: str = "192.168.0.1",
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Read-only probe for 70mai dashcams "
-                    "(A500S/A500S+/M300/A810 etc.)"
+        description="Read-only probe for 70mai dashcams (A500S/A500S+/M300/A810 etc.)"
     )
-    parser.add_argument("--host", default="192.168.0.1",
-                        help="Camera hotspot IP (default 192.168.0.1)")
-    parser.add_argument("--http-port", type=int, default=80,
-                        help="HTTP port (default 80)")
-    parser.add_argument("--rtsp-port", type=int, default=554,
-                        help="RTSP port (default 554)")
-    parser.add_argument("--user-id", default="1935132",
-                        help="User ID for pairing (default 1935132)")
+    parser.add_argument(
+        "--host", default="192.168.0.1", help="Camera hotspot IP (default 192.168.0.1)"
+    )
+    parser.add_argument(
+        "--http-port", type=int, default=80, help="HTTP port (default 80)"
+    )
+    parser.add_argument(
+        "--rtsp-port", type=int, default=554, help="RTSP port (default 554)"
+    )
+    parser.add_argument(
+        "--user-id", default="1935132", help="User ID for pairing (default 1935132)"
+    )
     args = parser.parse_args(argv)
 
     results: dict = {}
@@ -239,35 +240,48 @@ def main(argv: list[str] | None = None) -> int:
         results[f"port_{p}"] = port_open(args.host, p)
 
     # Pairing handshake
-    bind = probe_bind(user_id=args.user_id,
-                      host=args.host, port=args.http_port)
+    bind = probe_bind(user_id=args.user_id, host=args.host, port=args.http_port)
     results["probe_bind"] = bind
     if bind["result_code"] == "0" and bind["token"] and bind["timestamp"]:
-        confirm = probe_confirm(timestamp=bind["timestamp"],
-                                host=args.host, port=args.http_port)
+        confirm = probe_confirm(
+            timestamp=bind["timestamp"], host=args.host, port=args.http_port
+        )
         results["probe_confirm"] = confirm
         if confirm["result_code"] == "0":
             results["probe_getdeviceattr"] = probe_getdeviceattr(
-                token=bind["token"], timestamp=bind["timestamp"],
-                host=args.host, port=args.http_port)
+                token=bind["token"],
+                timestamp=bind["timestamp"],
+                host=args.host,
+                port=args.http_port,
+            )
             results["probe_getallmenu"] = probe_getallmenu(
-                token=bind["token"], timestamp=bind["timestamp"],
-                host=args.host, port=args.http_port)
+                token=bind["token"],
+                timestamp=bind["timestamp"],
+                host=args.host,
+                port=args.http_port,
+            )
             results["probe_getsdstate"] = probe_getsdstate(
-                token=bind["token"], timestamp=bind["timestamp"],
-                host=args.host, port=args.http_port)
+                token=bind["token"],
+                timestamp=bind["timestamp"],
+                host=args.host,
+                port=args.http_port,
+            )
             results["probe_getfilecount"] = probe_getfilecount(
-                token=bind["token"], timestamp=bind["timestamp"],
-                host=args.host, port=args.http_port)
+                token=bind["token"],
+                timestamp=bind["timestamp"],
+                host=args.host,
+                port=args.http_port,
+            )
         else:
-            results["note"] = ("Pairing not confirmed (ResultCode != 0); "
-                               "read-only CGIs skipped.")
+            results["note"] = (
+                "Pairing not confirmed (ResultCode != 0); read-only CGIs skipped."
+            )
     else:
-        results["note"] = ("Bind failed or returned unexpected payload; "
-                           "pairing skipped.")
+        results["note"] = "Bind failed or returned unexpected payload; pairing skipped."
 
     results["probe_rtsp_options"] = probe_rtsp_options(
-        host=args.host, port=args.rtsp_port)
+        host=args.host, port=args.rtsp_port
+    )
 
     json.dump(results, sys.stdout, indent=2, sort_keys=True)
     return 0

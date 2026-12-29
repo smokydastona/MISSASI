@@ -6,7 +6,12 @@ import time
 from dataclasses import dataclass
 from typing import Callable
 
-from MISSASI.platform.contracts import NavigationFix, NavigationState, ServiceSnapshot, ServiceStatus
+from MISSASI.platform.contracts import (
+    NavigationFix,
+    NavigationState,
+    ServiceSnapshot,
+    ServiceStatus,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,24 +34,32 @@ class RouteRequest:
 class NavigationService:
     """Track GNSS freshness and route intent without requiring network access."""
 
-    def __init__(self, clock: Callable[[], float] = time.time, stale_after: float = 5.0) -> None:
+    def __init__(
+        self, clock: Callable[[], float] = time.time, stale_after: float = 5.0
+    ) -> None:
         if stale_after <= 0:
             raise ValueError("stale_after must be positive")
         self._clock = clock
         self._stale_after = stale_after
         self._last_fix_at: float | None = None
         self._state = NavigationState(
-            ServiceSnapshot("navigation", ServiceStatus.UNAVAILABLE, clock(), "no GNSS fix"),
+            ServiceSnapshot(
+                "navigation", ServiceStatus.UNAVAILABLE, clock(), "no GNSS fix"
+            ),
         )
         self._route: RouteRequest | None = None
 
-    def update_fix(self, latitude: float, longitude: float, observed_at: float | None = None) -> NavigationState:
+    def update_fix(
+        self, latitude: float, longitude: float, observed_at: float | None = None
+    ) -> NavigationState:
         timestamp = self._clock() if observed_at is None else observed_at
         if timestamp < 0:
             raise ValueError("fix timestamp cannot be negative")
         self._last_fix_at = timestamp
         self._state = NavigationState(
-            ServiceSnapshot("navigation", ServiceStatus.DEGRADED, timestamp, "GNSS fix received"),
+            ServiceSnapshot(
+                "navigation", ServiceStatus.DEGRADED, timestamp, "GNSS fix received"
+            ),
             NavigationFix.VALID,
             latitude,
             longitude,
@@ -66,9 +79,18 @@ class NavigationService:
             )
 
     def snapshot(self) -> NavigationState:
-        if self._last_fix_at is not None and self._clock() - self._last_fix_at > self._stale_after:
+        if (
+            self._last_fix_at is not None
+            and self._clock() - self._last_fix_at > self._stale_after
+        ):
             return NavigationState(
-                ServiceSnapshot("navigation", ServiceStatus.DEGRADED, self._clock(), "GNSS fix is stale", stale=True),
+                ServiceSnapshot(
+                    "navigation",
+                    ServiceStatus.DEGRADED,
+                    self._clock(),
+                    "GNSS fix is stale",
+                    stale=True,
+                ),
                 NavigationFix.STALE,
                 self._state.latitude,
                 self._state.longitude,

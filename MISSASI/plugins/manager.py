@@ -17,7 +17,9 @@ from typing import Any
 
 API_VERSION = "1.0"
 PLUGIN_ID = re.compile(r"^[a-z][a-z0-9_.-]{1,63}$")
-FORBIDDEN_PERMISSIONS = frozenset({"vehicle.write", "shell.exec", "power.control", "firmware.flash"})
+FORBIDDEN_PERMISSIONS = frozenset(
+    {"vehicle.write", "shell.exec", "power.control", "firmware.flash"}
+)
 
 
 class PluginState(str, Enum):
@@ -46,11 +48,15 @@ class PluginManifest:
         if not isinstance(plugin_id, str) or not PLUGIN_ID.fullmatch(plugin_id):
             raise ValueError("plugin id has an invalid format")
         permissions = data["permissions"]
-        if not isinstance(permissions, list) or not all(isinstance(item, str) for item in permissions):
+        if not isinstance(permissions, list) or not all(
+            isinstance(item, str) for item in permissions
+        ):
             raise ValueError("plugin permissions must be a list of strings")
         forbidden = FORBIDDEN_PERMISSIONS.intersection(permissions)
         if forbidden:
-            raise ValueError(f"forbidden plugin permissions: {', '.join(sorted(forbidden))}")
+            raise ValueError(
+                f"forbidden plugin permissions: {', '.join(sorted(forbidden))}"
+            )
         return cls(
             plugin_id,
             str(data["name"]),
@@ -86,7 +92,10 @@ class PluginManager:
             try:
                 data = json.loads(manifest_path.read_text(encoding="utf-8"))
                 manifest = PluginManifest.parse(data)
-                if manifest.plugin_id != plugin_id or manifest.api_version != API_VERSION:
+                if (
+                    manifest.plugin_id != plugin_id
+                    or manifest.api_version != API_VERSION
+                ):
                     self._states[plugin_id] = PluginState.INCOMPATIBLE
                     continue
             except (OSError, ValueError, json.JSONDecodeError):
@@ -105,7 +114,11 @@ class PluginManager:
             value = json.loads(self.state_path.read_text(encoding="utf-8"))
         except (OSError, ValueError, json.JSONDecodeError):
             return set()
-        return set(value) if isinstance(value, list) and all(isinstance(x, str) for x in value) else set()
+        return (
+            set(value)
+            if isinstance(value, list) and all(isinstance(x, str) for x in value)
+            else set()
+        )
 
     def set_enabled(self, plugin_id: str, enabled: bool) -> None:
         if plugin_id not in self._manifests:
@@ -120,10 +133,15 @@ class PluginManager:
         temporary.write_text(json.dumps(sorted(enabled_ids)) + "\n", encoding="utf-8")
         temporary.chmod(0o600)
         temporary.replace(self.state_path)
-        self._states[plugin_id] = PluginState.ENABLED if enabled else PluginState.DISABLED
+        self._states[plugin_id] = (
+            PluginState.ENABLED if enabled else PluginState.DISABLED
+        )
 
     def describe(self) -> list[dict[str, Any]]:
         return [
-            {**self._manifests[plugin_id].describe(), "state": self._states[plugin_id].value}
+            {
+                **self._manifests[plugin_id].describe(),
+                "state": self._states[plugin_id].value,
+            }
             for plugin_id in sorted(self._manifests)
         ]

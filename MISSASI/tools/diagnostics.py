@@ -28,7 +28,11 @@ def _network(_: argparse.Namespace) -> dict[str, Any]:
 
 def _unavailable(name: str) -> Callable[[argparse.Namespace], dict[str, Any]]:
     def command(_: argparse.Namespace) -> dict[str, Any]:
-        return {"available": False, "state": "unavailable", "reason": f"{name} adapter is not configured"}
+        return {
+            "available": False,
+            "state": "unavailable",
+            "reason": f"{name} adapter is not configured",
+        }
 
     return command
 
@@ -57,20 +61,30 @@ def _doctor(_: argparse.Namespace) -> dict[str, Any]:
 def _logs(arguments: argparse.Namespace) -> dict[str, Any]:
     path = Path(arguments.path)
     if not path.is_file():
-        return {"available": False, "reason": "log file is unavailable", "path": str(path)}
-    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()[-arguments.limit :]
+        return {
+            "available": False,
+            "reason": "log file is unavailable",
+            "path": str(path),
+        }
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()[
+        -arguments.limit :
+    ]
     return {"available": True, "path": str(path), "lines": lines}
 
 
 def _export(arguments: argparse.Namespace) -> dict[str, Any]:
     destination = Path(arguments.output)
     recorder = DiagnosticFlightRecorder(destination.parent / ".flight-recorder")
-    recorder.record({"component": "diagnostics-cli", "kind": "archive_export_requested"})
+    recorder.record(
+        {"component": "diagnostics-cli", "kind": "archive_export_requested"}
+    )
     output = recorder.export_bundle(
         destination,
         system_info={"health": collect_host_health(), "network": collect_network()},
     )
-    files = sorted(str(path.relative_to(output)) for path in output.rglob("*") if path.is_file())
+    files = sorted(
+        str(path.relative_to(output)) for path in output.rglob("*") if path.is_file()
+    )
     return {"available": True, "output": str(output), "files": files}
 
 
@@ -87,7 +101,9 @@ def _delete_bundle(arguments: argparse.Namespace) -> dict[str, Any]:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="missasi", description="MISSASI Diagnostic Centre")
+    parser = argparse.ArgumentParser(
+        prog="missasi", description="MISSASI Diagnostic Centre"
+    )
     sub = parser.add_subparsers(dest="command", required=True)
     commands: dict[str, Callable[[argparse.Namespace], dict[str, Any]]] = {
         "doctor": _doctor,
@@ -118,13 +134,23 @@ def build_parser() -> argparse.ArgumentParser:
     export_parser.set_defaults(handler=_export)
     validate_parser = export_sub.add_parser("validate")
     validate_parser.add_argument("bundle")
-    validate_parser.set_defaults(handler=lambda args: validate_bundle(Path(args.bundle)))
+    validate_parser.set_defaults(
+        handler=lambda args: validate_bundle(Path(args.bundle))
+    )
     inspect_parser = export_sub.add_parser("inspect")
     inspect_parser.add_argument("bundle")
-    inspect_parser.set_defaults(handler=lambda args: {
-        "manifest": json.loads((Path(args.bundle) / "manifest.json").read_text(encoding="utf-8")),
-        "files": sorted(str(path.relative_to(Path(args.bundle))) for path in Path(args.bundle).rglob("*") if path.is_file()),
-    })
+    inspect_parser.set_defaults(
+        handler=lambda args: {
+            "manifest": json.loads(
+                (Path(args.bundle) / "manifest.json").read_text(encoding="utf-8")
+            ),
+            "files": sorted(
+                str(path.relative_to(Path(args.bundle)))
+                for path in Path(args.bundle).rglob("*")
+                if path.is_file()
+            ),
+        }
+    )
     delete_parser = export_sub.add_parser("delete")
     delete_parser.add_argument("path")
     delete_parser.add_argument("--confirm", action="store_true")
@@ -137,7 +163,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         payload = arguments.handler(arguments)
     except (OSError, ValueError) as error:
-        print(json.dumps({"error": type(error).__name__, "message": str(error)}), file=sys.stderr)
+        print(
+            json.dumps({"error": type(error).__name__, "message": str(error)}),
+            file=sys.stderr,
+        )
         return 2
     _json(payload)
     return 0 if payload.get("available", True) is not False else 3

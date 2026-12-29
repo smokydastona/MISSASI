@@ -7,7 +7,11 @@ from MISSASI.mcp.policy import redact, safe_path
 
 class McpPolicyTests(unittest.TestCase):
     def test_redact_removes_secret_keys(self):
-        data = {"access_token": "secret", "name": "device", "nested": {"refresh_token": "x", "value": 1}}
+        data = {
+            "access_token": "secret",
+            "name": "device",
+            "nested": {"refresh_token": "x", "value": 1},
+        }
         result = redact(data)
         self.assertEqual(result["access_token"], "[redacted]")
         self.assertEqual(result["name"], "device")

@@ -26,7 +26,11 @@ from MISSASI.diagnostics.engine import DiagnosticsEngine
 from MISSASI.diagnostics.history import DiagnosticHistory
 from MISSASI.diagnostics.models import DiagnosticContext, Status
 from MISSASI.diagnostics.remediation import RemediationAction, RemediationRegistry
-from MISSASI.intelligence.memory import ConversationStore, PreferenceMemory, SessionStore
+from MISSASI.intelligence.memory import (
+    ConversationStore,
+    PreferenceMemory,
+    SessionStore,
+)
 from MISSASI.intelligence.orchestrator import Orchestrator
 from MISSASI.intelligence.provider import ChatCompletionsProvider
 from MISSASI.intelligence.planner import Planner

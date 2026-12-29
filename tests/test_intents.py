@@ -24,7 +24,9 @@ class AutomotiveIntentTests(unittest.TestCase):
             IntentRequest("r2", AutomotiveIntent.SET_DESTINATION, {}, "ai-local")
         )
         invalid = self.gateway.validate(
-            IntentRequest("r3", AutomotiveIntent.SET_VOLUME, {"volume": 101}, "ai-local")
+            IntentRequest(
+                "r3", AutomotiveIntent.SET_VOLUME, {"volume": 101}, "ai-local"
+            )
         )
         self.assertFalse(missing.accepted)
         self.assertFalse(invalid.accepted)

@@ -76,7 +76,9 @@ class NotifierTests(unittest.TestCase):
         for bad in ("ftp://x/y", "http://", "http://u:p@host/t", "nonsense"):
             with self.assertRaises(ValueError):
                 validate_url(bad)
-        self.assertEqual(validate_url("https://ntfy.sh/MISSASI"), "https://ntfy.sh/MISSASI")
+        self.assertEqual(
+            validate_url("https://ntfy.sh/MISSASI"), "https://ntfy.sh/MISSASI"
+        )
 
     def test_private_destinations_are_rejected(self):
         for bad in (

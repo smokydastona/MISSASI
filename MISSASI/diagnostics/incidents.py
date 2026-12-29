@@ -95,7 +95,11 @@ class IncidentTimeline:
                 and event.timestamp - first.timestamp <= self._window
             ]
             kinds = {event.kind for event in window}
-            if {"power.undervoltage", "audio.buffer_underrun", "usb.disconnect"} <= kinds:
+            if {
+                "power.undervoltage",
+                "audio.buffer_underrun",
+                "usb.disconnect",
+            } <= kinds:
                 evidence = tuple(
                     event
                     for event in window
@@ -134,7 +138,9 @@ class IncidentTimeline:
             self._path.parent.mkdir(parents=True, exist_ok=True)
             temporary = self._path.with_suffix(".tmp")
             temporary.write_text(
-                json.dumps([event.describe() for event in self._events], separators=(",", ":")),
+                json.dumps(
+                    [event.describe() for event in self._events], separators=(",", ":")
+                ),
                 encoding="utf-8",
             )
             temporary.chmod(0o600)

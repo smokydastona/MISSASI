@@ -335,7 +335,9 @@ class DeploymentTests(unittest.TestCase):
             (filesystem.root / "protected/status.toml").write_text(config)
             (filesystem.root / "protected/MISSASI-status.service").write_text(unit)
             (filesystem.root / "source/status.toml").write_text(
-                config.replace("vehicle_uart_enabled = false", "vehicle_uart_enabled = true")
+                config.replace(
+                    "vehicle_uart_enabled = false", "vehicle_uart_enabled = true"
+                )
             )
             (filesystem.root / "source/MISSASI-status.service").write_text(
                 unit.replace("User=MISSASI", "User=root")
@@ -374,7 +376,12 @@ class DeploymentTests(unittest.TestCase):
                 unit.replace("User=MISSASI", "User=MISSASI\nExecStartPre=+/bin/false"),
                 config,
             ),
-            (unit, config.replace("vehicle_uart_enabled = false", "vehicle_uart_enabled = true")),
+            (
+                unit,
+                config.replace(
+                    "vehicle_uart_enabled = false", "vehicle_uart_enabled = true"
+                ),
+            ),
         ):
             with self.subTest(unit=changed_unit, config=changed_config):
                 with VirtualFilesystem() as filesystem:

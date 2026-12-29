@@ -50,11 +50,22 @@ class AutomotiveIntentGateway:
         required = self._required[request.intent]
         missing = [key for key in required if key not in request.arguments]
         if missing:
-            return IntentResult(request.request_id, False, f"missing arguments: {', '.join(missing)}")
-        if any(key.startswith(("shell", "vehicle_write", "transport")) for key in request.arguments):
-            return IntentResult(request.request_id, False, "arbitrary transport arguments are forbidden")
+            return IntentResult(
+                request.request_id, False, f"missing arguments: {', '.join(missing)}"
+            )
+        if any(
+            key.startswith(("shell", "vehicle_write", "transport"))
+            for key in request.arguments
+        ):
+            return IntentResult(
+                request.request_id, False, "arbitrary transport arguments are forbidden"
+            )
         if request.intent is AutomotiveIntent.SET_VOLUME:
             volume = request.arguments["volume"]
             if not isinstance(volume, int) or not 0 <= volume <= 100:
-                return IntentResult(request.request_id, False, "volume must be an integer from 0 to 100")
-        return IntentResult(request.request_id, True, "validated; local service approval still required")
+                return IntentResult(
+                    request.request_id, False, "volume must be an integer from 0 to 100"
+                )
+        return IntentResult(
+            request.request_id, True, "validated; local service approval still required"
+        )

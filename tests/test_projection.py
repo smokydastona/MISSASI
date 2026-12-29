@@ -22,7 +22,10 @@ class ProjectionContractTests(unittest.TestCase):
         )
         self.assertTrue(state.connected)
         with self.assertRaises(ValueError):
-            ProjectionState(ServiceSnapshot("phone_projection", ServiceStatus.READY, 1), connected=True)
+            ProjectionState(
+                ServiceSnapshot("phone_projection", ServiceStatus.READY, 1),
+                connected=True,
+            )
 
     def test_disconnected_projection_is_explicitly_unavailable(self):
         state = disconnected_projection()
@@ -30,7 +33,9 @@ class ProjectionContractTests(unittest.TestCase):
         self.assertEqual(state.snapshot.status, ServiceStatus.UNAVAILABLE)
 
     def test_idle_telephony_does_not_leak_number(self):
-        state = TelephonyState(ServiceSnapshot("telephony", ServiceStatus.READY, 1), microphone_ready=True)
+        state = TelephonyState(
+            ServiceSnapshot("telephony", ServiceStatus.READY, 1), microphone_ready=True
+        )
         self.assertEqual(state.call, PhoneCallState.IDLE)
         with self.assertRaises(ValueError):
             TelephonyState(

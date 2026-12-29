@@ -45,6 +45,7 @@ class TaskSupervisorTests(unittest.IsolatedAsyncioTestCase):
 
         with self.assertRaises(TimeoutError):
             await self.supervisor.submit("slow", slow)
+
         async def fail() -> None:
             raise ValueError("bad")
 

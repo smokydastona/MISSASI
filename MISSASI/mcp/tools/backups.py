@@ -19,5 +19,7 @@ def register(server) -> None:
             "required": ["destination"],
             "additionalProperties": False,
         },
-        lambda destination: redact({"backups": list_backups(LocalDirectoryDestination(safe_path(destination)))}),
+        lambda destination: redact(
+            {"backups": list_backups(LocalDirectoryDestination(safe_path(destination)))}
+        ),
     )

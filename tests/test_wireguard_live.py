@@ -174,7 +174,9 @@ class LiveWireGuardTests(unittest.TestCase):
     @classmethod
     def pair_phone(cls):
         out = cls.admin("pair", "--allow-remote", "--host", LAN_SRV).stdout
-        payload = next(line for line in out.splitlines() if line.startswith("MISSASI://"))
+        payload = next(
+            line for line in out.splitlines() if line.startswith("MISSASI://")
+        )
         result = cls.phone("enroll", "--payload", payload, "--name", "live-phone")
         assert result.get("status") == 200, result
         pending = json.loads(cls.admin("pending").stdout.splitlines()[0])

@@ -10,5 +10,7 @@ def register(server) -> None:
         "assistant_status",
         "Return whether the assistant feature is available.",
         {"type": "object", "properties": {}, "additionalProperties": False},
-        lambda: redact({"available": True, "note": "Use MISSASI-features to enable the assistant."}),
+        lambda: redact(
+            {"available": True, "note": "Use MISSASI-features to enable the assistant."}
+        ),
     )

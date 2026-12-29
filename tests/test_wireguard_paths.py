@@ -21,7 +21,7 @@ class WireGuardPathTests(unittest.TestCase):
             "/var/lib/MISSASI/wg.key",
             {"dev1": (KEY, "10.42.0.2")},
         )
-        self.assertIn('PostUp = wg set %i private-key /var/lib/MISSASI/wg.key', text)
+        self.assertIn("PostUp = wg set %i private-key /var/lib/MISSASI/wg.key", text)
 
     def test_render_config_rejects_injection_in_key_path(self) -> None:
         with self.assertRaises(ValueError):

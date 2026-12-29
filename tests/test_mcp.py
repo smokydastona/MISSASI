@@ -30,26 +30,43 @@ class McpServerTests(unittest.TestCase):
 
     def test_unknown_tool_returns_error(self):
         response = self.server.handle(
-            {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "nope", "arguments": {}}}
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {"name": "nope", "arguments": {}},
+            }
         )
         self.assertIn("error", response)
         self.assertEqual(response["error"]["code"], -32601)
 
     def test_tool_call_returns_content(self):
         response = self.server.handle(
-            {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "get_missasi_version", "arguments": {}}}
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {"name": "get_missasi_version", "arguments": {}},
+            }
         )
         self.assertIn("result", response)
         self.assertIn("content", response["result"])
 
     def test_malformed_tool_args_rejected(self):
         response = self.server.handle(
-            {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "list_devices", "arguments": {}}}
+            {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "tools/call",
+                "params": {"name": "list_devices", "arguments": {}},
+            }
         )
         self.assertIn("error", response)
 
     def test_ping(self):
-        response = self.server.handle({"jsonrpc": "2.0", "id": 1, "method": "ping", "params": {}})
+        response = self.server.handle(
+            {"jsonrpc": "2.0", "id": 1, "method": "ping", "params": {}}
+        )
         self.assertEqual(response["result"], {})
 
     def test_notification_returns_none(self):

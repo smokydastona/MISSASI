@@ -29,7 +29,9 @@ class ParkingCameraState:
 class IndependentParkingCamera:
     """Keep reverse-camera state independent from MISSASI and dashcam services."""
 
-    def __init__(self, clock: Callable[[], float] = time.monotonic, stale_after: float = 0.2) -> None:
+    def __init__(
+        self, clock: Callable[[], float] = time.monotonic, stale_after: float = 0.2
+    ) -> None:
         if stale_after <= 0:
             raise ValueError("stale_after must be positive")
         self._clock = clock
@@ -68,12 +70,28 @@ class IndependentParkingCamera:
 
     def snapshot(self) -> ParkingCameraState:
         if not self._reverse_active:
-            return ParkingCameraState(ParkingCameraStatus.READY, self._source, None, False, "reverse inactive")
+            return ParkingCameraState(
+                ParkingCameraStatus.READY, self._source, None, False, "reverse inactive"
+            )
         if not self._signal:
-            return ParkingCameraState(ParkingCameraStatus.SIGNAL_LOST, "", None, True, "reverse camera signal unavailable")
+            return ParkingCameraState(
+                ParkingCameraStatus.SIGNAL_LOST,
+                "",
+                None,
+                True,
+                "reverse camera signal unavailable",
+            )
         if self._last_frame is None:
-            return ParkingCameraState(ParkingCameraStatus.STALE, self._source, None, True, "no frame received")
+            return ParkingCameraState(
+                ParkingCameraStatus.STALE, self._source, None, True, "no frame received"
+            )
         age = max(0.0, self._clock() - self._last_frame)
-        status = ParkingCameraStatus.LIVE if age <= self._stale_after else ParkingCameraStatus.STALE
-        detail = "live frame" if status is ParkingCameraStatus.LIVE else "frame is stale"
+        status = (
+            ParkingCameraStatus.LIVE
+            if age <= self._stale_after
+            else ParkingCameraStatus.STALE
+        )
+        detail = (
+            "live frame" if status is ParkingCameraStatus.LIVE else "frame is stale"
+        )
         return ParkingCameraState(status, self._source, age, True, detail)

@@ -14,13 +14,19 @@ class FlightRecorderTests(unittest.TestCase):
             recorder.record({"kind": "one"})
             recorder.record({"kind": "two"})
             recorder.record({"kind": "three"})
-            self.assertEqual([item["kind"] for item in recorder.recent()], ["two", "three"])
+            self.assertEqual(
+                [item["kind"] for item in recorder.recent()], ["two", "three"]
+            )
             restored = DiagnosticFlightRecorder(state, pre_failure_events=2)
-            self.assertEqual([item["kind"] for item in restored.recent()], ["two", "three"])
+            self.assertEqual(
+                [item["kind"] for item in restored.recent()], ["two", "three"]
+            )
 
     def test_trigger_captures_pre_and_post_events(self):
         with tempfile.TemporaryDirectory() as directory:
-            recorder = DiagnosticFlightRecorder(Path(directory), pre_failure_events=3, post_failure_events=2)
+            recorder = DiagnosticFlightRecorder(
+                Path(directory), pre_failure_events=3, post_failure_events=2
+            )
             recorder.record({"kind": "before"})
             capture_id = recorder.trigger("service_failed", component="gateway")
             recorder.record({"kind": "after-one"})
@@ -41,7 +47,9 @@ class FlightRecorderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             recorder = DiagnosticFlightRecorder(Path(directory) / "state")
             recorder.record({"kind": "power_transition", "state": "active"})
-            output = recorder.export_bundle(Path(directory) / "bundle", system_info={"measured": True})
+            output = recorder.export_bundle(
+                Path(directory) / "bundle", system_info={"measured": True}
+            )
             manifest = json.loads((output / "manifest.json").read_text())
             self.assertEqual(manifest["format"], "missasi-diagnostic-bundle")
             self.assertTrue((output / "SHA256SUMS").is_file())

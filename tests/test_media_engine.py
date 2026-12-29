@@ -129,7 +129,9 @@ class MediaEngineTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(status.state, PlaybackState.PLAYING)
             self.assertEqual(player.calls[-1], ("start", str(media_path)))
 
-    async def test_youtube_music_module_imports_without_optional_playback_packages(self) -> None:
+    async def test_youtube_music_module_imports_without_optional_playback_packages(
+        self,
+    ) -> None:
         from MISSASI.media.ytmusic import YouTubeMusicUnavailable
 
         self.assertTrue(YouTubeMusicUnavailable)

@@ -85,7 +85,10 @@ class ReleaseStrictTests(unittest.TestCase):
             dest = tmp / "missing.zip"
 
             def transform(dest: Path) -> None:
-                with zipfile.ZipFile(source) as src, zipfile.ZipFile(dest, "w") as target:
+                with (
+                    zipfile.ZipFile(source) as src,
+                    zipfile.ZipFile(dest, "w") as target,
+                ):
                     for item in src.infolist():
                         if item.filename == "firmware/file.bin":
                             continue
@@ -102,7 +105,10 @@ class ReleaseStrictTests(unittest.TestCase):
             dest = tmp / "sums.zip"
 
             def transform(dest: Path) -> None:
-                with zipfile.ZipFile(source) as src, zipfile.ZipFile(dest, "w") as target:
+                with (
+                    zipfile.ZipFile(source) as src,
+                    zipfile.ZipFile(dest, "w") as target,
+                ):
                     for item in src.infolist():
                         data = src.read(item.filename)
                         if item.filename == "python/file.bin":
@@ -120,7 +126,10 @@ class ReleaseStrictTests(unittest.TestCase):
             dest = tmp / "bad.zip"
 
             def transform(dest: Path) -> None:
-                with zipfile.ZipFile(source) as src, zipfile.ZipFile(dest, "w") as target:
+                with (
+                    zipfile.ZipFile(source) as src,
+                    zipfile.ZipFile(dest, "w") as target,
+                ):
                     manifest = json.loads(src.read("manifest.json"))
                     manifest["components"]["python"]["status"] = "compromised"
                     for item in src.infolist():
@@ -142,7 +151,10 @@ class ReleaseStrictTests(unittest.TestCase):
             dest = tmp / "unsafe.zip"
 
             def transform(dest: Path) -> None:
-                with zipfile.ZipFile(source) as src, zipfile.ZipFile(dest, "w") as target:
+                with (
+                    zipfile.ZipFile(source) as src,
+                    zipfile.ZipFile(dest, "w") as target,
+                ):
                     manifest = json.loads(src.read("manifest.json"))
                     manifest["components"]["python"]["files"][0]["path"] = (
                         "../../etc/passwd"

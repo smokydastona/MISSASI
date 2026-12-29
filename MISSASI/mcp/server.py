@@ -79,10 +79,20 @@ class McpServer:
                 if name not in self._tools:
                     raise McpError(-32601, f"unknown tool: {name}")
                 args = params.get("arguments") or {}
-                if not self._tool_read_only.get(name, True) and self._read_only and not self._admin_mode:
-                    raise McpError(-32001, "tool is disabled in read-only mode: " + name)
+                if (
+                    not self._tool_read_only.get(name, True)
+                    and self._read_only
+                    and not self._admin_mode
+                ):
+                    raise McpError(
+                        -32001, "tool is disabled in read-only mode: " + name
+                    )
                 content = self._tools[name](**args)
-                result = {"content": [{"type": "text", "text": json.dumps(content, default=str)}]}
+                result = {
+                    "content": [
+                        {"type": "text", "text": json.dumps(content, default=str)}
+                    ]
+                }
             elif method == "ping":
                 result = {}
             elif method == "admin/set_mode":
@@ -94,9 +104,17 @@ class McpServer:
             else:
                 raise McpError(-32601, f"method not found: {method}")
         except McpError as exc:
-            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": exc.code, "message": exc.message}}
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {"code": exc.code, "message": exc.message},
+            }
         except Exception as exc:  # noqa: BLE001
-            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32000, "message": str(exc)}}
+            return {
+                "jsonrpc": "2.0",
+                "id": req_id,
+                "error": {"code": -32000, "message": str(exc)},
+            }
 
         if req_id is None:
             return None

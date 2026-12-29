@@ -7,7 +7,12 @@ from dataclasses import dataclass
 from enum import IntEnum
 from typing import Callable
 
-from MISSASI.platform.contracts import AudioRoute, AudioState, ServiceSnapshot, ServiceStatus
+from MISSASI.platform.contracts import (
+    AudioRoute,
+    AudioState,
+    ServiceSnapshot,
+    ServiceStatus,
+)
 
 
 class AudioUnavailable(RuntimeError):
@@ -51,7 +56,9 @@ class AudioFocusService:
 
     async def start(self) -> None:
         self._started = True
-        self._snapshot = self._make_snapshot(ServiceStatus.DEGRADED, "policy ready; audio backend not attached")
+        self._snapshot = self._make_snapshot(
+            ServiceStatus.DEGRADED, "policy ready; audio backend not attached"
+        )
 
     async def stop(self) -> None:
         self._leases.clear()
@@ -77,7 +84,9 @@ class AudioFocusService:
         self._volumes[route] = volume
 
     def snapshot(self) -> AudioState:
-        active = max(self._leases.values(), key=lambda lease: lease.priority, default=None)
+        active = max(
+            self._leases.values(), key=lambda lease: lease.priority, default=None
+        )
         ducked = active is not None and active.route in {
             AudioRoute.NAVIGATION,
             AudioRoute.PHONE,

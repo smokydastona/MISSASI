@@ -41,7 +41,10 @@ class ImplementationLedgerTests(unittest.TestCase):
         with LEDGER.open("rb") as handle:
             phases = tomllib.load(handle)["phase"]
         phase_zero = next(phase for phase in phases if phase["id"] == "phase-0")
-        self.assertIn("Verified clean main branch and matching origin/main SHA", phase_zero["completed_tasks"])
+        self.assertIn(
+            "Verified clean main branch and matching origin/main SHA",
+            phase_zero["completed_tasks"],
+        )
         self.assertTrue(
             phase_zero["remote_push_verification"].startswith("verified: origin/main=")
         )

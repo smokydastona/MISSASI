@@ -28,7 +28,9 @@ def register(server) -> None:
         "run_compile_check",
         "Compile MISSASI and tests with python -m compileall.",
         {"type": "object", "properties": {}, "additionalProperties": False},
-        lambda: redact(_run([sys.executable, "-m", "compileall", "-q", "MISSASI", "tests"])),
+        lambda: redact(
+            _run([sys.executable, "-m", "compileall", "-q", "MISSASI", "tests"])
+        ),
     )
     server.tool(
         "run_targeted_tests",
@@ -39,7 +41,9 @@ def register(server) -> None:
             "required": ["target"],
             "additionalProperties": False,
         },
-        lambda target: redact(_run([sys.executable, "-m", "unittest", target, "-v"], timeout=300)),
+        lambda target: redact(
+            _run([sys.executable, "-m", "unittest", target, "-v"], timeout=300)
+        ),
         read_only=False,
     )
     server.tool(
@@ -52,13 +56,26 @@ def register(server) -> None:
         "run_dependency_audit",
         "Run the MISSASI dependency audit in strict mode.",
         {"type": "object", "properties": {}, "additionalProperties": False},
-        lambda: redact(_run([sys.executable, "-m", "MISSASI.tools.audit", "--strict", "--output", "validation"])),
+        lambda: redact(
+            _run(
+                [
+                    sys.executable,
+                    "-m",
+                    "MISSASI.tools.audit",
+                    "--strict",
+                    "--output",
+                    "validation",
+                ]
+            )
+        ),
         read_only=False,
     )
     server.tool(
         "generate_sbom",
         "Generate the CycloneDX SBOM.",
         {"type": "object", "properties": {}, "additionalProperties": False},
-        lambda: redact(_run([sys.executable, "-m", "MISSASI.tools.sbom", "--output", "validation"])),
+        lambda: redact(
+            _run([sys.executable, "-m", "MISSASI.tools.sbom", "--output", "validation"])
+        ),
         read_only=False,
     )

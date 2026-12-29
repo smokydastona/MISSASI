@@ -268,7 +268,9 @@ class PlaybackEngine:
         if self._state_path is None:
             return 50
         try:
-            value = json.loads(self._state_path.read_text(encoding="utf-8")).get("volume")
+            value = json.loads(self._state_path.read_text(encoding="utf-8")).get(
+                "volume"
+            )
             number = int(value)
         except (OSError, ValueError, TypeError, AttributeError):
             return 50

@@ -414,9 +414,9 @@ class SarcasmTests(unittest.TestCase):
             self.assertTrue(
                 seen
                 & set(
-                    __import__("MISSASI.voice.characters", fromlist=["SARCASM"]).SARCASM[
-                        c.id
-                    ]["refusal"]
+                    __import__(
+                        "MISSASI.voice.characters", fromlist=["SARCASM"]
+                    ).SARCASM[c.id]["refusal"]
                 )
             )
             self.assertTrue(voice.render("refusal", "Fact.").endswith("Fact."))

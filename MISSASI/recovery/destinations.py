@@ -83,7 +83,9 @@ class LocalDirectoryDestination(BackupDestination):
                 dst.flush()
                 os.fsync(dst.fileno())
             if hasattr(os, "link"):
-                os.link(partial, final)  # fails if the name appeared meanwhile: no overwrite
+                os.link(
+                    partial, final
+                )  # fails if the name appeared meanwhile: no overwrite
             else:
                 # Some restricted Python runtimes omit hard-link support. Keep
                 # the same no-overwrite guarantee with an exclusive destination.

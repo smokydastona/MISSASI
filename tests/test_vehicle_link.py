@@ -236,7 +236,9 @@ class ReconnectTests(unittest.IsolatedAsyncioTestCase):
         await service.start()
         try:
             first.inbox.put_nowait(
-                encode_message(to_frame_message(PowerStateReport(PowerState.RUNNING, True), 1000))
+                encode_message(
+                    to_frame_message(PowerStateReport(PowerState.RUNNING, True), 1000)
+                )
             )
             await self._settle()
             self.assertEqual(service.snapshot().power_state, PowerState.RUNNING)
@@ -246,7 +248,9 @@ class ReconnectTests(unittest.IsolatedAsyncioTestCase):
             self.assertIs(service.snapshot().link_state, LinkState.LOST)
             # A rebooted controller restarts at sequence zero and must be accepted.
             second.inbox.put_nowait(
-                encode_message(to_frame_message(PowerStateReport(PowerState.FAULT, False), 0))
+                encode_message(
+                    to_frame_message(PowerStateReport(PowerState.FAULT, False), 0)
+                )
             )
             await self._settle()
             self.assertEqual(service.snapshot().power_state, PowerState.FAULT)

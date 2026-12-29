@@ -36,7 +36,12 @@ def validate_bundle(bundle: Path) -> dict[str, Any]:
         if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
             raise ValueError(f"checksum mismatch: {relative}")
         checked += 1
-    return {"valid": True, "format": manifest["format"], "files_checked": checked, "manifest": manifest}
+    return {
+        "valid": True,
+        "format": manifest["format"],
+        "files_checked": checked,
+        "manifest": manifest,
+    }
 
 
 class DiagnosticFlightRecorder:
@@ -82,10 +87,15 @@ class DiagnosticFlightRecorder:
         """Persist one observed event and return the bounded normalized record."""
         normalized = dict(event)
         normalized.setdefault("timestamp", self._clock())
-        normalized.setdefault("event_id", hashlib.sha256(
-            json.dumps(normalized, sort_keys=True, default=str).encode("utf-8")
-        ).hexdigest()[:24])
-        encoded = json.dumps(normalized, sort_keys=True, separators=(",", ":"), default=str)
+        normalized.setdefault(
+            "event_id",
+            hashlib.sha256(
+                json.dumps(normalized, sort_keys=True, default=str).encode("utf-8")
+            ).hexdigest()[:24],
+        )
+        encoded = json.dumps(
+            normalized, sort_keys=True, separators=(",", ":"), default=str
+        )
         if len(encoded.encode("utf-8")) > self._max_event_bytes:
             raise ValueError("diagnostic event exceeds configured size limit")
         with self._lock:
@@ -94,7 +104,13 @@ class DiagnosticFlightRecorder:
                 self._state_directory.mkdir(parents=True, exist_ok=True)
                 temporary = self._events_path.with_suffix(".tmp")
                 temporary.write_text(
-                    "".join(json.dumps(item, sort_keys=True, separators=(",", ":"), default=str) + "\n" for item in self._events),
+                    "".join(
+                        json.dumps(
+                            item, sort_keys=True, separators=(",", ":"), default=str
+                        )
+                        + "\n"
+                        for item in self._events
+                    ),
                     encoding="utf-8",
                 )
                 temporary.chmod(0o600)
@@ -128,7 +144,11 @@ class DiagnosticFlightRecorder:
 
     def capture(self) -> dict[str, Any] | None:
         with self._lock:
-            return json.loads(json.dumps(self._active_capture, default=str)) if self._active_capture else None
+            return (
+                json.loads(json.dumps(self._active_capture, default=str))
+                if self._active_capture
+                else None
+            )
 
     def status(self) -> dict[str, Any]:
         with self._lock:
@@ -167,36 +187,68 @@ class DiagnosticFlightRecorder:
             events = list(self._events)
             capture = self.capture()
         destination.parent.mkdir(parents=True, exist_ok=True)
-        temporary = Path(tempfile.mkdtemp(prefix="missasi-bundle-", dir=str(destination.parent)))
+        temporary = Path(
+            tempfile.mkdtemp(prefix="missasi-bundle-", dir=str(destination.parent))
+        )
         try:
             root = temporary / "missasi-diagnostic-bundle"
             (root / "crash-reports").mkdir(parents=True)
             (root / "traces").mkdir()
             files: dict[str, Any] = {
-                "system-info.json": dict(system_info or {
-                    "hostname": socket.gethostname(),
-                    "platform": platform.platform(),
-                    "python": platform.python_version(),
-                }),
-                "hardware-inventory.json": {"available": False, "reason": "inventory adapter not configured"},
+                "system-info.json": dict(
+                    system_info
+                    or {
+                        "hostname": socket.gethostname(),
+                        "platform": platform.platform(),
+                        "python": platform.python_version(),
+                    }
+                ),
+                "hardware-inventory.json": {
+                    "available": False,
+                    "reason": "inventory adapter not configured",
+                },
                 "configuration-redacted.json": dict(configuration or {}),
                 "service-status.json": dict(service_status or {}),
-                "camera-health.json": {"available": False, "reason": "camera adapter not configured"},
-                "audio-health.json": {"available": False, "reason": "audio adapter not configured"},
-                "vehicle-bus-summary.json": {"available": False, "reason": "vehicle adapter not configured"},
-                "firmware-health.json": {"available": False, "reason": "firmware adapter not configured"},
+                "camera-health.json": {
+                    "available": False,
+                    "reason": "camera adapter not configured",
+                },
+                "audio-health.json": {
+                    "available": False,
+                    "reason": "audio adapter not configured",
+                },
+                "vehicle-bus-summary.json": {
+                    "available": False,
+                    "reason": "vehicle adapter not configured",
+                },
+                "firmware-health.json": {
+                    "available": False,
+                    "reason": "firmware adapter not configured",
+                },
             }
             for relative, payload in files.items():
                 path = root / relative
-                path.write_text(json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
+                path.write_text(
+                    json.dumps(payload, indent=2, sort_keys=True, default=str) + "\n",
+                    encoding="utf-8",
+                )
             (root / "event-timeline.jsonl").write_text(
-                "".join(json.dumps(item, sort_keys=True, default=str) + "\n" for item in events), encoding="utf-8"
+                "".join(
+                    json.dumps(item, sort_keys=True, default=str) + "\n"
+                    for item in events
+                ),
+                encoding="utf-8",
             )
-            (root / "power-history.csv").write_text("timestamp,state\n", encoding="utf-8")
-            (root / "performance-metrics.csv").write_text("timestamp,metric,value\n", encoding="utf-8")
+            (root / "power-history.csv").write_text(
+                "timestamp,state\n", encoding="utf-8"
+            )
+            (root / "performance-metrics.csv").write_text(
+                "timestamp,metric,value\n", encoding="utf-8"
+            )
             if capture is not None:
                 (root / "crash-reports" / f"{capture['capture_id']}.json").write_text(
-                    json.dumps(capture, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8"
+                    json.dumps(capture, indent=2, sort_keys=True, default=str) + "\n",
+                    encoding="utf-8",
                 )
             manifest = {
                 "format": "missasi-diagnostic-bundle",
@@ -205,12 +257,18 @@ class DiagnosticFlightRecorder:
                 "event_count": len(events),
                 "capture_id": capture.get("capture_id") if capture else None,
             }
-            (root / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+            (root / "manifest.json").write_text(
+                json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
             checksums = []
             for path in sorted(root.rglob("*")):
                 if path.is_file() and path.name != "SHA256SUMS":
-                    checksums.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(root)}")
-            (root / "SHA256SUMS").write_text("\n".join(checksums) + "\n", encoding="utf-8")
+                    checksums.append(
+                        f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(root)}"
+                    )
+            (root / "SHA256SUMS").write_text(
+                "\n".join(checksums) + "\n", encoding="utf-8"
+            )
             if destination.exists():
                 shutil.rmtree(destination)
             os.replace(root, destination)

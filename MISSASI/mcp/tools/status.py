@@ -54,7 +54,11 @@ def register(server) -> None:
             "properties": {"root": {"type": "string"}},
             "additionalProperties": False,
         },
-        lambda root=".": {"files": sorted(str(p) for p in Path(root).joinpath("validation").glob("*.json"))},
+        lambda root=".": {
+            "files": sorted(
+                str(p) for p in Path(root).joinpath("validation").glob("*.json")
+            )
+        },
     )
 
 

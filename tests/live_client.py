@@ -76,7 +76,9 @@ async def request(state, method, path, body=None, token=None, host=None, timeout
         host or state["host"], state["port"], state["fingerprint"], timeout
     )
     data = json.dumps(body).encode() if body is not None else b""
-    head = f"{method} {path} HTTP/1.1\r\nHost: MISSASI\r\nContent-Length: {len(data)}\r\n"
+    head = (
+        f"{method} {path} HTTP/1.1\r\nHost: MISSASI\r\nContent-Length: {len(data)}\r\n"
+    )
     if token:
         head += f"Authorization: Bearer {token}\r\n"
     writer.write(head.encode() + b"\r\n" + data)

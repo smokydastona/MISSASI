@@ -211,9 +211,7 @@ class ServerKeyTests(unittest.TestCase):
         derived = base64.b64encode(
             X25519PrivateKey.from_private_bytes(raw_private)
             .public_key()
-            .public_bytes(
-                serialization.Encoding.Raw, serialization.PublicFormat.Raw
-            )
+            .public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
         ).decode()
         self.assertEqual(public, derived)
 

@@ -40,7 +40,9 @@ class HmiCommand:
     def describe(self) -> dict[str, str | int | None]:
         return {
             "action": self.action.value,
-            "source": self.source.value if isinstance(self.source, PhysicalControl) else self.source,
+            "source": self.source.value
+            if isinstance(self.source, PhysicalControl)
+            else self.source,
             "value": self.value,
         }
 
@@ -62,7 +64,11 @@ class HmiState:
 class ControlInputNormalizer:
     """Apply encoder/button debounce without claiming physical input exists."""
 
-    def __init__(self, debounce_seconds: float = 0.05, clock: Callable[[], float] = time.monotonic) -> None:
+    def __init__(
+        self,
+        debounce_seconds: float = 0.05,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
         if debounce_seconds < 0:
             raise ValueError("debounce interval cannot be negative")
         self._debounce = debounce_seconds

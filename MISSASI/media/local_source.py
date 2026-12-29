@@ -16,7 +16,18 @@ from MISSASI.media.source import (
     Track,
 )
 
-_EXTENSIONS = {".mp3", ".flac", ".wav", ".m4a", ".ogg", ".opus", ".aac", ".mp4", ".mkv", ".webm"}
+_EXTENSIONS = {
+    ".mp3",
+    ".flac",
+    ".wav",
+    ".m4a",
+    ".ogg",
+    ".opus",
+    ".aac",
+    ".mp4",
+    ".mkv",
+    ".webm",
+}
 
 
 class LocalSource(MediaSource):
@@ -69,7 +80,8 @@ class LocalSource(MediaSource):
         matches = [
             track
             for track in self._files
-            if needle in track.title.casefold() or needle in (track.artist or "").casefold()
+            if needle in track.title.casefold()
+            or needle in (track.artist or "").casefold()
         ]
         return SearchResult(query=query, source="local", tracks=tuple(matches[:limit]))
 
