@@ -214,7 +214,9 @@ class MISSASIApiService:
             return disabled_state(capabilities, name)
 
         class Handler(BaseHTTPRequestHandler):
-            timeout = 10.0
+            # An incomplete local request must release its bounded worker slot
+            # promptly after the client disappears.
+            timeout = 0.2
 
             def handle(self) -> None:
                 try:
