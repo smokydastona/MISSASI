@@ -51,6 +51,9 @@ jobs:
           print(f"cryptography={crypto_version}")
           print(f"cffi={cffi_version}")
           PY
+      - name: Capture formatting diff for diagnostics
+        run: |
+          ruff format --diff MISSASI tests > "$RUNNER_TEMP/ruff-format.diff" 2>&1 || true
       - name: Check formatting
         run: |
           ruff --version
@@ -104,4 +107,5 @@ jobs:
           path: |
             ${{ runner.temp }}/audit
             ${{ runner.temp }}/unittests.log
+            ${{ runner.temp }}/ruff-format.diff
           if-no-files-found: ignore
