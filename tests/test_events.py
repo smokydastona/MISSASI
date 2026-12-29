@@ -1,5 +1,6 @@
 import asyncio
 import json
+import threading
 import unittest
 import urllib.request
 
@@ -30,10 +31,17 @@ class EventBusTests(unittest.TestCase):
     def test_callback_failure_is_isolated(self):
         bus = EventBus()
         seen = []
-        bus.subscribe(lambda e: 1 / 0)
+        failed = threading.Event()
+
+        def failing_callback(event):
+            failed.set()
+            raise ZeroDivisionError
+
+        bus.subscribe(failing_callback)
         bus.subscribe(seen.append)
         with self.assertLogs("MISSASI.core.events", "ERROR"):
             bus.publish(EventType.SERVICE_STARTED, "x")
+            self.assertTrue(failed.wait(1))
         self.assertEqual(len(seen), 1)
         self.assertEqual(bus.callback_failures, 1)
 

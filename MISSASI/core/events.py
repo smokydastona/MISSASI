@@ -127,11 +127,22 @@ class EventBus:
             if types is not None and event.type not in types:
                 continue
             try:
-                self._callback_executor.submit(callback, event)
+                self._callback_executor.submit(self._run_callback, callback, event)
             except Exception:
-                self.callback_failures += 1
-                logger.exception("Event subscriber failed for %s", event.type.value)
+                with self._lock:
+                    self.callback_failures += 1
+                logger.exception(
+                    "Event subscriber could not be scheduled for %s", event.type.value
+                )
         return event
+
+    def _run_callback(self, callback: Callable[[Event], None], event: Event) -> None:
+        try:
+            callback(event)
+        except Exception:
+            with self._lock:
+                self.callback_failures += 1
+            logger.exception("Event subscriber failed for %s", event.type.value)
 
     def subscribe(
         self,
