@@ -1,6 +1,8 @@
 import contextlib
+import base64
 import io
 import os
+import re
 import stat
 import tempfile
 import unittest
@@ -11,6 +13,7 @@ from MISSASI.core.errors import ConfigurationError
 from MISSASI.remote.wireguard import (
     RemoteAccess,
     RemoteState,
+    ensure_server_key,
     render_config,
     valid_wireguard_key,
 )
@@ -175,6 +178,72 @@ class WireGuardTests(unittest.TestCase):
     def test_enrolment_with_wireguard_key_persists(self):
         device = self.enrol("x")
         self.assertIn(device, self.registry.wireguard_peers("10.77.0.0/24"))
+
+
+class ServerKeyTests(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.dir = Path(self._tmp.name)
+        self.key_path = self.dir / "server.key"
+
+    def test_ensure_server_key_creates_mode_0600(self):
+        public = ensure_server_key(self.key_path)
+        mode = stat.S_IMODE(self.key_path.stat().st_mode)
+        self.assertEqual(mode, 0o600)
+        self.assertTrue(re.match(r"^[A-Za-z0-9+/]{43}=$", public))
+        raw = base64.b64decode(public, validate=True)
+        self.assertEqual(len(raw), 32)
+
+    def test_ensure_server_key_is_idempotent(self):
+        first = ensure_server_key(self.key_path)
+        second = ensure_server_key(self.key_path)
+        self.assertEqual(first, second)
+
+    def test_ensure_server_key_public_matches_private(self):
+        from cryptography.hazmat.primitives import serialization
+        from cryptography.hazmat.primitives.asymmetric.x25519 import (
+            X25519PrivateKey,
+        )
+
+        public = ensure_server_key(self.key_path)
+        raw_private = base64.b64decode(self.key_path.read_text().strip())
+        derived = base64.b64encode(
+            X25519PrivateKey.from_private_bytes(raw_private)
+            .public_key()
+            .public_bytes(
+                serialization.Encoding.Raw, serialization.PublicFormat.Raw
+            )
+        ).decode()
+        self.assertEqual(public, derived)
+
+    def test_render_config_omits_private_key(self):
+        ensure_server_key(self.key_path)
+        text = render_config("10.77.0.0/24", 51820, self.key_path, {})
+        self.assertNotIn("PrivateKey", text)
+        self.assertIn("PostUp = wg set %i private-key", text)
+
+    def test_logs_and_diagnostics_do_not_leak_private_key(self):
+        from MISSASI.remote.wireguard import RemoteAccess, RemoteState
+        from MISSASI.security.devices import DeviceRegistry
+
+        registry = DeviceRegistry(self.dir / "gw")
+        access = RemoteAccess(
+            registry,
+            RemoteState(self.dir / "gw"),
+            "10.77.0.0/24",
+            51820,
+            self.key_path,
+            self.dir / "wg.conf",
+            runner=lambda cmd: 0,
+            capture=lambda cmd: (0, ""),
+        )
+        ensure_server_key(self.key_path)
+        private_text = self.key_path.read_text().strip()
+        report = access.diagnostics()
+        self.assertNotIn(private_text, str(report))
+        rendered = access.write_config()
+        self.assertNotIn(private_text, rendered)
 
 
 class GatewayConfigTests(unittest.TestCase):

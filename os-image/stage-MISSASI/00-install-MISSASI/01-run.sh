@@ -41,9 +41,8 @@ cat > "${ROOTFS_DIR}/opt/MISSASI/manifests/release-manifest.json" <<EOF
   "image_pipeline": "RPi-Distro/pi-gen",
   "hardware_validation": "pending",
   "safe_defaults": {
-    "camera_enabled": false,
-    "vehicle_uart_enabled": false,
-    "api_host": "127.0.0.1"
-  }
+        "vehicle_uart_enabled": false,
+        "api_host": "127.0.0.1"
+    }
 }
 EOF

@@ -18,13 +18,35 @@ class ManagedService(Protocol):
 
 class ServiceCoordinator:
     def __init__(
-        self, services: tuple[ManagedService, ...], events: EventBus | None = None
+        self,
+        services: tuple[ManagedService, ...],
+        events: EventBus | None = None,
+        *,
+        start_timeout: float | None = 10.0,
+        stop_timeout: float | None = 10.0,
     ) -> None:
+        for name, timeout in (
+            ("start_timeout", start_timeout),
+            ("stop_timeout", stop_timeout),
+        ):
+            if timeout is not None and timeout <= 0:
+                raise ValueError(f"{name} must be positive or None")
         self._services = services
         self._events = events
+        self._start_timeout = start_timeout
+        self._stop_timeout = stop_timeout
         self._started: list[ManagedService] = []
         self._failures: dict[str, str] = {}
         self._lock = asyncio.Lock()
+
+    @staticmethod
+    async def _invoke(operation: object, timeout: float | None) -> None:
+        if not callable(operation):
+            raise TypeError("managed service lifecycle operation is not callable")
+        if timeout is None:
+            await operation()
+        else:
+            await asyncio.wait_for(operation(), timeout)
 
     def describe(self) -> dict[str, object]:
         """Best-effort, lock-free snapshot of coordinator state for diagnostics.
@@ -46,6 +68,8 @@ class ServiceCoordinator:
             "startup_order": [type(service).__name__ for service in self._services],
             "failures": dict(self._failures),
             "all_started": len(started) == len(self._services) and not self._failures,
+            "start_timeout_seconds": self._start_timeout,
+            "stop_timeout_seconds": self._stop_timeout,
         }
 
     def _publish(self, kind: EventType, service: object, **data: object) -> None:
@@ -61,7 +85,7 @@ class ServiceCoordinator:
                 for service in self._services:
                     self._started.append(service)
                     try:
-                        await service.start()
+                        await self._invoke(service.start, self._start_timeout)
                     except BaseException as exc:
                         self._failures[type(service).__name__] = type(exc).__name__
                         self._publish(
@@ -87,7 +111,9 @@ class ServiceCoordinator:
         failures: list[BaseException] = []
         while self._started:
             service = self._started.pop()
-            task = asyncio.create_task(service.stop())
+            task = asyncio.create_task(
+                self._invoke(service.stop, self._stop_timeout)
+            )
             while not task.done():
                 try:
                     await asyncio.shield(task)

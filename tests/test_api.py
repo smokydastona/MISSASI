@@ -6,6 +6,68 @@ from urllib.error import HTTPError
 from urllib.request import ProxyHandler, build_opener, urlopen
 
 from MISSASI.api.app import MISSASIApiService
+from MISSASI.media.source import PlaybackState, PlaybackStatus, Track
+
+
+class _AsyncPlaybackEngine:
+    def __init__(self) -> None:
+        self._status = PlaybackStatus()
+        self.calls: list[tuple[str, object]] = []
+
+    def status(self) -> PlaybackStatus:
+        return self._status
+
+    async def play_track(self, source: str, track: Track) -> PlaybackStatus:
+        self.calls.append(("play", (source, track)))
+        self._status = PlaybackStatus(
+            state=PlaybackState.PLAYING, source=source, track=track
+        )
+        return self._status
+
+    async def set_volume(self, percent: int) -> PlaybackStatus:
+        self.calls.append(("volume", percent))
+        self._status.volume_percent = percent
+        return self._status
+
+    async def toggle_pause(self) -> PlaybackStatus:
+        self.calls.append(("toggle", None))
+        self._status.state = (
+            PlaybackState.PAUSED
+            if self._status.state is PlaybackState.PLAYING
+            else PlaybackState.PLAYING
+        )
+        return self._status
+
+    async def stop(self) -> PlaybackStatus:
+        self.calls.append(("stop", None))
+        self._status = PlaybackStatus(state=PlaybackState.STOPPED)
+        return self._status
+
+    async def next(self) -> PlaybackStatus:
+        self.calls.append(("next", None))
+        return self._status
+
+    async def previous(self) -> PlaybackStatus:
+        self.calls.append(("previous", None))
+        return self._status
+
+    async def seek(self, position: float) -> PlaybackStatus:
+        self.calls.append(("seek", position))
+        self._status.position_seconds = position
+        return self._status
+
+
+def _post_json(url: str, payload: dict[str, object]) -> tuple[int, dict[str, object]]:
+    from urllib.request import Request
+
+    request = Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urlopen(request) as response:
+        return response.status, json.loads(response.read())
 
 
 def _ipv6_loopback_usable() -> bool:
@@ -208,6 +270,53 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             payload = json.loads(response.read())
             self.assertIsNone(payload["coordinator"])
             self.assertEqual(payload["coordinator_error"], "status collection failed")
+        finally:
+            await service.stop()
+
+    async def test_async_media_control_awaits_engine_operations(self) -> None:
+        engine = _AsyncPlaybackEngine()
+        service = MISSASIApiService(port=0, media_engine=engine)
+        await service.start()
+        try:
+            base_url = f"http://127.0.0.1:{service.bound_port}"
+            status, payload = await asyncio.to_thread(
+                _post_json,
+                f"{base_url}/api/v1/media/control",
+                {
+                    "action": "play",
+                    "source": "local",
+                    "track": {
+                        "source": "local",
+                        "id": "track-1",
+                        "title": "Test track",
+                    },
+                },
+            )
+            self.assertEqual(status, 200)
+            self.assertEqual(payload["state"], "playing")
+
+            for action, body, expected_call in (
+                ("volume", {"percent": 72}, ("volume", 72)),
+                ("toggle", {}, ("toggle", None)),
+                ("stop", {}, ("stop", None)),
+            ):
+                status, payload = await asyncio.to_thread(
+                    _post_json,
+                    f"{base_url}/api/v1/media/control",
+                    {"action": action, **body},
+                )
+                self.assertEqual(status, 200)
+                self.assertEqual(engine.calls[-1], expected_call)
+                self.assertEqual(payload["state"], engine.status().state.value)
+
+            with self.assertRaises(HTTPError) as error:
+                await asyncio.to_thread(
+                    _post_json,
+                    f"{base_url}/api/v1/media/control",
+                    {"action": "not-an-action"},
+                )
+            self.assertEqual(error.exception.code, 400)
+            self.assertEqual(json.loads(error.exception.read())["error"], "bad_request")
         finally:
             await service.stop()
 

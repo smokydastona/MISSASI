@@ -40,9 +40,9 @@ import tomllib
 with open("/etc/MISSASI/status.toml", "rb") as handle:
     data = tomllib.load(handle)
 assert data == {"MISSASI": {
-    "environment": "production", "api_host": "127.0.0.1", "api_port": 8080,
-    "camera_enabled": False, "vehicle_uart_enabled": False,
-}}, "image configuration must retain the safe production defaults"
+	    "api_host": "127.0.0.1", "api_port": 8080,
+	    "vehicle_uart_enabled": False,
+	}}, "image configuration must retain the safe production defaults"
 '
 
 rm -rf -- "$release/source"

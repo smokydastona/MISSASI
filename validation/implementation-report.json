@@ -1,0 +1,140 @@
+{
+  "capabilities": [
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "camera_control",
+      "implementation": "blocked",
+      "missing": "A810 Lite transport, pairing/auth, and command evidence (E3 capture)"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "live_preview",
+      "implementation": "blocked",
+      "missing": "Observed A810 Lite stream URL, codec and auth; buffer and metrics are implemented"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "media_access",
+      "implementation": "partial",
+      "missing": "Camera file listing/download protocol; local library is implemented"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "vehicle_power_coordination",
+      "implementation": "partial",
+      "missing": "Verified ESP32-S3 board revision, pinout and bench electrical test"
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "audio_routing",
+      "implementation": "partial",
+      "missing": "Concrete PipeWire/WirePlumber adapter and hardware output validation"
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "platform_state_contracts",
+      "implementation": "complete",
+      "missing": ""
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "terrestrial_radio",
+      "implementation": "blocked",
+      "missing": "SI4735 controller selection, tuner wiring, and bench reception test"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "offline_navigation",
+      "implementation": "blocked",
+      "missing": "Map renderer, routing engine, GPS receiver, spoken directions, and offline map validation"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "phone_projection",
+      "implementation": "blocked",
+      "missing": "Actual Android Auto and CarPlay transport, telephony adapter, and phone compatibility test"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "parking_camera",
+      "implementation": "blocked",
+      "missing": "Verified camera input, reverse trigger, low-latency path, and stale-frame handling"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "surround_view",
+      "implementation": "blocked",
+      "missing": "Physical four-camera calibration, synchronization, stitching, and performance validation"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "vehicle_observation",
+      "implementation": "partial",
+      "missing": "Bench validation of passive OBD-II/CAN observation and vehicle-specific decoding"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "physical_controls",
+      "implementation": "blocked",
+      "missing": "Rotary-control firmware, steering-wheel input path, and physical input test"
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "power_supervision",
+      "implementation": "partial",
+      "missing": "Verified ESP32 board revision, protected ignition sensing, brownout, watchdog, and shutdown test"
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "update_rollback",
+      "implementation": "blocked",
+      "missing": "Selected image update system with signed artifacts and interrupted-update rollback test"
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "ai_intent_gateway",
+      "implementation": "partial",
+      "missing": "Authenticated typed local intent API that remains unavailable without the AI computer and cannot issue arbitrary vehicle writes"
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "read_only_api",
+      "implementation": "complete",
+      "missing": ""
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "research_corpus",
+      "implementation": "complete",
+      "missing": ""
+    }
+  ],
+  "commit": "15e43cab4182c1947f5ee5d0356bbe636a591313",
+  "counts": {
+    "blocked": 9,
+    "complete": 3,
+    "partial": 6
+  },
+  "generated_at": "2026-12-27T03:43:33Z",
+  "python": "3.14.10",
+  "register_problems": [],
+  "uncommitted_changes": true
+}

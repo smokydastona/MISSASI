@@ -199,6 +199,7 @@ class GatewayServer:
         for server in self._servers:
             await server.wait_closed()
         self._servers.clear()
+        self.bound_ports.clear()
 
     # ---- HTTP -------------------------------------------------------------------
 

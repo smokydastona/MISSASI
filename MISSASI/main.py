@@ -147,12 +147,20 @@ async def _serve(config_path: Path, safe_mode: bool = False) -> None:
     # list that is filled immediately after construction, before the service can ever be
     # started (and therefore before any request can reach status_provider).
     coordinator_ref: list[ServiceCoordinator] = []
+    stopped = asyncio.Event()
     link: VehicleLinkService | None = None
     if config.vehicle_uart_enabled and not safe_mode:
         device, baud = config.vehicle_uart_device, config.vehicle_uart_baud
+
+        async def _shutdown_handler(grace_seconds: int) -> bool:
+            logger.info("Vehicle shutdown requested with %d seconds grace", grace_seconds)
+            stopped.set()
+            return True
+
         link = VehicleLinkService(
             VehicleCoordinator(config.vehicle_heartbeat_timeout_seconds),
             lambda: SerialPort(device, baud),
+            shutdown_handler=_shutdown_handler,
             events=events,
         )
     library: LocalMediaLibrary | None = None
@@ -191,9 +199,13 @@ async def _serve(config_path: Path, safe_mode: bool = False) -> None:
         services.append(gateway)
     # The link starts first so the API never reports a link that is not running.
     coordinator = ServiceCoordinator(tuple(services), events=events)
-    notifier = Notifier(events, config.notify_ntfy_url, config.notify_webhook_url)
+    notifier = Notifier(
+        events,
+        config.notify_ntfy_url,
+        config.notify_webhook_url,
+        allow_private_urls=config.notify_allow_private_urls,
+    )
     coordinator_ref.append(coordinator)
-    stopped = asyncio.Event()
     loop = asyncio.get_running_loop()
     installed_signals: list[signal.Signals] = []
     try:

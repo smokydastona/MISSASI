@@ -20,7 +20,7 @@ interface CredentialStore {
     fun clear()
 }
 
-class RevokedException(message: String) : Exception(message)
+class RevokedException(message: String) : java.io.IOException(message)
 
 /**
  * Hands out a valid access token, refreshing (and rotating the refresh token) when needed.
@@ -35,7 +35,7 @@ class Session(
     private val skewMillis: Long = 30_000,
 ) {
     private val lock = Mutex()
-    private var current: Credentials? = store.load()
+    @Volatile private var current: Credentials? = store.load()
     @Volatile var revoked = false
         private set
 

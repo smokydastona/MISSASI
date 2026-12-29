@@ -4,6 +4,12 @@ The project target remains Raspberry Pi 5 (8 GB); Raspberry Pi 4B (4 GB or
 8 GB) is a development/compatibility alternative. No hardware-selection change
 is proposed.
 
+Component-level bill of materials: see `docs/hardware-bom.md`. That document
+lists the full double-DIN infotainment hardware list (display, power,
+auxiliary microcontroller, audio, radio, GPS, cameras, Kenpi/dashcam,
+CAN-bus, wireless, sensors, USB, enclosure and optional head-unit features),
+organized by priority tier.
+
 The auxiliary-controller target remains the SX1262 LoRa V3 ESP32-S3 board in the
 Heltec WiFi LoRa 32 V3 family. Exact board revision and pinout must be checked
 against the physical board before wiring. Wired UART is the preferred local

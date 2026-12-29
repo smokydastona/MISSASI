@@ -216,6 +216,117 @@ class LinkServiceTests(unittest.IsolatedAsyncioTestCase):
         await service.stop()
 
 
+class ReconnectTests(unittest.IsolatedAsyncioTestCase):
+    async def _settle(self, attempts: int = 40) -> None:
+        for _ in range(attempts):
+            await asyncio.sleep(0.01)
+
+    async def test_reconnects_after_stream_close_and_resets_sequence(self) -> None:
+        first = FakeStream()
+        second = FakeStream()
+        streams = [first, second]
+        opened: list[FakeStream] = []
+
+        def opener() -> FakeStream:
+            stream = streams[len(opened)]
+            opened.append(stream)
+            return stream
+
+        service = VehicleLinkService(VehicleCoordinator(), opener)
+        await service.start()
+        try:
+            first.inbox.put_nowait(
+                encode_message(to_frame_message(PowerStateReport(PowerState.RUNNING, True), 1000))
+            )
+            await self._settle()
+            self.assertEqual(service.snapshot().power_state, PowerState.RUNNING)
+            first.inbox.put_nowait(b"")
+            await asyncio.sleep(0.7)
+            self.assertEqual(len(opened), 2)
+            self.assertIs(service.snapshot().link_state, LinkState.LOST)
+            # A rebooted controller restarts at sequence zero and must be accepted.
+            second.inbox.put_nowait(
+                encode_message(to_frame_message(PowerStateReport(PowerState.FAULT, False), 0))
+            )
+            await self._settle()
+            self.assertEqual(service.snapshot().power_state, PowerState.FAULT)
+            self.assertEqual(service.snapshot().link_state, LinkState.CONNECTED)
+        finally:
+            await service.stop()
+
+    async def test_shutdown_request_clears_after_acknowledgement(self) -> None:
+        stream = FakeStream()
+        service = VehicleLinkService(
+            VehicleCoordinator(), lambda: stream, lambda grace: _accept()
+        )
+        await service.start()
+        try:
+            stream.inbox.put_nowait(
+                encode_message(to_frame_message(ShutdownRequest(30), 1))
+            )
+            await self._settle()
+            snap = service.snapshot()
+            self.assertFalse(snap.shutdown_requested)
+            self.assertTrue(snap.shutdown_acknowledged)
+            # A new request must be acked again after the previous one is acked.
+            stream.inbox.put_nowait(
+                encode_message(to_frame_message(ShutdownRequest(15), 2))
+            )
+            await self._settle()
+            self.assertFalse(service.snapshot().shutdown_requested)
+            self.assertTrue(service.snapshot().shutdown_acknowledged)
+        finally:
+            await service.stop()
+
+    async def test_shutdown_request_stays_pending_until_acknowledged(self) -> None:
+        stream = FakeStream()
+        service = VehicleLinkService(
+            VehicleCoordinator(), lambda: stream, lambda grace: _reject()
+        )
+        await service.start()
+        try:
+            stream.inbox.put_nowait(
+                encode_message(to_frame_message(ShutdownRequest(20), 1))
+            )
+            await self._settle()
+            snap = service.snapshot()
+            self.assertTrue(snap.shutdown_requested)
+            self.assertFalse(snap.shutdown_acknowledged)
+        finally:
+            await service.stop()
+
+    async def test_shutdown_state_clears_on_controller_reconnect(self) -> None:
+        first = FakeStream()
+        second = FakeStream()
+        streams = [first, second]
+        opened: list[FakeStream] = []
+
+        def opener() -> FakeStream:
+            stream = streams[len(opened)]
+            opened.append(stream)
+            return stream
+
+        service = VehicleLinkService(VehicleCoordinator(), opener)
+        await service.start()
+        try:
+            first.inbox.put_nowait(
+                encode_message(to_frame_message(ShutdownRequest(20), 1))
+            )
+            await self._settle()
+            self.assertTrue(service.snapshot().shutdown_requested)
+            first.inbox.put_nowait(b"")
+            await asyncio.sleep(0.7)
+            self.assertEqual(len(opened), 2)
+            self.assertFalse(service.snapshot().shutdown_requested)
+            self.assertFalse(service.snapshot().shutdown_acknowledged)
+        finally:
+            await service.stop()
+
+
+async def _reject() -> bool:
+    return False
+
+
 class SerialPortTests(unittest.IsolatedAsyncioTestCase):
     async def test_reads_frames_and_writes_ack_over_real_tty(self) -> None:
         master, slave = pty.openpty()

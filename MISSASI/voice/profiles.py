@@ -13,6 +13,7 @@ from typing import Any
 logger = logging.getLogger(__name__)
 
 _ID = re.compile(r"^[a-z0-9][a-z0-9_-]{0,47}$")
+_PROFILE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,47}$")
 LANGUAGES = frozenset({"en", "es", "fr", "zh", "ja", "ko"})
 STYLES = frozenset({"neutral", "friendly", "calm", "urgent"})
 
@@ -38,7 +39,7 @@ class VoiceProfile:
     base_speaker: str | None = None
 
     def __post_init__(self) -> None:
-        if not _ID.match(self.id) or not _ID.match(self.engine):
+        if not _PROFILE_ID.match(self.id) or not _ID.match(self.engine):
             raise ValueError("invalid profile or engine id")
         if self.language not in LANGUAGES or self.style not in STYLES:
             raise ValueError("unsupported language or style")

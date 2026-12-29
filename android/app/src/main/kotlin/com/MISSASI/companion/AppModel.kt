@@ -56,7 +56,7 @@ data class Ui(
 data class PendingRestart(val unit: String, val token: String)
 
 class AppModel(app: Application) : AndroidViewModel(app) {
-    private val store = EncryptedCredentialStore.create(app)
+    private val store: EncryptedCredentialStore? = EncryptedCredentialStore.create(app)
     private val _ui = MutableStateFlow(Ui())
     val ui: StateFlow<Ui> = _ui.asStateFlow()
     private val _live = MutableStateFlow<LiveState>(LiveState.Idle)
@@ -69,7 +69,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     private var lastReported: String? = null
 
     init {
-        store.load()?.let { connect() }
+        store?.load()?.let { connect() }
     }
 
     private fun note(message: String) {
@@ -83,11 +83,12 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             _ui.value = _ui.value.copy(error = "Invalid pairing code: ${e.reason.name.lowercase()}")
             return
         }
+        val credentialsStore = store ?: return fail("Encrypted credentials are unavailable")
         pairJob?.cancel()
         _ui.value = _ui.value.copy(screen = Screen.Pairing(null), error = null)
         pairJob = viewModelScope.launch {
             try {
-                val result = Pairer().pair(payload, deviceName.ifBlank { "Android" }, KeystoreDeviceKey.loadOrCreate(), store) {
+                val result = Pairer().pair(payload, deviceName.ifBlank { "Android" }, KeystoreDeviceKey.loadOrCreate(), credentialsStore) {
                     _ui.value = _ui.value.copy(screen = Screen.Pairing(it))
                 }
                 when (result) {
@@ -114,13 +115,15 @@ class AppModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun connect() {
-        val creds = store.load() ?: return
+        val creds = store?.load() ?: return
         channel?.stop()
         watch?.cancel()
+        session = null
+        api = null
         val http = PinnedTls.client(creds.fingerprint)
         val api = GatewayApi(creds.host, creds.port, http)
         this.api = api
-        val s = Session(api, KeystoreDeviceKey.loadOrCreate(), store)
+        val s = Session(api, KeystoreDeviceKey.loadOrCreate(), store!!)
         session = s
         val live = LiveChannel(creds.host, creds.port, PinnedTls.client(creds.fingerprint, 0), s, viewModelScope)
         channel = live
@@ -165,6 +168,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             val report = withContext(Dispatchers.IO) {
                 try {
                     val cm = getApplication<Application>().getSystemService(ConnectivityManager::class.java)
+                        ?: return@withContext "Connectivity service unavailable."
                     val wifi = cm.allNetworks.firstOrNull {
                         cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
                     } ?: return@withContext "Not connected to Wi-Fi. Join the camera's Wi-Fi first."
@@ -187,12 +191,13 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         val s = session ?: return
         val label = connectionLabel()
         if (label == lastReported) return
+        lastReported = label
         viewModelScope.launch {
             try {
                 api.uploadLogs(s.accessToken(), appVersion(), label, _ui.value.log.takeLast(50))
-                lastReported = label
             } catch (e: Exception) {
                 // Expected while disconnected; the next state change retries.
+                lastReported = null
             }
         }
     }
@@ -233,11 +238,22 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val token = session!!.accessToken()
-                val units = (api.runOperation(token, "list_services") as OperationReply.Done).result["units"] as? kotlinx.serialization.json.JsonArray
+                val reply = api.runOperation(token, "list_services")
+                val units = when (reply) {
+                    is OperationReply.Done -> reply.result["units"] as? kotlinx.serialization.json.JsonArray
+                    is OperationReply.ConfirmationRequired -> null
+                }
                 val found = linkedMapOf<String, String>()
-                for (unit in units?.map { (it as kotlinx.serialization.json.JsonPrimitive).content } ?: emptyList()) {
-                    val done = api.runOperation(token, "service_status", kotlinx.serialization.json.buildJsonObject { put("unit", unit) }) as OperationReply.Done
-                    found[unit] = (done.result["active"] as? kotlinx.serialization.json.JsonPrimitive)?.content ?: "unknown"
+                for (unitName in units?.map { item ->
+                    (item as? kotlinx.serialization.json.JsonPrimitive)?.content.orEmpty()
+                } ?: emptyList()) {
+                    if (unitName.isEmpty()) continue
+                    val statusReply = api.runOperation(token, "service_status", kotlinx.serialization.json.buildJsonObject { put("unit", unitName) })
+                    val active = when (statusReply) {
+                        is OperationReply.Done -> (statusReply.result["active"] as? kotlinx.serialization.json.JsonPrimitive)?.content
+                        is OperationReply.ConfirmationRequired -> null
+                    }
+                    found[unit] = active ?: "unknown"
                 }
                 _ui.value = _ui.value.copy(services = found, opsNote = null)
             } catch (e: GatewayException) {
@@ -295,19 +311,29 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Local-only: forgets credentials and the identity key. The administrator should also revoke the device. */
+    /** Local-only: forget credentials and drop every live object so reconnect starts fresh. */
     fun unpair() {
-        channel?.stop()
         watch?.cancel()
-        store.clear()
+        watch = null
+        channel?.stop()
+        channel = null
+        // Revoke through Session's Mutex-serialised boundary so an in-flight refresh cannot
+        // resurrect credentials after store.clear() runs. Capture session before nulling it.
+        val s = session
+        session = null
+        api = null
+        viewModelScope.launch {
+            s?.markRevoked()
+        }
+        Pairer.cancelCurrent()
         KeystoreDeviceKey.delete()
+        lastReported = null
         _live.value = LiveState.Idle
         _ui.value = Ui(log = _ui.value.log)
     }
 
     fun reconnect() {
-        channel?.stop()
-        channel?.start()
+        connect()
     }
 
     /** Hold the socket only while the app is visible. */

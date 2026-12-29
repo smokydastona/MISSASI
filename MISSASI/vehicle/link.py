@@ -102,9 +102,11 @@ class VehicleCoordinator:
         self._ignition_on: bool | None = None
         self._uptime_ms: int | None = None
         self._shutdown_grace: int | None = None
+        self._shutdown_requested = False
         self._shutdown_acknowledged = False
         self._rejected = 0
         self._replayed = 0
+        self._link_down = False
         self._diag_responses: list[DiagnosticResponse] = []
 
     def take_diagnostic_responses(self) -> list[DiagnosticResponse]:
@@ -124,6 +126,7 @@ class VehicleCoordinator:
                 self._rejected += 1
                 continue
             self._last_message_at = self._clock()
+            self._link_down = False
             if isinstance(message, Heartbeat):
                 self._uptime_ms = message.uptime_ms
             elif isinstance(message, PowerStateReport):
@@ -131,6 +134,7 @@ class VehicleCoordinator:
                 self._ignition_on = message.ignition_on
             elif isinstance(message, ShutdownRequest):
                 self._shutdown_grace = message.grace_seconds
+                self._shutdown_requested = True
                 self._shutdown_acknowledged = False
                 requests.append(message)
             elif isinstance(message, DiagnosticResponse):
@@ -139,6 +143,24 @@ class VehicleCoordinator:
 
     def mark_acknowledged(self) -> None:
         self._shutdown_acknowledged = True
+        self._shutdown_requested = False
+
+    def reset_sequence(self) -> None:
+        """Forget sequence and shutdown state after a controller restart/reconnect.
+
+        The controller may reboot and restart its sequence counter, and a new
+        stream cannot carry frames from the previous connection. Without this
+        reset every frame from a rebooted controller is rejected as stale.
+        """
+        self._sequence = SequenceTracker()
+        self._decoder = VehicleMessageDecoder()
+        self._shutdown_grace = None
+        self._shutdown_requested = False
+        self._shutdown_acknowledged = False
+
+    def mark_link_down(self) -> None:
+        """Stop advertising CONNECTED until a frame arrives on the new stream."""
+        self._link_down = True
 
     def snapshot(self) -> VehicleSnapshot:
         age = (
@@ -146,7 +168,9 @@ class VehicleCoordinator:
             if self._last_message_at is None
             else max(0.0, self._clock() - self._last_message_at)
         )
-        if age is None:
+        if self._link_down:
+            state = LinkState.NO_DATA if age is None else LinkState.LOST
+        elif age is None:
             state = LinkState.NO_DATA
         else:
             state = LinkState.CONNECTED if age <= self._timeout else LinkState.LOST
@@ -156,7 +180,7 @@ class VehicleCoordinator:
             self._ignition_on,
             self._uptime_ms,
             age,
-            self._shutdown_grace is not None,
+            self._shutdown_requested,
             self._shutdown_acknowledged,
             self._rejected,
             self._replayed,
@@ -221,8 +245,11 @@ class VehicleLinkService:
     async def start(self) -> None:
         if self._task is not None:
             raise RuntimeError("vehicle link is already running")
-        self._stream = self._opener()
-        self._task = asyncio.create_task(self._run(self._stream))
+        # Open the first stream here so an unavailable controller is visible to
+        # the caller instead of being retried silently in the background.
+        stream = self._opener()
+        self._stream = stream
+        self._task = asyncio.create_task(self._run(stream))
 
     async def stop(self) -> None:
         task, stream = self._task, self._stream
@@ -241,6 +268,44 @@ class VehicleLinkService:
             self._events.publish(kind, "VehicleLinkService", **data)
 
     async def _run(self, stream: ByteStream) -> None:
+        """Own the controller connection and reconnect after a clean or failed close."""
+        delay = _INITIAL_RECONNECT_DELAY
+        while self._task is not None:
+            clean_end = False
+            try:
+                await self._read_loop(stream)
+                clean_end = True
+            except asyncio.CancelledError:
+                raise
+            except Exception:
+                logger.exception("Vehicle link failed")
+            finally:
+                if self._stream is stream:
+                    self._stream = None
+                try:
+                    stream.close()
+                except Exception:
+                    pass
+            if self._task is None:
+                return
+            self._coordinator.mark_link_down()
+            if clean_end:
+                # A new stream cannot carry frames from the previous connection
+                # and the controller may have rebooted its sequence counter.
+                self._coordinator.reset_sequence()
+                self._publish(EventType.CONTROLLER_DISCONNECTED)
+                delay = _INITIAL_RECONNECT_DELAY
+            else:
+                logger.warning("Vehicle link failed; retrying")
+            try:
+                stream = self._opener()
+                self._stream = stream
+            except Exception:
+                logger.exception("Vehicle controller open failed")
+            await asyncio.sleep(delay)
+            delay = min(delay * 2, _MAX_RECONNECT_DELAY)
+
+    async def _read_loop(self, stream: ByteStream) -> None:
         connected = False
         power: PowerState | None = None
         while True:
@@ -303,6 +368,8 @@ def _diagnostic_result(response: DiagnosticResponse) -> dict[str, object]:
     return result
 
 
+_INITIAL_RECONNECT_DELAY = 0.5
+_MAX_RECONNECT_DELAY = 30.0
 _BAUDS = {
     9600: termios.B9600,
     19200: termios.B19200,

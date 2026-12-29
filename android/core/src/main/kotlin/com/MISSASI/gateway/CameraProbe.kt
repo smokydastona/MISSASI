@@ -54,6 +54,7 @@ object CameraProbe {
         val address = InetAddress.getByName(host)
         require(isPrivateHost(address)) { "refusing to probe a non-local address" }
         require(ports.size <= 64 && ports.all { it in 1..65535 }) { "invalid port list" }
+        require(timeoutMillis > 0 && timeoutMillis <= 30_000) { "timeoutMillis must be between 1 and 30000" }
         return Report(host, ports.map { probePort(address, it, timeoutMillis, connect) })
     }
 

@@ -42,7 +42,9 @@ class ImplementationLedgerTests(unittest.TestCase):
             phases = tomllib.load(handle)["phase"]
         phase_zero = next(phase for phase in phases if phase["id"] == "phase-0")
         self.assertIn("Verified clean main branch and matching origin/main SHA", phase_zero["completed_tasks"])
-        self.assertEqual(phase_zero["remote_push_verification"], "pending")
+        self.assertTrue(
+            phase_zero["remote_push_verification"].startswith("verified: origin/main=")
+        )
 
 
 if __name__ == "__main__":

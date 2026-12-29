@@ -80,7 +80,7 @@ fun MISSASITheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = scheme, content = content)
 }
 
-private enum class Tab(val label: String) { Dashboard("Dashboard"), Camera("Camera"), Vehicle("Vehicle"), Health("Health"), Pi("Pi"), Assistant("Assistant"), More("More") }
+private enum class Tab(val label: String) { Status("Status"), Health("Health"), Assistant("Assistant"), Diagnostics("Diagnostics"), Recovery("Recovery"), More("More") }
 
 @Composable
 fun MISSASIApp(model: AppModel) {
@@ -133,7 +133,7 @@ private fun WaitingScreen(screen: Screen.Pairing, model: AppModel) {
 
 @Composable
 private fun PairedScreen(model: AppModel) {
-    var tab by rememberSaveable { mutableStateOf(Tab.Dashboard) }
+    var tab by rememberSaveable { mutableStateOf(Tab.Status) }
     val live by model.live.collectAsState()
     val ui by model.ui.collectAsState()
     Scaffold(bottomBar = {
@@ -145,15 +145,18 @@ private fun PairedScreen(model: AppModel) {
             ConnectionBanner(live)
             val state = (live as? LiveState.Live)?.snapshot?.state ?: (live as? LiveState.Disconnected)?.lastKnown?.state
             when (tab) {
-                Tab.Dashboard -> {
+                Tab.Status -> {
                     Section("Gateway", listOf("Address" to (ui.gateway ?: "-"), "Device" to (ui.deviceId ?: "-")))
                     (live as? LiveState.Live)?.let { Section("Stream", listOf("Last sequence" to it.lastSequence.toString(), "Resumed" to it.resumed.toString())) }
                 }
-                Tab.Camera -> Scope("Camera", state?.get("camera"), "Live preview, media browsing and recording control are unavailable: the A810 Lite protocol is not verified.")
-                Tab.Vehicle -> Scope("Vehicle", state?.get("vehicle"), null)
                 Tab.Health -> Scope("System health", state?.get("status"), null)
-                Tab.Pi -> PiTab(model, ui)
                 Tab.Assistant -> AssistantTab(model, ui, live)
+                Tab.Diagnostics -> More(model, ui, state?.get("media"))
+                Tab.Recovery -> {
+                    OutlinedButton(onClick = model::reconnect, modifier = Modifier.fillMaxWidth()) { Text("Reconnect now") }
+                    OutlinedButton(onClick = model::unpair, modifier = Modifier.fillMaxWidth()) { Text("Forget this gateway on this device") }
+                    Text("Forgetting is local only. Ask the administrator to revoke the device on the gateway.", style = MaterialTheme.typography.bodySmall)
+                }
                 Tab.More -> More(model, ui, state?.get("media"))
             }
         }

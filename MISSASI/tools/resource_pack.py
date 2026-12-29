@@ -32,6 +32,7 @@ ELEMENTS: dict[str, tuple[int, int, str]] = {
     "screen-system": (960, 540, "screen"),
     "screen-vehicle": (960, 540, "screen"),
     "screen-assistant": (960, 540, "screen"),
+    "screen-diagnostics": (960, 540, "screen"),
     "capability-card": (320, 180, "card"),
     "preview-frame": (640, 360, "preview"),
     "navigation-bar": (960, 96, "nav"),
@@ -52,6 +53,7 @@ ELEMENTS: dict[str, tuple[int, int, str]] = {
     "icon-system": (64, 64, "icon-system"),
     "icon-vehicle": (64, 64, "icon-vehicle"),
     "icon-assistant": (64, 64, "icon-assistant"),
+    "icon-diagnostics": (64, 64, "icon-diagnostics"),
 }
 ANIMATIONS: dict[str, tuple[int, bool, int]] = {
     "status-pulse": (6, True, 8),
@@ -148,6 +150,11 @@ def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
         elif kind == "icon-assistant":
             circle(pixels, width, height, 32, 32, 10, BG)
             ring(pixels, width, height, 32, 32, 20, 3, BG)
+        elif kind == "icon-diagnostics":
+            rect(pixels, width, height, 16, 14, 32, 36, BG)
+            rect(pixels, width, height, 24, 22, 16, 4, ACCENT)
+            rect(pixels, width, height, 24, 30, 16, 4, ACCENT)
+            rect(pixels, width, height, 24, 38, 16, 4, ACCENT)
         else:
             rect(pixels, width, height, 20, 20, 24, 24, BG)
     else:

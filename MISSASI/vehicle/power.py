@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from enum import Enum
 
@@ -20,6 +21,8 @@ class PowerReading:
     temperature_c: float | None = None
 
     def __post_init__(self) -> None:
+        if not math.isfinite(self.voltage):
+            raise ValueError("voltage must be finite")
         if self.voltage < 0:
             raise ValueError("voltage cannot be negative")
 

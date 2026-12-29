@@ -127,6 +127,8 @@ PowerState VehiclePowerStateMachine::Update(bool ignition_raw, bool link_ok, boo
         EnterState(PowerState::kIgnitionLost, now_ms);
       } else if (link_ok) {
         EnterState(PowerState::kRunning, now_ms);
+      } else if (TimeInState(now_ms) >= config_.link_loss_timeout_ms) {
+        EnterState(PowerState::kFault, now_ms);
       }
       break;
 
@@ -141,16 +143,22 @@ PowerState VehiclePowerStateMachine::Update(bool ignition_raw, bool link_ok, boo
       break;
 
     case PowerState::kIgnitionLost:
-      if (debounced_ignition_) {
+      if (debounced_ignition_ && link_ok) {
         EnterState(PowerState::kRunning, now_ms);
-      } else if (TimeInState(now_ms) >= config_.shutdown_delay_ms) {
+      } else if (debounced_ignition_ && !link_ok &&
+                 static_cast<std::uint32_t>(now_ms - state_entered_at_ms_) >=
+                     config_.link_loss_timeout_ms) {
+        EnterState(PowerState::kStarting, now_ms);
+      } else if (!debounced_ignition_ && TimeInState(now_ms) >= config_.shutdown_delay_ms) {
         EnterState(PowerState::kShutdownPending, now_ms);
       }
       break;
 
     case PowerState::kShutdownPending:
-      if (debounced_ignition_) {
+      if (debounced_ignition_ && link_ok) {
         EnterState(PowerState::kRunning, now_ms);
+      } else if (debounced_ignition_ && !link_ok) {
+        EnterState(PowerState::kStarting, now_ms);
       } else if (!link_ok || TimeInState(now_ms) >= config_.shutdown_ack_timeout_ms) {
         EnterState(PowerState::kShuttingDown, now_ms);
       }

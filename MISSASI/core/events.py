@@ -15,6 +15,7 @@ import time
 import uuid
 from collections import deque
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from enum import Enum
 
@@ -101,6 +102,11 @@ class EventBus:
         self._clock = clock
         self._lock = threading.Lock()
         self.callback_failures = 0
+        # Callback subscribers run on a bounded thread pool so a slow or failing
+        # callback cannot stall the publisher or other subscribers.
+        self._callback_executor = ThreadPoolExecutor(
+            max_workers=4, thread_name_prefix="MISSASI-events"
+        )
         # Sequence numbers restart with the process; clients compare this to detect it.
         self.stream_id = uuid.uuid4().hex
 
@@ -121,7 +127,7 @@ class EventBus:
             if types is not None and event.type not in types:
                 continue
             try:
-                callback(event)
+                self._callback_executor.submit(callback, event)
             except Exception:
                 self.callback_failures += 1
                 logger.exception("Event subscriber failed for %s", event.type.value)
@@ -179,3 +185,4 @@ class EventBus:
             self._closed = True
             self._callbacks.clear()
             self._queues.clear()
+        self._callback_executor.shutdown(wait=False)

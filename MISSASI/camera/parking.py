@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import time
 from dataclasses import dataclass
 from enum import Enum
@@ -46,13 +47,24 @@ class IndependentParkingCamera:
     def report_signal(self, source: str, present: bool) -> None:
         if present and not source.strip():
             raise ValueError("camera source is required when signal is present")
+        if present and source.strip() != self._source:
+            # Clear freshness on source change
+            self._last_frame = None
+        if not present:
+            # Clear freshness on signal loss
+            self._last_frame = None
         self._source = source if present else ""
         self._signal = present
 
     def report_frame(self, observed_at: float | None = None) -> None:
         if not self._signal:
             raise RuntimeError("cannot accept a frame without camera signal")
-        self._last_frame = self._clock() if observed_at is None else observed_at
+        frame_time = self._clock() if observed_at is None else observed_at
+        if not math.isfinite(frame_time):
+            raise ValueError("frame timestamp must be finite")
+        if frame_time > self._clock():
+            raise ValueError("frame timestamp cannot be in the future")
+        self._last_frame = frame_time
 
     def snapshot(self) -> ParkingCameraState:
         if not self._reverse_active:

@@ -306,6 +306,9 @@ class VoiceTests(unittest.TestCase):
         self.assertNotIn("speaker_embedding", profile.describe())
 
     def test_profile_validation(self) -> None:
+        self.assertEqual(VoiceProfile("MISSASI_default").id, "MISSASI_default")
+        with self.assertRaises(ValueError):
+            VoiceProfile("valid_profile", engine="MeloTTS")
         for bad in (
             {"speed": 5},
             {"language": "xx"},

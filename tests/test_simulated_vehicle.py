@@ -41,7 +41,7 @@ class SimulatedVehicleTests(unittest.IsolatedAsyncioTestCase):
         self.vehicle.close()
         await self._yield_to_link()
         snapshot = self.service.snapshot()
-        self.assertEqual(snapshot.link_state, LinkState.CONNECTED)
+        self.assertEqual(snapshot.link_state, LinkState.LOST)
         self.assertFalse(snapshot.shutdown_requested)
         self.assertEqual(self.vehicle.writes, [])
 

@@ -13,11 +13,8 @@ from MISSASI.core.errors import ConfigurationError
 
 @dataclass(frozen=True, slots=True)
 class MISSASIConfig:
-    environment: str = "production"
     api_host: str = "127.0.0.1"
     api_port: int = 8080
-    camera_enabled: bool = False
-    camera_request_timeout_seconds: float = 3.0
     vehicle_uart_enabled: bool = False
     vehicle_uart_device: str = ""
     vehicle_uart_baud: int = 0
@@ -31,6 +28,9 @@ class MISSASIConfig:
     wireguard_port: int = 51820
     notify_ntfy_url: str = ""
     notify_webhook_url: str = ""
+    # Opt-in only: notification destinations on loopback/private networks.
+    # Leaving this false blocks SSRF through metadata and internal services.
+    notify_allow_private_urls: bool = False
     theme: str = "default"
     theme_directory: str = "/var/lib/MISSASI/themes"
 
@@ -38,12 +38,6 @@ class MISSASIConfig:
         _validate_vehicle_link_fields(self)
 
     def __post_init__(self) -> None:
-        if not isinstance(self.environment, str):
-            raise ConfigurationError("environment must be a string")
-        if self.environment not in {"production", "development", "test"}:
-            raise ConfigurationError(
-                "environment must be production, development, or test"
-            )
         if not isinstance(self.api_host, str):
             raise ConfigurationError("api_host must be an IP address")
         try:
@@ -52,21 +46,8 @@ class MISSASIConfig:
             raise ConfigurationError("api_host must be an IP address") from exc
         if type(self.api_port) is not int or not 1 <= self.api_port <= 65535:
             raise ConfigurationError("api_port must be between 1 and 65535")
-        if (
-            isinstance(self.camera_request_timeout_seconds, bool)
-            or not isinstance(self.camera_request_timeout_seconds, (int, float))
-            or not 0.1 <= self.camera_request_timeout_seconds <= 60
-        ):
-            raise ConfigurationError(
-                "camera request timeout must be between 0.1 and 60 seconds"
-            )
-        if (
-            type(self.camera_enabled) is not bool
-            or type(self.vehicle_uart_enabled) is not bool
-        ):
-            raise ConfigurationError("feature flags must be booleans")
-        if self.camera_enabled:
-            raise ConfigurationError("camera transport is not implemented")
+        if type(self.vehicle_uart_enabled) is not bool:
+            raise ConfigurationError("vehicle_uart_enabled must be a boolean")
         self._validate_vehicle_link()
         if not isinstance(self.media_directory, str) or (
             self.media_directory
@@ -103,7 +84,9 @@ def _validate_notify(config: MISSASIConfig) -> None:
             raise ConfigurationError("notification URLs must be strings")
         if value:
             try:
-                validate_url(value)
+                validate_url(
+                    value, allow_private=config.notify_allow_private_urls
+                )
             except ValueError as exc:
                 raise ConfigurationError(str(exc)) from exc
 
@@ -141,6 +124,8 @@ def _validate_gateway(config: MISSASIConfig) -> None:
             ) from exc
         if not network.is_private or network.version != 4:
             raise ConfigurationError("wireguard_network must be a private IPv4 range")
+        if network.num_addresses > 65_536:
+            raise ConfigurationError("wireguard_network must contain at most 65,536 addresses")
     if not config.gateway_enabled:
         if hosts:
             raise ConfigurationError("gateway_hosts require gateway_enabled = true")

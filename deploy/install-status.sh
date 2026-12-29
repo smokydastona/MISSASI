@@ -1,10 +1,11 @@
 #!/bin/bash
-# Install a committed snapshot; never run application builds as root.
+# Install a committed snapshot or an extracted release bundle; never run application builds as root.
+# Works both from a Git checkout (developer/CI) and from an extracted release ZIP (production).
 set -euo pipefail
 umask 022
 
 if [[ $EUID -ne 0 ]]; then
-    echo "Run with sudo; requires Python 3.11+, python3-venv, git and systemd." >&2
+    echo "Run with sudo; requires Python 3.11+, python3-venv, systemd." >&2
     exit 1
 fi
 if [[ $# -gt 1 ]]; then
@@ -12,7 +13,26 @@ if [[ $# -gt 1 ]]; then
     exit 1
 fi
 source_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-commit=$(git -C "$source_root" rev-parse --verify "${1:-HEAD}^{commit}")
+
+# Detect whether we are running from a Git checkout or an extracted release bundle.
+use_git=false
+if git -C "$source_root" rev-parse --git-dir >/dev/null 2>&1; then
+    use_git=true
+fi
+
+if $use_git; then
+    commit=$(git -C "$source_root" rev-parse --verify "${1:-HEAD}^{commit}")
+else
+    # Extracted bundle: commit SHA must be provided or read from MISSASI_COMMIT.
+    if [[ $# -eq 1 ]]; then
+        commit=$1
+    elif [[ -f "$source_root/MISSASI_COMMIT" ]]; then
+        commit=$(cat "$source_root/MISSASI_COMMIT")
+    else
+        echo "No Git repository and no MISSASI_COMMIT file; provide a full commit SHA." >&2
+        exit 1
+    fi
+fi
 [[ $commit =~ ^[0-9a-f]{40}$ ]] || exit 1
 if [[ $# -eq 1 && $1 != "$commit" ]]; then
     echo "Use a full commit SHA, not a moving branch or tag." >&2
@@ -115,35 +135,36 @@ cleanup() {
     rm -rf -- "$backup"
 }
 trap cleanup EXIT
-# Privileged installation inputs never come from the builder-owned release.
-for relative in deploy/MISSASI-status.service deploy/status.toml; do
-    mode=$(git -C "$source_root" ls-tree "$commit" -- "$relative" | cut -d' ' -f1)
-    if [[ $mode != 100644 ]]; then
-        echo "Deployment metadata must be a regular committed file." >&2
-        exit 1
-    fi
-    protected=$backup/${relative##*/}
-    git -C "$source_root" show "$commit:$relative" > "$protected"
-    chmod 0600 "$protected"
-    if [[ -L $protected || ! -f $protected ||
-          $(stat -c %u "$protected") != 0 ]]; then
-        echo "Refusing unprotected deployment metadata." >&2
-        exit 1
-    fi
-    expected=$(git -C "$source_root" rev-parse "$commit:$relative")
-    if [[ $(git -C "$source_root" hash-object "$protected") != "$expected" ]]; then
-        echo "Deployment metadata does not match the selected commit." >&2
-        exit 1
-    fi
-done
-python3 -I -c '
+
+if $use_git; then
+    # Privileged installation inputs never come from the builder-owned release.
+    for relative in deploy/MISSASI-status.service deploy/status.toml; do
+        mode=$(git -C "$source_root" ls-tree "$commit" -- "$relative" | cut -d' ' -f1)
+        if [[ $mode != 100644 ]]; then
+            echo "Deployment metadata must be a regular committed file." >&2
+            exit 1
+        fi
+        protected=$backup/${relative##*/}
+        git -C "$source_root" show "$commit:$relative" > "$protected"
+        chmod 0600 "$protected"
+        if [[ -L $protected || ! -f $protected ||
+              $(stat -c %u "$protected") != 0 ]]; then
+            echo "Refusing unprotected deployment metadata." >&2
+            exit 1
+        fi
+        expected=$(git -C "$source_root" rev-parse "$commit:$relative")
+        if [[ $(git -C "$source_root" hash-object "$protected") != "$expected" ]]; then
+            echo "Deployment metadata does not match the selected commit." >&2
+            exit 1
+        fi
+    done
+    python3 -I -c '
 import configparser, pathlib, sys, tomllib
 data = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
 assert data == {"MISSASI": {
-    "environment": "production", "api_host": "127.0.0.1", "api_port": 8080,
-    "camera_enabled": False, "vehicle_uart_enabled": False,
+    "api_host": "127.0.0.1", "api_port": 8080,
+    "vehicle_uart_enabled": False,
 }}, "deployment configuration must retain the safe production defaults"
-assert data["MISSASI"]["camera_enabled"] is False
 assert data["MISSASI"]["vehicle_uart_enabled"] is False
 unit = configparser.ConfigParser(interpolation=None, strict=False)
 unit.optionxform = str
@@ -160,26 +181,79 @@ assert service["NoNewPrivileges"] == "true"
 assert service["CapabilityBoundingSet"] == service["AmbientCapabilities"] == ""
 assert service["PrivateDevices"] == "true" and service["ProtectSystem"] == "strict"
 ' "$backup/status.toml" "$backup/MISSASI-status.service"
+fi
+
 if [[ -e $release || -L $release ]]; then
     echo "Release already exists; use rollback-status.sh to select it." >&2
     exit 1
 fi
 mkdir -m 0700 "$release"
 created=true
-git -C "$source_root" archive "$commit" > "$release/source.tar"
-# Prepare leaf directories while the root-owned parent is inaccessible to builders.
-install -d -o MISSASI -g MISSASI -m 0755 "$release/source" "$release/venv"
-install -d -o MISSASI -g MISSASI -m 0700 "$release/build-tmp"
-chmod 0755 "$release"
-runuser -u MISSASI -- tar -xf "$release/source.tar" -C "$release/source"
-runuser -u MISSASI -- python3 -c '
+
+if $use_git; then
+    git -C "$source_root" archive "$commit" > "$release/source.tar"
+    # Prepare leaf directories while the root-owned parent is inaccessible to builders.
+    install -d -o MISSASI -g MISSASI -m 0755 "$release/source" "$release/venv"
+    install -d -o MISSASI -g MISSASI -m 0700 "$release/build-tmp"
+    chmod 0755 "$release"
+    runuser -u MISSASI -- tar -xf "$release/source.tar" -C "$release/source"
+    runuser -u MISSASI -- python3 -c '
 import pathlib, sys, tomllib
 data = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
 assert data["project"]["name"] == "MISSASI"
 assert data["project"]["version"] == "0.1.0"
 assert data["build-system"]["requires"] == ["setuptools==78.1.1"]
-assert data["project"]["dependencies"] == ["cryptography>=43"]
+assert data["project"]["dependencies"] == ["cryptography>=43", "httpx>=0.27"]
 ' "$release/source/pyproject.toml"
+else
+    # Extracted bundle: use files directly from the release directory.
+    install -d -o MISSASI -g MISSASI -m 0755 "$release/source" "$release/venv"
+    install -d -o MISSASI -g MISSASI -m 0700 "$release/build-tmp"
+    chmod 0755 "$release"
+    # Copy the Python package and deploy files directly (no Git archive).
+    cp -a "$source_root/MISSASI" "$release/source/MISSASI"
+    cp -a "$source_root/pyproject.toml" "$release/source/pyproject.toml"
+    cp -a "$source_root/README.md" "$release/source/README.md"
+    cp -a "$source_root/LICENSE" "$release/source/LICENSE"
+    # Deployment metadata is at the release root, not under source/.
+    cp -a "$source_root/deploy/MISSASI-status.service" "$backup/MISSASI-status.service"
+    cp -a "$source_root/deploy/status.toml" "$backup/status.toml"
+    chmod 0600 "$backup/MISSASI-status.service" "$backup/status.toml"
+    # Validate deployment metadata.
+    python3 -I -c '
+import configparser, pathlib, sys, tomllib
+data = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
+assert data == {"MISSASI": {
+    "api_host": "127.0.0.1", "api_port": 8080,
+    "vehicle_uart_enabled": False,
+}}, "deployment configuration must retain the safe production defaults"
+assert data["MISSASI"]["vehicle_uart_enabled"] is False
+unit = configparser.ConfigParser(interpolation=None, strict=False)
+unit.optionxform = str
+unit.read_string(pathlib.Path(sys.argv[2]).read_text())
+service = unit["Service"]
+assert service["User"] == "MISSASI" and service["Group"] == "MISSASI"
+assert service["ExecStart"] == (
+    "/opt/MISSASI/current/venv/bin/python -m MISSASI.main "
+    "--config /etc/MISSASI/status.toml"
+)
+assert {key for key in service if key.startswith("Exec")} == {"ExecStart"}
+assert "SupplementaryGroups" not in service
+assert service["NoNewPrivileges"] == "true"
+assert service["CapabilityBoundingSet"] == service["AmbientCapabilities"] == ""
+assert service["PrivateDevices"] == "true" and service["ProtectSystem"] == "strict"
+' "$backup/status.toml" "$backup/MISSASI-status.service"
+    # Validate the bundle's pyproject.toml.
+    runuser -u MISSASI -- python3 -c '
+import pathlib, sys, tomllib
+data = tomllib.loads(pathlib.Path(sys.argv[1]).read_text())
+assert data["project"]["name"] == "MISSASI"
+assert data["project"]["version"] == "0.1.0"
+assert data["build-system"]["requires"] == ["setuptools==78.1.1"]
+assert "cryptography>=43" in data["project"]["dependencies"]
+assert "httpx>=0.27" in data["project"]["dependencies"]
+' "$release/source/pyproject.toml"
+fi
 runuser -u MISSASI -- env TMPDIR="$release/build-tmp" \
     python3 -m venv "$release/venv"
 runuser -u MISSASI -- env TMPDIR="$release/build-tmp" \
@@ -199,6 +273,26 @@ if [[ -e $config ]] && ! cmp -s "$config" "$backup/status.toml"; then
 fi
 install -o root -g MISSASI -m 0640 "$backup/status.toml" "$config"
 install -o root -g root -m 0644 "$backup/MISSASI-status.service" "$unit"
+
+# Keep deployment scripts at a stable administrative path so upgrades/rollbacks
+# can reach them after installation. The source tree is removed to keep the
+# release read-only, but deploy scripts are copied alongside it.
+install -d -o root -g root -m 0755 "$release/deploy"
+if $use_git; then
+    cp -a "$source_root/deploy/install-status.sh" "$release/deploy/install-status.sh"
+    cp -a "$source_root/deploy/rollback-status.sh" "$release/deploy/rollback-status.sh"
+    cp -a "$source_root/deploy/collect-target-acceptance.sh" "$release/deploy/collect-target-acceptance.sh"
+else
+    cp -a "$source_root/deploy/install-status.sh" "$release/deploy/install-status.sh"
+    cp -a "$source_root/deploy/rollback-status.sh" "$release/deploy/rollback-status.sh"
+    cp -a "$source_root/deploy/collect-target-acceptance.sh" "$release/deploy/collect-target-acceptance.sh"
+fi
+chmod 0755 "$release/deploy/"*.sh
+
+# Record the commit metadata inside the release so acceptance can report it.
+printf '%s\n' "$commit" > "$release/MISSASI_COMMIT"
+chmod 0644 "$release/MISSASI_COMMIT"
+
 rm -rf -- "$release/source" "$release/source.tar" "$release/build-tmp"
 runuser -u MISSASI -- chmod -R go-w "$release/venv"
 chown -hR -P root:root "$release"

@@ -126,17 +126,24 @@ class LiveChannel(
 
     private suspend fun connectOnce(onSynchronised: () -> Unit): Outcome {
         var token = session.accessToken()
-        val frames = Channel<Frame>(Channel.UNLIMITED)
+        val frames = Channel<Frame>(64)
         val request = Request.Builder().url("https://${GatewayApi.bracket(host)}:$port/ws").build()
         val socket = http.newWebSocket(
             request,
             object : WebSocketListener() {
                 override fun onOpen(webSocket: WebSocket, response: Response) { frames.trySend(Frame.Open) }
-                override fun onMessage(webSocket: WebSocket, text: String) { frames.trySend(Frame.Text(text)) }
-                override fun onClosing(webSocket: WebSocket, code: Int, reason: String) { frames.trySend(Frame.Closed(code, reason)) }
+                override fun onMessage(webSocket: WebSocket, text: String) {
+                    val result = frames.trySend(Frame.Text(text))
+                    if (result.isFailure) { webSocket.cancel() }
+                }
+                override fun onClosing(webSocket: WebSocket, code: Int, reason: String) {
+                    val result = frames.trySend(Frame.Closed(code, reason))
+                    if (result.isFailure) { webSocket.cancel() }
+                }
                 override fun onClosed(webSocket: WebSocket, code: Int, reason: String) { frames.trySend(Frame.Closed(code, reason)) }
                 override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
-                    frames.trySend(Frame.Failed(response?.let { "HTTP ${it.code}" } ?: (t.message ?: t.javaClass.simpleName)))
+                    val result = frames.trySend(Frame.Failed(response?.let { "HTTP ${it.code}" } ?: (t.message ?: t.javaClass.simpleName)))
+                    if (result.isFailure) { webSocket.cancel() }
                 }
             },
         )
@@ -238,6 +245,12 @@ class LiveChannel(
                 "event" -> {
                     val event = parseEvent(message["event"] as? JsonObject ?: return null)
                     if (event.sequence > lastSequence) {
+                        if (lastSequence >= 0 && event.sequence != lastSequence + 1) {
+                            // Event sequence gap: we missed at least one event.
+                            // Reset sequence so reconnect forces a fresh snapshot instead of resuming.
+                            lastSequence = -1
+                            return null
+                        }
                         lastSequence = event.sequence
                         _events.emit(event)
                         publish(resumed = (_state.value as? LiveState.Live)?.resumed ?: false)

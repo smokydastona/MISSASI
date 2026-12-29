@@ -1,0 +1,92 @@
+{
+  "capabilities": [
+    {
+      "blocking_reason": "A810 Lite transport, pairing/auth, and command evidence (E3 capture)",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "camera_control",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Observed A810 Lite stream URL, codec and auth; buffer and metrics are implemented",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "live_preview",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Camera file listing/download protocol; local library is implemented",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "media_access",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Verified ESP32-S3 board revision, pinout and bench electrical test",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "vehicle_power_coordination",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "SI4735 controller selection, tuner wiring, and bench reception test",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "terrestrial_radio",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Map renderer, routing engine, GPS receiver, spoken directions, and offline map validation",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "offline_navigation",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Actual Android Auto and CarPlay transport, telephony adapter, and phone compatibility test",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "phone_projection",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Verified camera input, reverse trigger, low-latency path, and stale-frame handling",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "parking_camera",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Physical four-camera calibration, synchronization, stitching, and performance validation",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "surround_view",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Bench validation of passive OBD-II/CAN observation and vehicle-specific decoding",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "vehicle_observation",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Rotary-control firmware, steering-wheel input path, and physical input test",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "physical_controls",
+      "status": "not_validated"
+    },
+    {
+      "blocking_reason": "Verified ESP32 board revision, protected ignition sensing, brownout, watchdog, and shutdown test",
+      "evidence": "E0",
+      "evidence_ref": null,
+      "id": "power_supervision",
+      "status": "not_validated"
+    }
+  ],
+  "commit": "15e43cab4182c1947f5ee5d0356bbe636a591313",
+  "generated_at": "2026-12-27T03:43:33Z",
+  "python": "3.14.10",
+  "uncommitted_changes": true
+}

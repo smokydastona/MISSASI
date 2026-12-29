@@ -317,7 +317,9 @@ class DeviceRegistry:
                 for d in state["devices"].values()
                 if d.get("wg_address")
             }
-            free = (str(h) for h in list(net.hosts())[1:] if str(h) not in used)
+            host_iter = net.hosts()
+            gateway = str(next(host_iter))  # First host is the gateway; skip it lazily.
+            free = (str(h) for h in host_iter if str(h) not in used)
             peers = {}
             for device_id, d in state["devices"].items():
                 if d["revoked_at"] is not None or not d["allow_remote"]:

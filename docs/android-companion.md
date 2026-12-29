@@ -1,8 +1,30 @@
-# Android companion
+# MISSASI Remote (Android companion)
 
 Native Kotlin app in `android/`. It talks to the authenticated MISSASI gateway (HTTPS and
-`/ws`), not the loopback API. It is an optional MISSASI diagnostic/control companion,
-not the primary MISSASI display or touch client.
+`/ws`), not the loopback API. It is a secure remote companion and recovery client,
+not the primary MISSASI display or touch client. The Raspberry Pi owns the complete
+in-vehicle experience; Android provides remote status, alerts, diagnostics, assistant,
+WireGuard setup, and emergency/recovery actions.
+
+## Product boundary
+
+Android is **MISSASI Remote**, not a second head unit. It should not grow new full
+dashboard screens for camera, vehicle, navigation, or media. It consumes the
+authenticated gateway schemas and does not contain vehicle or camera business logic.
+
+Retained responsibilities:
+
+- pairing and re-pairing;
+- Android Keystore P-256 device identity;
+- encrypted credential storage;
+- pinned TLS;
+- WireGuard setup and status;
+- remote status and health;
+- alerts;
+- remote diagnostics;
+- assistant access;
+- emergency and recovery actions;
+- device revocation and local unpairing.
 
 ## Layout
 

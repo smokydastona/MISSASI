@@ -2,6 +2,33 @@
 # Checked by `python -m MISSASI.tools.audit --strict`.
 # `blocked:<capability_id> reason` is valid only while that capability is not complete.
 
+[module."MISSASI.services.tasks"]
+reason = "bounded task supervisor is a reusable service primitive exercised by focused tests; service wiring is staged for the lifecycle integration milestone"
+
+[module."MISSASI.media.engine"]
+reason = "headless playback coordinator is composed by the optional media service and covered by focused integration tests"
+
+[module."MISSASI.media.local"]
+reason = "local process-player adapter is composed by the optional media service and remains independently testable"
+
+[module."MISSASI.media.local_source"]
+reason = "local media discovery and playback source is composed when local media is enabled"
+
+[module."MISSASI.media.spotify"]
+reason = "optional authenticated Spotify source is composed only when credentials and a configured player are available"
+
+[module."MISSASI.media.ytmusic"]
+reason = "optional YouTube Music catalogue source is composed only with an authenticated session; playback stays explicitly unavailable"
+
+[module."MISSASI.plugins"]
+reason = "plugin manifests and lifecycle are operator-managed; no default plugin is enabled"
+
+[module."MISSASI.plugins.manager"]
+reason = "plugin manager is invoked by explicit configuration and tests; it is not a default service dependency"
+
+[module."MISSASI.tools.a810_probe"]
+reason = "operator read-only probe run with python -m; target-camera evidence is unavailable"
+
 [module."MISSASI.camera"]
 reason = "blocked:camera_control Package for the unverified A810 Lite adapter; no transport exists"
 
@@ -66,9 +93,6 @@ reason = "operator tool run with python -m; not imported by the service"
 reason = "operator benchmark run with python -m; not imported by the service"
 
 [module."MISSASI.tools.redact"]
-reason = "operator tool run with python -m; not imported by the service"
-
-[module."MISSASI.tools.register"]
 reason = "operator tool run with python -m; not imported by the service"
 
 [module."MISSASI.tools.release"]
@@ -139,3 +163,15 @@ reason = "blocked:vehicle_observation Read-only diagnostic models await vehicle-
 
 [module."MISSASI.vehicle.power"]
 reason = "blocked:power_supervision Power policy awaits ESP32 firmware, protected circuitry, and bench evidence"
+
+[module."MISSASI.tools.sbom"]
+reason = "SBOM generator runs explicitly via `python -m MISSASI.tools.sbom` to produce the CycloneDX artifact reviewed in release tooling, so it has no default entry point"
+
+[module."MISSASI.plugins"]
+reason = "optional plugin framework is staged for explicit composition; no reference plugin is enabled by default"
+
+[module."MISSASI.plugins.manager"]
+reason = "plugin lifecycle manager is exercised by tests; no reference plugin is enabled in production"
+
+[module."MISSASI.tools.a810_probe"]
+reason = "operator tool run with python -m; read-only camera survey tool for authorized protocol capture"

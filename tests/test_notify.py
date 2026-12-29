@@ -40,7 +40,12 @@ class NotifierTests(unittest.TestCase):
 
     def test_failure_reaches_ntfy_and_webhook_over_real_http(self):
         bus = EventBus()
-        notifier = Notifier(bus, self.base + "/topic", self.base + "/hook")
+        notifier = Notifier(
+            bus,
+            self.base + "/topic",
+            self.base + "/hook",
+            allow_private_urls=True,
+        )
         notifier.start()
         try:
             bus.publish(EventType.SERVICE_FAILED, "camera", reason="boom")
@@ -58,7 +63,9 @@ class NotifierTests(unittest.TestCase):
 
     def test_unreachable_sink_is_counted_not_raised(self):
         bus = EventBus()
-        notifier = Notifier(bus, "http://127.0.0.1:9/t", timeout=0.5)
+        notifier = Notifier(
+            bus, "http://127.0.0.1:9/t", timeout=0.5, allow_private_urls=True
+        )
         notifier.deliver(Event(1, "x", 0.0, EventType.SAFE_MODE_ENTERED, "main"))
         self.assertEqual((notifier.delivered, notifier.failed), (0, 1))
 
@@ -70,6 +77,30 @@ class NotifierTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_url(bad)
         self.assertEqual(validate_url("https://ntfy.sh/MISSASI"), "https://ntfy.sh/MISSASI")
+
+    def test_private_destinations_are_rejected(self):
+        for bad in (
+            self.base + "/topic",
+            "http://169.254.169.254/latest/meta-data/",
+            "http://10.0.0.1/hook",
+            "http://192.168.1.20/hook",
+            "http://[::1]/hook",
+            "http://0.0.0.0/hook",
+        ):
+            with self.assertRaises(ValueError):
+                validate_url(bad)
+
+    def test_private_destinations_need_explicit_opt_in(self):
+        self.assertEqual(
+            validate_url(self.base + "/topic", allow_private=True),
+            self.base + "/topic",
+        )
+
+    def test_config_rejects_private_notification_url(self):
+        from MISSASI.core.config import MISSASIConfig
+
+        with self.assertRaises(ConfigurationError):
+            MISSASIConfig(notify_ntfy_url=self.base + "/topic")
 
     def test_config_rejects_bad_url(self):
         from MISSASI.core.config import MISSASIConfig
