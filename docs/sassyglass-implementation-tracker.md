@@ -1,7 +1,7 @@
 # SassyGlass implementation tracker
 
-Baseline: `6d77b3e1d3a6cd230374e808271618cf7b251ae6` on `main`  
-Implementation branch: `feat/sassyglass-overhaul`  
+Baseline: `ecc2c7dce9ad6a053cb6f75e07c11304d48ca990` on `main`
+Execution branch: `main` only; no task branch or worktree is permitted
 Classification remains **NOT PRODUCTION READY**; visual work must not promote capability evidence.
 
 Status vocabulary: `existing-compliant`, `redesign`, `defective`, `missing`, `obsolete`, `duplicate`, `hardware-dependent`, `externally-blocked`.
@@ -63,6 +63,12 @@ Status vocabulary: `existing-compliant`, `redesign`, `defective`, `missing`, `ob
 | 19 Packaging | pending | Wheel, archive, APK/OS image packaging results and checksums |
 | 20 Documentation | pending | Updated design, architecture, resource, Android, troubleshooting docs |
 | 21 Final audit | pending | Reaudit, remaining defects, external blockers, evidence status |
+
+## Current milestone evidence
+
+- Phase 0 branch policy has been corrected to main-only and verified against `origin/main` at `ecc2c7dce9ad6a053cb6f75e07c11304d48ca990`.
+- The resource generator now has scene-specific mascot motion for the shipped animation identifiers and decoded-pixel validation helpers are covered by focused tests.
+- This milestone does not claim completion of the 186-scene production library, Android runtime validation, or physical automotive acceptance.
 
 ## Known blockers and limitations
 

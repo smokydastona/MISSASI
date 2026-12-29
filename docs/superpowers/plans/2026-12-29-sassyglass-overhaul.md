@@ -3,9 +3,9 @@
 ## Baseline
 
 - Starting branch: `main`
-- Starting commit: `6d77b3e1d3a6cd230374e808271618cf7b251ae6`
+- Starting commit: `ecc2c7dce9ad6a053cb6f75e07c11304d48ca990`
 - Remote baseline: `origin/main` at the same commit
-- Implementation branch: `feat/sassyglass-overhaul`
+- Execution branch: `main` only; no feature branch, backup branch, or worktree may be created
 - Vendored Godwit boundary: `missasi/godwit/`; MISSASI-owned UI and adapters stay outside it.
 - Product safety boundary: the local dashboard remains loopback-only/read-only; Android remains an authenticated companion; `validation/register.toml` remains authoritative for capability evidence.
 
@@ -56,4 +56,4 @@
 
 ## Commit strategy
 
-Commit after the audit/tracker, resource defect remediation, token/theme foundation, dashboard milestone, Android milestone, and final verification. Push the branch after each independently validated milestone when remote access permits; never force-push.
+Commit after the audit/tracker, resource defect remediation, token/theme foundation, dashboard milestone, Android milestone, and final verification. Push `main` after each independently validated milestone when remote access permits; verify the current branch is `main` before every commit and push; never force-push or create another branch.

@@ -4,8 +4,8 @@
   "design_system": "SassyGlass",
   "baseline": {
     "branch": "main",
-    "commit": "6d77b3e1d3a6cd230374e808271618cf7b251ae6",
-    "implementation_branch": "feat/sassyglass-overhaul",
+    "commit": "ecc2c7dce9ad6a053cb6f75e07c11304d48ca990",
+    "execution_branch": "main",
     "capability_register": "validation/register.toml",
     "classification": "NOT PRODUCTION READY"
   },
@@ -37,10 +37,10 @@
     {"id":"documentation","platform":"cross-platform","paths":["DESIGN.md","docs/","README.md"],"status":"redesign","dependencies":["implementation evidence"],"acceptance":["accurate architecture","limitations documented","no production-readiness inflation"]}
   ],
   "known_defects": [
-    {"id":"animation-fallback","path":"MISSASI/tools/resource_pack.py","lines":"58-63, 263-269","description":"Declared status-pulse, loading-spinner, stale-pulse, and tab-glow identifiers are passed to draw(), which has no dedicated animation branches and falls back to the static renderer."},
+    {"id":"animation-fallback","path":"MISSASI/tools/resource_pack.py","lines":"59-64, 240-269","description":"Resolved for the shipped four animation identifiers: each has a dedicated branch and a shared Miss Sassy character action. The 186-scene production library remains incomplete and tracked separately."},
     {"id":"non-reproducible-zip-risk","path":"MISSASI/tools/resource_pack.py","lines":"278-281","description":"ZipFile.write() obtains timestamps and metadata from temporary source files; deterministic output must be tested and fixed with explicit ZipInfo metadata."},
     {"id":"pack-not-consumed","path":"MISSASI/ui/index.html, MISSASI/ui/dashboard.css, MISSASI/ui/dashboard.js","description":"The shipped resource archive is delivered but no live dashboard code references its element or animation paths."},
-    {"id":"single-theme","path":"MISSASI/ui/themes/default/theme.toml","description":"Only the packaged default theme exists; the loader has no built-in theme collection or theme studio contract."}
+    {"id":"single-theme","path":"MISSASI/ui/themes/builtin/","description":"Seven built-in manifests now exist, but complete cross-platform theme adapters and a functional theme studio remain incomplete."}
   ],
   "external_blockers": [
     "No physical head unit, camera, vehicle, or reverse-camera bench is available for hardware evidence.",

@@ -10,7 +10,12 @@ from pathlib import Path
 from urllib.request import urlopen
 
 from MISSASI.api.app import MISSASIApiService
-from MISSASI.tools.resource_pack import ANIMATIONS, ELEMENTS, build
+from MISSASI.tools.resource_pack import (
+    ANIMATIONS,
+    ELEMENTS,
+    build,
+    validate_decoded_animation,
+)
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
@@ -87,6 +92,12 @@ class ResourcePackTests(unittest.TestCase):
                         name,
                     )
                     self.assertEqual(len({(frame[0], frame[1]) for frame in frames}), 1)
+                    validate_decoded_animation(frames, min_changed_pixels=1)
+
+    def test_decoded_validator_rejects_duplicate_frames(self) -> None:
+        frame = (2, 2, bytes([0, 0, 0, 255] * 4))
+        with self.assertRaises(ValueError):
+            validate_decoded_animation([frame, frame])
 
     def test_build_is_byte_reproducible(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

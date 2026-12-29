@@ -146,6 +146,86 @@ def ring(
                 pixels[y * width + x] = color
 
 
+def piglet(
+    pixels: list[tuple[int, int, int, int]],
+    width: int,
+    height: int,
+    cx: int,
+    cy: int,
+    frame: int,
+    mood: str,
+) -> None:
+    """Draw the shared Miss Sassy silhouette with scene-specific acting."""
+    bob = round(math.sin(frame * math.tau / 12) * 2)
+    if mood == "loading":
+        bob = round(math.sin(frame * math.tau / 12) * 3)
+    elif mood == "stale":
+        bob = 1
+    elif mood == "tab":
+        bob = -round(abs(math.sin(frame * math.tau / 12)) * 3)
+    head_y = cy + bob
+    body_y = head_y + 17
+    skin = (255, 182, 213, 255)
+    cheek = (255, 134, 197, 255)
+    headphone = (53, 19, 47, 255)
+    glow = (146, 113, 232, 255)
+    dark = (16, 18, 34, 255)
+    circle(pixels, width, height, cx, body_y, 11, skin)
+    circle(pixels, width, height, cx, head_y, 16, skin)
+    circle(pixels, width, height, cx - 14, head_y - 8, 6, skin)
+    circle(pixels, width, height, cx + 14, head_y - 8, 6, skin)
+    ring(pixels, width, height, cx, head_y - 1, 20, 3, headphone)
+    ring(pixels, width, height, cx - 17, head_y + 1, 7, 2, glow)
+    ring(pixels, width, height, cx + 17, head_y + 1, 7, 2, glow)
+    eye_y = head_y - 4
+    eye_shift = 1 if mood == "loading" and frame % 4 < 2 else 0
+    circle(pixels, width, height, cx - 6 + eye_shift, eye_y, 2, dark)
+    circle(pixels, width, height, cx + 6 + eye_shift, eye_y, 2, dark)
+    circle(pixels, width, height, cx - 7, head_y + 4, 3, cheek)
+    circle(pixels, width, height, cx + 7, head_y + 4, 3, cheek)
+    circle(pixels, width, height, cx, head_y + 5, 5, cheek)
+    circle(pixels, width, height, cx - 2, head_y + 5, 1, dark)
+    circle(pixels, width, height, cx + 2, head_y + 5, 1, dark)
+    hoof_shift = 3 if mood == "loading" and frame % 6 < 3 else -3
+    circle(pixels, width, height, cx - 10 + hoof_shift, body_y + 8, 4, skin)
+    circle(pixels, width, height, cx + 10 - hoof_shift, body_y + 8, 4, skin)
+
+
+def validate_decoded_animation(
+    frames: list[tuple[int, int, bytes]],
+    *,
+    min_changed_pixels: int = 1,
+    character_region: tuple[int, int, int, int] | None = None,
+) -> None:
+    """Validate decoded RGBA frames, not compressed-file identity."""
+    if len(frames) < 2:
+        raise ValueError("animation must contain at least two frames")
+    dimensions = {(width, height) for width, height, _ in frames}
+    if len(dimensions) != 1:
+        raise ValueError("animation frames must have identical dimensions")
+    width, height = frames[0][0], frames[0][1]
+    expected_size = width * height * 4
+    if any(len(payload) != expected_size for _, _, payload in frames):
+        raise ValueError("animation frames must be RGBA8 pixel buffers")
+    if any(previous == current for previous, current in zip(frames, frames[1:])):
+        raise ValueError("animation contains an exact duplicate consecutive frame")
+    x0, y0, x1, y1 = character_region or (0, 0, width, height)
+    if not (0 <= x0 < x1 <= width and 0 <= y0 < y1 <= height):
+        raise ValueError("character region is outside the frame")
+    changed = []
+    for (_, _, previous), (_, _, current) in zip(frames, frames[1:]):
+        count = 0
+        for y in range(y0, y1):
+            row = y * width * 4
+            for x in range(x0, x1):
+                offset = row + x * 4
+                if previous[offset : offset + 4] != current[offset : offset + 4]:
+                    count += 1
+        changed.append(count)
+    if min(changed) < min_changed_pixels:
+        raise ValueError("animation has a consecutive frame without meaningful motion")
+
+
 def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
     pixels = canvas(width, height)
     if kind in {"header", "footer", "nav", "panel", "screen"}:
@@ -161,6 +241,7 @@ def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
         rect(pixels, width, height, 0, 0, width, height, ACTIVE)
         ring(pixels, width, height, 24, height // 2, 16, 4, WARNING)
         ring(pixels, width, height, 24, height // 2, 18 + frame % 3, 2, WARNING)
+        piglet(pixels, width, height, width - 24, height // 2 - 7, frame, "status")
     elif kind == "loading-spinner":
         rect(pixels, width, height, 0, 0, width, height, ACTIVE)
         cx, cy = width // 2, height // 2
@@ -175,17 +256,20 @@ def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
             5,
             TEXT,
         )
+        piglet(pixels, width, height, cx, height // 2 + 3, frame, "loading")
     elif kind == "stale-pulse":
         rect(pixels, width, height, 0, 0, width, height, ACTIVE)
         radius = 14 + (frame % 3) * 4
         ring(pixels, width, height, width // 2, height // 2, radius, 3, ATTENTION)
         if frame % 2 == 0:
             circle(pixels, width, height, width // 2, height // 2, 5, ATTENTION)
+        piglet(pixels, width, height, width // 2, height // 2 - 9, frame, "stale")
     elif kind == "tab-glow":
         rect(pixels, width, height, 0, 0, width, height, SURFACE)
         glow = 2 + frame % 4
         rect(pixels, width, height, 0, 0, width, glow, ACCENT)
         rect(pixels, width, height, 0, height - 3, width, 3, BORDER)
+        piglet(pixels, width, height, width // 2, height // 2 - 7, frame, "tab")
     elif kind == "divider":
         rect(pixels, width, height, 0, 0, width, height, BORDER)
     elif kind == "brand":
