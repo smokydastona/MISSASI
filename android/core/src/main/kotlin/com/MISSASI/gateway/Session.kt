@@ -20,7 +20,7 @@ interface CredentialStore {
     fun clear()
 }
 
-class RevokedException(message: String) : Exception(message)
+class RevokedException(message: String) : java.io.IOException(message)
 
 /**
  * Hands out a valid access token, refreshing (and rotating the refresh token) when needed.

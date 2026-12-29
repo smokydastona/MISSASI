@@ -139,3 +139,12 @@ reason = "blocked:vehicle_observation Read-only diagnostic models await vehicle-
 
 [module."MISSASI.vehicle.power"]
 reason = "blocked:power_supervision Power policy awaits ESP32 firmware, protected circuitry, and bench evidence"
+
+[module."MISSASI.plugins"]
+reason = "optional plugin framework is staged for explicit composition; no reference plugin is enabled by default"
+
+[module."MISSASI.plugins.manager"]
+reason = "plugin lifecycle manager is exercised by tests; no reference plugin is enabled in production"
+
+[module."MISSASI.tools.a810_probe"]
+reason = "operator tool run with python -m; read-only camera survey tool for authorized protocol capture"
