@@ -54,7 +54,7 @@ jobs:
       - name: Check formatting
         run: |
           ruff --version
-          ruff format --diff MISSASI tests || true
+          ruff format --diff MISSASI tests
       - name: Lint
         run: |
           ruff --version
