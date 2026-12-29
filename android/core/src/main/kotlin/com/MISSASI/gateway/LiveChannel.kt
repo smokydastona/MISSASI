@@ -126,13 +126,17 @@ class LiveChannel(
 
     private suspend fun connectOnce(onSynchronised: () -> Unit): Outcome {
         var token = session.accessToken()
-        val frames = Channel<Frame>(Channel.UNLIMITED)
+        val frames = Channel<Frame>(capacity = 64)
         val request = Request.Builder().url("https://${GatewayApi.bracket(host)}:$port/ws").build()
         val socket = http.newWebSocket(
             request,
             object : WebSocketListener() {
                 override fun onOpen(webSocket: WebSocket, response: Response) { frames.trySend(Frame.Open) }
-                override fun onMessage(webSocket: WebSocket, text: String) { frames.trySend(Frame.Text(text)) }
+                override fun onMessage(webSocket: WebSocket, text: String) {
+                    if (frames.trySend(Frame.Text(text)).isFailure) {
+                        webSocket.close(1008, "inbound queue full")
+                    }
+                }
                 override fun onClosing(webSocket: WebSocket, code: Int, reason: String) { frames.trySend(Frame.Closed(code, reason)) }
                 override fun onClosed(webSocket: WebSocket, code: Int, reason: String) { frames.trySend(Frame.Closed(code, reason)) }
                 override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {

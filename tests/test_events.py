@@ -28,14 +28,24 @@ class EventBusTests(unittest.TestCase):
         self.assertEqual(bus.events_after(3, limit=1)["events"][0]["seq"], 4)
 
     def test_callback_failure_is_isolated(self):
+        import threading
+
         bus = EventBus()
         seen = []
-        bus.subscribe(lambda e: 1 / 0)
+        done = threading.Event()
+
+        def failing(_event):
+            done.set()
+            raise ZeroDivisionError
+
+        bus.subscribe(failing)
         bus.subscribe(seen.append)
         with self.assertLogs("MISSASI.core.events", "ERROR"):
             bus.publish(EventType.SERVICE_STARTED, "x")
+            self.assertTrue(done.wait(2))
         self.assertEqual(len(seen), 1)
         self.assertEqual(bus.callback_failures, 1)
+        bus.close()
 
     def test_filter_and_unsubscribe(self):
         bus = EventBus()

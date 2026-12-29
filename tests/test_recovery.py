@@ -87,6 +87,10 @@ class BackupTests(Base):
         )
         self.assertIn("payload/media/clip1.mp4", names)
 
+    def test_secret_filter_is_case_insensitive_for_directories(self):
+        for path in (("TLS", "gateway.key"), ("Gateway", "devices.json"), ("WIREGUARD", "server.pem")):
+            self.assertTrue(is_protected(path), path)
+
     def test_names_unique_and_never_overwritten(self):
         a, b = self.backup(), self.backup()
         self.assertNotEqual(a.name, b.name)

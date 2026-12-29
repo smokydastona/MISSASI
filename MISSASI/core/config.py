@@ -79,6 +79,8 @@ class MISSASIConfig:
 def _validate_notify(config: MISSASIConfig) -> None:
     from MISSASI.notify.notifier import validate_url
 
+    if type(config.notify_allow_private_urls) is not bool:
+        raise ConfigurationError("notify_allow_private_urls must be a boolean")
     for value in (config.notify_ntfy_url, config.notify_webhook_url):
         if not isinstance(value, str):
             raise ConfigurationError("notification URLs must be strings")
@@ -124,6 +126,8 @@ def _validate_gateway(config: MISSASIConfig) -> None:
             ) from exc
         if not network.is_private or network.version != 4:
             raise ConfigurationError("wireguard_network must be a private IPv4 range")
+        if network.num_addresses > 65_536:
+            raise ConfigurationError("wireguard_network must contain at most 65,536 addresses")
     if not config.gateway_enabled:
         if hosts:
             raise ConfigurationError("gateway_hosts require gateway_enabled = true")

@@ -357,7 +357,15 @@ class MISSASIApiService:
                     self._send_json(404, {"error": "not_found"})
 
             def do_POST(self) -> None:
-                length = int(self.headers.get("Content-Length") or 0)
+                raw_length = self.headers.get("Content-Length")
+                try:
+                    length = int(raw_length) if raw_length is not None else 0
+                except (TypeError, ValueError):
+                    self._send_json(400, {"error": "invalid_content_length"})
+                    return
+                if length < 0:
+                    self._send_json(400, {"error": "invalid_content_length"})
+                    return
                 if length > 256 * 1024:
                     self._send_json(413, {"error": "body_too_large"})
                     return

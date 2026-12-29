@@ -76,7 +76,27 @@ class LocalSource(MediaSource):
     async def play(self, track: Track) -> None:
         if track.local_path is None:
             raise LocalPlayerError("track has no local path")
-        await self._player.start(track.local_path)
+        root_path = self._root.expanduser()
+        root = root_path.resolve(strict=False)
+        candidate = Path(track.local_path).expanduser()
+        candidate_absolute = candidate.absolute()
+        try:
+            candidate_absolute.relative_to(root_path.absolute())
+        except ValueError as exc:
+            raise LocalPlayerError("track is outside the local media root") from exc
+        current = candidate_absolute
+        while current != root_path.absolute():
+            if current.is_symlink():
+                raise LocalPlayerError("local playback does not allow symlink paths")
+            current = current.parent
+        try:
+            resolved = candidate.resolve(strict=True)
+            resolved.relative_to(root)
+        except (OSError, ValueError) as exc:
+            raise LocalPlayerError("track is outside the local media root") from exc
+        if resolved.suffix.lower() not in self._extensions:
+            raise LocalPlayerError("track has an unsupported media extension")
+        await self._player.start(str(candidate))
         self._state = PlaybackState.PLAYING
         self._error = None
 
