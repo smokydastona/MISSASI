@@ -12,12 +12,26 @@ if [[ $# -gt 1 ]]; then
     exit 1
 fi
 source_root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-commit=$(git -C "$source_root" rev-parse --verify "${1:-HEAD}^{commit}")
-[[ $commit =~ ^[0-9a-f]{40}$ ]] || exit 1
-if [[ $# -eq 1 && $1 != "$commit" ]]; then
-    echo "Use a full commit SHA, not a moving branch or tag." >&2
-    exit 1
+if git -C "$source_root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    commit=$(git -C "$source_root" rev-parse --verify "${1:-HEAD}^{commit}")
+    if [[ $# -eq 1 && $1 != "$commit" ]]; then
+        echo "Use a full commit SHA, not a moving branch or tag." >&2
+        exit 1
+    fi
+    source_archive=""
+else
+    [[ $# -eq 1 && $1 =~ ^[0-9a-f]{40}$ ]] || {
+        echo "A standalone release requires its full commit SHA." >&2
+        exit 1
+    }
+    commit=$1
+    source_archive="$source_root/source.tar"
+    [[ -f $source_archive ]] || {
+        echo "Standalone release is missing source.tar." >&2
+        exit 1
+    }
 fi
+[[ $commit =~ ^[0-9a-f]{40}$ ]] || exit 1
 python3 -c 'import sys; assert sys.version_info >= (3, 11), "Python 3.11+ required"'
 for command in runuser useradd groupadd install tar systemctl systemd-analyze curl flock; do
     command -v "$command" >/dev/null
@@ -165,7 +179,11 @@ if [[ -e $release || -L $release ]]; then
 fi
 mkdir -m 0700 "$release"
 created=true
-git -C "$source_root" archive "$commit" > "$release/source.tar"
+if [[ -n $source_archive ]]; then
+    install -o root -g root -m 0644 "$source_archive" "$release/source.tar"
+else
+    git -C "$source_root" archive "$commit" > "$release/source.tar"
+fi
 # Prepare leaf directories while the root-owned parent is inaccessible to builders.
 install -d -o MISSASI -g MISSASI -m 0755 "$release/source" "$release/venv"
 install -d -o MISSASI -g MISSASI -m 0700 "$release/build-tmp"
@@ -198,7 +216,15 @@ if [[ -e $config ]] && ! cmp -s "$config" "$backup/status.toml"; then
 fi
 install -o root -g MISSASI -m 0640 "$backup/status.toml" "$config"
 install -o root -g root -m 0644 "$backup/MISSASI-status.service" "$unit"
+install -d -o root -g root -m 0755 /usr/local/lib/MISSASI
+for tool in install-status.sh rollback-status.sh collect-target-acceptance.sh; do
+    install -o root -g root -m 0755 "$source_root/deploy/$tool" "/usr/local/lib/MISSASI/$tool"
+done
 rm -rf -- "$release/source" "$release/source.tar" "$release/build-tmp"
+printf '%s\n' "$commit" > "$base/.commit.new"
+chown root:root "$base/.commit.new"
+chmod 0644 "$base/.commit.new"
+mv -Tf "$base/.commit.new" "$base/MISSASI_COMMIT"
 runuser -u MISSASI -- chmod -R go-w "$release/venv"
 chown -hR -P root:root "$release"
 if [[ -n $(find -P "$release" -xdev \

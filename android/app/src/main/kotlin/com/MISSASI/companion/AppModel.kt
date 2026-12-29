@@ -336,20 +336,6 @@ class AppModel(app: Application) : AndroidViewModel(app) {
         if (visible) channel?.start() else channel?.stop()
     }
 
-    private fun connect(creds: Credentials) {
-        val http = PinnedTls.client(creds.fingerprint)
-        val api = GatewayApi(creds.host, creds.port, http)
-        this.api = api
-        val s = Session(api, KeystoreDeviceKey.loadOrCreate(), store!!)
-        session = s
-        val live = LiveChannel(creds.host, creds.port, PinnedTls.client(creds.fingerprint, 0), s, viewModelScope)
-        channel = live
-        _ui.value = _ui.value.copy(screen = Screen.Paired, error = null, deviceId = creds.deviceId, gateway = "${creds.host}:${creds.port}")
-        watch = viewModelScope.launch {
-            live.state.collect {
-                if (it is LiveState.Revoked) {
-                    note("Device revoked by gateway; credentials erased")
-                    _ui.value = _ui.value.copy(screen = Screen.Unpaired, error = "This device was revoked. Pair again.")
 
     override fun onCleared() {
         channel?.stop()

@@ -39,7 +39,7 @@ upgrade_commit="${MISSASI_UPGRADE_COMMIT:-}"
 upgrade_result="not_attempted"
 upgrade_health=""
 if [[ -n $upgrade_commit ]]; then
-    if bash "$base/current/deploy/install-status.sh" "$upgrade_commit" >/tmp/missasi-upgrade.log 2>&1; then
+    if bash /usr/local/lib/MISSASI/install-status.sh "$upgrade_commit" >/tmp/missasi-upgrade.log 2>&1; then
         upgrade_result="success"
         upgrade_health=$(curl --silent --fail --max-time 5 http://127.0.0.1:8080/healthz 2>/dev/null || echo "")
     else
@@ -53,7 +53,7 @@ rollback_commit="${MISSASI_ROLLBACK_COMMIT:-}"
 rollback_result="not_attempted"
 rollback_health=""
 if [[ -n $rollback_commit ]]; then
-    if bash "$base/current/deploy/rollback-status.sh" "$rollback_commit" >/tmp/missasi-rollback.log 2>&1; then
+    if bash /usr/local/lib/MISSASI/rollback-status.sh "$rollback_commit" >/tmp/missasi-rollback.log 2>&1; then
         rollback_result="success"
         rollback_health=$(curl --silent --fail --max-time 5 http://127.0.0.1:8080/healthz 2>/dev/null || echo "")
     else

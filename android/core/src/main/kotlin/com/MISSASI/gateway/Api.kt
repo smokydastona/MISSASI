@@ -142,7 +142,13 @@ class GatewayApi(
         )
 
     private suspend fun postAuth(path: String, body: JsonObject, accessToken: String) =
-        call(Request.Builder().url(url(path)).header("Authorization", "Bearer $accessToken").post(body.toString().toRequestBody(json)).build())
+        call(
+            Request.Builder()
+                .url(url(path))
+                .header("Authorization", "Bearer $accessToken")
+                .post(body.toString().toRequestBody(json))
+                .build(),
+        )
 
     /** Needs the assistant.use scope; the gateway never lets the phone approve actions. */
     suspend fun assistantAsk(accessToken: String, text: String): JsonObject =

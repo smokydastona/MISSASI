@@ -6,10 +6,6 @@ import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import com.MISSASI.gateway.CredentialStore
 import com.MISSASI.gateway.Credentials
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-
 /** Credentials live only in Keystore-encrypted preferences; failure to open them means "not paired". */
 class EncryptedCredentialStore(private val prefs: SharedPreferences) : CredentialStore {
     override fun load(): Credentials? {
@@ -26,29 +22,21 @@ class EncryptedCredentialStore(private val prefs: SharedPreferences) : Credentia
     }
 
     override fun save(credentials: Credentials) {
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                check(
-                    prefs.edit()
-                        .putString("host", credentials.host)
-                        .putInt("port", credentials.port)
-                        .putString("fingerprint", credentials.fingerprint)
-                        .putString("device_id", credentials.deviceId)
-                        .putString("access", credentials.accessToken)
-                        .putLong("access_expires", credentials.accessExpiresAtMillis)
-                        .putString("refresh", credentials.refreshToken)
-                        .apply(),
-                ) { "credential write failed" }
-            }
-        }
+        check(
+            prefs.edit()
+                .putString("host", credentials.host)
+                .putInt("port", credentials.port)
+                .putString("fingerprint", credentials.fingerprint)
+                .putString("device_id", credentials.deviceId)
+                .putString("access", credentials.accessToken)
+                .putLong("access_expires", credentials.accessExpiresAtMillis)
+                .putString("refresh", credentials.refreshToken)
+                .commit(),
+        ) { "credential write failed" }
     }
 
     override fun clear() {
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                prefs.edit().clear().apply()
-            }
-        }
+        check(prefs.edit().clear().commit()) { "credential clear failed" }
     }
 
     companion object {

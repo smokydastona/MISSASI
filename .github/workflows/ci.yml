@@ -45,6 +45,25 @@ jobs:
         run: ruff check MISSASI tests
       - name: Compile
         run: python -m compileall -q MISSASI tests
+      - name: Import every test module before execution
+        run: |
+          python - <<'PY'
+          import importlib
+          import pathlib
+          import sys
+
+          failures = []
+          for path in sorted(pathlib.Path("tests").glob("test_*.py")):
+              module = ".".join(path.with_suffix("").parts)
+              try:
+                  importlib.import_module(module)
+              except Exception as exc:
+                  failures.append(f"{module}: {type(exc).__name__}: {exc}")
+          if failures:
+              print("Test collection failed:", file=sys.stderr)
+              print("\\n".join(failures), file=sys.stderr)
+              raise SystemExit(1)
+          PY
       - name: Crypto-blocked modules collect and pass
         run: |
           python -m unittest tests.test_broker tests.test_companion tests.test_devices tests.test_gateway tests.test_gateway_adversarial tests.test_remote tests.test_system_memory -v
