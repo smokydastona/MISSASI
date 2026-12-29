@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import math
 import struct
 import tempfile
 import zlib
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 WIDTH = 64
 HEIGHT = 64
@@ -156,11 +157,35 @@ def draw(width: int, height: int, kind: str, frame: int = 0) -> bytes:
             pixels, width, height, 0, 0, width, 3, ACCENT if kind != "card" else BORDER
         )
         rect(pixels, width, height, 0, height - 3, width, 3, BORDER)
-    elif kind == "status":
+    elif kind in {"status", "status-pulse"}:
         rect(pixels, width, height, 0, 0, width, height, ACTIVE)
         ring(pixels, width, height, 24, height // 2, 16, 4, WARNING)
-        if frame:
-            ring(pixels, width, height, 24, height // 2, 20, 2, WARNING)
+        ring(pixels, width, height, 24, height // 2, 18 + frame % 3, 2, WARNING)
+    elif kind == "loading-spinner":
+        rect(pixels, width, height, 0, 0, width, height, ACTIVE)
+        cx, cy = width // 2, height // 2
+        ring(pixels, width, height, cx, cy, 18, 4, ACCENT)
+        angle = (frame / 12) * math.tau
+        circle(
+            pixels,
+            width,
+            height,
+            round(cx + math.cos(angle) * 18),
+            round(cy + math.sin(angle) * 18),
+            5,
+            TEXT,
+        )
+    elif kind == "stale-pulse":
+        rect(pixels, width, height, 0, 0, width, height, ACTIVE)
+        radius = 14 + (frame % 3) * 4
+        ring(pixels, width, height, width // 2, height // 2, radius, 3, ATTENTION)
+        if frame % 2 == 0:
+            circle(pixels, width, height, width // 2, height // 2, 5, ATTENTION)
+    elif kind == "tab-glow":
+        rect(pixels, width, height, 0, 0, width, height, SURFACE)
+        glow = 2 + frame % 4
+        rect(pixels, width, height, 0, 0, width, glow, ACCENT)
+        rect(pixels, width, height, 0, height - 3, width, 3, BORDER)
     elif kind == "divider":
         rect(pixels, width, height, 0, 0, width, height, BORDER)
     elif kind == "brand":
@@ -278,7 +303,19 @@ def build(output: Path) -> None:
         with ZipFile(output, "w", ZIP_DEFLATED, compresslevel=9) as archive:
             for path in sorted(root.rglob("*")):
                 if path.is_file():
-                    archive.write(path, path.relative_to(root).as_posix())
+                    info = ZipInfo(
+                        path.relative_to(root).as_posix(),
+                        date_time=(1980, 1, 1, 0, 0, 0),
+                    )
+                    info.compress_type = ZIP_DEFLATED
+                    info.create_system = 3
+                    info.external_attr = 0o100644 << 16
+                    archive.writestr(
+                        info,
+                        path.read_bytes(),
+                        compress_type=ZIP_DEFLATED,
+                        compresslevel=9,
+                    )
 
 
 def main() -> None:

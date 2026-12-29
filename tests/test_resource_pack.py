@@ -1,8 +1,11 @@
 import asyncio
+import hashlib
 import io
+import struct
 import tempfile
 import unittest
 import zipfile
+import zlib
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -10,6 +13,41 @@ from MISSASI.api.app import MISSASIApiService
 from MISSASI.tools.resource_pack import ANIMATIONS, ELEMENTS, build
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+
+def decode_png(payload: bytes) -> tuple[int, int, bytes]:
+    """Decode the generator's non-interlaced RGBA PNGs for pixel-level checks."""
+    assert payload.startswith(PNG_SIGNATURE)
+    offset = len(PNG_SIGNATURE)
+    width = height = None
+    compressed = bytearray()
+    while offset < len(payload):
+        length = struct.unpack(">I", payload[offset : offset + 4])[0]
+        kind = payload[offset + 4 : offset + 8]
+        data = payload[offset + 8 : offset + 8 + length]
+        offset += 12 + length
+        if kind == b"IHDR":
+            width, height, depth, color_type, compression, filter_method, interlace = struct.unpack(
+                ">IIBBBBB", data
+            )
+            if (depth, color_type, compression, filter_method, interlace) != (8, 6, 0, 0, 0):
+                raise AssertionError("unsupported PNG format")
+        elif kind == b"IDAT":
+            compressed.extend(data)
+        elif kind == b"IEND":
+            break
+    if width is None or height is None:
+        raise AssertionError("PNG has no dimensions")
+    raw = zlib.decompress(compressed)
+    row_size = width * 4
+    rows = []
+    for row in range(height):
+        filter_byte = raw[row * (row_size + 1)]
+        if filter_byte != 0:
+            raise AssertionError("unsupported PNG filter")
+        start = row * (row_size + 1) + 1
+        rows.append(raw[start : start + row_size])
+    return width, height, b"".join(rows)
 
 
 class ResourcePackTests(unittest.TestCase):
@@ -30,6 +68,36 @@ class ResourcePackTests(unittest.TestCase):
                         asset = f"animations/{name}/frame-{frame:02d}.png"
                         self.assertIn(asset, names)
                         self.assertTrue(archive.read(asset).startswith(PNG_SIGNATURE))
+
+    def test_animation_frames_have_meaningful_pixel_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            archive_path = Path(directory) / "missasi-default.zip"
+            build(archive_path)
+            with zipfile.ZipFile(archive_path) as archive:
+                for name, (count, _, _) in ANIMATIONS.items():
+                    frames = [
+                        decode_png(
+                            archive.read(f"animations/{name}/frame-{index:02d}.png")
+                        )
+                        for index in range(count)
+                    ]
+                    self.assertGreater(
+                        len({hashlib.sha256(frame[2]).digest() for frame in frames}),
+                        1,
+                        name,
+                    )
+                    self.assertEqual(len({(frame[0], frame[1]) for frame in frames}), 1)
+
+    def test_build_is_byte_reproducible(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            first = Path(directory) / "first.zip"
+            second = Path(directory) / "second.zip"
+            build(first)
+            build(second)
+            self.assertEqual(
+                hashlib.sha256(first.read_bytes()).digest(),
+                hashlib.sha256(second.read_bytes()).digest(),
+            )
 
 
 class ResourcePackApiTests(unittest.IsolatedAsyncioTestCase):
