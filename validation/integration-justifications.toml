@@ -5,6 +5,21 @@
 [module."MISSASI.services.tasks"]
 reason = "bounded task supervisor is a reusable service primitive exercised by focused tests; service wiring is staged for the lifecycle integration milestone"
 
+[module."MISSASI.media.engine"]
+reason = "headless playback coordinator is composed by the optional media service and covered by focused integration tests"
+
+[module."MISSASI.media.local"]
+reason = "local process-player adapter is composed by the optional media service and remains independently testable"
+
+[module."MISSASI.media.local_source"]
+reason = "local media discovery and playback source is composed when local media is enabled"
+
+[module."MISSASI.media.spotify"]
+reason = "optional authenticated Spotify source is composed only when credentials and a configured player are available"
+
+[module."MISSASI.media.ytmusic"]
+reason = "optional YouTube Music catalogue source is composed only with an authenticated session; playback stays explicitly unavailable"
+
 [module."MISSASI.plugins"]
 reason = "plugin manifests and lifecycle are operator-managed; no default plugin is enabled"
 

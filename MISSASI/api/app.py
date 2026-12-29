@@ -1,4 +1,8 @@
-"""Loopback-only, read-only HTTP API: health, capabilities, status, events, media."""
+"""Loopback-only HTTP API: health, capabilities, status, events, media, playback.
+
+Read routes are GET. Playback control is POST on /api/v1/media/control and is
+bound to loopback only; all routes still require loopback access.
+"""
 
 from __future__ import annotations
 
@@ -13,12 +17,13 @@ import time
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
-from typing import Callable
+from typing import Awaitable, Callable
 from urllib.parse import parse_qs
 
 from MISSASI.core.capabilities import Capability, INITIAL_CAPABILITIES
 from MISSASI.core.events import EventBus
 from MISSASI.media.library import LocalMediaLibrary, MediaError
+from MISSASI.media.source import Track
 from MISSASI.services.health import collect_host_health
 from MISSASI.ui.theme import load_theme
 
@@ -47,6 +52,28 @@ def disabled_state(
         "evidence": match.evidence.name if match else "E0",
         "reason": match.detail if match else "capability is not declared",
     }
+
+
+def _track_from_payload(payload: dict[str, object]) -> Track | None:
+    source = payload.get("source")
+    track_id = payload.get("id") or payload.get("track_id")
+    title = payload.get("title")
+    if not isinstance(source, str) or not isinstance(track_id, str) or not isinstance(title, str):
+        return None
+    duration = payload.get("duration_seconds")
+    return Track(
+        source=source,
+        track_id=track_id,
+        title=title,
+        artist=payload.get("artist") if isinstance(payload.get("artist"), str) else None,
+        album=payload.get("album") if isinstance(payload.get("album"), str) else None,
+        duration_seconds=float(duration) if isinstance(duration, (int, float)) else None,
+        uri=payload.get("uri") if isinstance(payload.get("uri"), str) else None,
+        artwork_url=payload.get("artwork_url")
+        if isinstance(payload.get("artwork_url"), str)
+        else None,
+        local_path=payload.get("local_path") if isinstance(payload.get("local_path"), str) else None,
+    )
 
 
 def capability_payload(capabilities: tuple[Capability, ...]) -> dict[str, object]:
@@ -85,7 +112,7 @@ class _TokenBucket:
 
 
 class MISSASIApiService:
-    """A read-only local API. Every route is GET; there are no command or write routes."""
+    """Loopback HTTP API with media playback control attached to the engine."""
 
     def __init__(
         self,
@@ -96,6 +123,7 @@ class MISSASIApiService:
         status_provider: Callable[[], dict[str, object]] | None = None,
         vehicle_provider: Callable[[], dict[str, object]] | None = None,
         media_library: LocalMediaLibrary | None = None,
+        media_engine: object | None = None,
         safe_mode: bool = False,
         events: EventBus | None = None,
         features_provider: Callable[[], dict[str, object]] | None = None,
@@ -120,6 +148,7 @@ class MISSASIApiService:
         self._status_provider = status_provider
         self._vehicle_provider = vehicle_provider
         self._media_library = media_library
+        self._media_engine = media_engine
         self._safe_mode = safe_mode
         self._events = events
         self._features_provider = features_provider
@@ -145,12 +174,14 @@ class MISSASIApiService:
         status_provider = self._status_provider
         vehicle_provider = self._vehicle_provider
         media_library = self._media_library
+        media_engine = self._media_engine
         safe_mode = self._safe_mode
         events = self._events
         features_provider = self._features_provider
         assistant = self._assistant
         theme = load_theme(self._theme_id, self._theme_directory)
         limiter = _TokenBucket(rate_per_second=self._rate_per_second, burst=self._burst)
+        event_loop = asyncio.get_running_loop()
         started_at_monotonic = time.monotonic()
         started_at_iso = datetime.now(timezone.utc).isoformat()
 
@@ -200,6 +231,15 @@ class MISSASIApiService:
                     self._send_json(429, {"error": "rate_limited"})
                     return
                 path = self.path.split("?", 1)[0]
+                if path == "/api/v1/media/playback":
+                    if media_engine is None:
+                        self._send_json(
+                            503,
+                            {"error": "playback_unavailable", "reason": "media engine is not attached"},
+                        )
+                        return
+                    self._send_json(200, media_engine.status().describe())
+                    return
                 if path == "/static/theme.css":
                     self._send(
                         200,
@@ -313,6 +353,86 @@ class MISSASIApiService:
                         self._send_json(routed[0], routed[1])
                 else:
                     self._send_json(404, {"error": "not_found"})
+
+            def do_POST(self) -> None:
+                length = int(self.headers.get("Content-Length") or 0)
+                if length > 256 * 1024:
+                    self._send_json(413, {"error": "body_too_large"})
+                    return
+                try:
+                    body = json.loads(self.rfile.read(length) or b"{}")
+                except (ValueError, UnicodeDecodeError):
+                    self._send_json(400, {"error": "invalid_json"})
+                    return
+                if not isinstance(body, dict):
+                    self._send_json(400, {"error": "invalid_json"})
+                    return
+                if media_engine is None:
+                    self._send_json(503, {"error": "playback_unavailable"})
+                    return
+                try:
+                    status = self._control_engine(media_engine, body.get("action"), body)
+                except ValueError as exc:
+                    self._send_json(400, {"error": "bad_request", "reason": str(exc)})
+                    return
+                except Exception as exc:
+                    self._send_json(409, {"error": "playback_failed", "reason": str(exc)})
+                    return
+                self._send_json(status[0], status[1])
+
+            @staticmethod
+            def _describe(status: object) -> dict[str, object]:
+                describe = getattr(status, "describe", None)
+                if not callable(describe):
+                    raise TypeError("media engine returned an invalid status")
+                value = describe()
+                if not isinstance(value, dict):
+                    raise TypeError("media engine returned an invalid status")
+                return value
+
+            @staticmethod
+            def _await_engine(operation: Awaitable[object]) -> object:
+                future = asyncio.run_coroutine_threadsafe(operation, event_loop)
+                return future.result(timeout=10.0)
+
+            def _control_engine(
+                self, engine: object, action: object, body: dict[str, object]
+            ) -> tuple[int, dict[str, object]]:
+                if action == "play":
+                    source = body.get("source")
+                    track = body.get("track")
+                    if not isinstance(source, str) or not isinstance(track, dict):
+                        raise ValueError("play requires source and track")
+                    track_model = _track_from_payload(track)
+                    if track_model is None:
+                        raise ValueError("track is invalid")
+                    status = self._await_engine(engine.play_track(source, track_model))
+                    return 200, self._describe(status)
+                if action == "toggle":
+                    status = self._await_engine(engine.toggle_pause())
+                    return 200, self._describe(status)
+                if action == "next":
+                    status = self._await_engine(engine.next())
+                    return 200, self._describe(status)
+                if action == "previous":
+                    status = self._await_engine(engine.previous())
+                    return 200, self._describe(status)
+                if action == "stop":
+                    status = self._await_engine(engine.stop())
+                    return 200, self._describe(status)
+                if action == "seek":
+                    position = body.get("position")
+                    if not isinstance(position, (int, float)) or isinstance(position, bool):
+                        raise ValueError("seek requires a numeric position")
+                    status = self._await_engine(engine.seek(float(position)))
+                    return 200, self._describe(status)
+                if action == "volume":
+                    percent = body.get("percent")
+                    if not isinstance(percent, (int, float)) or isinstance(percent, bool):
+                        raise ValueError("volume requires a numeric percent")
+                    status = self._await_engine(engine.set_volume(int(percent)))
+                    return 200, self._describe(status)
+                raise ValueError("unknown action")
 
             def _send_media(self, name: str) -> None:
                 if media_library is None:
