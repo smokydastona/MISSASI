@@ -2,11 +2,14 @@ name: Release bundle
 
 # One downloadable artifact per commit containing every build output.
 # Version = VERSION (MAJOR.MINOR) + "." + commit count, so it increases with
-# every commit automatically. The component builds here do not replace ci.yml;
-# they only package. Nothing in the bundle is hardware-verified.
+# every commit automatically. The component builds here only package; they do
+# not replace ci.yml. Python checks run via ci.yml / reusable/python-checks.yml,
+# and Android build+lint+test run via reusable/android-build.yml.
+# Nothing in the bundle is hardware-verified.
 
 on:
   push:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,6 +22,7 @@ concurrency:
 jobs:
   version:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     outputs:
       version: ${{ steps.v.outputs.version }}
       count: ${{ steps.v.outputs.count }}
@@ -35,11 +39,14 @@ jobs:
   python:
     needs: version
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - run: python -m MISSASI.tools.release stamp "${{ needs.version.outputs.version }}"
       - run: python -m pip wheel --no-deps --wheel-dir out .
       - uses: actions/upload-artifact@v6
@@ -51,11 +58,14 @@ jobs:
   firmware:
     needs: version
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - run: python -m pip install platformio
       - name: Build ESP32-S3 firmware
         working-directory: firmware
@@ -75,61 +85,10 @@ jobs:
 
   android:
     needs: version
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
-      - name: Accept SDK licences (the runner image ships the Android SDK)
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-      - uses: gradle/actions/setup-gradle@v5
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Install gateway for interop tests
-        run: python -m pip install . cryptography
-      - name: Unit and interop tests (core talks to the real Python gateway)
-        working-directory: android
-        env:
-          MISSASI_INTEROP_PYTHON: python
-          MISSASI_INTEROP_ROOT: ${{ github.workspace }}
-        run: ./gradlew :core:test :app:testDebugUnitTest --stacktrace
-      - name: Lint
-        working-directory: android
-        run: ./gradlew :app:lintDebug --stacktrace
-      - name: Build debug and release APKs
-        working-directory: android
-        env:
-          MISSASI_VERSION: ${{ needs.version.outputs.version }}
-          MISSASI_VERSION_CODE: ${{ needs.version.outputs.count }}
-        run: ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace
-      - name: Verify APK signatures
-        run: |
-          for apk in android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/apk/release/*.apk; do
-            if [ -f "$apk" ]; then
-              apksigner verify --verbose "$apk"
-            fi
-          done
-      - name: Checksums
-        run: |
-          mkdir -p out
-          cp android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/apk/release/*.apk out/
-          (cd out && sha256sum *.apk | tee SHA256SUMS)
-      - uses: actions/upload-artifact@v6
-        with:
-          name: component-android
-          path: out/*
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: android-reports
-          path: |
-            android/**/build/reports/**
-            android/**/build/test-results/**
-          if-no-files-found: ignore
+    uses: ./.github/workflows/reusable/android-build.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      version-code: ${{ needs.version.outputs.count }}
 
   os-image:
     needs: version
@@ -167,11 +126,14 @@ jobs:
     needs: [version, python, firmware, android, os-image]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - name: Fetch component artifacts that were built
         uses: actions/download-artifact@v7
         with:
@@ -206,6 +168,7 @@ jobs:
     needs: [bundle, version]
     runs-on: ubuntu-24.04
     if: ${{ !cancelled() }}
+    timeout-minutes: 15
     permissions:
       contents: read
       id-token: write
