@@ -41,13 +41,13 @@ Status vocabulary: `existing-compliant`, `redesign`, `defective`, `missing`, `ob
 
 | Phase | State | Evidence required |
 |---|---|---|
-| 0 Repository audit | in progress | Inventory, tracker, baseline SHA, branch, remote, current defects |
-| 1 Resource defect remediation | pending | Failing regression first; fixed animation semantics and identical independent ZIP hashes |
-| 2 Brand foundation | pending | Tested vector-safe MISSASI mark and documented asset provenance; no placeholder claim |
-| 3 Shared design infrastructure | pending | Versioned tokens, schema tests, CSS output, built-in themes |
-| 4 Component/icon libraries | pending | Reusable browser/Compose states with accessibility semantics |
-| 5 Theme collection | pending | Seven themes load, render, persist where supported, and retain safe fallback |
-| 6 Mascot production system | pending | Maintained master source or explicit external art blocker; deterministic exports |
+| 0 Repository audit | completed | Inventory, tracker, baseline SHA, branch, remote, current defects |
+| 1 Resource defect remediation | completed | Failing regression first; explicit animation branches, decoded-pixel checks, and identical independent ZIP hashes |
+| 2 Brand foundation | partial | Tested MISSASI/SassyGlass vector-safe dashboard mark; approved production mascot source and full art provenance remain blocked |
+| 3 Shared design infrastructure | completed | Versioned-compatible token extensions, schema tests, CSS output, seven built-in themes |
+| 4 Component/icon libraries | partial | Reusable browser shell/card/state styling; full cross-platform icon/component library remains pending |
+| 5 Theme collection | partial | Seven themes load and render through the safe loader; persistence/studio/synchronization remain pending |
+| 6 Mascot production system | blocked | No approved editable mascot source/rig/art package exists in the repository; human art review required |
 | 7 Mascot animation library | pending | Meaningful-motion manifests/previews or explicit human-review blocker |
 | 8 Motion infrastructure | pending | Event-driven priority/reduced-motion controller with bounded queues |
 | 9 Atmospheric effects | pending | Configurable decorative effects distinguished from real telemetry |
