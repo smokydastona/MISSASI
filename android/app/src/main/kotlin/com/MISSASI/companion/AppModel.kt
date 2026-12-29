@@ -168,6 +168,7 @@ class AppModel(app: Application) : AndroidViewModel(app) {
             val report = withContext(Dispatchers.IO) {
                 try {
                     val cm = getApplication<Application>().getSystemService(ConnectivityManager::class.java)
+                        ?: return@withContext "Connectivity service unavailable."
                     val wifi = cm.allNetworks.firstOrNull {
                         cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true
                     } ?: return@withContext "Not connected to Wi-Fi. Join the camera's Wi-Fi first."

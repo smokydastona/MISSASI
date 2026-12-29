@@ -2,11 +2,10 @@
 
 This file records the source tree used for the approved release-blocking audit.
 
-- Branch: `implementation/commercial-infotainment`
-- Commit: `bb0d0230ceb315083d72621a7fe394f6c5b6d751`
+- Branch: `main`
+- Commit: `171e5f7176fe87cbb093143dbcf0667e2ea0c631` — "Complete MISSASI path migration and harden API limits"
 - Working tree: clean before this baseline record
-- Indexed files: 5931
-- Tracked files: 2278
+- Tracked files: 2270
 
 ## Scope
 
@@ -18,4 +17,4 @@ Every finding must cite an affected file and line, identify observed versus infe
 
 ## Release disposition at baseline
 
-`NOT READY`. The repository contains unresolved vehicle disconnect/recovery defects, gateway and backup robustness defects, Android lifecycle and protocol defects, stale validation metadata, incomplete supply-chain evidence, unsigned or partial artifact risks, and unverified physical hardware acceptance.
+`NOT READY`. The repository contains unresolved camera protocol discovery (GATE A/B/C all blocked), unsigned or partial artifact risks, stale validation metadata, incomplete supply-chain evidence, no physical hardware acceptance (E0), gateway test modules blocked by `cryptography` ABI mismatch in this environment, and unverified Android physical-device acceptance.

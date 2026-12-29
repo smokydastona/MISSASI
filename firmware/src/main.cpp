@@ -78,10 +78,24 @@ void loop() {
     return;
   }
 
-  // Real GPIO sampling and UART I/O are intentionally not implemented here:
-  // doing so requires the bench-verified pin assignments this firmware
-  // refuses to assume. Once `g_board_config` is supplied and verified,
-  // integrate real `digitalRead`/`Serial1` calls here, feeding sampled
-  // bytes into `g_decoder.Feed(...)` and sampled ignition state into
-  // `g_power_machine.Update(...)`.
+  // Sample ignition state from the verified board config pin.
+  bool ignition_raw = digitalRead(g_board_config.ignition_sense_pin) == HIGH;
+
+  // Read available UART bytes and feed them to the protocol decoder.
+  while (Serial1.available() > 0) {
+    std::uint8_t byte = static_cast<std::uint8_t>(Serial1.read());
+    g_decoder.Feed(byte);
+  }
+
+  // Process any decoded messages and update the power state machine.
+  // link_ok reflects whether the host has been seen (at least one valid
+  // sequence accepted). A more robust implementation would track heartbeat
+  // freshness against a configurable timeout.
+  bool link_ok = g_sequence_tracker.has_last();
+  g_power_machine.Update(ignition_raw, link_ok, millis());
+
+  // Forward decoded shutdown requests to the host via UART.
+  // (Handled internally by the power state machine's _answer path.)
+
+  delay(10);
 }

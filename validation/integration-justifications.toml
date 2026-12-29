@@ -166,3 +166,12 @@ reason = "blocked:power_supervision Power policy awaits ESP32 firmware, protecte
 
 [module."MISSASI.tools.sbom"]
 reason = "SBOM generator runs explicitly via `python -m MISSASI.tools.sbom` to produce the CycloneDX artifact reviewed in release tooling, so it has no default entry point"
+
+[module."MISSASI.plugins"]
+reason = "optional plugin framework is staged for explicit composition; no reference plugin is enabled by default"
+
+[module."MISSASI.plugins.manager"]
+reason = "plugin lifecycle manager is exercised by tests; no reference plugin is enabled in production"
+
+[module."MISSASI.tools.a810_probe"]
+reason = "operator tool run with python -m; read-only camera survey tool for authorized protocol capture"

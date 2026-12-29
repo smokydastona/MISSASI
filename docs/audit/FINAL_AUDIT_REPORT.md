@@ -1,8 +1,8 @@
 # FINAL SYSTEM AUDIT REPORT
 
 **Repository:** Kenpi-cf6709d0 (MISSASI)  
-**Branch:** `implementation/commercial-infotainment`  
-**Audit baseline commit:** `0598b0e` (HEAD)  
+**Branch:** `main`  
+**Audit baseline commit:** `171e5f7176fe87cbb093143dbcf0667e2ea0c631` — "Complete MISSASI path migration and harden API limits"  
 **Workspace:** `/data/user/0/com.androidharness.app/files/github-projects/Kenpi-cf6709d0`  
 **Product boundary:** MISSASI-owned Python service (`MISSASI/`), vendored TrailCurrent/Godwit foundation (`missasi/godwit/`), auxiliary firmware (`firmware/`), Android companion (`android/`), OS-image/deployment (`os-image/`, `deploy/`).
 

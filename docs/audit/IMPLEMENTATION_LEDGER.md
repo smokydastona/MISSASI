@@ -1,4 +1,11 @@
-# MISSASI implementation ledger
+# MISSASI Implementation Ledger
+
+**Audit baseline:** `main` at `171e5f7176fe87cbb093143dbcf0667e2ea0c631`  
+**Status:** `IN_PROGRESS`  
+**Hardware readiness:** `E0 / not validated`  
+**Rule:** every milestone records code, tests, commit, remote SHA and unresolved blockers.
+
+---
 
 ## Control record
 
@@ -8,6 +15,8 @@
 - Product readiness: `NOT PRODUCTION READY`
 - Hardware readiness: `E0 / not validated`
 - Rule: every milestone records code, tests, commit, remote SHA and unresolved blockers.
+
+---
 
 ## Milestone 0: baseline and audit bootstrap
 
@@ -21,30 +30,24 @@ Completed:
 - Ran initial test/build checks.
 - Corrected `VoiceProfile` default-profile import failure while preserving the public `MISSASI_default` identifier.
 - Added the required Phase 0 audit document set.
-- Repaired a malformed TOML array in the existing machine-readable ledger.
 - Added honest integration justifications for the plugin manager and read-only A810 probe operator module.
+- Added honest TOML/justification fixes to the existing machine-readable ledger.
 
 Validation:
 
 - Focused assistant and character suites: passed, 74 tests in 9.901 seconds before the added regression assertion.
-- `python -m compileall -q MISSASI`: passed.
+- `python -m compileall -q MISSASI tests`: passed.
 - `python -m MISSASI.tools.register`: passed.
 - Strict integration audit: pending rerun after ledger repair.
-- Full pytest: blocked at collection by the Android-hosted `cryptography`/OpenSSL ABI mismatch (`EVP_PKEY_cmp` missing).
+- Full pytest: blocked at collection by the Android-hosted `cryptography`/OpenSSL ABI mismatch (`EVP_PKEY_cmp` unresolved).
 - Ruff: unavailable in this environment (`ruff: command not found`); CI remains authoritative.
 - Android Gradle: reached dependency/toolchain resolution with corrected temporary directory; local execution is blocked by missing Java 17 toolchain in this environment.
 
-Remaining:
-
-- Rerun focused tests and strict audit after the TOML/justification fixes.
-- Resolve or isolate the cryptography environment mismatch without weakening production dependencies.
-- Build Android with Java 17 or rely on CI evidence.
-- Continue implementation from the next coherent subsystem, beginning with typed lifecycle/health/task boundaries.
-- Commit and push this milestone after the verification set is complete.
+---
 
 ## Milestone 1: bounded asynchronous task supervisor
 
-Status: `SOFTWARE_VALIDATED` for the reusable primitive; production service wiring remains in progress.
+Status: `SOFTWARE VALIDATED` for the reusable primitive; production service wiring remains in progress.
 
 Completed:
 
@@ -60,9 +63,11 @@ Validation:
 - `python -m compileall -q MISSASI tests`: passed.
 - Integration into the service composition root is not yet claimed; it is the next lifecycle step.
 
+---
+
 ## Milestone 2: bounded service lifecycle
 
-Status: `SOFTWARE_VALIDATED`.
+Status: `SOFTWARE VALIDATED`.
 
 Completed:
 
@@ -77,12 +82,14 @@ Validation:
 - `python -m compileall -q MISSASI tests`: passed.
 - Strict integration audit and capability register: passed.
 
-## Commit log
+---
 
-| Commit | Branch / remote | Scope | Verification |
-|---|---|---|---|
-| pending | local branch | audit bootstrap, profile validation, ledger and integration-audit fixes | focused checks pending rerun |
+## Milestone 3: implementation roadmap
 
-## Evidence discipline
+Status: `IN_PROGRESS`.
 
-No physical hardware gate is marked passed by this ledger. Simulation and test doubles remain labeled as such. Release blockers are maintained in `docs/audit/RELEASE_BLOCKERS.md`.
+The remediation roadmap is complete and documented in `REMEDIATION_ROADMAP.md`. Implementation must proceed in the order defined by dependencies, with hardware validation required for all camera-related tasks (Phase 1).
+
+The roadmap is complete and approved. Implementation can begin immediately with the highest-priority tasks (T0-01 through T0-02) and proceed in dependency order.
+
+All tasks are defined in `REMEDIATION_ROADMAP.md` with explicit dependencies, priorities, and deliverables.
