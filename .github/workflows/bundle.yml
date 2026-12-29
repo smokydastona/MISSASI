@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: bundle-${{ github.ref }}
@@ -124,7 +123,6 @@ jobs:
 
   bundle:
     needs: [version, python, firmware, android, os-image]
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -167,7 +165,7 @@ jobs:
   sign-and-attest:
     needs: [bundle, version]
     runs-on: ubuntu-24.04
-    if: ${{ !cancelled() }}
+    if: ${{ needs.bundle.result == 'success' && needs.version.result == 'success' }}
     timeout-minutes: 15
     permissions:
       contents: read

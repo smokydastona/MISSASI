@@ -28,7 +28,13 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: Accept SDK licences (the runner image ships the Android SDK)
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+        run: |
+          set -euo pipefail
+          if [ ! -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            echo "SDK manager not found at $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" >&2
+            exit 1
+          fi
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
       - uses: gradle/actions/setup-gradle@v5
       - uses: actions/setup-python@v6
         with:
@@ -51,10 +57,15 @@ jobs:
         run: ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace
       - name: Verify APK signatures
         run: |
-          for apk in android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/apk/release/*.apk; do
-            if [ -f "$apk" ]; then
-              apksigner verify --verbose "$apk"
-            fi
+          set -euo pipefail
+          shopt -s nullglob
+          apks=(android/app/build/outputs/apk/debug/*.apk android/app/build/outputs/apk/release/*.apk)
+          if [ ${#apks[@]} -eq 0 ]; then
+            echo "No APKs found to verify" >&2
+            exit 1
+          fi
+          for apk in "${apks[@]}"; do
+            apksigner verify --verbose "$apk"
           done
       - name: Checksums
         run: |
