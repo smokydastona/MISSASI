@@ -52,6 +52,12 @@ DEFAULTS: dict[str, object] = {
     "page_rem": 1,
     "gap_rem": 0.75,
     "card_padding_rem": 1,
+    "surface_glass": "#242940cc",
+    "accent_soft": "#ff86c544",
+    "glow_opacity": 0.28,
+    "blur_px": 18,
+    "shadow_opacity": 0.24,
+    "motion_scale": 1.0,
 }
 
 
@@ -106,6 +112,12 @@ class Theme:
   --MISSASI-color-success: %(success)s;
   --MISSASI-color-link: %(link)s;
   --MISSASI-color-focus: %(focus)s;
+  --MISSASI-surface-glass: %(surface_glass)s;
+  --MISSASI-accent-soft: %(accent_soft)s;
+  --MISSASI-glow-opacity: %(glow_opacity)s;
+  --MISSASI-blur: %(blur_px)spx;
+  --MISSASI-shadow-opacity: %(shadow_opacity)s;
+  --MISSASI-motion-scale: %(motion_scale)s;
   --MISSASI-font-family: %(font_family)s;
   --MISSASI-font-size: %(base_size_px)spx;
   --MISSASI-line-height: %(line_height)s;
@@ -145,6 +157,7 @@ def _parse(path: Path, source: str) -> Theme:
         "typography",
         "shape",
         "spacing",
+        "effects",
     }:
         raise ThemeError("theme manifest contains unknown sections")
     if root.get("schema_version") != 1:
@@ -177,6 +190,16 @@ def _parse(path: Path, source: str) -> Theme:
     spacing = _table(root, "spacing")
     for key in ("page_rem", "gap_rem", "card_padding_rem"):
         tokens[key] = _number(spacing, key, 0, 8)
+    effects = _table(root, "effects")
+    for key in ("surface_glass", "accent_soft"):
+        value = effects.get(key, DEFAULTS[key])
+        if not isinstance(value, str) or not COLOR.fullmatch(value):
+            raise ThemeError(f"{key} must be a hexadecimal color")
+        tokens[key] = value
+    tokens["glow_opacity"] = _number(effects, "glow_opacity", 0, 1)
+    tokens["blur_px"] = _number(effects, "blur_px", 0, 64)
+    tokens["shadow_opacity"] = _number(effects, "shadow_opacity", 0, 1)
+    tokens["motion_scale"] = _number(effects, "motion_scale", 0, 2)
     return Theme(theme_id, root["name"], root["version"], source, tokens)
 
 
@@ -185,8 +208,18 @@ def _default_theme() -> Theme:
     return _parse(Path(str(resource)), "packaged-default")
 
 
+def _packaged_theme(theme_id: str) -> Theme | None:
+    if theme_id == "default":
+        return _default_theme()
+    resource = files("MISSASI.ui.themes").joinpath("builtin", f"{theme_id}.toml")
+    path = Path(str(resource))
+    if not path.is_file() or path.is_symlink():
+        return None
+    return _parse(path, "packaged")
+
+
 def load_theme(theme_id: str, theme_directory: str) -> Theme:
-    """Load one complete theme and safely fall back to the packaged default."""
+    """Load a user theme, then a packaged theme, with a safe default fallback."""
     try:
         validate_theme_id(theme_id)
         root = Path(theme_directory)
@@ -197,8 +230,13 @@ def load_theme(theme_id: str, theme_directory: str) -> Theme:
         candidate_resolved = candidate.resolve()
         if not candidate_resolved.is_relative_to(root_resolved):
             raise ThemeError("theme path escapes theme directory")
-        if candidate.is_symlink() or not candidate.is_file():
-            raise ThemeError("theme manifest is missing or is a symlink")
-        return _parse(candidate, "user")
+        if candidate.is_symlink():
+            raise ThemeError("theme manifest is a symlink")
+        if candidate.is_file():
+            return _parse(candidate, "user")
+        packaged = _packaged_theme(theme_id)
+        if packaged is not None:
+            return packaged
     except (ThemeError, OSError):
-        return _default_theme()
+        pass
+    return _default_theme()

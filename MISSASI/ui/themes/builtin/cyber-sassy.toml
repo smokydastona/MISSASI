@@ -1,0 +1,33 @@
+schema_version = 1
+id = "cyber-sassy"
+name = "Cyber Sassy"
+version = "1.0.0"
+author = "MISSASI"
+
+[colors]
+surface = "#0c1020"
+surface_raised = "#182344"
+surface_active = "#302052"
+text = "#f2fbff"
+text_muted = "#b8c9e8"
+border = "#45689b"
+accent = "#64e6ff"
+warning = "#ffbf47"
+attention = "#d9a7ff"
+success = "#42d99b"
+link = "#8bf0ff"
+focus = "#64e6ff"
+
+[typography]
+font_family = "system-ui, sans-serif"
+base_size_px = 18
+line_height = 1.5
+
+[shape]
+radius_rem = 1
+border_width_px = 1
+
+[spacing]
+page_rem = 1
+gap_rem = 0.875
+card_padding_rem = 1

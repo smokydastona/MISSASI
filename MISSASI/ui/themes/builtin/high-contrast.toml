@@ -1,0 +1,33 @@
+schema_version = 1
+id = "high-contrast"
+name = "High Contrast"
+version = "1.0.0"
+author = "MISSASI"
+
+[colors]
+surface = "#000000"
+surface_raised = "#151515"
+surface_active = "#303030"
+text = "#ffffff"
+text_muted = "#e6e6e6"
+border = "#ffffff"
+accent = "#ffb6d5"
+warning = "#ffbf47"
+attention = "#ffdf5d"
+success = "#63f2b2"
+link = "#8fd7ff"
+focus = "#ffffff"
+
+[typography]
+font_family = "system-ui, sans-serif"
+base_size_px = 18
+line_height = 1.6
+
+[shape]
+radius_rem = 0.5
+border_width_px = 2
+
+[spacing]
+page_rem = 1
+gap_rem = 0.75
+card_padding_rem = 1

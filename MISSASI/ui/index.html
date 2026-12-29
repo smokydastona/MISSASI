@@ -3,89 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <title>MISSASI — MISSASI Camera Gateway</title>
+  <meta name="color-scheme" content="dark light">
+  <title>MISSASI — A little sass. A smarter drive.</title>
   <link rel="stylesheet" href="/static/dashboard.css">
   <link rel="stylesheet" href="/static/theme.css">
   <script src="/static/dashboard.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>MISSASI</h1>
-    <div class="subtle">MISSASI headless service · 70mai A810 Lite gateway</div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="app-header glass-surface">
+    <div class="brand-lockup">
+      <div class="mascot-badge" id="miss-sassy" role="img" aria-label="Miss Sassy, the MISSASI piglet mascot">
+        <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+          <circle cx="48" cy="50" r="29" class="pig-skin" />
+          <path d="M25 35 18 16c10 1 17 7 20 16M71 35l7-19c-10 1-17 7-20 16" class="pig-skin pig-ear" />
+          <circle cx="38" cy="47" r="4" class="pig-eye" /><circle cx="58" cy="47" r="4" class="pig-eye" />
+          <path d="M35 35c4-5 9-7 13-7s9 2 13 7M29 42c-3-8-2-17 4-22M67 42c3-8 2-17-4-22" class="headphone-band" />
+          <circle cx="28" cy="49" r="10" class="headphone-ring" /><circle cx="68" cy="49" r="10" class="headphone-ring" />
+          <ellipse cx="48" cy="60" rx="13" ry="9" class="pig-snout" /><circle cx="43" cy="60" r="2" class="pig-eye" /><circle cx="53" cy="60" r="2" class="pig-eye" />
+          <path d="M34 75c5 5 23 5 28 0" class="pig-smile" />
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow">MISSASI · MISS SASSY</p>
+        <h1>MISSASI</h1>
+        <p class="tagline">A little sass. A smarter drive.</p>
+      </div>
+    </div>
+    <div class="header-meta" aria-label="Service identity">
+      <span class="brand-chip">SassyGlass</span>
+      <span class="subtle">Headless service · 70mai A810 Lite gateway</span>
+    </div>
   </header>
-  <p id="status" role="status" aria-live="polite">Loading current service capabilities…</p>
+  <p id="status" class="status-banner glass-surface" role="status" aria-live="polite">
+    <span class="status-dot" aria-hidden="true"></span>
+    <span>Loading current service capabilities…</span>
+  </p>
   <main>
     <section id="screen-main" class="screen" data-screen="main" aria-labelledby="main-title">
-      <h2 id="main-title">Main</h2>
-      <div id="main-preview" class="preview-frame" aria-live="polite"></div>
-      <dl id="main-summary"></dl>
+      <div class="screen-heading">
+        <div><p class="eyebrow">WELCOME BACK</p><h2 id="main-title">Your drive, at a glance</h2></div>
+        <span class="motion-note">Decorative motion only</span>
+      </div>
+      <div class="wave-field" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div id="main-preview" class="preview-frame glass-surface" aria-live="polite"></div>
+      <dl id="main-summary" class="metric-grid glass-surface"></dl>
     </section>
 
     <section id="screen-camera" class="screen" data-screen="camera" hidden aria-labelledby="camera-title">
-      <h2 id="camera-title">Camera</h2>
+      <div class="screen-heading"><div><p class="eyebrow">VISION</p><h2 id="camera-title">Camera</h2></div><span class="state-pill">Evidence aware</span></div>
       <div id="camera-connection" class="card-grid"></div>
-      <h3>Settings</h3>
-      <div id="camera-settings" class="card-grid"></div>
-      <h3>Recording</h3>
-      <div id="camera-recording" class="card-grid"></div>
+      <h3>Settings</h3><div id="camera-settings" class="card-grid"></div>
+      <h3>Recording</h3><div id="camera-recording" class="card-grid"></div>
     </section>
 
     <section id="screen-media" class="screen" data-screen="media" hidden aria-labelledby="media-title">
-      <h2 id="media-title">Media</h2>
+      <div class="screen-heading"><div><p class="eyebrow">LISTEN</p><h2 id="media-title">Media</h2></div><span class="state-pill">Service state</span></div>
       <div id="media-status" class="card-grid"></div>
     </section>
 
     <section id="screen-diagnostics" class="screen" data-screen="diagnostics" hidden aria-labelledby="diagnostics-title">
-      <h2 id="diagnostics-title">Diagnostic Centre</h2>
+      <div class="screen-heading"><div><p class="eyebrow">TRUTH OVER THEME</p><h2 id="diagnostics-title">Diagnostic Centre</h2></div><span class="state-pill">No hidden controls</span></div>
       <div id="diagnostics-overview" class="card-grid"></div>
-      <h3>Event timeline</h3>
-      <div id="diagnostics-events" class="card-grid"></div>
-      <h3>Advanced tooling</h3>
-      <div id="diagnostics-tools" class="card-grid"></div>
+      <h3>Event timeline</h3><div id="diagnostics-events" class="card-grid"></div>
+      <h3>Advanced tooling</h3><div id="diagnostics-tools" class="card-grid"></div>
     </section>
 
     <section id="screen-system" class="screen" data-screen="system" hidden aria-labelledby="system-title">
-      <h2 id="system-title">System</h2>
-      <h3>Raspberry Pi health</h3>
-      <dl id="system-health"></dl>
-      <h3>Service</h3>
-      <dl id="system-service"></dl>
-      <h3>Network</h3>
-      <div id="system-network"></div>
-      <h3>Diagnostics</h3>
-      <div id="system-diagnostics"></div>
+      <div class="screen-heading"><div><p class="eyebrow">FOUNDATION</p><h2 id="system-title">System</h2></div><span class="state-pill">Local status</span></div>
+      <h3>Raspberry Pi health</h3><dl id="system-health" class="detail-grid glass-surface"></dl>
+      <h3>Service</h3><dl id="system-service" class="detail-grid glass-surface"></dl>
+      <h3>Network</h3><div id="system-network"></div>
+      <h3>Diagnostics</h3><div id="system-diagnostics"></div>
     </section>
 
     <section id="screen-vehicle" class="screen" data-screen="vehicle" hidden aria-labelledby="vehicle-title">
-      <h2 id="vehicle-title">Vehicle</h2>
+      <div class="screen-heading"><div><p class="eyebrow">THE ROAD AHEAD</p><h2 id="vehicle-title">Vehicle</h2></div><span class="state-pill">Measured values only</span></div>
       <div id="vehicle-status" class="card-grid"></div>
     </section>
 
     <section id="screen-assistant" class="screen" data-screen="assistant" hidden aria-labelledby="assistant-title">
-      <h2 id="assistant-title">Assistant</h2>
-      <p class="subtle">Optional feature. Characters are switched by voice or with <code>MISSASI-assist character</code>; this screen is read-only.</p>
-      <h3>Character</h3>
-      <div id="assistant-characters" class="card-grid"></div>
-      <h3>Voice engines</h3>
-      <dl id="assistant-voice"></dl>
-      <h3>Diagnostics</h3>
-      <dl id="assistant-diagnostics"></dl>
+      <div class="screen-heading"><div><p class="eyebrow">OPTIONAL FEATURE</p><h2 id="assistant-title">Assistant</h2></div><span class="state-pill">Feature gated</span></div>
+      <p class="subtle">Characters are switched by voice or with <code>MISSASI-assist character</code>; this screen is read-only.</p>
+      <h3>Character</h3><div id="assistant-characters" class="card-grid"></div>
+      <h3>Voice engines</h3><dl id="assistant-voice" class="detail-grid glass-surface"></dl>
+      <h3>Diagnostics</h3><dl id="assistant-diagnostics" class="detail-grid glass-surface"></dl>
     </section>
   </main>
-  <nav id="tabs" aria-label="Screens">
-    <button type="button" data-target="main" class="tab" aria-current="page">Main</button>
-    <button type="button" data-target="camera" class="tab">Camera</button>
-    <button type="button" data-target="media" class="tab">Media</button>
-    <button type="button" data-target="system" class="tab">System</button>
-    <button type="button" data-target="diagnostics" class="tab">Diagnostics</button>
-    <button type="button" data-target="vehicle" class="tab">Vehicle</button>
-    <button type="button" data-target="assistant" class="tab" id="tab-assistant" hidden>Assistant</button>
+  <nav id="tabs" class="glass-surface" aria-label="Screens">
+    <button type="button" data-target="main" class="tab" aria-current="page"><span class="tab-icon">⌂</span><span>Main</span></button>
+    <button type="button" data-target="camera" class="tab"><span class="tab-icon">◉</span><span>Camera</span></button>
+    <button type="button" data-target="media" class="tab"><span class="tab-icon">♫</span><span>Media</span></button>
+    <button type="button" data-target="system" class="tab"><span class="tab-icon">⌁</span><span>System</span></button>
+    <button type="button" data-target="diagnostics" class="tab"><span class="tab-icon">▣</span><span>Diagnostics</span></button>
+    <button type="button" data-target="vehicle" class="tab"><span class="tab-icon">◆</span><span>Vehicle</span></button>
+    <button type="button" data-target="assistant" class="tab" id="tab-assistant" hidden><span class="tab-icon">✦</span><span>Assistant</span></button>
   </nav>
-  <footer class="subtle">
-    MISSASI dashboard powered by the MISSASI service. This dashboard reports only
-    capabilities returned by the running service; no camera control or preview is
-    implied.
-  </footer>
+  <footer class="subtle">MISSASI dashboard powered by the MISSASI service. It reports only capabilities returned by the running service; no camera control or preview is implied.</footer>
 </body>
 </html>

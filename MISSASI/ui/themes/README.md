@@ -1,6 +1,6 @@
 # MISSASI resource packs and themes
 
-A theme is a directory containing one `theme.toml` file. The packaged `default` theme is always available. Additional themes may be installed below the configured theme directory:
+A theme is a directory containing one `theme.toml` file. The packaged `default` theme and seven SassyGlass presets are always available: `midnight-sassy`, `pink-overdrive`, `cotton-candy`, `moonlight`, `cyber-sassy`, `rose-gold`, and `high-contrast`. Additional themes may be installed below the configured theme directory:
 
 ```text
 /var/lib/MISSASI/themes/forest-night/theme.toml

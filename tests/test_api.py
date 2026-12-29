@@ -201,6 +201,8 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             )
             dashboard_body = dashboard.read()
             self.assertIn(b"Loading current service capabilities", dashboard_body)
+            self.assertIn(b"A little sass. A smarter drive.", dashboard_body)
+            self.assertIn(b"miss-sassy", dashboard_body)
             for screen in (b"main", b"camera", b"media", b"system", b"vehicle"):
                 self.assertIn(b'data-screen="' + screen + b'"', dashboard_body)
                 self.assertIn(b'data-target="' + screen + b'"', dashboard_body)

@@ -1,0 +1,33 @@
+schema_version = 1
+id = "moonlight"
+name = "Moonlight"
+version = "1.0.0"
+author = "MISSASI"
+
+[colors]
+surface = "#08090f"
+surface_raised = "#151722"
+surface_active = "#252838"
+text = "#f9f2f7"
+text_muted = "#aaa7b5"
+border = "#3b3b4d"
+accent = "#e887b7"
+warning = "#d99b38"
+attention = "#d6a942"
+success = "#37b982"
+link = "#e4a8c8"
+focus = "#f2a0c7"
+
+[typography]
+font_family = "system-ui, sans-serif"
+base_size_px = 18
+line_height = 1.5
+
+[shape]
+radius_rem = 0.75
+border_width_px = 1
+
+[spacing]
+page_rem = 1
+gap_rem = 0.75
+card_padding_rem = 1

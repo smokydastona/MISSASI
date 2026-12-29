@@ -1,0 +1,33 @@
+schema_version = 1
+id = "cotton-candy"
+name = "Cotton Candy"
+version = "1.0.0"
+author = "MISSASI"
+
+[colors]
+surface = "#fff4fa"
+surface_raised = "#f4e6f6"
+surface_active = "#ead5ef"
+text = "#35132f"
+text_muted = "#5c4960"
+border = "#c7a9c9"
+accent = "#e92789"
+warning = "#9a5c00"
+attention = "#805800"
+success = "#08794f"
+link = "#8e1f70"
+focus = "#8e1f70"
+
+[typography]
+font_family = "system-ui, sans-serif"
+base_size_px = 18
+line_height = 1.5
+
+[shape]
+radius_rem = 1
+border_width_px = 1
+
+[spacing]
+page_rem = 1
+gap_rem = 0.875
+card_padding_rem = 1

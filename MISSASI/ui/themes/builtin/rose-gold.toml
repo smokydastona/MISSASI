@@ -1,0 +1,33 @@
+schema_version = 1
+id = "rose-gold"
+name = "Rose Gold"
+version = "1.0.0"
+author = "MISSASI"
+
+[colors]
+surface = "#20171a"
+surface_raised = "#39282d"
+surface_active = "#55333d"
+text = "#fff5ef"
+text_muted = "#d8bbb7"
+border = "#8d626b"
+accent = "#f3b6a5"
+warning = "#ffbf47"
+attention = "#e2a441"
+success = "#42d99b"
+link = "#ffc9ba"
+focus = "#f3b6a5"
+
+[typography]
+font_family = "system-ui, sans-serif"
+base_size_px = 18
+line_height = 1.5
+
+[shape]
+radius_rem = 1
+border_width_px = 1
+
+[spacing]
+page_rem = 1
+gap_rem = 0.875
+card_padding_rem = 1

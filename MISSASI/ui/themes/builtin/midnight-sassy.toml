@@ -1,0 +1,33 @@
+schema_version = 1
+id = "midnight-sassy"
+name = "Midnight Sassy"
+version = "1.0.0"
+author = "MISSASI"
+
+[colors]
+surface = "#101222"
+surface_raised = "#242940"
+surface_active = "#35132f"
+text = "#fff4fa"
+text_muted = "#c6bfd0"
+border = "#554c70"
+accent = "#ff86c5"
+warning = "#ffbf47"
+attention = "#ffbf47"
+success = "#42d99b"
+link = "#ffb6d5"
+focus = "#ff86c5"
+
+[typography]
+font_family = "system-ui, sans-serif"
+base_size_px = 18
+line_height = 1.5
+
+[shape]
+radius_rem = 1
+border_width_px = 1
+
+[spacing]
+page_rem = 1
+ gap_rem = 0.875
+card_padding_rem = 1

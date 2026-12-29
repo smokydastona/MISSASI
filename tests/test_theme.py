@@ -60,6 +60,25 @@ class ThemeLoaderTests(unittest.TestCase):
         self.assertEqual(theme.id, "default")
         self.assertEqual(theme.source, "packaged-default")
 
+    def test_loads_all_packaged_sassyglass_themes(self) -> None:
+        theme_ids = {
+            "midnight-sassy",
+            "pink-overdrive",
+            "cotton-candy",
+            "moonlight",
+            "cyber-sassy",
+            "rose-gold",
+            "high-contrast",
+        }
+        for theme_id in theme_ids:
+            with self.subTest(theme_id=theme_id):
+                theme = load_theme(theme_id, "/var/lib/MISSASI/themes")
+                self.assertEqual(theme.id, theme_id)
+                self.assertEqual(theme.source, "packaged")
+                self.assertIn("--MISSASI-color-accent:", theme.css())
+                self.assertIn("--MISSASI-surface-glass:", theme.css())
+                self.assertIn("--MISSASI-motion-scale:", theme.css())
+
     def test_rejects_unsafe_theme_id(self) -> None:
         with self.assertRaises(ThemeError):
             validate_theme_id("../escape")
