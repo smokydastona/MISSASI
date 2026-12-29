@@ -30,6 +30,12 @@ const FETCH_TIMEOUT_MS = 5000;
 let lastSuccessAt = null;
 let refreshing = false;
 let activeScreen = "main";
+function setMascotScene(scene, label) {
+  const mascot = document.querySelector("#miss-sassy");
+  if (!mascot) return;
+  mascot.dataset.scene = scene;
+  if (label) mascot.setAttribute("aria-label", `Miss Sassy: ${label}`);
+}
 
 function capabilityByName(capabilities, name) {
   return (
@@ -451,12 +457,14 @@ function markStale() {
       "MISSASI status is stale; the last successful update was " +
       `${new Date(lastSuccessAt).toLocaleTimeString()}.`;
     status.classList.add("stale");
+    setMascotScene("stale", "checking the last known status");
   }
 }
 
 async function refresh() {
   if (refreshing) return;
   refreshing = true;
+  setMascotScene("loading", "checking MISSASI services");
   const status = document.querySelector("#status");
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -505,11 +513,13 @@ async function refresh() {
     lastSuccessAt = Date.now();
     status.classList.remove("stale");
     status.textContent = `Status last received: ${new Date(lastSuccessAt).toLocaleTimeString()}.`;
+    setMascotScene("connected", "celebrating a fresh status update");
   } catch {
     controller.abort();
     markStale();
     if (lastSuccessAt === null) {
       status.textContent = "MISSASI status service is unavailable; no data has been received yet.";
+      setMascotScene("offline", "waiting for the status service");
     }
   } finally {
     window.clearTimeout(timeout);

@@ -68,11 +68,12 @@ Status vocabulary: `existing-compliant`, `redesign`, `defective`, `missing`, `ob
 
 - Phase 0 branch policy has been corrected to main-only and verified against `origin/main` at `ecc2c7dce9ad6a053cb6f75e07c11304d48ca990`.
 - The resource generator now has scene-specific mascot motion for the shipped animation identifiers and decoded-pixel validation helpers are covered by focused tests.
+- The loopback dashboard now drives Miss Sassy scene states from real refresh outcomes: loading, connected, stale, and offline. Reduced-motion CSS remains the fallback.
 - This milestone does not claim completion of the 186-scene production library, Android runtime validation, or physical automotive acceptance.
 
 ## Known blockers and limitations
 
 - No physical MISSASI head unit, camera, vehicle, or reverse-camera bench is available in this environment; host tests cannot promote hardware evidence.
-- Android SDK/dependency and runtime availability must be verified before claiming app compilation or runtime validation.
+- Android core/app Gradle validation is currently blocked by the environment's Java toolchain detection: the project requests Java 17, while the active AndroidHarness Java installation reports 21 and the packaged openjdk-17 path also reports 21.
 - The repository currently contains no approved raster/vector mascot source set; production-quality multi-view/rigged art requires a real source asset workflow and human visual review. Deterministic code-generated placeholders are not acceptable as a completed mascot system.
 - Existing resource pack artwork is programmatic and must be replaced or explicitly labeled as foundation art until approved assets exist.
