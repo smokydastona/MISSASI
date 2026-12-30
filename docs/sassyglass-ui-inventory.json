@@ -4,7 +4,7 @@
   "design_system": "SassyGlass",
   "baseline": {
     "branch": "main",
-    "commit": "ecc2c7dce9ad6a053cb6f75e07c11304d48ca990",
+    "commit": "72ea9dadd12fe0bddda2be207f1e6a8cac54895a",
     "execution_branch": "main",
     "capability_register": "validation/register.toml",
     "classification": "NOT PRODUCTION READY"
@@ -25,8 +25,8 @@
     {"id":"dashboard-vehicle","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"vehicle","dependencies":["vehicle_power_coordination","/api/v1/vehicle"],"acceptance":["measured versus unavailable distinction"]},
     {"id":"dashboard-diagnostics","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"diagnostics","dependencies":["health","status","/api/v1/events","/api/v1/diagnostics/report"],"acceptance":["structured events","secret redaction"]},
     {"id":"dashboard-assistant","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"assistant","dependencies":["optional voice routes"],"acceptance":["feature-gated","no assistant prerequisite"]},
-    {"id":"theme-loader","platform":"browser/backend","paths":["MISSASI/ui/theme.py","MISSASI/ui/themes/default/theme.toml","DESIGN.md"],"status":"redesign","dependencies":["TOML theme manifests"],"acceptance":["legacy token compatibility","safe fallback","no raw CSS/HTML/JS"]},
-    {"id":"resource-generator","platform":"python","paths":["MISSASI/tools/resource_pack.py","tests/test_resource_pack.py"],"status":"defective","dependencies":["PNG encoder","ZIP packaging"],"acceptance":["meaningful animation frames","decoded-pixel checks","reproducible archive"]},
+    {"id":"theme-loader","platform":"browser/backend","paths":["MISSASI/ui/theme.py","MISSASI/ui/themes/default/theme.toml","DESIGN.md"],"status":"existing-compliant / redesign","dependencies":["TOML theme manifests"],"acceptance":["legacy token compatibility","safe fallback","no raw CSS/HTML/JS"]},
+    {"id":"resource-generator","platform":"python","paths":["MISSASI/tools/resource_pack.py","tests/test_resource_pack.py"],"status":"redesign","dependencies":["PNG encoder","ZIP packaging"],"acceptance":["meaningful animation frames","decoded-pixel checks","reproducible archive"]},
     {"id":"resource-delivery","platform":"python","paths":["MISSASI/api/app.py","MISSASI/ui/resource-packs/missasi-default.zip","pyproject.toml"],"status":"redesign","dependencies":["/static/missasi-default.zip"],"acceptance":["wheel inclusion","safe paths","visual-only contract"]},
     {"id":"android-shell","platform":"android","paths":["android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt","android/app/src/main/kotlin/com/MISSASI/companion/AppModel.kt"],"status":"redesign","dependencies":["authenticated gateway","Compose Material 3"],"acceptance":["native UI","companion boundary","lifecycle-aware rendering"]},
     {"id":"android-core","platform":"android-pure-jvm","paths":["android/core/src/main/kotlin/com/MISSASI/gateway/","android/core/src/test/kotlin/com/MISSASI/gateway/"],"status":"existing-compliant","dependencies":["HTTPS","WebSocket","Keystore-backed app adapter"],"acceptance":["no Android UI dependencies","pairing/TLS/session/replay tests remain green"]},
@@ -37,10 +37,10 @@
     {"id":"documentation","platform":"cross-platform","paths":["DESIGN.md","docs/","README.md"],"status":"redesign","dependencies":["implementation evidence"],"acceptance":["accurate architecture","limitations documented","no production-readiness inflation"]}
   ],
   "known_defects": [
-    {"id":"animation-fallback","path":"MISSASI/tools/resource_pack.py","lines":"59-64, 240-269","description":"Resolved for the shipped four animation identifiers: each has a dedicated branch and a shared Miss Sassy character action. The 186-scene production library remains incomplete and tracked separately."},
-    {"id":"non-reproducible-zip-risk","path":"MISSASI/tools/resource_pack.py","lines":"278-281","description":"ZipFile.write() obtains timestamps and metadata from temporary source files; deterministic output must be tested and fixed with explicit ZipInfo metadata."},
-    {"id":"pack-not-consumed","path":"MISSASI/ui/index.html, MISSASI/ui/dashboard.css, MISSASI/ui/dashboard.js","description":"Dashboard now consumes the shared mascot scene contract for live refresh-state animation, while packaged PNG playback remains an integration item for platform adapters."},
-    {"id":"single-theme","path":"MISSASI/ui/themes/builtin/","description":"Seven built-in manifests now exist, but complete cross-platform theme adapters and a functional theme studio remain incomplete."}
+    {"id":"animation-fallback","path":"MISSASI/tools/resource_pack.py","lines":"60-269","description":"The shipped four animation identifiers have dedicated procedural branches and shared Miss Sassy actions. The 186-scene production library remains incomplete and tracked separately; production art approval is external."},
+    {"id":"non-reproducible-zip-risk","path":"MISSASI/tools/resource_pack.py","lines":"388-403","description":"Resolved in the current generator with explicit ZipInfo timestamps, permissions and compression settings; reproducibility remains covered by tests."},
+    {"id":"pack-not-consumed","path":"MISSASI/ui/index.html, MISSASI/ui/dashboard.css, MISSASI/ui/dashboard.js","description":"Dashboard consumes the shared mascot scene contract for live refresh-state animation. Packaged PNG playback is not yet wired into browser, Godwit or Android runtime adapters."},
+    {"id":"cross-platform-themes","path":"MISSASI/ui/theme.py, MISSASI/ui/themes/builtin/, android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt","description":"Seven validated browser/backend manifests exist, but Android Compose and Godwit adapters plus a functional theme studio remain incomplete."}
   ],
   "external_blockers": [
     "No physical head unit, camera, vehicle, or reverse-camera bench is available for hardware evidence.",

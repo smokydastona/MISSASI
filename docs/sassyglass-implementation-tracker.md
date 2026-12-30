@@ -1,6 +1,6 @@
 # SassyGlass implementation tracker
 
-Baseline: `ecc2c7dce9ad6a053cb6f75e07c11304d48ca990` on `main`
+Baseline: `72ea9dadd12fe0bddda2be207f1e6a8cac54895a` on `main`
 Execution branch: `main` only; no task branch or worktree is permitted
 Classification remains **NOT PRODUCTION READY**; visual work must not promote capability evidence.
 
@@ -66,8 +66,8 @@ Status vocabulary: `existing-compliant`, `redesign`, `defective`, `missing`, `ob
 
 ## Current milestone evidence
 
-- Phase 0 branch policy has been corrected to main-only and verified against `origin/main` at `ecc2c7dce9ad6a053cb6f75e07c11304d48ca990`.
-- The resource generator now has scene-specific mascot motion for the shipped animation identifiers and decoded-pixel validation helpers are covered by focused tests.
+- Phase 0 branch policy and baseline were verified against `origin/main` at `72ea9dadd12fe0bddda2be207f1e6a8cac54895a`.
+- The resource generator has scene-specific mascot motion for four shipped identifiers, decoded-pixel validation, and deterministic ZIP packaging covered by focused tests.
 - The loopback dashboard now drives Miss Sassy scene states from real refresh outcomes: loading, connected, stale, and offline. Reduced-motion CSS remains the fallback.
 - This milestone does not claim completion of the 186-scene production library, Android runtime validation, or physical automotive acceptance.
 
