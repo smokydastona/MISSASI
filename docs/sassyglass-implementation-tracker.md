@@ -42,7 +42,7 @@ The shipped archive `MISSASI/ui/resource-packs/missasi-default.zip` was inspecte
 | 9 | Atmospheric effects | partial | browser waves/glass/ambient effects exist; safety profiles and genuine data binding incomplete |
 | 10 | Browser dashboard | partial | all seven sections render truthful data; visual/component overhaul remains |
 | 11 | Automotive HMI | contract-only | typed `HmiCommand`/`HmiState` boundary exists; physical integration remains blocked |
-| 12 | Android overhaul | partial | native Compose pairing and six-tab companion exists; generic Material shell needs SassyGlass layer |
+| 12 | Android overhaul | partial | native Compose pairing and six-tab companion now use a reusable SassyGlass `GlassSurface`; shared generated tokens, responsive layouts and runtime validation remain |
 | 13 | Customization/synchronization | missing | no functional theme studio or authorized cross-platform sync |
 | 14 | Diagnostics | partial | health/events/export exist; theme and animation inspectors missing |
 | 15 | Accessibility/safety | partial | semantic browser shell and reduced motion exist; responsive/driving profiles and Android UI tests missing |

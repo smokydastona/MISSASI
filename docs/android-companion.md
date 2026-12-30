@@ -36,9 +36,11 @@ Retained responsibilities:
   credentials), `LiveChannel` (token in first frame, resume by sequence, resync snapshot,
   reconnect with backoff, 4401 -> revoked, 4403 -> remote denied), `Pairer`.
 - `android/app` - Keystore P-256 key (`KeystoreDeviceKey`, non-exportable), encrypted
-  credential store, QR scan (zxing) with paste fallback, Material 3 (dynamic colour) screens:
-  pairing/approval wait, dashboard, camera, vehicle, health, media, remote (WireGuard
-  parameters), device, diagnostics. The socket is held only while the activity is visible.
+  credential store, QR scan (zxing) with paste fallback, native Compose screens with a
+  SassyGlass `GlassSurface` layer: pairing/approval wait, Status, Health, Assistant,
+  Diagnostics, Recovery, and More. The socket is held only while the activity is visible.
+  The current paired shell has six reachable destinations; camera/media remain explicit
+  unavailable states and WireGuard values are display-only.
 - Camera preview, media browse/download/playback and any control are shown as **unavailable**:
   the A810 Lite protocol is unverified, and the app shows only what the gateway returns.
 
@@ -61,7 +63,8 @@ plugins where Google Maven is unreachable. Without `MISSASI_INTEROP_*` the inter
 
 No emulator or physical Android device has run the app: Keystore, QR scanning, camera
 permission, EncryptedSharedPreferences and the Compose UI are compiled in CI but untested at
-runtime. Remote (WireGuard) use from a phone is untested; the app displays tunnel parameters
+runtime. The local AndroidHarness environment cannot compile this change because only Java 21
+is available while the project requires a Java 17 toolchain. Remote (WireGuard) use from a phone is untested; the app displays tunnel parameters
 only and does not configure the VPN.
 
 ## Verified build status

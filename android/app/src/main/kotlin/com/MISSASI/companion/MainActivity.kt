@@ -21,7 +21,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -201,6 +203,23 @@ private fun PairedScreen(model: AppModel) {
 }
 
 @Composable
+private fun GlassSurface(
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.86f),
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        tonalElevation = 4.dp,
+        shadowElevation = 2.dp,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.28f)),
+        content = content,
+    )
+}
+
+@Composable
 private fun ConnectionBanner(live: LiveState) {
     val (text, error) = when (live) {
         LiveState.Idle -> "Not connected" to false
@@ -210,12 +229,12 @@ private fun ConnectionBanner(live: LiveState) {
         is LiveState.RemoteDenied -> "Remote access is disabled for this device." to true
         LiveState.Revoked -> "Device revoked" to true
     }
-    Card { Text(text, Modifier.padding(12.dp), color = if (error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface) }
+    GlassSurface(Modifier.fillMaxWidth()) { Text(text, Modifier.padding(12.dp), color = if (error) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface) }
 }
 
 @Composable
 private fun Section(title: String, rows: List<Pair<String, String>>) {
-    Card(Modifier.fillMaxWidth()) {
+    GlassSurface(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             if (rows.isEmpty()) Text("No data")
@@ -235,7 +254,7 @@ private fun flatten(value: kotlinx.serialization.json.JsonElement?, prefix: Stri
 private fun Scope(title: String, data: kotlinx.serialization.json.JsonElement?, unavailable: String?) {
     if (data == null) Section(title, listOf("State" to "Not provided by the gateway (scope not granted or not connected)"))
     else Section(title, flatten(data))
-    unavailable?.let { Card { Text(it, Modifier.padding(12.dp)) } }
+    unavailable?.let { GlassSurface(Modifier.fillMaxWidth()) { Text(it, Modifier.padding(12.dp)) } }
 }
 
 @Composable
@@ -259,13 +278,13 @@ private fun More(model: AppModel, ui: Ui, media: kotlinx.serialization.json.Json
 @Composable
 private fun PiTab(model: AppModel, ui: Ui) {
     LaunchedEffect(Unit) { model.refreshServices() }
-    Card(Modifier.fillMaxWidth()) {
+    GlassSurface(Modifier.fillMaxWidth()) {
         Text(
             "Service management uses a fixed list on the Pi. Restarting never touches the dashcam's own recording. Pi Desktop, files, packages, network and power controls are not available yet.",
             Modifier.padding(12.dp),
         )
     }
-    ui.opsNote?.let { Card { Text(it, Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error) } }
+    ui.opsNote?.let { GlassSurface(Modifier.fillMaxWidth()) { Text(it, Modifier.padding(12.dp), color = MaterialTheme.colorScheme.error) } }
     if (ui.services.isEmpty()) Section("Services", listOf("State" to "No data"))
     ui.services.forEach { (unit, state) ->
         Section(unit, listOf("State" to state))
@@ -307,7 +326,7 @@ private fun AssistantTab(model: AppModel, ui: Ui, live: LiveState) {
         val heard = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
         if (heard.isNullOrBlank()) voiceNote = "Nothing was heard." else { voiceNote = null; text = heard }
     }
-    Card(Modifier.fillMaxWidth()) {
+    GlassSurface(Modifier.fillMaxWidth()) {
         Text(
             if (reachable) "Connected to MISSASI. Ask for setup help or troubleshooting. Actions are never run from the phone."
             else com.MISSASI.gateway.LocalHelper.explain(true, live),
