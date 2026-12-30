@@ -335,10 +335,16 @@ class RemoteAccess:
         wanted = self._registry.wireguard_peers(self._network) if enabled else {}
         by_key = {key: dev for dev, (key, _) in wanted.items()}
         if code == 0:
-            dump = parse_dump(out)
-            report.update(
-                up=True, public_key=dump["public_key"], listen_port=dump["listen_port"]
-            )
+            try:
+                dump = parse_dump(out)
+            except ValueError:
+                report["problems"].append("unrecognised WireGuard dump")
+            else:
+                report.update(
+                    up=True,
+                    public_key=dump["public_key"],
+                    listen_port=dump["listen_port"],
+                )
             for peer in dump["peers"]:
                 handshake = peer["latest_handshake"]
                 report["peers"].append(
