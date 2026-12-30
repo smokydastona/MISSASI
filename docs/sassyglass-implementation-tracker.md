@@ -2,7 +2,7 @@
 
 ## Execution record
 
-- Starting SHA: `a100a38c50daaa126114b1c71d8024e4a79894bf`
+- Starting SHA: `755981934412dc7681166fe621eb865a5640c3b0`
 - Starting branch: `main`
 - Remote baseline: `origin/main` matched the starting SHA after `git fetch origin main`
 - Branch inventory at start: `main`, `origin/main`, `origin/HEAD -> origin/main`
@@ -25,6 +25,35 @@ The shipped archive `MISSASI/ui/resource-packs/missasi-default.zip` was inspecte
 - These sequences remain foundation art, not an approved production scene library; visual review and the requested 140-scene inventory are still blocked.
 - No approved editable mascot source, rig, reference sheet, vector logo family, or human visual review record exists.
 - Resource-pack generation is deterministic and the browser consumes bounded packaged frames, but the assets remain foundation art and not approved production art.
+
+## Simulator execution tracker
+
+Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
+
+| Simulator phase | Scope | State | Acceptance gate |
+|---|---|---|---|
+| 0 | Latest main audit and source inventory | completed | HEAD and origin/main both `7559819`; canonical dashboard, themes, resource ZIP, QML, Android, contracts, register, and CI inspected |
+| 1 | Simulator architecture and contracts | completed | Vite/TypeScript build, shared serializable session contracts, reducer with deterministic seed/tick, route shell, and failing-then-passing contract tests |
+| 2 | Canonical theme/resource synchronization | in progress | generated manifests with hashes, provenance, validation, and drift tests |
+| 3 | Shared SassyGlass primitives | pending | accessible, responsive, stateful primitives consuming generated tokens |
+| 4 | MISSASI OS simulator | pending | interactive lifecycle, home, apps, media, navigation, radio, phone, cameras, vehicle and power previews |
+| 5 | Rotary and automotive controls | pending | keyboard, touch, mouse, dual encoders, buttons, steering controls, long press |
+| 6 | MISSASI Remote simulator | pending | pairing lifecycle, six tabs, diagnostics and recovery previews |
+| 7 | Shared OS/companion session | pending | cross-mode state propagation and event visibility |
+| 8 | Design Studio and component playground | pending | inventory, state matrix, viewport lab, inspection |
+| 9 | Theme editor | pending | validated edit/import/export, undo/redo, persistence and contrast inspection |
+| 10 | Miss Sassy Animation Laboratory | pending | catalogue, player, timeline, provenance, reduced motion |
+| 11 | Animation quality gates | pending | decoded-frame, subject-motion, timing, loop, flashing, and missing-art reports |
+| 12 | Virtual hardware adapters | pending | deterministic state machines for all listed device families |
+| 13 | Engineering Laboratory | pending | hardware controls, diagnostics, inspectors, metric truthfulness and exports |
+| 14 | Fault injection and recovery | pending | reproducible faults with recovery or explicit limitation |
+| 15 | Deterministic scenarios | pending | all 30 scenarios with seeded playback and expected-versus-actual results |
+| 16 | Accessibility and automotive policies | pending | semantic controls, focus, contrast, reduced motion, driving restrictions |
+| 17 | Persistence and offline support | pending | versioned storage, migration, corruption recovery, service worker and reload control |
+| 18 | Browser and visual testing | pending | Playwright workflows and intentional deterministic screenshot baselines |
+| 19 | GitHub Pages build | pending | validated artifact deployment from authorized main runs under `/MISSASI/` |
+| 20 | Documentation and repository integration | pending | simulator docs, README link, inventory and tracker reconciliation |
+| 21 | Final verification | pending | simulator and existing checks run; diff reviewed; remote SHA and CI results verified |
 
 ## Phase matrix
 

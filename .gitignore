@@ -5,6 +5,8 @@ __pycache__/
 .pytest_cache/
 .coverage
 dist/
+simulator/node_modules/
+simulator/dist/
 build/
 .gradle/
 android/.gradle-home/
