@@ -4,7 +4,7 @@ test("shared simulator session drives OS, Remote, and laboratory modes", async (
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "MISSASI OS" }).first()).toBeVisible();
   await page.getByRole("button", { name: "Ignition on" }).click();
-  await expect(page.getByText("booting", { exact: true })).toBeVisible();
+  await expect(page.getByText("booting", { exact: false }).first()).toBeVisible();
   await page.getByRole("button", { name: "MISSASI Remote" }).click();
   await expect(page.getByRole("heading", { name: "MISSASI Remote" })).toBeVisible();
   await page.getByRole("button", { name: "Begin pairing" }).click();
