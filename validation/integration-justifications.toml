@@ -104,9 +104,6 @@ reason = "operator tool run with python -m; not imported by the service"
 [module."MISSASI.tools.research_corpus"]
 reason = "operator tool run with python -m; not imported by the service"
 
-[module."MISSASI.tools.resource_pack"]
-reason = "operator asset generator run with python -m; packaged data is served without importing the generator"
-
 [module."MISSASI.trailcurrent"]
 reason = "headless integration package; composed only when a TrailCurrent transport is configured"
 
