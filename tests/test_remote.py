@@ -49,8 +49,8 @@ class WireGuardTests(unittest.TestCase):
             RemoteState(self.dir / "gw"),
             "10.77.0.0/24",
             51820,
-            self.dir / "server.key",
-            self.dir / "wg.conf",
+            self.dir / "gw" / "server.key",
+            self.dir / "gw" / "wg.conf",
             runner=self._run,
             capture=self._capture,
         )
