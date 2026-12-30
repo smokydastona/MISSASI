@@ -11,6 +11,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from MISSASI.security.devices import (
     COLLECT_CONTEXT,
     REFRESH_CONTEXT,
+    b64d,
     b64e,
     enroll_message,
 )
