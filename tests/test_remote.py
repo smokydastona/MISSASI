@@ -1,5 +1,5 @@
-import contextlib
 import base64
+import contextlib
 import io
 import os
 import re
@@ -96,8 +96,12 @@ class WireGuardTests(unittest.TestCase):
         text = self.access.write_config()
         self.assertEqual(text.count("[Peer]"), 1)
         self.assertIn("AllowedIPs = 10.77.0.3/32", text)  # b keeps its address
-        self.assertEqual(stat.S_IMODE(os.stat(self.dir / "wg.conf").st_mode), 0o600)
-        self.assertEqual(stat.S_IMODE(os.stat(self.dir / "server.key").st_mode), 0o600)
+        self.assertEqual(
+            stat.S_IMODE(os.stat(self.dir / "gw" / "wg.conf").st_mode), 0o600
+        )
+        self.assertEqual(
+            stat.S_IMODE(os.stat(self.dir / "gw" / "server.key").st_mode), 0o600
+        )
         self.assertTrue(b)
 
     def test_only_remote_permitted_devices_with_keys_are_peers(self):
@@ -109,7 +113,7 @@ class WireGuardTests(unittest.TestCase):
         device = self.enrol("a")
         self.access.enable()
         self.assertTrue(RemoteState(self.dir / "gw").enabled())
-        self.assertIn(["wg-quick", "up", str(self.dir / "wg.conf")], self.calls)
+        self.assertIn(["wg-quick", "up", str(self.dir / "gw" / "wg.conf")], self.calls)
         key, address = self.registry.wireguard_peers("10.77.0.0/24")[device]
         self.dump = self.dump_text([(key, f"{address}/32", 0)])
         self.calls.clear()
@@ -152,10 +156,10 @@ class WireGuardTests(unittest.TestCase):
         from MISSASI.remote.wireguard import client_parameters, render_client_config
 
         device = self.enrol("a")
-        params = client_parameters(self.registry, "10.77.0.0/24", 51820, self.dir / "server.key", device)  # fmt: skip
+        params = client_parameters(self.registry, "10.77.0.0/24", 51820, self.dir / "gw" / "server.key", device)  # fmt: skip
         self.assertIsNone(params)  # server key not created until remote is set up
         self.access.write_config()
-        params = client_parameters(self.registry, "10.77.0.0/24", 51820, self.dir / "server.key", device)  # fmt: skip
+        params = client_parameters(self.registry, "10.77.0.0/24", 51820, self.dir / "gw" / "server.key", device)  # fmt: skip
         self.assertEqual(params["allowed_ips"], ["10.77.0.1/32"])
         text = render_client_config(params, "MISSASI.example")
         self.assertIn("AllowedIPs = 10.77.0.1/32", text)
@@ -185,7 +189,7 @@ class ServerKeyTests(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self._tmp.cleanup)
         self.dir = Path(self._tmp.name)
-        self.key_path = self.dir / "server.key"
+        self.key_path = self.dir / "gw" / "server.key"
 
     def test_ensure_server_key_creates_mode_0600(self):
         public = ensure_server_key(self.key_path)
@@ -232,7 +236,7 @@ class ServerKeyTests(unittest.TestCase):
             "10.77.0.0/24",
             51820,
             self.key_path,
-            self.dir / "wg.conf",
+            self.dir / "gw" / "wg.conf",
             runner=lambda cmd: 0,
             capture=lambda cmd: (0, ""),
         )
