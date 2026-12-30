@@ -27,6 +27,7 @@ COMPONENTS = {
     "android": "Android companion APK (debug-signed)",
     "os-image": "Raspberry Pi OS image (xz-compressed)",
     "deploy": "Installation scripts, systemd unit and example configuration",
+    "godwit": "Vendored TrailCurrent Godwit foundation snapshot",
 }
 
 

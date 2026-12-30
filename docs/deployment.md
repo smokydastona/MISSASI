@@ -37,7 +37,8 @@ curl --fail http://127.0.0.1:8080/api/v1/capabilities
 
 The installer archives the exact full commit into `/opt/MISSASI/releases/`,
 builds as the unprivileged `MISSASI` account, pins setuptools 78.1.1 and installs
-the local standard-library-only package without additional runtime dependencies.
+the local package with its declared `cryptography>=43` and `httpx>=0.27` runtime
+dependencies. Optional integrations remain disabled unless explicitly configured.
 It then removes source/build scratch and makes the release root-owned and
 non-writable by the service. It refuses unexpected accounts, symlinks, dependency
 manifests, and modified existing status configuration rather than guessing.

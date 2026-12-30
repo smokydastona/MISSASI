@@ -48,7 +48,7 @@ The shipped archive `MISSASI/ui/resource-packs/missasi-default.zip` was inspecte
 | 15 | Accessibility/safety | partial | semantic browser shell and reduced motion exist; responsive/driving profiles and Android UI tests missing |
 | 16 | Performance | unmeasured | no current physical-device or rendered frame-budget report |
 | 17 | Testing | partial | Python/resource/gateway tests exist; visual, animation, Compose and screenshot coverage missing |
-| 18 | Packaging | partial | wheel/resource and Android workflows exist; image dependency and bundle boundary issues require fixes |
+| 18 | Packaging | partial | wheel/resource and Android workflows exist; pi-gen dependency metadata now matches `pyproject.toml`, and release bundles now carry a named Godwit component; Yocto/image validation remains |
 | 19 | Documentation | partial | design/integration docs exist; several audit and Android claims need current-state reconciliation |
 | 20 | Final release audit | pending | requires final pushed SHA, applicable CI results, and explicit external blockers |
 

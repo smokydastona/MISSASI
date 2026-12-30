@@ -73,8 +73,9 @@ can switch camera power.
 MISSASI packages the visual dashboard contract through `MISSASI.ui.resource-packs/`; the
 PNG pack is UI-only and does not implement a hardware path.
 
-The host-only implementation uses Python's standard library at runtime. Python
-3.11+ is required. The development extra pins Ruff for formatting/linting; CI
+The package declares `cryptography>=43` for authenticated keys, TLS and gateway
+security and `httpx>=0.27` for optional media integrations. Python 3.11+ is required;
+the default loopback status path remains narrow and does not activate optional hardware. The development extra pins Ruff for formatting/linting; CI
 also compiles the package and runs `unittest` on Python 3.11 and 3.12. The
 read-only status server/UI and supervised installation resources are implemented.
 Camera operations, ESP32 firmware, and physical display integration remain

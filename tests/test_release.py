@@ -98,7 +98,7 @@ class ReleaseTests(unittest.TestCase):
             manifest = release.assemble(tmp / "a", tmp / "k.zip", "0.2.1", "abc")
             self.assertEqual(
                 set(release.missing(manifest)),
-                {"firmware", "android", "os-image", "deploy"},
+                {"firmware", "android", "os-image", "deploy", "godwit"},
             )
             self.assertEqual(
                 release.main(
