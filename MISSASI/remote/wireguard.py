@@ -345,23 +345,23 @@ class RemoteAccess:
                     public_key=dump["public_key"],
                     listen_port=dump["listen_port"],
                 )
-            for peer in dump["peers"]:
-                handshake = peer["latest_handshake"]
-                report["peers"].append(
-                    {
-                        **peer,
-                        "device_id": by_key.get(peer["public_key"]),
-                        "handshake_age_seconds": None
-                        if handshake is None
-                        else max(0, int(now - handshake)),
-                    }  # fmt: skip
-                )
-                if peer["public_key"] not in by_key:
-                    report["problems"].append("tunnel has a peer that is not an active permitted device")  # fmt: skip
-            live = {p["public_key"] for p in dump["peers"]}
-            for key, dev in by_key.items():
-                if key not in live:
-                    report["problems"].append(f"permitted device {dev} is missing from the tunnel")  # fmt: skip
+                for peer in dump["peers"]:
+                    handshake = peer["latest_handshake"]
+                    report["peers"].append(
+                        {
+                            **peer,
+                            "device_id": by_key.get(peer["public_key"]),
+                            "handshake_age_seconds": None
+                            if handshake is None
+                            else max(0, int(now - handshake)),
+                        }  # fmt: skip
+                    )
+                    if peer["public_key"] not in by_key:
+                        report["problems"].append("tunnel has a peer that is not an active permitted device")  # fmt: skip
+                live = {p["public_key"] for p in dump["peers"]}
+                for key, dev in by_key.items():
+                    if key not in live:
+                        report["problems"].append(f"permitted device {dev} is missing from the tunnel")  # fmt: skip
         if enabled and code != 0:
             report["problems"].append(
                 "remote access is enabled but the tunnel interface is down"
