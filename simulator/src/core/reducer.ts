@@ -31,7 +31,11 @@ export function createInitialSession(seed = 1): SessionState {
     gateway: { connection: "disconnected", sequence: 0 },
     vehicle: { ignition: false, gear: "park", speedKph: 0, batteryVoltage: 12.6 },
     os: { screen: "home", camera: initialCamera },
-    companion: { screen: "status" },
+    companion: { screen: "status", pairing: "unpaired" },
+    media: { playing: false, source: "local", track: 0, audioFocus: "none" },
+    phone: { call: "idle", contact: null },
+    navigation: { status: "idle", destination: null, distanceRemainingKm: null },
+    controls: { volume: 35, lastInput: null },
     evidence: { classification: "simulated", capabilities: CAPABILITIES },
     diagnostics: [],
   };
@@ -146,6 +150,68 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
         "camera.recovered",
         "Simulated camera recovered",
       );
+
+    case "media.play":
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, playing: true, audioFocus: "media" } }, "media.playing", "Local demonstration media started");
+
+    case "media.pause":
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, playing: false, audioFocus: "none" } }, "media.paused", "Local demonstration media paused");
+
+    case "media.next":
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, track: ticked.media.track + 1, playing: true, audioFocus: "media" } }, "media.next", "Advanced to the next synthetic track");
+
+    case "media.previous":
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, track: Math.max(0, ticked.media.track - 1), playing: true, audioFocus: "media" } }, "media.previous", "Returned to the previous synthetic track");
+
+    case "phone.incoming": {
+      const contact = typeof event.payload.contact === "string" && event.payload.contact.trim() ? event.payload.contact.trim() : "Synthetic contact";
+      return withDiagnostic({ ...ticked, phone: { call: "ringing", contact }, media: { ...ticked.media, playing: false, audioFocus: "call" } }, "phone.incoming", `Incoming simulated call from ${contact}`);
+    }
+
+    case "phone.accept":
+      if (ticked.phone.call !== "ringing") return reject(ticked, "phone.accept requires a ringing simulated call");
+      return withDiagnostic({ ...ticked, phone: { ...ticked.phone, call: "active" } }, "phone.active", "Simulated call accepted");
+
+    case "phone.end":
+      return withDiagnostic({ ...ticked, phone: { call: "ended", contact: null }, media: { ...ticked.media, audioFocus: "none" } }, "phone.ended", "Simulated call ended");
+
+    case "navigation.start": {
+      const destination = typeof event.payload.destination === "string" && event.payload.destination.trim() ? event.payload.destination.trim() : "Demo destination";
+      return withDiagnostic({ ...ticked, navigation: { status: "navigating", destination, distanceRemainingKm: 12.4 }, os: { ...ticked.os, screen: "navigation", camera: initialCamera } }, "navigation.started", `Synthetic route started to ${destination}`);
+    }
+
+    case "navigation.cancel":
+      return withDiagnostic({ ...ticked, navigation: { status: "idle", destination: null, distanceRemainingKm: null } }, "navigation.cancelled", "Synthetic route cancelled");
+
+    case "gps.loss":
+      return withDiagnostic({ ...ticked, navigation: { ...ticked.navigation, status: "gps-unavailable" } }, "navigation.gps-lost", "Synthetic GPS signal lost; route state retained", "warning");
+
+    case "gps.recover":
+      return withDiagnostic({ ...ticked, navigation: { ...ticked.navigation, status: ticked.navigation.destination ? "navigating" : "idle" } }, "navigation.gps-recovered", "Synthetic GPS signal recovered");
+
+    case "pairing.begin":
+      return withDiagnostic({ ...ticked, companion: { ...ticked.companion, pairing: "waiting-approval" } }, "pairing.waiting-approval", "Synthetic pairing invitation is waiting for administrator approval");
+
+    case "pairing.approve":
+      if (ticked.companion.pairing !== "waiting-approval") return reject(ticked, "pairing.approve requires a pending synthetic invitation");
+      return withDiagnostic({ ...ticked, companion: { ...ticked.companion, pairing: "paired" }, gateway: { connection: "connected", sequence: ticked.gateway.sequence + 1 } }, "pairing.approved", "Synthetic companion pairing approved");
+
+    case "pairing.reject":
+      if (ticked.companion.pairing !== "waiting-approval") return reject(ticked, "pairing.reject requires a pending synthetic invitation");
+      return withDiagnostic({ ...ticked, companion: { ...ticked.companion, pairing: "rejected" } }, "pairing.rejected", "Synthetic companion pairing rejected", "warning");
+
+    case "control.rotate": {
+      const control = typeof event.payload.control === "string" ? event.payload.control : "unknown";
+      const delta = typeof event.payload.delta === "number" && Number.isFinite(event.payload.delta) ? Math.trunc(event.payload.delta) : 0;
+      if (control !== "volume_encoder" && control !== "menu_encoder") return reject(ticked, "unsupported virtual control");
+      return withDiagnostic({ ...ticked, controls: { volume: control === "volume_encoder" ? Math.max(0, Math.min(100, ticked.controls.volume + delta)) : ticked.controls.volume, lastInput: control } }, "control.rotate", `${control} rotated by ${delta}`);
+    }
+
+    case "control.press": {
+      const control = typeof event.payload.control === "string" ? event.payload.control : "unknown";
+      if (!["volume_encoder", "menu_encoder", "home", "back", "mute", "steering_wheel"].includes(control)) return reject(ticked, "unsupported virtual control");
+      return withDiagnostic({ ...ticked, controls: { ...ticked.controls, lastInput: control }, os: { ...ticked.os, screen: control === "home" ? "home" : ticked.os.screen } }, "control.press", `${control} pressed`);
+    }
 
     case "scenario.tick":
       return withDiagnostic(ticked, "scenario.tick", "Deterministic simulation tick advanced");

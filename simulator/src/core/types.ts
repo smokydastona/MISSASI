@@ -31,6 +31,22 @@ export interface SessionEvent {
     | "gateway.disconnect"
     | "camera.failure"
     | "camera.recover"
+    | "media.play"
+    | "media.pause"
+    | "media.next"
+    | "media.previous"
+    | "phone.incoming"
+    | "phone.accept"
+    | "phone.end"
+    | "navigation.start"
+    | "navigation.cancel"
+    | "gps.loss"
+    | "gps.recover"
+    | "pairing.begin"
+    | "pairing.approve"
+    | "pairing.reject"
+    | "control.rotate"
+    | "control.press"
     | "scenario.tick";
   readonly payload: Readonly<Record<string, unknown>>;
 }
@@ -63,6 +79,26 @@ export interface SessionState {
   };
   readonly companion: {
     readonly screen: "status" | "health" | "assistant" | "diagnostics" | "recovery" | "more";
+    readonly pairing: "unpaired" | "waiting-approval" | "paired" | "rejected";
+  };
+  readonly media: {
+    readonly playing: boolean;
+    readonly source: "local" | "usb" | "radio" | "bluetooth";
+    readonly track: number;
+    readonly audioFocus: "none" | "media" | "navigation" | "call";
+  };
+  readonly phone: {
+    readonly call: "idle" | "ringing" | "active" | "ended";
+    readonly contact: string | null;
+  };
+  readonly navigation: {
+    readonly status: "idle" | "routing" | "navigating" | "gps-unavailable" | "arrived";
+    readonly destination: string | null;
+    readonly distanceRemainingKm: number | null;
+  };
+  readonly controls: {
+    readonly volume: number;
+    readonly lastInput: string | null;
   };
   readonly evidence: {
     readonly classification: "simulated";
