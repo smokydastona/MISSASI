@@ -10,7 +10,7 @@ test("shared simulator session drives OS, Remote, and laboratory modes", async (
   await page.getByRole("button", { name: "Begin pairing" }).click();
   await expect(page.getByText("waiting approval", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Design Studio" }).click();
-  await expect(page.getByRole("heading", { name: "Design Studio" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Design Studio" }).first()).toBeVisible();
 });
 
 test("theme selection remains local and visible", async ({ page }) => {
