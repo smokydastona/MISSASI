@@ -224,7 +224,10 @@ class EcdsaSignatureTests(unittest.TestCase):
         self.assertIsInstance(key.curve, ec.SECP256R1)
 
     def test_enrollment_signature_verifies_with_registered_public_key(self):
-        message = b"MISSASI-enroll-v1\neid-1\nchallenge-1\nPhone\n" + self.key.public.encode("ascii")
+        message = (
+            b"MISSASI-enroll-v1\neid-1\nchallenge-1\nPhone\n"
+            + self.key.public.encode("ascii")
+        )
         signature = self.key.sign(message)
         self.assertTrue(verify_signature(self.key.public, message, signature))
 
