@@ -1,0 +1,223 @@
+{
+  "capabilities": [
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "camera_control",
+      "implementation": "blocked",
+      "missing": "A810 Lite transport, pairing/auth, and command evidence (E3 capture)",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_camera.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "live_preview",
+      "implementation": "blocked",
+      "missing": "Observed A810 Lite stream URL, codec and auth; buffer and metrics are implemented",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_video_buffer.py",
+        "tests/test_api_routes.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "media_access",
+      "implementation": "partial",
+      "missing": "Camera file listing/download protocol; local library is implemented",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_media_library.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "vehicle_power_coordination",
+      "implementation": "partial",
+      "missing": "Verified ESP32-S3 board revision, pinout and bench electrical test",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_vehicle_link.py",
+        "tests/test_vehicle_protocol.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "audio_routing",
+      "implementation": "partial",
+      "missing": "Concrete PipeWire/WirePlumber adapter and hardware output validation",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py",
+        "tests/test_platform_contracts.py",
+        "tests/test_audio_service.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "platform_state_contracts",
+      "implementation": "complete",
+      "missing": "",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_platform_contracts.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "terrestrial_radio",
+      "implementation": "blocked",
+      "missing": "SI4735 controller selection, tuner wiring, and bench reception test",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "offline_navigation",
+      "implementation": "blocked",
+      "missing": "Map renderer, routing engine, GPS receiver, spoken directions, and offline map validation",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py",
+        "tests/test_navigation_service.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "phone_projection",
+      "implementation": "blocked",
+      "missing": "Actual Android Auto and CarPlay transport, telephony adapter, and phone compatibility test",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py",
+        "tests/test_projection.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "parking_camera",
+      "implementation": "blocked",
+      "missing": "Verified camera input, reverse trigger, low-latency path, and stale-frame handling",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py",
+        "tests/test_api_routes.py",
+        "tests/test_parking_camera.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "surround_view",
+      "implementation": "blocked",
+      "missing": "Physical four-camera calibration, synchronization, stitching, and performance validation",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py",
+        "tests/test_surround.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "vehicle_observation",
+      "implementation": "partial",
+      "missing": "Bench validation of passive OBD-II/CAN observation and vehicle-specific decoding",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_vehicle_link.py",
+        "tests/test_vehicle_protocol.py",
+        "tests/test_simulated_vehicle.py",
+        "tests/test_vehicle_diagnostics_power.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "physical_controls",
+      "implementation": "blocked",
+      "missing": "Rotary-control firmware, steering-wheel input path, and physical input test",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py",
+        "tests/test_hmi.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": true,
+      "id": "power_supervision",
+      "implementation": "partial",
+      "missing": "Verified ESP32 board revision, protected ignition sensing, brownout, watchdog, and shutdown test",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_vehicle_link.py",
+        "tests/test_vehicle_protocol.py",
+        "tests/test_simulated_vehicle.py",
+        "tests/test_vehicle_diagnostics_power.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "update_rollback",
+      "implementation": "blocked",
+      "missing": "Selected image update system with signed artifacts and interrupted-update rollback test",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py",
+        "tests/test_release.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "ai_intent_gateway",
+      "implementation": "partial",
+      "missing": "Authenticated typed local intent API that remains unavailable without the AI computer and cannot issue arbitrary vehicle writes",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_capability_register.py",
+        "tests/test_approvals.py",
+        "tests/test_intents.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "read_only_api",
+      "implementation": "complete",
+      "missing": "",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_api_routes.py"
+      ]
+    },
+    {
+      "evidence": "E0",
+      "hardware": false,
+      "id": "research_corpus",
+      "implementation": "complete",
+      "missing": "",
+      "source": "validation/register.toml",
+      "tests": [
+        "tests/test_research_corpus.py"
+      ]
+    }
+  ],
+  "classification": "NOT PRODUCTION READY",
+  "schemaVersion": 1
+}

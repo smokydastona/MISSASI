@@ -1,0 +1,13 @@
+{
+  "branch": "main",
+  "commit": "6cdb530c70f0d2e2467854ce0e763986cd78c3f8",
+  "repository": "smokydastona/MISSASI",
+  "schemaVersion": 1,
+  "simulatorVersion": "0.1.0",
+  "sources": [
+    "MISSASI/ui/themes/builtin",
+    "MISSASI/ui/resource-packs/missasi-default.zip",
+    "validation/register.toml",
+    "missasi/godwit/hmi/qml/DemoData.js"
+  ]
+}

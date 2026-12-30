@@ -1,0 +1,132 @@
+{
+  "androidTabs": [
+    "status",
+    "health",
+    "assistant",
+    "diagnostics",
+    "recovery",
+    "more"
+  ],
+  "applications": [
+    {
+      "icon": "navigate",
+      "id": "nav",
+      "name": "Navigation",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "trail-sign",
+      "id": "trails",
+      "name": "Trails",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "musical-notes",
+      "id": "media",
+      "name": "Media",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "radio",
+      "id": "radio",
+      "name": "Radio",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "airplane",
+      "id": "aircraft",
+      "name": "Aircraft",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "boat",
+      "id": "ships",
+      "name": "Ships",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "partly-sunny",
+      "id": "weather",
+      "name": "Weather Radio",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "thermometer",
+      "id": "climate",
+      "name": "Climate",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "call",
+      "id": "phone",
+      "name": "Phone",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "battery-charging",
+      "id": "energy",
+      "name": "Energy",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "water",
+      "id": "water",
+      "name": "Water Tanks",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "speedometer",
+      "id": "level",
+      "name": "Leveling",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "flag",
+      "id": "track",
+      "name": "Track",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "bulb",
+      "id": "lights",
+      "name": "Lighting",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "color-palette",
+      "id": "ambient",
+      "name": "Ambient",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "videocam",
+      "id": "cams",
+      "name": "Cameras",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "images",
+      "id": "pictures",
+      "name": "Pictures",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "film",
+      "id": "videos",
+      "name": "Videos",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    },
+    {
+      "icon": "settings",
+      "id": "settings",
+      "name": "Settings",
+      "source": "missasi/godwit/hmi/qml/DemoData.js"
+    }
+  ],
+  "qmlDirectories": [],
+  "schemaVersion": 1,
+  "sources": [
+    "missasi/godwit/hmi/qml/DemoData.js",
+    "missasi/godwit/hmi/qml/apps"
+  ]
+}

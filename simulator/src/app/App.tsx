@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ReactElement } from "react";
 import { simulationStore, useSimulationState } from "../core/store";
+import { applyTheme, loadThemeManifest, type ThemeManifestEntry } from "../adapters/manifest";
 import type { SessionEvent } from "../core/types";
 import "../styles/app.css";
 
@@ -58,7 +59,22 @@ function LaboratoryMode({ mode }: { mode: Exclude<Mode, "os" | "companion"> }): 
 
 export function App(): ReactElement {
   const [mode, setMode] = useState<Mode>("os");
+  const [themes, setThemes] = useState<readonly ThemeManifestEntry[]>([]);
+  const [themeId, setThemeId] = useState("midnight-sassy");
   const state = useSimulationState();
+  useEffect(() => {
+    loadThemeManifest().then((manifest) => {
+      setThemes(manifest.themes);
+      const selected = manifest.themes.find((theme) => theme.id === themeId) ?? manifest.themes[0];
+      if (selected) applyTheme(selected);
+    }).catch(() => setThemes([]));
+  }, [themeId]);
+  const changeTheme = (id: string): void => {
+    const selected = themes.find((theme) => theme.id === id);
+    if (!selected) return;
+    setThemeId(id);
+    applyTheme(selected);
+  };
   const modeLabel = useMemo(() => MODES.find((item) => item.id === mode)?.label ?? mode, [mode]);
-  return <div className="app-shell"><aside className="sidebar"><div className="brand"><span className="brand-mark">M</span><div><strong>MISSASI</strong><small>Interactive Simulator</small></div></div><nav aria-label="Simulator modes">{MODES.map((item) => <button key={item.id} className={mode === item.id ? "active" : ""} onClick={() => setMode(item.id)}><span>{item.eyebrow}</span><b>{item.label}</b></button>)}</nav><div className="sidebar-note"><strong>Simulation boundary</strong><p>Every reading, device, route, camera, and companion session is synthetic.</p></div></aside><main><header className="global-header"><div><span className="device-kicker">MISSASI / BROWSER LAB</span><h1>{modeLabel}</h1></div><div className="global-actions"><button onClick={() => dispatch(state.vehicle.ignition ? "ignition.off" : "ignition.on")}>{state.vehicle.ignition ? "Ignition off" : "Ignition on"}</button><button onClick={() => simulationStore.reset()}>Reset session</button></div></header><div className="status-strip"><StatusPill label="Lifecycle" value={state.lifecycle} tone={state.lifecycle === "ready" ? "success" : "warning"} /><StatusPill label="Gateway" value={state.gateway.connection} /><StatusPill label="Vehicle" value={`${state.vehicle.gear} · ${state.vehicle.speedKph} km/h`} /><StatusPill label="Clock" value={`tick ${state.clock.tick}`} /></div>{mode === "os" ? <OsMode /> : mode === "companion" ? <CompanionMode /> : <LaboratoryMode mode={mode} />}<section className="event-log" aria-labelledby="event-log-title"><div className="panel-heading"><h2 id="event-log-title">Session events</h2><span>{state.evidence.classification.toUpperCase()} · no hardware evidence promotion</span></div>{state.diagnostics.slice(-4).reverse().map((entry) => <div className="event-row" key={entry.id}><span>{entry.sequence.toString().padStart(2, "0")}</span><b>{entry.type}</b><small>{entry.detail}</small></div>)}</section></main></div>;
+  return <div className="app-shell"><aside className="sidebar"><div className="brand"><span className="brand-mark">M</span><div><strong>MISSASI</strong><small>Interactive Simulator</small></div></div><nav aria-label="Simulator modes">{MODES.map((item) => <button key={item.id} className={mode === item.id ? "active" : ""} onClick={() => setMode(item.id)}><span>{item.eyebrow}</span><b>{item.label}</b></button>)}</nav><div className="sidebar-note"><strong>Simulation boundary</strong><p>Every reading, device, route, camera, and companion session is synthetic.</p></div></aside><main><header className="global-header"><div><span className="device-kicker">MISSASI / BROWSER LAB</span><h1>{modeLabel}</h1></div><div className="global-actions"><label className="theme-picker">Theme<select value={themeId} onChange={(event) => changeTheme(event.target.value)} disabled={themes.length === 0}>{themes.map((theme) => <option key={theme.id} value={theme.id}>{theme.name}</option>)}</select></label><button onClick={() => dispatch(state.vehicle.ignition ? "ignition.off" : "ignition.on")}>{state.vehicle.ignition ? "Ignition off" : "Ignition on"}</button><button onClick={() => simulationStore.reset()}>Reset session</button></div></header><div className="status-strip"><StatusPill label="Lifecycle" value={state.lifecycle} tone={state.lifecycle === "ready" ? "success" : "warning"} /><StatusPill label="Gateway" value={state.gateway.connection} /><StatusPill label="Vehicle" value={`${state.vehicle.gear} · ${state.vehicle.speedKph} km/h`} /><StatusPill label="Clock" value={`tick ${state.clock.tick}`} /></div>{mode === "os" ? <OsMode /> : mode === "companion" ? <CompanionMode /> : <LaboratoryMode mode={mode} />}<section className="event-log" aria-labelledby="event-log-title"><div className="panel-heading"><h2 id="event-log-title">Session events</h2><span>{state.evidence.classification.toUpperCase()} · no hardware evidence promotion</span></div>{state.diagnostics.slice(-4).reverse().map((entry) => <div className="event-row" key={entry.id}><span>{entry.sequence.toString().padStart(2, "0")}</span><b>{entry.type}</b><small>{entry.detail}</small></div>)}</section></main></div>;
 }
