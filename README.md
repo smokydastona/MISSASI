@@ -23,6 +23,17 @@ The optional Android application is **MISSASI Remote**, a secure remote companio
 and recovery client for the authenticated gateway. It is not a second head unit;
 the Raspberry Pi owns the complete in-vehicle experience.
 
+## MISSASI Interactive Simulator
+
+A browser-based interactive simulation of the MISSASI head unit and MISSASI Remote
+companion is published from `main` via GitHub Pages:
+
+- https://smokydastona.github.io/MISSASI/
+
+The simulator is a development, demonstration, design-validation and testing
+environment only. It does not verify hardware, and it does not promote any
+capability evidence level. Source lives under `simulator/`.
+
 ## Current status
 
 The repository contains a Python service foundation, loopback-only read-only

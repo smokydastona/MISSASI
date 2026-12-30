@@ -6,6 +6,7 @@ import type { SessionEvent } from "../core/types";
 import { StatusBadge } from "../components/primitives";
 import { animationFramePath, nextFrame } from "../modes/animation/catalog";
 import { scenarioCatalog } from "../scenarios/runner";
+import { decodePreferences, encodePreferences, type SimulatorPreferences } from "../core/persistence";
 import "../styles/app.css";
 
 type Mode = "os" | "companion" | "design" | "animation" | "engineering";
@@ -90,6 +91,14 @@ export function App(): ReactElement {
   const [themes, setThemes] = useState<readonly ThemeManifestEntry[]>([]);
   const [themeId, setThemeId] = useState("midnight-sassy");
   const state = useSimulationState();
+  useEffect(() => {
+    const saved = decodePreferences(localStorage.getItem("missasi-simulator-preferences") ?? "");
+    if (saved) { setThemeId(saved.themeId); setMode(saved.mode); }
+  }, []);
+  useEffect(() => {
+    const preferences: SimulatorPreferences = { version: 1, themeId, mode, reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches, viewport: { width: window.innerWidth, height: window.innerHeight } };
+    localStorage.setItem("missasi-simulator-preferences", encodePreferences(preferences));
+  }, [mode, themeId]);
   useEffect(() => {
     loadThemeManifest().then((manifest) => {
       setThemes(manifest.themes);
