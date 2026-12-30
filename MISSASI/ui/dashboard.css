@@ -37,7 +37,8 @@ body::before {
 .app-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-radius: calc(var(--MISSASI-radius, 1rem) * 1.25); }
 .brand-lockup { display: flex; align-items: center; gap: .85rem; }
 .mascot-badge { width: 4.8rem; height: 4.8rem; flex: 0 0 auto; border: 1px solid #ff86c577; border-radius: 1.5rem; padding: .3rem; background: linear-gradient(145deg, #35132f, #242940); box-shadow: 0 .6rem 1.5rem #ff4fa326; }
-.mascot-badge svg { display: block; width: 100%; height: 100%; }
+.mascot-badge svg, .mascot-badge img { display: block; width: 100%; height: 100%; border-radius: 1rem; object-fit: cover; }
+.mascot-badge img[hidden] { display: none; }
 .pig-skin { fill: #ffb6d5; stroke: #e92789; stroke-width: 2; }
 .pig-ear { stroke-linejoin: round; }
 .pig-eye { fill: #35132f; }

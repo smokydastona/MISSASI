@@ -14,20 +14,35 @@ import logging
 import socket
 import threading
 import time
+from collections.abc import Awaitable, Callable
 from datetime import datetime, timezone
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
-from typing import Awaitable, Callable
 from urllib.parse import parse_qs
+from zipfile import ZipFile
 
-from MISSASI.core.capabilities import Capability, INITIAL_CAPABILITIES
+from MISSASI.core.capabilities import INITIAL_CAPABILITIES, Capability
 from MISSASI.core.events import EventBus
 from MISSASI.media.library import LocalMediaLibrary, MediaError
 from MISSASI.media.source import Track
 from MISSASI.services.health import collect_host_health
+from MISSASI.tools.resource_pack import ANIMATIONS
 from MISSASI.ui.theme import load_theme
 
 logger = logging.getLogger(__name__)
+
+
+@lru_cache(maxsize=1)
+def _packaged_animation_frames() -> dict[str, bytes]:
+    resource = files("MISSASI.ui").joinpath("resource-packs/missasi-default.zip")
+    with resource.open("rb") as stream, ZipFile(stream) as archive:
+        return {
+            name: archive.read(name)
+            for name in archive.namelist()
+            if name.startswith("animations/") and name.endswith(".png")
+        }
+
 
 try:
     _MISSASI_VERSION = importlib.metadata.version("MISSASI")
@@ -261,6 +276,29 @@ class MISSASIApiService:
                         theme.css().encode("utf-8"),
                         "text/css; charset=utf-8",
                     )
+                    return
+                if path.startswith("/static/animations/"):
+                    parts = path.split("/")
+                    if len(parts) == 5 and parts[4].endswith(".png"):
+                        scene = parts[3]
+                        frame_text = parts[4][:-4].removeprefix("frame-")
+                        try:
+                            frame = int(frame_text)
+                        except ValueError:
+                            frame = -1
+                        animation = ANIMATIONS.get(scene)
+                        if animation is not None and 0 <= frame < animation[0]:
+                            asset_name = f"animations/{scene}/frame-{frame:02d}.png"
+                            try:
+                                body = _packaged_animation_frames()[asset_name]
+                            except (KeyError, OSError, ValueError):
+                                self._send_json(
+                                    404, {"error": "animation_frame_missing"}
+                                )
+                            else:
+                                self._send(200, body, "image/png")
+                            return
+                    self._send_json(404, {"error": "animation_frame_not_found"})
                     return
                 if path.startswith("/api/v1/media/") and len(path) > 14:
                     self._send_media(path[len("/api/v1/media/") :])

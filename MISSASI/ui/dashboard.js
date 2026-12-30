@@ -30,11 +30,51 @@ const FETCH_TIMEOUT_MS = 5000;
 let lastSuccessAt = null;
 let refreshing = false;
 let activeScreen = "main";
+let mascotAnimationTimer = null;
+const MASCOT_ANIMATIONS = {
+  loading: ["loading-spinner", 12, 12],
+  connected: ["status-pulse", 6, 8],
+  stale: ["stale-pulse", 6, 8],
+  offline: ["stale-pulse", 6, 8],
+};
+
 function setMascotScene(scene, label) {
   const mascot = document.querySelector("#miss-sassy");
   if (!mascot) return;
   mascot.dataset.scene = scene;
   if (label) mascot.setAttribute("aria-label", `Miss Sassy: ${label}`);
+
+  window.clearInterval(mascotAnimationTimer);
+  mascotAnimationTimer = null;
+  const frame = document.querySelector("#miss-sassy-frame");
+  const fallback = mascot.querySelector("svg");
+  const animation = MASCOT_ANIMATIONS[scene];
+  if (!frame || !fallback || !animation) {
+    if (frame) frame.hidden = true;
+    fallback?.removeAttribute("hidden");
+    return;
+  }
+
+  const [name, frameCount, fps] = animation;
+  let index = 0;
+  const showFrame = () => {
+    frame.src = `/static/animations/${name}/frame-${String(index).padStart(2, "0")}.png`;
+    index = (index + 1) % frameCount;
+  };
+  frame.onerror = () => {
+    frame.hidden = true;
+    fallback.removeAttribute("hidden");
+    window.clearInterval(mascotAnimationTimer);
+    mascotAnimationTimer = null;
+  };
+  frame.onload = () => {
+    frame.hidden = false;
+    fallback.setAttribute("hidden", "");
+  };
+  showFrame();
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    mascotAnimationTimer = window.setInterval(showFrame, 1000 / fps);
+  }
 }
 
 function capabilityByName(capabilities, name) {

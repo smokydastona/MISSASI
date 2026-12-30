@@ -7,6 +7,7 @@ import unittest
 import zipfile
 import zlib
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 from MISSASI.api.app import MISSASIApiService
@@ -132,3 +133,39 @@ class ResourcePackApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(payload.startswith(b"PK"))
         with zipfile.ZipFile(io.BytesIO(payload)) as archive:
             self.assertIn("manifest.toml", archive.namelist())
+
+    async def test_packaged_animation_frame_is_served(self) -> None:
+        service = MISSASIApiService(port=0)
+        await service.start()
+        try:
+            response = await asyncio.to_thread(
+                lambda: urlopen(
+                    f"http://127.0.0.1:{service.bound_port}"
+                    "/static/animations/status-pulse/frame-00.png"
+                )
+            )
+            payload = await asyncio.to_thread(response.read)
+        finally:
+            await service.stop()
+        self.assertEqual(response.status, 200)
+        self.assertEqual(response.headers.get_content_type(), "image/png")
+        self.assertTrue(payload.startswith(PNG_SIGNATURE))
+
+    async def test_packaged_animation_path_is_bounded(self) -> None:
+        service = MISSASIApiService(port=0)
+        await service.start()
+        try:
+            try:
+                await asyncio.to_thread(
+                    lambda: urlopen(
+                        f"http://127.0.0.1:{service.bound_port}"
+                        "/static/animations/../../pyproject.toml"
+                    )
+                )
+            except HTTPError as error:
+                self.assertEqual(error.code, 404)
+                error.close()
+            else:
+                self.fail("path traversal unexpectedly returned a response")
+        finally:
+            await service.stop()

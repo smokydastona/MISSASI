@@ -15,10 +15,10 @@ Status vocabulary: `existing-compliant`, `redesign`, `defective`, `missing`, `ob
 | Dashboard styling | Browser | `MISSASI/ui/dashboard.css` | Flat dark cards, single mobile breakpoint, sticky tabs | redesign | SassyGlass shell, states, focus, reduced motion, driving-safe simplification |
 | Theme loader | Browser/backend | `MISSASI/ui/theme.py` | Validated TOML emits CSS variables; unsafe IDs/paths fall back to packaged default | existing-compliant / redesign | Preserve safe local fonts and raw CSS/HTML/JS rejection; add versioned tokens |
 | Default theme | Browser/backend | `MISSASI/ui/themes/default/theme.toml` | One dark theme | missing | Add seven validated themes while retaining `default` compatibility |
-| Static resource delivery | Backend | `MISSASI/api/app.py` | Serves HTML, CSS, JS, theme CSS, and `/static/missasi-default.zip` | existing-compliant | Keep route and content contract; add safe resource metadata only |
+| Static resource delivery | Backend | `MISSASI/api/app.py` | Serves HTML, CSS, JS, theme CSS, ZIP pack, and bounded packaged animation-frame routes | existing-compliant | Keep route and content contract; add safe resource metadata and consumer references |
 | Resource generator | Python | `MISSASI/tools/resource_pack.py` | Generates primitive PNGs and declared animation frames; animation names fall through static drawing | defective | Meaningful frame generation, decoded hashes, manifest schema, deterministic ZIP |
-| Resource archive | Python package | `MISSASI/ui/resource-packs/missasi-default.zip` | Packaged visual contract, not consumed by live DOM | redesign | Add safe consumer references and maintain visual-only semantics |
-| Resource tests | Python | `tests/test_resource_pack.py` | Checks archive names, PNG signatures, delivery | redesign | Add pixel duplicate/near-duplicate, playback reference, safety, reproducibility checks |
+| Resource archive | Python package | `MISSASI/ui/resource-packs/missasi-default.zip` | Packaged visual contract consumed by loopback dashboard frame routes | existing-compliant / redesign | Extend safe consumers without adding executable behavior |
+| Resource tests | Python | `tests/test_resource_pack.py` | Checks archive names, PNG signatures, decoded movement, playback delivery, bounds, and reproducibility | existing-compliant / redesign | Extend subject-aware motion and runtime integration coverage |
 | Theme tests | Python | `tests/test_theme.py` | Checks user theme parsing, fallback, route/CSS | redesign | Cover seven built-ins, token version migration, contrast metadata |
 | Main dashboard screen | Browser | `index.html`, `dashboard.js` | Health/capability summary and preview container | redesign | Glass hero, truthful metrics, mascot never obscures critical information |
 | Camera screen | Browser | `index.html`, `dashboard.js` | Capability, settings, recording state cards | redesign | Explicit blocked/not-verified states; no camera protocol or control invention |
@@ -68,7 +68,7 @@ Status vocabulary: `existing-compliant`, `redesign`, `defective`, `missing`, `ob
 
 - Phase 0 branch policy and baseline were verified against `origin/main` at `72ea9dadd12fe0bddda2be207f1e6a8cac54895a`.
 - The resource generator has scene-specific mascot motion for four shipped identifiers, decoded-pixel validation, and deterministic ZIP packaging covered by focused tests.
-- The loopback dashboard now drives Miss Sassy scene states from real refresh outcomes: loading, connected, stale, and offline. Reduced-motion CSS remains the fallback.
+- The loopback dashboard drives Miss Sassy scene states from real refresh outcomes: loading, connected, stale, and offline. It now consumes packaged PNG animation frames through bounded loopback routes, with inline SVG fallback and reduced-motion support.
 - This milestone does not claim completion of the 186-scene production library, Android runtime validation, or physical automotive acceptance.
 
 ## Known blockers and limitations

@@ -39,7 +39,7 @@
   "known_defects": [
     {"id":"animation-fallback","path":"MISSASI/tools/resource_pack.py","lines":"60-269","description":"The shipped four animation identifiers have dedicated procedural branches and shared Miss Sassy actions. The 186-scene production library remains incomplete and tracked separately; production art approval is external."},
     {"id":"non-reproducible-zip-risk","path":"MISSASI/tools/resource_pack.py","lines":"388-403","description":"Resolved in the current generator with explicit ZipInfo timestamps, permissions and compression settings; reproducibility remains covered by tests."},
-    {"id":"pack-not-consumed","path":"MISSASI/ui/index.html, MISSASI/ui/dashboard.css, MISSASI/ui/dashboard.js","description":"Dashboard consumes the shared mascot scene contract for live refresh-state animation. Packaged PNG playback is not yet wired into browser, Godwit or Android runtime adapters."},
+    {"id":"pack-not-consumed","path":"MISSASI/api/app.py, MISSASI/ui/index.html, MISSASI/ui/dashboard.css, MISSASI/ui/dashboard.js","description":"Resolved for the loopback dashboard: bounded animation-frame routes serve the packaged PNG resources and dashboard scene states play them with an inline SVG fallback. Godwit and Android adapters remain pending."},
     {"id":"cross-platform-themes","path":"MISSASI/ui/theme.py, MISSASI/ui/themes/builtin/, android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt","description":"Seven validated browser/backend manifests exist, but Android Compose and Godwit adapters plus a functional theme studio remain incomplete."}
   ],
   "external_blockers": [
