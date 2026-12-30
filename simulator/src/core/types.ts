@@ -47,6 +47,8 @@ export interface SessionEvent {
     | "pairing.reject"
     | "control.rotate"
     | "control.press"
+    | "fault.inject"
+    | "fault.recover"
     | "scenario.tick";
   readonly payload: Readonly<Record<string, unknown>>;
 }
@@ -99,6 +101,9 @@ export interface SessionState {
   readonly controls: {
     readonly volume: number;
     readonly lastInput: string | null;
+  };
+  readonly hardware: {
+    readonly components: Readonly<Record<string, { readonly available: boolean; readonly connected: boolean; readonly fault: string | null; readonly evidence: string }>>;
   };
   readonly evidence: {
     readonly classification: "simulated";

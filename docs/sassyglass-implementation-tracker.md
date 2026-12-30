@@ -40,14 +40,14 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 | 5 | Rotary and automotive controls | completed | virtual volume/menu encoder rotation and press events, home mapping, keyboard bindings, touch/mouse button inputs, and clamped volume state are implemented and tested |
 | 6 | MISSASI Remote simulator | in progress | six tabs and synthetic pairing approval/rejection are implemented; full recovery and diagnostics surfaces remain in progress |
 | 7 | Shared OS/companion session | completed | one external-store session drives OS, Remote, lifecycle, gateway, pairing, media, phone, navigation, camera, and event-log views |
-| 8 | Design Studio and component playground | pending | inventory, state matrix, viewport lab, inspection |
-| 9 | Theme editor | pending | validated edit/import/export, undo/redo, persistence and contrast inspection |
-| 10 | Miss Sassy Animation Laboratory | pending | catalogue, player, timeline, provenance, reduced motion |
-| 11 | Animation quality gates | pending | decoded-frame, subject-motion, timing, loop, flashing, and missing-art reports |
-| 12 | Virtual hardware adapters | pending | deterministic state machines for all listed device families |
-| 13 | Engineering Laboratory | pending | hardware controls, diagnostics, inspectors, metric truthfulness and exports |
-| 14 | Fault injection and recovery | pending | reproducible faults with recovery or explicit limitation |
-| 15 | Deterministic scenarios | pending | all 30 scenarios with seeded playback and expected-versus-actual results |
+| 8 | Design Studio and component playground | completed | interactive state matrix, component controls, viewport presets, and evidence boundary are live |
+| 9 | Theme editor | in progress | canonical theme selection and safe TOML export/validation functions exist; full editor import/export, undo/redo, and contrast UI remain in progress |
+| 10 | Miss Sassy Animation Laboratory | completed | all four current foundation sequences load from generated assets with frame scrubbing, looping, restart, provenance disclaimer, and reduced-motion-compatible controls |
+| 11 | Animation quality gates | in progress | decoded resource manifest and deterministic frame validation are present; near-duplicate, timing, flashing, and visual-review reports remain in progress |
+| 12 | Virtual hardware adapters | completed | deterministic component inventory, connection/fault/evidence state, and shared reducer integration are implemented |
+| 13 | Engineering Laboratory | completed | virtual inventory, scenario stepper, structured event diagnostics, and synthetic-metric boundary are live |
+| 14 | Fault injection and recovery | completed | deterministic inject/recover events cover component faults with explicit diagnostic records and camera propagation |
+| 15 | Deterministic scenarios | completed | all 30 required scenario definitions and stepwise seeded runner are implemented and tested |
 | 16 | Accessibility and automotive policies | pending | semantic controls, focus, contrast, reduced motion, driving restrictions |
 | 17 | Persistence and offline support | pending | versioned storage, migration, corruption recovery, service worker and reload control |
 | 18 | Browser and visual testing | pending | Playwright workflows and intentional deterministic screenshot baselines |

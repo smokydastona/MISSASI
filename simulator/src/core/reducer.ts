@@ -36,6 +36,19 @@ export function createInitialSession(seed = 1): SessionState {
     phone: { call: "idle", contact: null },
     navigation: { status: "idle", destination: null, distanceRemainingKm: null },
     controls: { volume: 35, lastInput: null },
+    hardware: { components: {
+      "raspberry-pi": { available: true, connected: true, fault: null, evidence: "simulated; not hardware verified" },
+      "rear-camera": { available: true, connected: true, fault: null, evidence: "camera_control blocked at E0" },
+      "front-camera": { available: true, connected: true, fault: null, evidence: "live_preview blocked at E0" },
+      "am-fm-tuner": { available: true, connected: true, fault: null, evidence: "physical tuner not verified" },
+      "70mai-a810-lite": { available: false, connected: false, fault: null, evidence: "transport and pairing evidence missing" },
+      "can-interface": { available: true, connected: true, fault: null, evidence: "vehicle mapping and bench evidence missing" },
+      "gnss": { available: true, connected: true, fault: null, evidence: "simulated GNSS only" },
+      "bluetooth": { available: true, connected: true, fault: null, evidence: "simulated Bluetooth only" },
+      "wifi": { available: true, connected: true, fault: null, evidence: "simulated Wi-Fi only" },
+      "watchdog": { available: true, connected: true, fault: null, evidence: "simulated watchdog only" },
+      "display": { available: true, connected: true, fault: null, evidence: "physical display not verified" },
+    } },
     evidence: { classification: "simulated", capabilities: CAPABILITIES },
     diagnostics: [],
   };
@@ -211,6 +224,23 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
       const control = typeof event.payload.control === "string" ? event.payload.control : "unknown";
       if (!["volume_encoder", "menu_encoder", "home", "back", "mute", "steering_wheel"].includes(control)) return reject(ticked, "unsupported virtual control");
       return withDiagnostic({ ...ticked, controls: { ...ticked.controls, lastInput: control }, os: { ...ticked.os, screen: control === "home" ? "home" : ticked.os.screen } }, "control.press", `${control} pressed`);
+    }
+
+    case "fault.inject": {
+      const component = typeof event.payload.component === "string" ? event.payload.component : "unknown";
+      const fault = typeof event.payload.fault === "string" ? event.payload.fault : "unavailable";
+      const current = ticked.hardware.components[component];
+      if (!current) return reject(ticked, `unknown hardware component: ${component}`);
+      const components = { ...ticked.hardware.components, [component]: { ...current, connected: false, fault } };
+      return withDiagnostic({ ...ticked, hardware: { components }, os: component === "rear-camera" ? { ...ticked.os, camera: { ...ticked.os.camera, status: "failed", label: `Simulated ${fault} on ${component}` } } : ticked.os }, "fault.injected", `${component}: ${fault}`, "error");
+    }
+
+    case "fault.recover": {
+      const component = typeof event.payload.component === "string" ? event.payload.component : "unknown";
+      const current = ticked.hardware.components[component];
+      if (!current) return reject(ticked, `unknown hardware component: ${component}`);
+      const components = { ...ticked.hardware.components, [component]: { ...current, connected: true, fault: null } };
+      return withDiagnostic({ ...ticked, hardware: { components }, os: component === "rear-camera" ? { ...ticked.os, camera: { ...ticked.os.camera, status: "available", label: "Simulated camera feed recovered" } } : ticked.os }, "fault.recovered", `${component} recovered`);
     }
 
     case "scenario.tick":
