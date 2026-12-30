@@ -130,11 +130,10 @@ class PhoneGatewayTests(GatewayCase):
     async def asyncSetUp(self):
         self.assistant = make_assistant()
         self.kwargs = {
-            "assistant_handler": lambda device,
-            method,
-            path,
-            body: self.assistant.phone_request(
-                device.device_id, device.name, method, path, body
+            "assistant_handler": lambda device, method, path, body: (
+                self.assistant.phone_request(
+                    device.device_id, device.name, method, path, body
+                )
             )
         }
         await super().asyncSetUp()

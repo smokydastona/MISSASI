@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from MISSASI.mcp.policy import redact, safe_path
 from MISSASI.recovery.backup import list_backups
 from MISSASI.recovery.destinations import LocalDirectoryDestination

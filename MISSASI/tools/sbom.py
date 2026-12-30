@@ -14,10 +14,7 @@ licence; review remains required.
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
-
-from importlib import metadata
 
 from MISSASI.tools import register
 from MISSASI.tools.audit import _classify, python_dependencies

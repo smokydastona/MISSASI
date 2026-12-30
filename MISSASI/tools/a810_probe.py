@@ -39,7 +39,6 @@ import hashlib
 import json
 import socket
 import sys
-import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
@@ -99,7 +98,6 @@ def probe_bind(
     user_id: str = "1935132", host: str = "192.168.0.1", port: int = 80
 ) -> dict:
     """Execute the BindByBanya pairing handshake (read-only)."""
-    ts = str(int(time.time()))
     key1 = signkey_for_bind(user_id)
     url = f"http://{host}:{port}/cgi-bin/BindByBanya.cgi?-usr={user_id}&-signkey={key1}"
     body = http_get(url)

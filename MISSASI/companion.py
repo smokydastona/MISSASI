@@ -30,9 +30,9 @@ def redact(line: str) -> str:
     """Strip anything token-, key- or pairing-shaped, then cap the length."""
     for pattern in _SECRETS:
         line = pattern.sub(
-            lambda m: "[redacted]"
-            if m.lastindex is None
-            else f"{m.group(1)}=[redacted]",
+            lambda m: (
+                "[redacted]" if m.lastindex is None else f"{m.group(1)}=[redacted]"
+            ),
             line,
         )
     return "".join(c for c in line if c.isprintable())[:MAX_LINE_CHARS]

@@ -9,14 +9,12 @@ unavailability for actions that require a licensed playback integration.
 from __future__ import annotations
 
 import json
-import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
 
 import httpx
 
-from MISSASI.media.source import SearchResult, SourceKind, Track
+from MISSASI.media.source import SearchResult, Track
 
 WEB_CLIENT_CONTEXT = {
     "client": {
@@ -74,8 +72,6 @@ def load_session(path: Path) -> YouTubeMusicSession:
 
 
 class YouTubeMusicClient:
-    kind = SourceKind.YOUTUBE_MUSIC
-
     def __init__(
         self,
         session: YouTubeMusicSession,

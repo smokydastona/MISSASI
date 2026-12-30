@@ -7,9 +7,9 @@ import json
 import time
 from collections import deque
 from pathlib import Path
-from typing import Awaitable, Callable
+from collections.abc import Callable
 
-from MISSASI.media.local import LocalFilePlayer, LocalPlayerError
+from MISSASI.media.local import LocalFilePlayer
 from MISSASI.media.source import (
     MediaSource,
     PlaybackState,
@@ -56,17 +56,6 @@ class PlaybackEngine:
     async def start(self) -> None:
         if self._state_path is not None:
             self._volume = self._load_volume()
-
-    async def stop(self) -> None:
-        await self._local.stop()
-        self._source = None
-        self._track = None
-        self._queue.clear()
-        self._index = -1
-        self._state = PlaybackState.STOPPED
-        self._position = 0.0
-        self._error = None
-        self._updated_at = self._clock()
 
     async def search(self, source: str, query: str, limit: int = 20) -> SearchResult:
         adapter = self._sources.get(source)

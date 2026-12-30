@@ -1,11 +1,10 @@
-import asyncio
 import tempfile
 import unittest
 from pathlib import Path
 
 from MISSASI.media.engine import PlaybackEngine
 from MISSASI.media.local_source import LocalSource
-from MISSASI.media.source import PlaybackState, PlaybackStatus, SourceKind, Track
+from MISSASI.media.source import PlaybackState, SourceKind, Track
 
 
 class _FakeSource:

@@ -318,7 +318,7 @@ class DeviceRegistry:
                 if d.get("wg_address")
             }
             host_iter = net.hosts()
-            gateway = str(next(host_iter))  # First host is the gateway; skip it lazily.
+            next(host_iter)  # First host is the gateway; skip it lazily.
             free = (str(h) for h in host_iter if str(h) not in used)
             peers = {}
             for device_id, d in state["devices"].items():

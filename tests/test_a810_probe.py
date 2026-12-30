@@ -7,7 +7,6 @@ import unittest
 # Import the module under test by path to avoid side effects of importing
 # other MISSASI modules that may require configuration.
 import importlib.util
-import sys
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location(

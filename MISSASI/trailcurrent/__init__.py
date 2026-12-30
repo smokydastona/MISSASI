@@ -11,6 +11,7 @@ __all__ = [
     "CanTrailCurrentAdapter",
     "MqttTrailCurrentAdapter",
     "Signal",
+    "SignalName",
     "TrailCurrentBus",
     "TrailCurrentEvent",
     "TrailCurrentUnavailable",

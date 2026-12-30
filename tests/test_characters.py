@@ -190,8 +190,9 @@ class CharacterVoiceRoutingTests(unittest.TestCase):
             "O",
             (),
             {
-                "open": lambda self, req, timeout=0: sent.append(req)
-                or (_ for _ in ()).throw(OSError())
+                "open": lambda self, req, timeout=0: (
+                    sent.append(req) or (_ for _ in ()).throw(OSError())
+                )
             },
         )()
         with self.assertRaises(EngineUnavailable):

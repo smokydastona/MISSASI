@@ -16,7 +16,6 @@ def _validate_existing_certificate(
     """Validate an existing certificate/key pair: expiry, SANs, key match, permissions."""
     from cryptography import x509
     from cryptography.hazmat.primitives import serialization
-    import ssl as _ssl
 
     now = datetime.datetime.now(datetime.timezone.utc)
 
