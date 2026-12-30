@@ -90,15 +90,18 @@ export function App(): ReactElement {
   const [mode, setMode] = useState<Mode>("os");
   const [themes, setThemes] = useState<readonly ThemeManifestEntry[]>([]);
   const [themeId, setThemeId] = useState("midnight-sassy");
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const state = useSimulationState();
   useEffect(() => {
     const saved = decodePreferences(localStorage.getItem("missasi-simulator-preferences") ?? "");
     if (saved) { setThemeId(saved.themeId); setMode(saved.mode); }
+    setPreferencesLoaded(true);
   }, []);
   useEffect(() => {
+    if (!preferencesLoaded) return;
     const preferences: SimulatorPreferences = { version: 1, themeId, mode, reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches, viewport: { width: window.innerWidth, height: window.innerHeight } };
     localStorage.setItem("missasi-simulator-preferences", encodePreferences(preferences));
-  }, [mode, themeId]);
+  }, [mode, preferencesLoaded, themeId]);
   useEffect(() => {
     loadThemeManifest().then((manifest) => {
       setThemes(manifest.themes);

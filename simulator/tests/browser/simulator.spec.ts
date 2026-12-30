@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("shared simulator session drives OS, Remote, and laboratory modes", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "MISSASI OS" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "MISSASI OS" }).first()).toBeVisible();
   await page.getByRole("button", { name: "Ignition on" }).click();
   await expect(page.getByText("booting", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "MISSASI Remote" }).click();
