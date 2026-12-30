@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { simulationStore, useSimulationState } from "../core/store";
 import { applyTheme, loadThemeManifest, type ThemeManifestEntry } from "../adapters/manifest";
 import type { SessionEvent } from "../core/types";
+import { StatusBadge } from "../components/primitives";
 import "../styles/app.css";
 
 type Mode = "os" | "companion" | "design" | "animation" | "engineering";
@@ -33,7 +34,7 @@ function OsMode(): ReactElement {
           <StatusPill label="Lifecycle" value={state.lifecycle} tone={state.lifecycle === "ready" ? "success" : "warning"} />
         </header>
         <div className="head-unit-screen">
-          {state.os.screen === "camera-rear" ? <div className="camera-view"><span className="simulated-label">SIMULATED CAMERA FEED</span><div className="parking-grid" /><strong>Rear parking view</strong><small>{state.os.camera.label}</small></div> : <>
+          {state.os.screen === "camera-rear" ? <div className="camera-view"><span className="simulated-label">SIMULATED CAMERA FEED</span><StatusBadge state={state.os.camera.status === "available" ? "success" : "error"} label={state.os.camera.status === "available" ? "Feed available" : "Feed unavailable"} /><div className="parking-grid" /><strong>Rear parking view</strong><small>{state.os.camera.label}</small></div> : <>
             <div className="hero-copy"><span className="device-kicker">SASSYGLASS / {state.lifecycle.toUpperCase()}</span><h3>{state.lifecycle === "ready" ? "Ready for the road." : "MISSASI is waking up."}</h3><p>Interactive browser preview. No vehicle, camera, gateway, or hardware is connected.</p></div>
             <div className="quick-grid"><button onClick={() => dispatch("vehicle.gear", { gear: "reverse" })} disabled={state.lifecycle !== "ready"}>Reverse camera</button><button onClick={() => dispatch("gateway.connect")}>Connect gateway</button><button onClick={() => dispatch("camera.failure")} className="danger">Inject camera failure</button><button onClick={() => dispatch("scenario.tick")}>Advance tick</button></div>
           </>}

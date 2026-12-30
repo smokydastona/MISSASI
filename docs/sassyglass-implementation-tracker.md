@@ -35,8 +35,8 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 | 0 | Latest main audit and source inventory | completed | HEAD and origin/main both `7559819`; canonical dashboard, themes, resource ZIP, QML, Android, contracts, register, and CI inspected |
 | 1 | Simulator architecture and contracts | completed | Vite/TypeScript build, shared serializable session contracts, reducer with deterministic seed/tick, route shell, and failing-then-passing contract tests |
 | 2 | Canonical theme/resource synchronization | completed | generated `themes.json`, `resource-manifest.json`, `evidence.json`, `screen-inventory.json`, and `build-manifest.json` from canonical sources; manifest tests pass |
-| 3 | Shared SassyGlass primitives | in progress | token bridge and theme picker consume generated canonical themes; reusable component state library remains in progress |
-| 4 | MISSASI OS simulator | pending | interactive lifecycle, home, apps, media, navigation, radio, phone, cameras, vehicle and power previews |
+| 3 | Shared SassyGlass primitives | completed | token bridge, canonical theme picker, safety-relevant state labels, reusable surfaces, badges, action buttons, and responsive shared CSS are implemented and verified |
+| 4 | MISSASI OS simulator | in progress | lifecycle, home, camera and vehicle preview foundation is live; remaining application surfaces are in progress |
 | 5 | Rotary and automotive controls | pending | keyboard, touch, mouse, dual encoders, buttons, steering controls, long press |
 | 6 | MISSASI Remote simulator | pending | pairing lifecycle, six tabs, diagnostics and recovery previews |
 | 7 | Shared OS/companion session | pending | cross-mode state propagation and event visibility |
