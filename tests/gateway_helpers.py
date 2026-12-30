@@ -16,6 +16,8 @@ from MISSASI.security.devices import (
     enroll_message,
 )
 
+__all__ = ["DeviceKey", "b64d", "client_context", "masked"]
+
 
 class DeviceKey:
     def __init__(self):
