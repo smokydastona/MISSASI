@@ -16,7 +16,10 @@
     "dashboard_default": "loopback-only read-only status",
     "android": "authenticated companion, not a second head unit",
     "resource_packs": "visual-only; never encode hardware control",
-    "hmi_contract": ["HmiCommand", "HmiState"]
+    "hmi_contract": [
+      "HmiCommand",
+      "HmiState"
+    ]
   },
   "asset_audit": {
     "resource_pack": {
@@ -29,8 +32,8 @@
       "duplicate_decoded_frames": {
         "loading-spinner": 0,
         "stale-pulse": 0,
-        "status-pulse": 3,
-        "tab-glow": 2
+        "status-pulse": 0,
+        "tab-glow": 0
       },
       "meaningful_subject": "partial: procedural piglet motion exists in four sequences, but the pack is foundation art rather than an approved character production library",
       "visual_review": "not performed in this environment",
@@ -100,13 +103,13 @@
         "trigger": "not wired to a live UI state",
         "frames": 6,
         "fps": 8,
-        "mascot_participation": "none",
-        "active_character": false,
+        "mascot_participation": "shared procedural Miss Sassy ear/eye/bob motion",
+        "active_character": true,
         "beginning_middle_end": "decorative loop",
-        "quality": "defective for mascot scene requirements; decoded frames are identical",
+        "quality": "foundation; not visually approved and not wired to a live state",
         "integration": "packaged only",
         "accessibility_fallback": "none required until integrated",
-        "status": "defective"
+        "status": "redesign"
       }
     ],
     "required_scene_library": {
@@ -116,37 +119,513 @@
       "blocking_dependency": "approved editable character artwork, rig/render pipeline, and human visual review"
     },
     "validation": {
-      "implemented": ["PNG decode validation", "dimensions", "RGBA format", "decoded duplicate detection", "deterministic ZIP output", "bounded resource paths"],
-      "missing": ["near-duplicate analysis", "foreground motion analysis", "anchor consistency", "loop discontinuity report", "contact sheets", "slow-motion previews", "visual human review workflow", "scene manifest schema"]
+      "implemented": [
+        "PNG decode validation",
+        "dimensions",
+        "RGBA format",
+        "decoded duplicate detection",
+        "deterministic ZIP output",
+        "bounded resource paths"
+      ],
+      "missing": [
+        "near-duplicate analysis",
+        "foreground motion analysis",
+        "anchor consistency",
+        "loop discontinuity report",
+        "contact sheets",
+        "slow-motion previews",
+        "visual human review workflow",
+        "scene manifest schema"
+      ]
     }
   },
   "surfaces": [
-    {"id":"dashboard-shell","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.css","MISSASI/ui/dashboard.js"],"status":"redesign","dependencies":["/api/v1/capabilities","/healthz","/api/v1/status"],"existing_implementation":"semantic hash-selected screen shell, bounded polling, CSP-compatible DOM construction","visual_quality":"partial SassyGlass; CSS has glass surfaces, pink/violet palette, mascot SVG and reduced motion","missing_states":["driving profile","showcase/parked profiles","theme studio","responsive large-display layout"],"required_implementation":"shared token-driven component states and truthful adaptive layout","acceptance":["semantic HTML","CSP","bounded polling","stale-state handling","accessible focus","no fabricated telemetry"]},
-    {"id":"dashboard-main","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"main","dependencies":["capabilities","health","status"],"existing_implementation":"truthful capability summary, health summary, animated mascot scene","visual_quality":"foundation","missing_states":["connection timeline","capability grouping","large-display composition"],"required_implementation":"premium status hierarchy without hiding unavailable states","acceptance":["truthful summary","mascot does not obstruct critical information"]},
-    {"id":"dashboard-camera","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"camera","dependencies":["camera_control"],"existing_implementation":"explicit unavailable/not-verified cards","visual_quality":"functional baseline","missing_states":["protocol discovery details","recovery explanation hierarchy"],"required_implementation":"verified capability presentation only","acceptance":["explicit blocked and not-verified states","no invented camera protocol"]},
-    {"id":"dashboard-media","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"media","dependencies":["media_access","/api/v1/media"],"existing_implementation":"local media listing when configured; camera media remains capability-gated","visual_quality":"functional baseline","missing_states":["empty-state scene","download progress"],"required_implementation":"real-data media surface only","acceptance":["real data only","unsupported state remains explicit"]},
-    {"id":"dashboard-system","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"system","dependencies":["health","status"],"existing_implementation":"health, service, network and collection diagnostic sections","visual_quality":"functional baseline","missing_states":["stale field-level styling","resource charts"],"required_implementation":"degraded and stale state treatment","acceptance":["degraded and stale states"]},
-    {"id":"dashboard-vehicle","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"vehicle","dependencies":["vehicle_power_coordination","/api/v1/vehicle"],"existing_implementation":"measured link values when enabled; explicit hardware-not-verified messaging","visual_quality":"functional baseline","missing_states":["unknown driving-state profile"],"required_implementation":"measured/unavailable/stale distinction","acceptance":["measured versus unavailable distinction","conservative unknown state"]},
-    {"id":"dashboard-diagnostics","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"diagnostics","dependencies":["health","status","/api/v1/events","/api/v1/diagnostics/report"],"existing_implementation":"structured health and event rendering plus authorized export link","visual_quality":"functional baseline","missing_states":["theme inspector","animation inspector"],"required_implementation":"redacted diagnostic views and developer inspectors","acceptance":["structured events","secret redaction"]},
-    {"id":"dashboard-assistant","platform":"browser","paths":["MISSASI/ui/index.html","MISSASI/ui/dashboard.js"],"status":"redesign","screen":"assistant","dependencies":["optional voice routes"],"existing_implementation":"feature-gated read-only state rendering","visual_quality":"functional baseline","missing_states":["actual optional event states"],"required_implementation":"feature-gated genuine state only","acceptance":["no assistant prerequisite","safe untrusted text rendering"]},
-    {"id":"theme-loader","platform":"browser/backend","paths":["MISSASI/ui/theme.py","MISSASI/ui/themes/default/theme.toml","MISSASI/ui/themes/builtin/","DESIGN.md"],"status":"existing-compliant / redesign","dependencies":["TOML theme manifests"],"existing_implementation":"validated TOML, safe fallback, CSS variable generation, seven packaged presets","visual_quality":"palette foundation","missing_states":["shared semantic token schema","contrast report","theme import/export UI","day/night scheduling"],"required_implementation":"versioned cross-platform token adapters","acceptance":["legacy token compatibility","safe fallback","no raw CSS/HTML/JS"]},
-    {"id":"resource-generator","platform":"python","paths":["MISSASI/tools/resource_pack.py","tests/test_resource_pack.py"],"status":"redesign","dependencies":["PNG encoder","ZIP packaging"],"existing_implementation":"deterministic procedural PNG and ZIP generator","visual_quality":"foundation art only","missing_states":["scene manifests","provenance/license metadata","near-duplicate and motion reports"],"required_implementation":"versioned manifest and validation pipeline","acceptance":["meaningful animation frames","decoded-pixel checks","reproducible archive"]},
-    {"id":"resource-delivery","platform":"python","paths":["MISSASI/api/app.py","MISSASI/ui/resource-packs/missasi-default.zip","pyproject.toml"],"status":"existing-compliant / redesign","dependencies":["/static/missasi-default.zip"],"existing_implementation":"wheel package data and bounded browser routes","visual_quality":"functional baseline","missing_states":["Android/HMI export adapters"],"required_implementation":"safe compatible migrations and platform packaging","acceptance":["wheel inclusion","safe paths","visual-only contract"]},
-    {"id":"android-shell","platform":"android","paths":["android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt","android/app/src/main/kotlin/com/MISSASI/companion/AppModel.kt"],"status":"redesign","dependencies":["authenticated gateway","Compose Material 3"],"existing_implementation":"single Compose activity with six paired tabs and pairing flow","visual_quality":"generic Material 3 with brand palette, no glass components","missing_states":["responsive layouts","theme tokens","theme studio","accessible UI tests"],"required_implementation":"native SassyGlass component layer preserving capability truth","acceptance":["native UI","companion boundary","lifecycle-aware rendering"]},
-    {"id":"android-core","platform":"android-pure-jvm","paths":["android/core/src/main/kotlin/com/MISSASI/gateway/","android/core/src/test/kotlin/com/MISSASI/gateway/"],"status":"existing-compliant","dependencies":["HTTPS","WebSocket","Keystore-backed app adapter"],"existing_implementation":"pairing, pinned TLS, refresh rotation, live resume, revocation and operation parsing","visual_quality":"not applicable","missing_states":["none identified for visual overhaul"],"required_implementation":"preserve boundary; add no Android UI dependencies","acceptance":["no Android UI dependencies","pairing/TLS/session/replay tests remain green"]},
-    {"id":"godwit-vendor","platform":"os/hmi","paths":["missasi/godwit/","missasi/README.md"],"status":"existing-compliant","dependencies":["upstream TrailCurrent Godwit snapshot"],"existing_implementation":"vendored foundation with MISSASI-owned integration outside vendor","visual_quality":"external foundation","missing_states":["validated SassyGlass adapter implementation"],"required_implementation":"supported overlay/adapter only","acceptance":["no MISSASI-owned code inside vendor","attribution preserved"]},
-    {"id":"godwit-overlay-seam","platform":"os/image","paths":["os-image/stage-MISSASI/","missasi/godwit/os/meta-godwit/recipes-missasi/"],"status":"redesign","dependencies":["pi-gen","Yocto/AGL where available"],"existing_implementation":"MISSASI install/image stages and recipe integration","visual_quality":"not reviewed visually","missing_states":["resource packaging evidence","dependency parity"],"required_implementation":"MISSASI-owned overlays without automatic hardware activation","acceptance":["no hardware activation by install"]},
-    {"id":"capability-register","platform":"cross-platform","paths":["validation/register.toml","docs/evidence-and-validation.md"],"status":"existing-compliant","dependencies":["evidence register"],"existing_implementation":"authoritative implementation and hardware evidence classifications","visual_quality":"not applicable","missing_states":[],"required_implementation":"keep visual work separate from evidence","acceptance":["visual changes never promote evidence"]},
-    {"id":"packaging-ci","platform":"cross-platform","paths":["pyproject.toml",".github/workflows/","os-image/","deploy/"],"status":"redesign","dependencies":["wheel","APK","pi-gen","release bundle"],"existing_implementation":"Python, Android, bundle and image workflows","visual_quality":"not applicable","missing_states":["final cross-platform resource verification","CI result for current SHA"],"required_implementation":"resource integrity, theme validation and existing gates","acceptance":["existing gates preserved"]},
-    {"id":"documentation","platform":"cross-platform","paths":["DESIGN.md","docs/","README.md"],"status":"redesign","dependencies":["implementation evidence"],"existing_implementation":"SassyGlass design and integration documentation with known limitations","visual_quality":"not applicable","missing_states":["current audit evidence and visual review artifacts"],"required_implementation":"accurate architecture, limitations and provenance","acceptance":["no production-readiness inflation"]}
+    {
+      "id": "dashboard-shell",
+      "platform": "browser",
+      "paths": [
+        "MISSASI/ui/index.html",
+        "MISSASI/ui/dashboard.css",
+        "MISSASI/ui/dashboard.js"
+      ],
+      "status": "redesign",
+      "dependencies": [
+        "/api/v1/capabilities",
+        "/healthz",
+        "/api/v1/status"
+      ],
+      "existing_implementation": "semantic hash-selected screen shell, bounded polling, CSP-compatible DOM construction",
+      "visual_quality": "partial SassyGlass; CSS has glass surfaces, pink/violet palette, mascot SVG and reduced motion",
+      "missing_states": [
+        "driving profile",
+        "showcase/parked profiles",
+        "theme studio",
+        "responsive large-display layout"
+      ],
+      "required_implementation": "shared token-driven component states and truthful adaptive layout",
+      "acceptance": [
+        "semantic HTML",
+        "CSP",
+        "bounded polling",
+        "stale-state handling",
+        "accessible focus",
+        "no fabricated telemetry"
+      ]
+    },
+    {
+      "id": "dashboard-main",
+      "platform": "browser",
+      "paths": [
+        "MISSASI/ui/index.html",
+        "MISSASI/ui/dashboard.js"
+      ],
+      "status": "redesign",
+      "screen": "main",
+      "dependencies": [
+        "capabilities",
+        "health",
+        "status"
+      ],
+      "existing_implementation": "truthful capability summary, health summary, animated mascot scene",
+      "visual_quality": "foundation",
+      "missing_states": [
+        "connection timeline",
+        "capability grouping",
+        "large-display composition"
+      ],
+      "required_implementation": "premium status hierarchy without hiding unavailable states",
+      "acceptance": [
+        "truthful summary",
+        "mascot does not obstruct critical information"
+      ]
+    },
+    {
+      "id": "dashboard-camera",
+      "platform": "browser",
+      "paths": [
+        "MISSASI/ui/index.html",
+        "MISSASI/ui/dashboard.js"
+      ],
+      "status": "redesign",
+      "screen": "camera",
+      "dependencies": [
+        "camera_control"
+      ],
+      "existing_implementation": "explicit unavailable/not-verified cards",
+      "visual_quality": "functional baseline",
+      "missing_states": [
+        "protocol discovery details",
+        "recovery explanation hierarchy"
+      ],
+      "required_implementation": "verified capability presentation only",
+      "acceptance": [
+        "explicit blocked and not-verified states",
+        "no invented camera protocol"
+      ]
+    },
+    {
+      "id": "dashboard-media",
+      "platform": "browser",
+      "paths": [
+        "MISSASI/ui/index.html",
+        "MISSASI/ui/dashboard.js"
+      ],
+      "status": "redesign",
+      "screen": "media",
+      "dependencies": [
+        "media_access",
+        "/api/v1/media"
+      ],
+      "existing_implementation": "local media listing when configured; camera media remains capability-gated",
+      "visual_quality": "functional baseline",
+      "missing_states": [
+        "empty-state scene",
+        "download progress"
+      ],
+      "required_implementation": "real-data media surface only",
+      "acceptance": [
+        "real data only",
+        "unsupported state remains explicit"
+      ]
+    },
+    {
+      "id": "dashboard-system",
+      "platform": "browser",
+      "paths": [
+        "MISSASI/ui/index.html",
+        "MISSASI/ui/dashboard.js"
+      ],
+      "status": "redesign",
+      "screen": "system",
+      "dependencies": [
+        "health",
+        "status"
+      ],
+      "existing_implementation": "health, service, network and collection diagnostic sections",
+      "visual_quality": "functional baseline",
+      "missing_states": [
+        "stale field-level styling",
+        "resource charts"
+      ],
+      "required_implementation": "degraded and stale state treatment",
+      "acceptance": [
+        "degraded and stale states"
+      ]
+    },
+    {
+      "id": "dashboard-vehicle",
+      "platform": "browser",
+      "paths": [
+        "MISSASI/ui/index.html",
+        "MISSASI/ui/dashboard.js"
+      ],
+      "status": "redesign",
+      "screen": "vehicle",
+      "dependencies": [
+        "vehicle_power_coordination",
+        "/api/v1/vehicle"
+      ],
+      "existing_implementation": "measured link values when enabled; explicit hardware-not-verified messaging",
+      "visual_quality": "functional baseline",
+      "missing_states": [
+        "unknown driving-state profile"
+      ],
+      "required_implementation": "measured/unavailable/stale distinction",
+      "acceptance": [
+        "measured versus unavailable distinction",
+        "conservative unknown state"
+      ]
+    },
+    {
+      "id": "dashboard-diagnostics",
+      "platform": "browser",
+      "paths": [
+        "MISSASI/ui/index.html",
+        "MISSASI/ui/dashboard.js"
+      ],
+      "status": "redesign",
+      "screen": "diagnostics",
+      "dependencies": [
+        "health",
+        "status",
+        "/api/v1/events",
+        "/api/v1/diagnostics/report"
+      ],
+      "existing_implementation": "structured health and event rendering plus authorized export link",
+      "visual_quality": "functional baseline",
+      "missing_states": [
+        "theme inspector",
+        "animation inspector"
+      ],
+      "required_implementation": "redacted diagnostic views and developer inspectors",
+      "acceptance": [
+        "structured events",
+        "secret redaction"
+      ]
+    },
+    {
+      "id": "dashboard-assistant",
+      "platform": "browser",
+      "paths": [
+        "MISSASI/ui/index.html",
+        "MISSASI/ui/dashboard.js"
+      ],
+      "status": "redesign",
+      "screen": "assistant",
+      "dependencies": [
+        "optional voice routes"
+      ],
+      "existing_implementation": "feature-gated read-only state rendering",
+      "visual_quality": "functional baseline",
+      "missing_states": [
+        "actual optional event states"
+      ],
+      "required_implementation": "feature-gated genuine state only",
+      "acceptance": [
+        "no assistant prerequisite",
+        "safe untrusted text rendering"
+      ]
+    },
+    {
+      "id": "theme-loader",
+      "platform": "browser/backend",
+      "paths": [
+        "MISSASI/ui/theme.py",
+        "MISSASI/ui/themes/default/theme.toml",
+        "MISSASI/ui/themes/builtin/",
+        "DESIGN.md"
+      ],
+      "status": "existing-compliant / redesign",
+      "dependencies": [
+        "TOML theme manifests"
+      ],
+      "existing_implementation": "validated TOML, safe fallback, CSS variable generation, seven packaged presets",
+      "visual_quality": "palette foundation",
+      "missing_states": [
+        "shared semantic token schema",
+        "contrast report",
+        "theme import/export UI",
+        "day/night scheduling"
+      ],
+      "required_implementation": "versioned cross-platform token adapters",
+      "acceptance": [
+        "legacy token compatibility",
+        "safe fallback",
+        "no raw CSS/HTML/JS"
+      ]
+    },
+    {
+      "id": "resource-generator",
+      "platform": "python",
+      "paths": [
+        "MISSASI/tools/resource_pack.py",
+        "tests/test_resource_pack.py"
+      ],
+      "status": "redesign",
+      "dependencies": [
+        "PNG encoder",
+        "ZIP packaging"
+      ],
+      "existing_implementation": "deterministic procedural PNG and ZIP generator",
+      "visual_quality": "foundation art only",
+      "missing_states": [
+        "scene manifests",
+        "provenance/license metadata",
+        "near-duplicate and motion reports"
+      ],
+      "required_implementation": "versioned manifest and validation pipeline",
+      "acceptance": [
+        "meaningful animation frames",
+        "decoded-pixel checks",
+        "reproducible archive"
+      ]
+    },
+    {
+      "id": "resource-delivery",
+      "platform": "python",
+      "paths": [
+        "MISSASI/api/app.py",
+        "MISSASI/ui/resource-packs/missasi-default.zip",
+        "pyproject.toml"
+      ],
+      "status": "existing-compliant / redesign",
+      "dependencies": [
+        "/static/missasi-default.zip"
+      ],
+      "existing_implementation": "wheel package data and bounded browser routes",
+      "visual_quality": "functional baseline",
+      "missing_states": [
+        "Android/HMI export adapters"
+      ],
+      "required_implementation": "safe compatible migrations and platform packaging",
+      "acceptance": [
+        "wheel inclusion",
+        "safe paths",
+        "visual-only contract"
+      ]
+    },
+    {
+      "id": "android-shell",
+      "platform": "android",
+      "paths": [
+        "android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt",
+        "android/app/src/main/kotlin/com/MISSASI/companion/AppModel.kt"
+      ],
+      "status": "redesign",
+      "dependencies": [
+        "authenticated gateway",
+        "Compose Material 3"
+      ],
+      "existing_implementation": "single Compose activity with six paired tabs and pairing flow",
+      "visual_quality": "generic Material 3 with brand palette, no glass components",
+      "missing_states": [
+        "responsive layouts",
+        "theme tokens",
+        "theme studio",
+        "accessible UI tests"
+      ],
+      "required_implementation": "native SassyGlass component layer preserving capability truth",
+      "acceptance": [
+        "native UI",
+        "companion boundary",
+        "lifecycle-aware rendering"
+      ]
+    },
+    {
+      "id": "android-core",
+      "platform": "android-pure-jvm",
+      "paths": [
+        "android/core/src/main/kotlin/com/MISSASI/gateway/",
+        "android/core/src/test/kotlin/com/MISSASI/gateway/"
+      ],
+      "status": "existing-compliant",
+      "dependencies": [
+        "HTTPS",
+        "WebSocket",
+        "Keystore-backed app adapter"
+      ],
+      "existing_implementation": "pairing, pinned TLS, refresh rotation, live resume, revocation and operation parsing",
+      "visual_quality": "not applicable",
+      "missing_states": [
+        "none identified for visual overhaul"
+      ],
+      "required_implementation": "preserve boundary; add no Android UI dependencies",
+      "acceptance": [
+        "no Android UI dependencies",
+        "pairing/TLS/session/replay tests remain green"
+      ]
+    },
+    {
+      "id": "godwit-vendor",
+      "platform": "os/hmi",
+      "paths": [
+        "missasi/godwit/",
+        "missasi/README.md"
+      ],
+      "status": "existing-compliant",
+      "dependencies": [
+        "upstream TrailCurrent Godwit snapshot"
+      ],
+      "existing_implementation": "vendored foundation with MISSASI-owned integration outside vendor",
+      "visual_quality": "external foundation",
+      "missing_states": [
+        "validated SassyGlass adapter implementation"
+      ],
+      "required_implementation": "supported overlay/adapter only",
+      "acceptance": [
+        "no MISSASI-owned code inside vendor",
+        "attribution preserved"
+      ]
+    },
+    {
+      "id": "godwit-overlay-seam",
+      "platform": "os/image",
+      "paths": [
+        "os-image/stage-MISSASI/",
+        "missasi/godwit/os/meta-godwit/recipes-missasi/"
+      ],
+      "status": "redesign",
+      "dependencies": [
+        "pi-gen",
+        "Yocto/AGL where available"
+      ],
+      "existing_implementation": "MISSASI install/image stages and recipe integration",
+      "visual_quality": "not reviewed visually",
+      "missing_states": [
+        "resource packaging evidence",
+        "dependency parity"
+      ],
+      "required_implementation": "MISSASI-owned overlays without automatic hardware activation",
+      "acceptance": [
+        "no hardware activation by install"
+      ]
+    },
+    {
+      "id": "capability-register",
+      "platform": "cross-platform",
+      "paths": [
+        "validation/register.toml",
+        "docs/evidence-and-validation.md"
+      ],
+      "status": "existing-compliant",
+      "dependencies": [
+        "evidence register"
+      ],
+      "existing_implementation": "authoritative implementation and hardware evidence classifications",
+      "visual_quality": "not applicable",
+      "missing_states": [],
+      "required_implementation": "keep visual work separate from evidence",
+      "acceptance": [
+        "visual changes never promote evidence"
+      ]
+    },
+    {
+      "id": "packaging-ci",
+      "platform": "cross-platform",
+      "paths": [
+        "pyproject.toml",
+        ".github/workflows/",
+        "os-image/",
+        "deploy/"
+      ],
+      "status": "redesign",
+      "dependencies": [
+        "wheel",
+        "APK",
+        "pi-gen",
+        "release bundle"
+      ],
+      "existing_implementation": "Python, Android, bundle and image workflows",
+      "visual_quality": "not applicable",
+      "missing_states": [
+        "final cross-platform resource verification",
+        "CI result for current SHA"
+      ],
+      "required_implementation": "resource integrity, theme validation and existing gates",
+      "acceptance": [
+        "existing gates preserved"
+      ]
+    },
+    {
+      "id": "documentation",
+      "platform": "cross-platform",
+      "paths": [
+        "DESIGN.md",
+        "docs/",
+        "README.md"
+      ],
+      "status": "redesign",
+      "dependencies": [
+        "implementation evidence"
+      ],
+      "existing_implementation": "SassyGlass design and integration documentation with known limitations",
+      "visual_quality": "not applicable",
+      "missing_states": [
+        "current audit evidence and visual review artifacts"
+      ],
+      "required_implementation": "accurate architecture, limitations and provenance",
+      "acceptance": [
+        "no production-readiness inflation"
+      ]
+    }
   ],
   "known_defects": [
-    {"id":"tab-glow-identical-frames","path":"MISSASI/tools/resource_pack.py","description":"tab-glow contains six decoded-identical frames and is not a meaningful mascot animation; it must not be presented as completed scene work.","status":"open"},
-    {"id":"production-character-source-missing","path":"MISSASI/ui/brand/","description":"No approved editable character source, rig, multi-view references, or human visual review workflow exists.","status":"externally-blocked"},
-    {"id":"android-generic-shell","path":"android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt","description":"Native app uses static Material 3 palette and generic cards rather than shared SassyGlass components/tokens.","status":"open"},
-    {"id":"cross-platform-theme-adapters-missing","path":"MISSASI/ui/theme.py, android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt","description":"Browser themes are validated, but Android Compose and HMI adapters do not consume one authoritative generated token set.","status":"open"},
-    {"id":"animation-inspection-missing","path":"MISSASI/tools/resource_pack.py, tests/test_resource_pack.py","description":"No contact-sheet, near-duplicate, anchor, loop, motion-region, or visual-review report is generated.","status":"open"},
-    {"id":"deployment-dependency-mismatch","path":"os-image/stage-MISSASI/00-install-MISSASI/02-run-chroot.sh","description":"The pi-gen chroot assertion/install path does not fully match pyproject dependencies; verify before claiming image packaging.","status":"open"}
+    {
+      "id": "foundation-animation-art",
+      "path": "MISSASI/tools/resource_pack.py",
+      "description": "The four shipped procedural sequences now have unique decoded frames and manifest subject metadata, but remain foundation art without visual approval or production scene coverage.",
+      "status": "open"
+    },
+    {
+      "id": "production-character-source-missing",
+      "path": "MISSASI/ui/brand/",
+      "description": "No approved editable character source, rig, multi-view references, or human visual review workflow exists.",
+      "status": "externally-blocked"
+    },
+    {
+      "id": "android-generic-shell",
+      "path": "android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt",
+      "description": "Native app uses static Material 3 palette and generic cards rather than shared SassyGlass components/tokens.",
+      "status": "open"
+    },
+    {
+      "id": "cross-platform-theme-adapters-missing",
+      "path": "MISSASI/ui/theme.py, android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt",
+      "description": "Browser themes are validated, but Android Compose and HMI adapters do not consume one authoritative generated token set.",
+      "status": "open"
+    },
+    {
+      "id": "animation-inspection-missing",
+      "path": "MISSASI/tools/resource_pack.py, tests/test_resource_pack.py",
+      "description": "No contact-sheet, near-duplicate, anchor, loop, motion-region, or visual-review report is generated.",
+      "status": "open"
+    },
+    {
+      "id": "deployment-dependency-mismatch",
+      "path": "os-image/stage-MISSASI/00-install-MISSASI/02-run-chroot.sh",
+      "description": "The pi-gen chroot assertion/install path does not fully match pyproject dependencies; verify before claiming image packaging.",
+      "status": "open"
+    }
   ],
   "external_blockers": [
     "No physical MISSASI head unit, camera, vehicle, or reverse-camera bench is available; host tests cannot promote hardware evidence.",

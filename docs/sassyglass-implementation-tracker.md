@@ -21,8 +21,8 @@ The shipped archive `MISSASI/ui/resource-packs/missasi-default.zip` was inspecte
 
 - 64 entries: 30 elements, 30 animation frames, `manifest.toml`, and `README.md`.
 - Four animation sequences: `loading-spinner` (12), `stale-pulse` (6), `status-pulse` (6), and `tab-glow` (6).
-- The first three have procedural Miss Sassy subject motion, but `status-pulse` contains three repeated decoded frames within its six-frame cycle.
-- `tab-glow` contains two repeated decoded frames and no mascot participation; it is defective for meaningful animation requirements.
+- All four sequences now have unique decoded frames after the subject-motion fix, and animation manifests include dimensions and a subject-region policy.
+- These sequences remain foundation art, not an approved production scene library; visual review and the requested 140-scene inventory are still blocked.
 - No approved editable mascot source, rig, reference sheet, vector logo family, or human visual review record exists.
 - Resource-pack generation is deterministic and the browser consumes bounded packaged frames, but the assets remain foundation art and not approved production art.
 

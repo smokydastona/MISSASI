@@ -164,6 +164,8 @@ def piglet(
         bob = 1
     elif mood == "tab":
         bob = -round(abs(math.sin(frame * math.tau / 12)) * 3)
+    elif mood == "status":
+        bob = round(math.sin(frame * math.tau / 6) * 2)
     head_y = cy + bob
     body_y = head_y + 17
     skin = (255, 182, 213, 255)
@@ -173,15 +175,18 @@ def piglet(
     dark = (16, 18, 34, 255)
     circle(pixels, width, height, cx, body_y, 11, skin)
     circle(pixels, width, height, cx, head_y, 16, skin)
-    circle(pixels, width, height, cx - 14, head_y - 8, 6, skin)
-    circle(pixels, width, height, cx + 14, head_y - 8, 6, skin)
+    ear_shift = 1 if mood in {"status", "tab"} and frame % 3 == 1 else 0
+    circle(pixels, width, height, cx - 14 - ear_shift, head_y - 8, 6, skin)
+    circle(pixels, width, height, cx + 14 + ear_shift, head_y - 8, 6, skin)
     ring(pixels, width, height, cx, head_y - 1, 20, 3, headphone)
     ring(pixels, width, height, cx - 17, head_y + 1, 7, 2, glow)
     ring(pixels, width, height, cx + 17, head_y + 1, 7, 2, glow)
     eye_y = head_y - 4
     eye_shift = 1 if mood == "loading" and frame % 4 < 2 else 0
-    circle(pixels, width, height, cx - 6 + eye_shift, eye_y, 2, dark)
-    circle(pixels, width, height, cx + 6 + eye_shift, eye_y, 2, dark)
+    blink = mood in {"status", "tab"} and frame % 6 == 4
+    if not blink:
+        circle(pixels, width, height, cx - 6 + eye_shift, eye_y, 2, dark)
+        circle(pixels, width, height, cx + 6 + eye_shift, eye_y, 2, dark)
     circle(pixels, width, height, cx - 7, head_y + 4, 3, cheek)
     circle(pixels, width, height, cx + 7, head_y + 4, 3, cheek)
     circle(pixels, width, height, cx, head_y + 5, 5, cheek)
@@ -350,6 +355,10 @@ def manifest() -> str:
                 f'[animations."{name}"]',
                 f"loop = {str(loop).lower()}",
                 f"fps = {fps}",
+                f"width = {WIDTH}",
+                f"height = {HEIGHT}",
+                "subject_region = [8, 8, 56, 60]",
+                'motion_policy = "subject-aware-foundation"',
                 'format = "png-sequence"',
                 "frames = [",
                 *[

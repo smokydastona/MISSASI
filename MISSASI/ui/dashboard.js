@@ -490,6 +490,24 @@ function setScreen(name) {
   activeScreen = name;
 }
 
+function clearRenderedState(message = "No current data is available.") {
+  const empty = document.createElement("p");
+  empty.className = "subtle refresh-empty";
+  empty.textContent = message;
+  const containers = [
+    "#main-preview", "#main-summary", "#camera-connection", "#camera-settings",
+    "#camera-recording", "#media-status", "#diagnostics-overview", "#diagnostics-events",
+    "#diagnostics-tools", "#system-health", "#system-service", "#system-network",
+    "#system-diagnostics", "#vehicle-status", "#assistant-characters", "#assistant-voice",
+    "#assistant-diagnostics",
+  ];
+  containers.forEach((selector) => {
+    const container = document.querySelector(selector);
+    if (!container) return;
+    container.replaceChildren(empty.cloneNode(true));
+  });
+}
+
 function markStale() {
   const status = document.querySelector("#status");
   if (lastSuccessAt !== null && Date.now() - lastSuccessAt > STALE_MS) {
@@ -556,10 +574,13 @@ async function refresh() {
     setMascotScene("connected", "celebrating a fresh status update");
   } catch {
     controller.abort();
+    clearRenderedState("Refresh failed; waiting for a current MISSASI status response.");
     markStale();
     if (lastSuccessAt === null) {
       status.textContent = "MISSASI status service is unavailable; no data has been received yet.";
       setMascotScene("offline", "waiting for the status service");
+    } else {
+      setMascotScene("offline", "waiting for a current status response");
     }
   } finally {
     window.clearTimeout(timeout);

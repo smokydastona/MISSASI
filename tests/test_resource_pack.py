@@ -3,6 +3,7 @@ import hashlib
 import io
 import struct
 import tempfile
+import tomllib
 import unittest
 import zipfile
 import zlib
@@ -14,6 +15,8 @@ from MISSASI.api.app import MISSASIApiService
 from MISSASI.tools.resource_pack import (
     ANIMATIONS,
     ELEMENTS,
+    HEIGHT,
+    WIDTH,
     build,
     validate_decoded_animation,
 )
@@ -69,16 +72,25 @@ class ResourcePackTests(unittest.TestCase):
             build(archive_path)
             with zipfile.ZipFile(archive_path) as archive:
                 names = set(archive.namelist())
-                manifest = archive.read("manifest.toml")
-                self.assertIn(b'id = "missasi-default"', manifest)
+                manifest = tomllib.loads(archive.read("manifest.toml").decode())
+                self.assertEqual(manifest["id"], "missasi-default")
+                self.assertEqual(manifest["schema_version"], 1)
+                self.assertTrue(manifest["pack"]["text_policy"].startswith("Semantic"))
                 for name in ELEMENTS:
                     asset = f"elements/{name}.png"
                     self.assertIn(asset, names)
                     self.assertTrue(archive.read(asset).startswith(PNG_SIGNATURE))
-                for name, (count, _, _) in ANIMATIONS.items():
+                for name, (count, _, fps) in ANIMATIONS.items():
+                    animation = manifest["animations"][name]
+                    self.assertEqual(animation["width"], WIDTH)
+                    self.assertEqual(animation["height"], HEIGHT)
+                    self.assertEqual(animation["fps"], fps)
+                    self.assertEqual(len(animation["frames"]), count)
+                    self.assertEqual(animation["subject_region"], [8, 8, 56, 60])
                     for frame in range(count):
                         asset = f"animations/{name}/frame-{frame:02d}.png"
                         self.assertIn(asset, names)
+                        self.assertIn(asset, animation["frames"])
                         self.assertTrue(archive.read(asset).startswith(PNG_SIGNATURE))
 
     def test_animation_frames_have_meaningful_pixel_changes(self) -> None:

@@ -214,6 +214,11 @@ class ApiTests(unittest.IsolatedAsyncioTestCase):
             script_body = script.read()
             self.assertIn(b"/api/v1/capabilities", script_body)
             self.assertIn(b"renderVehicleScreen", script_body)
+            self.assertIn(b"clearRenderedState", script_body)
+            self.assertIn(
+                b"Refresh failed; waiting for a current MISSASI status response.",
+                script_body,
+            )
 
             with self.assertRaises(HTTPError) as error:
                 await asyncio.to_thread(urlopen, f"{base_url}/missing")

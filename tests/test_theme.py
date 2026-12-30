@@ -47,6 +47,7 @@ class ThemeLoaderTests(unittest.TestCase):
         self.assertEqual(theme.source, "user")
         self.assertIn("--MISSASI-color-surface: #102018", theme.css())
         self.assertIn("--MISSASI-font-size: 20px", theme.css())
+        self.assertIn("--MISSASI-color-scheme: dark", theme.css())
 
     def test_invalid_theme_falls_back_to_packaged_default(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -78,6 +79,12 @@ class ThemeLoaderTests(unittest.TestCase):
                 self.assertIn("--MISSASI-color-accent:", theme.css())
                 self.assertIn("--MISSASI-surface-glass:", theme.css())
                 self.assertIn("--MISSASI-motion-scale:", theme.css())
+                self.assertIn("--MISSASI-color-scheme:", theme.css())
+
+    def test_light_theme_emits_light_color_scheme(self) -> None:
+        theme = load_theme("cotton-candy", "/var/lib/MISSASI/themes")
+        self.assertEqual(theme.tokens["color_scheme"], "light")
+        self.assertIn("color-scheme: light", theme.css())
 
     def test_rejects_unsafe_theme_id(self) -> None:
         with self.assertRaises(ThemeError):

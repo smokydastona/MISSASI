@@ -65,6 +65,16 @@ class ThemeError(ValueError):
     """Raised when a user theme is invalid."""
 
 
+def _color_scheme(hex_color: str) -> str:
+    """Choose a browser color scheme from the validated base surface."""
+    value = hex_color.removeprefix("#")
+    if len(value) in (3, 4):
+        value = "".join(char * 2 for char in value)
+    red, green, blue = (int(value[index : index + 2], 16) for index in (0, 2, 4))
+    luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255
+    return "light" if luminance > 0.55 else "dark"
+
+
 def validate_theme_id(value: str) -> str:
     if not isinstance(value, str) or not THEME_ID.fullmatch(value):
         raise ThemeError("theme id must be a lowercase ASCII slug")
@@ -99,7 +109,8 @@ class Theme:
         return (
             """/* Generated from a validated MISSASI theme pack. */
 :root {
-  color-scheme: dark;
+  color-scheme: %(color_scheme)s;
+  --MISSASI-color-scheme: %(color_scheme)s;
   --MISSASI-color-surface: %(surface)s;
   --MISSASI-color-surface-raised: %(surface_raised)s;
   --MISSASI-color-surface-active: %(surface_active)s;
@@ -182,6 +193,7 @@ def _parse(path: Path, source: str) -> Theme:
     if font not in SAFE_FONTS:
         raise ThemeError("font_family is not an allowed local font stack")
     tokens["font_family"] = font
+    tokens["color_scheme"] = _color_scheme(tokens["surface"])
     tokens["base_size_px"] = _number(typography, "base_size_px", 12, 32)
     tokens["line_height"] = _number(typography, "line_height", 1.0, 2.5)
     shape = _table(root, "shape")
