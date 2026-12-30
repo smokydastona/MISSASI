@@ -25,7 +25,7 @@ from typing import Any
 
 CONFIRM_TTL_SECONDS = 60.0
 MAX_PENDING = 32
-UNIT = re.compile(r"^[a-z0-9][a-z0-9@_.-]{0,62}\.(service|timer)$")
+UNIT = re.compile(r"^[A-Za-z0-9][A-Za-z0-9@_.-]{0,62}\.(service|timer)$")
 
 Runner = Callable[[list[str], float], tuple[int, str]]
 
@@ -38,7 +38,7 @@ class BrokerError(Exception):
 
 def subprocess_runner(argv: list[str], timeout: float) -> tuple[int, str]:
     try:
-        done = subprocess.run(  # noqa: S603 - argv is built only from validated values
+        done = subprocess.run(
             argv,
             capture_output=True,
             text=True,
