@@ -1,5 +1,5 @@
 {
-  "commit": "28eacc47e45fe45f3846eeb84d23d92fba94c053",
+  "commit": "ca9dac2ff821b519b5e28f96b9dbf6201ca3eb8a",
   "entry_points": [
     "MISSASI.assistant_cli",
     "MISSASI.features",
@@ -10,7 +10,7 @@
     "MISSASI.tools.devices",
     "MISSASI.tools.diagnostics"
   ],
-  "generated_at": "2026-12-30T16:45:06Z",
+  "generated_at": "2026-12-31T04:10:58Z",
   "justification_problems": {
     "invalid": [],
     "stale": [],
