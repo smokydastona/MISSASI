@@ -17,6 +17,14 @@ attention = "#ffbf47"
 success = "#42d99b"
 link = "#ffb6d5"
 focus = "#ff86c5"
+background_glow = "#2a0a3d"
+background_glow_secondary = "#1a062e"
+glass_fill = "rgba(16, 19, 30, 0.8)"
+glass_highlight = "rgba(255, 148, 211, 0.1)"
+glass_shadow = "0 8px 32px rgba(0, 0, 0, 0.4)"
+hero_gradient = "radial-gradient(ellipse at 50% -20%, #3a1656 0, transparent 40%), radial-gradient(ellipse at 120% 120%, #123a4a 0, transparent 30%)"
+ambient_color = "#24102b"
+text_on_accent = "#0b0d15"
 
 [typography]
 font_family = "system-ui, sans-serif"
@@ -29,5 +37,5 @@ border_width_px = 1
 
 [spacing]
 page_rem = 1
- gap_rem = 0.875
+gap_rem = 0.875
 card_padding_rem = 1

@@ -35,3 +35,12 @@ export const simulationStore = new SimulationStore(7559819);
 export function useSimulationState(): SessionState {
   return useSyncExternalStore(simulationStore.subscribe, simulationStore.getState, simulationStore.getState);
 }
+
+export function dispatch(
+  eventOrType: SessionEvent | SessionEvent["type"],
+  payload: Record<string, unknown> = {},
+): void {
+  simulationStore.dispatch(
+    typeof eventOrType === "string" ? { type: eventOrType, payload } : eventOrType,
+  );
+}

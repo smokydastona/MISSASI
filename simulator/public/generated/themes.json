@@ -101,12 +101,15 @@
     {
       "id": "midnight-sassy",
       "name": "Midnight Sassy",
-      "sha256": "884f4a9b229f3df5f3e9e295fe969972b2ca9fd811be7863cbd8b1e3423c21c4",
+      "sha256": "d47311f960acfdc41fbeb4197d53afa04c0a06b89ada924da0d0b9dd654c1373",
       "source": "MISSASI/ui/themes/builtin/midnight-sassy.toml",
       "tokens": {
         "accent": "#ff86c5",
+        "ambient_color": "#24102b",
         "attention": "#ffbf47",
         "author": "MISSASI",
+        "background_glow": "#2a0a3d",
+        "background_glow_secondary": "#1a062e",
         "base_size_px": 18,
         "border": "#554c70",
         "border_width_px": 1,
@@ -114,6 +117,10 @@
         "focus": "#ff86c5",
         "font_family": "system-ui, sans-serif",
         "gap_rem": 0.875,
+        "glass_fill": "rgba(16, 19, 30, 0.8)",
+        "glass_highlight": "rgba(255, 148, 211, 0.1)",
+        "glass_shadow": "0 8px 32px rgba(0, 0, 0, 0.4)",
+        "hero_gradient": "radial-gradient(ellipse at 50% -20%, #3a1656 0, transparent 40%), radial-gradient(ellipse at 120% 120%, #123a4a 0, transparent 30%)",
         "id": "midnight-sassy",
         "line_height": 1.5,
         "link": "#ffb6d5",
@@ -126,6 +133,7 @@
         "surface_raised": "#242940",
         "text": "#fff4fa",
         "text_muted": "#c6bfd0",
+        "text_on_accent": "#0b0d15",
         "warning": "#ffbf47"
       },
       "version": "1.0.0"
