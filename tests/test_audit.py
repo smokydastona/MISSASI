@@ -1,8 +1,8 @@
 import json
 import tempfile
 import unittest
-from unittest import mock
 from pathlib import Path
+from unittest import mock
 
 from MISSASI.tools import audit
 
@@ -57,9 +57,11 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(len(found["invalid"]), 1)
 
     def test_strict_fails_on_unjustified(self):
-        with tempfile.TemporaryDirectory() as d:
-            with mock.patch.object(audit, "load_justifications", return_value={}):
-                self.assertEqual(audit.main(["--output", d, "--strict"]), 1)
+        with (
+            tempfile.TemporaryDirectory() as d,
+            mock.patch.object(audit, "load_justifications", return_value={}),
+        ):
+            self.assertEqual(audit.main(["--output", d, "--strict"]), 1)
 
     def test_committed_reports_match_current_commit(self):
         import subprocess
@@ -67,17 +69,23 @@ class AuditTests(unittest.TestCase):
         commit = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, cwd=ROOT
         ).strip()
-        parent = subprocess.check_output(
-            ["git", "rev-parse", "HEAD~1"], text=True, cwd=ROOT
-        ).strip()
+        expected = {commit}
+        try:
+            parent = subprocess.check_output(
+                ["git", "rev-parse", "HEAD~1"], text=True, cwd=ROOT
+            ).strip()
+            expected.add(parent)
+        except subprocess.CalledProcessError:
+            # Shallow clones (CI default) have no parent; only HEAD is valid.
+            pass
         for name in ("integration-report.json", "dependency-licences.json"):
             data = json.loads((ROOT / "validation" / name).read_text())
             # The report is regenerated before each commit, so its commit
             # is HEAD or HEAD~1 (the commit the report was generated against).
             self.assertIn(
                 data["commit"],
-                {commit, parent},
-                f"{name} is stale: recorded {data['commit']}, expected {commit} or {parent}",
+                expected,
+                f"{name} is stale: recorded {data['commit']}, expected one of {sorted(expected)}",
             )
 
 
