@@ -11,6 +11,8 @@ export type Lifecycle =
 export type GatewayConnection = "disconnected" | "connecting" | "connected" | "expired" | "revoked";
 export type VehicleGear = "park" | "reverse" | "neutral" | "drive";
 export type CapabilityStatus = "complete" | "partial" | "blocked" | "unsupported";
+export type RepeatMode = "off" | "track" | "playlist";
+export type CameraPosition = "front" | "rear" | "none";
 
 export interface DiagnosticEntry {
   readonly id: string;
@@ -31,10 +33,26 @@ export interface SessionEvent {
     | "gateway.disconnect"
     | "camera.failure"
     | "camera.recover"
+    | "camera.select"
+    | "camera.guidelines"
+    | "camera.fullscreen"
+    | "camera.buffering"
+    | "camera.canplay"
+    | "camera.error"
+    | "camera.ended"
     | "media.play"
     | "media.pause"
     | "media.next"
     | "media.previous"
+    | "media.select"
+    | "media.seek"
+    | "media.shuffle"
+    | "media.repeat"
+    | "media.volume"
+    | "media.buffering"
+    | "media.canplay"
+    | "media.error"
+    | "media.ended"
     | "phone.incoming"
     | "phone.accept"
     | "phone.end"
@@ -50,7 +68,7 @@ export interface SessionEvent {
     | "fault.inject"
     | "fault.recover"
     | "scenario.tick";
-  readonly payload: Readonly<Record<string, unknown>>;
+  readonly payload?: Readonly<Record<string, unknown>>;
 }
 
 export interface SessionState {
@@ -74,9 +92,13 @@ export interface SessionState {
   readonly os: {
     readonly screen: string;
     readonly camera: {
-      readonly source: "rear" | "front" | "none";
+      readonly source: CameraPosition;
       readonly status: "available" | "stale" | "failed";
       readonly label: string;
+      readonly trackId: string | null;
+      readonly guidelinesEnabled: boolean;
+      readonly fullscreenEnabled: boolean;
+      readonly bufferingStatus: "idle" | "buffering" | "stalled" | "error" | "completed";
     };
   };
   readonly companion: {
@@ -87,7 +109,12 @@ export interface SessionState {
     readonly playing: boolean;
     readonly source: "local" | "usb" | "radio" | "bluetooth";
     readonly track: number;
+    readonly trackId: string | null;
     readonly audioFocus: "none" | "media" | "navigation" | "call";
+    readonly shuffleEnabled: boolean;
+    readonly repeatMode: RepeatMode;
+    readonly volume: number;
+    readonly bufferingStatus: "idle" | "buffering" | "stalled" | "error" | "completed";
   };
   readonly phone: {
     readonly call: "idle" | "ringing" | "active" | "ended";

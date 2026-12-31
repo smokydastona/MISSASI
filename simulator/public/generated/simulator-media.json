@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "tracks": [
+    {
+      "id": "soundhelix-song-1",
+      "title": "SoundHelix Song 1",
+      "artist": "T. Schürger",
+      "kind": "audio",
+      "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "mimeType": "audio/mpeg",
+      "license": "SoundHelix example-use permission",
+      "sourceUrl": "https://www.soundhelix.com/audio-examples",
+      "attribution": "SoundHelix — SoundHelix Song 1 by T. Schürger",
+      "simulatedHardwareId": "audio-media",
+      "loop": false
+    },
+    {
+      "id": "soundhelix-song-2",
+      "title": "SoundHelix Song 2",
+      "artist": "T. Schürger",
+      "kind": "audio",
+      "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+      "mimeType": "audio/mpeg",
+      "license": "SoundHelix example-use permission",
+      "sourceUrl": "https://www.soundhelix.com/audio-examples",
+      "attribution": "SoundHelix — SoundHelix Song 2 by T. Schürger",
+      "simulatedHardwareId": "audio-media",
+      "loop": false
+    },
+    {
+      "id": "soundhelix-song-3",
+      "title": "SoundHelix Song 3",
+      "artist": "T. Schürger",
+      "kind": "audio",
+      "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+      "mimeType": "audio/mpeg",
+      "license": "SoundHelix example-use permission",
+      "sourceUrl": "https://www.soundhelix.com/audio-examples",
+      "attribution": "SoundHelix — SoundHelix Song 3 by T. Schürger",
+      "simulatedHardwareId": "audio-media",
+      "loop": false
+    },
+    {
+      "id": "soundhelix-song-4",
+      "title": "SoundHelix Song 4",
+      "artist": "T. Schürger",
+      "kind": "audio",
+      "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+      "mimeType": "audio/mpeg",
+      "license": "SoundHelix example-use permission",
+      "sourceUrl": "https://www.soundhelix.com/audio-examples",
+      "attribution": "SoundHelix — SoundHelix Song 4 by T. Schürger",
+      "simulatedHardwareId": "audio-media",
+      "loop": false
+    },
+    {
+      "id": "soundhelix-song-5",
+      "title": "SoundHelix Song 5",
+      "artist": "T. Schürger",
+      "kind": "audio",
+      "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+      "mimeType": "audio/mpeg",
+      "license": "SoundHelix example-use permission",
+      "sourceUrl": "https://www.soundhelix.com/audio-examples",
+      "attribution": "SoundHelix — SoundHelix Song 5 by T. Schürger",
+      "simulatedHardwareId": "audio-media",
+      "loop": false
+    },
+    {
+      "id": "soundhelix-song-6",
+      "title": "SoundHelix Song 6",
+      "artist": "T. Schürger",
+      "kind": "audio",
+      "url": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
+      "mimeType": "audio/mpeg",
+      "license": "SoundHelix example-use permission",
+      "sourceUrl": "https://www.soundhelix.com/audio-examples",
+      "attribution": "SoundHelix — SoundHelix Song 6 by T. Schürger",
+      "simulatedHardwareId": "audio-media",
+      "loop": false
+    }
+  ],
+  "cameraFeeds": [
+    {
+      "id": "wikimedia-dashcam-urban",
+      "title": "Dashcam Recording (urban)",
+      "cameraPosition": "front",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Dashcam_Recording_%28urban%29.ogv",
+      "mimeType": "video/ogg",
+      "license": "CC0 1.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dashcam_Recording_(urban).ogv",
+      "directStreamVerified": true,
+      "nativeMp4Verified": false,
+      "loop": false,
+      "simulatedHardwareId": "front-camera"
+    },
+    {
+      "id": "wikimedia-dashcam-daylight",
+      "title": "Dashcam recording example — Panorama II daylight",
+      "cameraPosition": "front",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Dashcam_recording_example_-_Panorama_II_BlackBox_Dashcam_daylight.mp4.ogv",
+      "mimeType": "video/ogg",
+      "license": "CC0 1.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dashcam_recording_example_-_Panorama_II_BlackBox_Dashcam_daylight.mp4.ogv",
+      "directStreamVerified": true,
+      "nativeMp4Verified": false,
+      "loop": false,
+      "simulatedHardwareId": "front-camera"
+    }
+  ],
+  "attribution": [
+    "SoundHelix — SoundHelix Song 1 by T. Schürger (SoundHelix.com)",
+    "SoundHelix — SoundHelix Song 2 by T. Schürger (SoundHelix.com)",
+    "SoundHelix — SoundHelix Song 3 by T. Schürger (SoundHelix.com)",
+    "SoundHelix — SoundHelix Song 4 by T. Schürger (SoundHelix.com)",
+    "SoundHelix — SoundHelix Song 5 by T. Schürger (SoundHelix.com)",
+    "SoundHelix — SoundHelix Song 6 by T. Schürger (SoundHelix.com)",
+    "CC0 1.0 — Public Domain Dedication",
+    "CC0 1.0 — Public Domain Dedication",
+    "CC0 1.0 — Public Domain Dedication"
+  ]
+}

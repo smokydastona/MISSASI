@@ -210,6 +210,14 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
 .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
 
 .camera-view { text-align: center; padding: 2rem; }
+.camera-surface { position: relative; width: 100%; max-width: 720px; margin: 0 auto 1rem; overflow: hidden; border-radius: 0.75rem; border: 1px solid var(--missasi-border); background: #05070b; }
+.camera-feed { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.camera-attribution { display: block; padding: 0.5rem; color: var(--missasi-text-muted); font-size: 0.72rem; }
+.camera-guidelines::after { content: ""; position: absolute; inset: 18% 12%; border: 3px solid color-mix(in srgb, var(--missasi-warning) 65%, transparent); border-top: 0; transform: perspective(240px) rotateX(28deg); pointer-events: none; }
+.media-player { display: grid; gap: 0.75rem; margin: 1rem 0; }
+.media-track-list { display: grid; gap: 0.5rem; margin-top: 1rem; }
+.media-track-list button.selected { border-color: var(--missasi-accent); color: var(--missasi-accent); }
+.media-seek input, .media-volume input { width: 100%; }
 .simulated-label { display: block; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--missasi-warning); margin-bottom: 1rem; }
 .parking-grid {
   width: 100%; max-width: 400px; aspect-ratio: 4/3; margin: 1rem auto;

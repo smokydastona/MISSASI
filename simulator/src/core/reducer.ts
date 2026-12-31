@@ -1,4 +1,4 @@
-import type { DiagnosticEntry, SessionEvent, SessionState, VehicleGear } from "./types";
+import type { DiagnosticEntry, SessionEvent, SessionState, VehicleGear, RepeatMode, CameraPosition } from "./types";
 
 export type { SessionEvent } from "./types";
 
@@ -17,6 +17,10 @@ const initialCamera = {
   source: "none" as const,
   status: "failed" as const,
   label: "Simulated camera feed unavailable",
+  trackId: null as string | null,
+  guidelinesEnabled: false,
+  fullscreenEnabled: false,
+  bufferingStatus: "idle" as const,
 };
 
 export function createInitialSession(seed = 1): SessionState {
@@ -32,7 +36,7 @@ export function createInitialSession(seed = 1): SessionState {
     vehicle: { ignition: false, gear: "park", speedKph: 0, batteryVoltage: 12.6 },
     os: { screen: "home", camera: initialCamera },
     companion: { screen: "status", pairing: "unpaired" },
-    media: { playing: false, source: "local", track: 0, audioFocus: "none" },
+    media: { playing: false, source: "local", track: 0, trackId: null, audioFocus: "none", shuffleEnabled: false, repeatMode: "off", volume: 35, bufferingStatus: "idle" },
     phone: { call: "idle", contact: null },
     navigation: { status: "idle", destination: null, distanceRemainingKm: null },
     controls: { volume: 35, lastInput: null },
@@ -84,13 +88,13 @@ function reject(session: SessionState, detail: string): SessionState {
   return withDiagnostic(session, "transition.rejected", detail, "warning");
 }
 
-function readProgress(payload: Readonly<Record<string, unknown>>): number | null {
-  const value = payload.progress;
+function readProgress(payload: Readonly<Record<string, unknown>> | undefined): number | null {
+  const value = payload?.progress;
   return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 100 ? value : null;
 }
 
-function readGear(payload: Readonly<Record<string, unknown>>): VehicleGear | null {
-  const value = payload.gear;
+function readGear(payload: Readonly<Record<string, unknown>> | undefined): VehicleGear | null {
+  const value = payload?.gear;
   return value === "park" || value === "reverse" || value === "neutral" || value === "drive" ? value : null;
 }
 
@@ -134,7 +138,7 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
         return reject(ticked, "vehicle.gear requires a ready session and valid gear");
       }
       const camera = gear === "reverse"
-        ? { source: "rear" as const, status: "available" as const, label: "Simulated rear parking camera" }
+        ? { ...initialCamera, source: "rear" as const, status: "available" as const, label: "Simulated rear parking camera" }
         : initialCamera;
       return withDiagnostic(
         { ...ticked, vehicle: { ...ticked.vehicle, gear }, os: { ...ticked.os, screen: gear === "reverse" ? "camera-rear" : "home", camera } },
@@ -176,8 +180,81 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
     case "media.previous":
       return withDiagnostic({ ...ticked, media: { ...ticked.media, track: Math.max(0, ticked.media.track - 1), playing: true, audioFocus: "media" } }, "media.previous", "Returned to the previous synthetic track");
 
+    case "media.select": {
+      const trackId = typeof event.payload?.trackId === "string" ? event.payload.trackId : null;
+      const track = typeof event.payload?.track === "number" && Number.isInteger(event.payload.track) ? event.payload.track : ticked.media.track;
+      return withDiagnostic(
+        { ...ticked, media: { ...ticked.media, track, trackId, playing: false, audioFocus: "media", bufferingStatus: "idle" } },
+        "media.selected",
+        `Selected remote media track ${trackId ?? ticked.media.track}`,
+      );
+    }
+
+    case "media.seek": {
+      const currentTime = typeof event.payload?.currentTime === "number" && Number.isFinite(event.payload.currentTime) ? event.payload.currentTime : null;
+      return withDiagnostic({ ...ticked, media: { ...ticked.media } }, "media.seeked", currentTime === null ? "Seek requested" : `Seeked to ${currentTime}s`);
+    }
+
+    case "media.shuffle":
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, shuffleEnabled: !ticked.media.shuffleEnabled } }, "media.shuffle", `Shuffle ${ticked.media.shuffleEnabled ? "disabled" : "enabled"}`);
+
+    case "media.repeat": {
+      const nextMode: RepeatMode = ticked.media.repeatMode === "off" ? "track" : ticked.media.repeatMode === "track" ? "playlist" : "off";
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, repeatMode: nextMode } }, "media.repeat", `Repeat mode: ${nextMode}`);
+    }
+
+    case "media.volume": {
+      const delta = typeof event.payload?.delta === "number" ? event.payload.delta : 0;
+      const absolute = typeof event.payload?.value === "number" ? event.payload.value : null;
+      const next = absolute === null ? Math.max(0, Math.min(100, ticked.media.volume + delta)) : Math.max(0, Math.min(100, absolute));
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, volume: next } }, "media.volume", `Volume ${next}%`);
+    }
+
+    case "media.buffering":
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, bufferingStatus: "buffering" } }, "media.buffering", "Remote media buffering");
+
+    case "media.error": {
+      const message = typeof event.payload?.message === "string" ? event.payload.message : "Remote media error";
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, bufferingStatus: "error", playing: false } }, "media.error", message, "error");
+    }
+
+    case "media.ended":
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, playing: false, bufferingStatus: "completed" } }, "media.ended", "Remote media playback ended");
+
+    case "camera.select": {
+      const trackId = typeof event.payload?.trackId === "string" ? event.payload.trackId : null;
+      const source: CameraPosition = typeof event.payload?.source === "string" && (event.payload.source === "front" || event.payload.source === "rear" || event.payload.source === "none") ? event.payload.source : ticked.os.camera.source;
+      return withDiagnostic(
+        { ...ticked, os: { ...ticked.os, camera: { ...ticked.os.camera, source, trackId, status: "available", bufferingStatus: "idle" } } },
+        "camera.selected",
+        `Camera selected: ${source}`,
+      );
+    }
+
+    case "camera.guidelines":
+      return withDiagnostic({ ...ticked, os: { ...ticked.os, camera: { ...ticked.os.camera, guidelinesEnabled: !ticked.os.camera.guidelinesEnabled } } }, "camera.guidelines", `Parking guidelines ${ticked.os.camera.guidelinesEnabled ? "disabled" : "enabled"}`);
+
+    case "camera.fullscreen":
+      return withDiagnostic({ ...ticked, os: { ...ticked.os, camera: { ...ticked.os.camera, fullscreenEnabled: !ticked.os.camera.fullscreenEnabled } } }, "camera.fullscreen", `Fullscreen ${ticked.os.camera.fullscreenEnabled ? "exited" : "entered"}`);
+
+    case "camera.buffering":
+      return withDiagnostic({ ...ticked, os: { ...ticked.os, camera: { ...ticked.os.camera, bufferingStatus: "buffering" } } }, "camera.buffering", "Remote camera buffering");
+
+    case "camera.error": {
+      const message = typeof event.payload?.message === "string" ? event.payload.message : "Remote camera error";
+      return withDiagnostic(
+        { ...ticked, os: { ...ticked.os, camera: { ...ticked.os.camera, status: "failed", bufferingStatus: "error", label: message } } },
+        "camera.error",
+        message,
+        "error",
+      );
+    }
+
+    case "camera.ended":
+      return withDiagnostic({ ...ticked, os: { ...ticked.os, camera: { ...ticked.os.camera, bufferingStatus: "completed" } } }, "camera.ended", "Remote camera playback ended");
+
     case "phone.incoming": {
-      const contact = typeof event.payload.contact === "string" && event.payload.contact.trim() ? event.payload.contact.trim() : "Synthetic contact";
+      const contact = typeof event.payload?.contact === "string" && event.payload.contact.trim() ? event.payload.contact.trim() : "Synthetic contact";
       return withDiagnostic({ ...ticked, phone: { call: "ringing", contact }, media: { ...ticked.media, playing: false, audioFocus: "call" } }, "phone.incoming", `Incoming simulated call from ${contact}`);
     }
 
@@ -189,7 +266,7 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
       return withDiagnostic({ ...ticked, phone: { call: "ended", contact: null }, media: { ...ticked.media, audioFocus: "none" } }, "phone.ended", "Simulated call ended");
 
     case "navigation.start": {
-      const destination = typeof event.payload.destination === "string" && event.payload.destination.trim() ? event.payload.destination.trim() : "Demo destination";
+      const destination = typeof event.payload?.destination === "string" && event.payload.destination.trim() ? event.payload.destination.trim() : "Demo destination";
       return withDiagnostic({ ...ticked, navigation: { status: "navigating", destination, distanceRemainingKm: 12.4 }, os: { ...ticked.os, screen: "navigation", camera: initialCamera } }, "navigation.started", `Synthetic route started to ${destination}`);
     }
 
@@ -214,21 +291,21 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
       return withDiagnostic({ ...ticked, companion: { ...ticked.companion, pairing: "rejected" } }, "pairing.rejected", "Synthetic companion pairing rejected", "warning");
 
     case "control.rotate": {
-      const control = typeof event.payload.control === "string" ? event.payload.control : "unknown";
-      const delta = typeof event.payload.delta === "number" && Number.isFinite(event.payload.delta) ? Math.trunc(event.payload.delta) : 0;
+      const control = typeof event.payload?.control === "string" ? event.payload.control : "unknown";
+      const delta = typeof event.payload?.delta === "number" && Number.isFinite(event.payload.delta) ? Math.trunc(event.payload.delta) : 0;
       if (control !== "volume_encoder" && control !== "menu_encoder") return reject(ticked, "unsupported virtual control");
       return withDiagnostic({ ...ticked, controls: { volume: control === "volume_encoder" ? Math.max(0, Math.min(100, ticked.controls.volume + delta)) : ticked.controls.volume, lastInput: control } }, "control.rotate", `${control} rotated by ${delta}`);
     }
 
     case "control.press": {
-      const control = typeof event.payload.control === "string" ? event.payload.control : "unknown";
+      const control = typeof event.payload?.control === "string" ? event.payload.control : "unknown";
       if (!["volume_encoder", "menu_encoder", "home", "back", "mute", "steering_wheel"].includes(control)) return reject(ticked, "unsupported virtual control");
       return withDiagnostic({ ...ticked, controls: { ...ticked.controls, lastInput: control }, os: { ...ticked.os, screen: control === "home" ? "home" : ticked.os.screen } }, "control.press", `${control} pressed`);
     }
 
     case "fault.inject": {
-      const component = typeof event.payload.component === "string" ? event.payload.component : "unknown";
-      const fault = typeof event.payload.fault === "string" ? event.payload.fault : "unavailable";
+      const component = typeof event.payload?.component === "string" ? event.payload.component : "unknown";
+      const fault = typeof event.payload?.fault === "string" ? event.payload.fault : "unavailable";
       const current = ticked.hardware.components[component];
       if (!current) return reject(ticked, `unknown hardware component: ${component}`);
       const components = { ...ticked.hardware.components, [component]: { ...current, connected: false, fault } };
@@ -236,7 +313,7 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
     }
 
     case "fault.recover": {
-      const component = typeof event.payload.component === "string" ? event.payload.component : "unknown";
+      const component = typeof event.payload?.component === "string" ? event.payload.component : "unknown";
       const current = ticked.hardware.components[component];
       if (!current) return reject(ticked, `unknown hardware component: ${component}`);
       const components = { ...ticked.hardware.components, [component]: { ...current, connected: true, fault: null } };
@@ -245,5 +322,8 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
 
     case "scenario.tick":
       return withDiagnostic(ticked, "scenario.tick", "Deterministic simulation tick advanced");
+
+    default:
+      return ticked;
   }
 }

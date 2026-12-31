@@ -9,6 +9,8 @@ import { scenarioCatalog } from "../scenarios/runner";
 import { decodePreferences, encodePreferences, type SimulatorPreferences } from "../core/persistence";
 import { BrandLockup } from "./brand";
 import { SassyAvatar } from "../components/SassyAvatar";
+import { MediaScreen } from "../components/os/MediaScreen";
+import { CameraScreen } from "../components/os/CameraScreen";
 import "../styles/app.css";
 
 type Mode = "os" | "companion" | "design" | "animation" | "engineering";
@@ -65,17 +67,7 @@ function OsMode(): ReactElement {
       </button>
     </>
   ) : app === "media" ? (
-    <>
-      <h3>{state.media.playing ? `Playing synthetic track ${state.media.track + 1}` : "Media paused"}</h3>
-      <p>Offline demonstration library. No third-party service is contacted.</p>
-      <div className="quick-grid">
-        <button onClick={() => dispatch(state.media.playing ? "media.pause" : "media.play")}>
-          {state.media.playing ? "Pause" : "Play"}
-        </button>
-        <button onClick={() => dispatch("media.previous")}>Previous</button>
-        <button onClick={() => dispatch("media.next")}>Next</button>
-      </div>
-    </>
+    <MediaScreen />
   ) : app === "radio" ? (
     <>
       <h3>FM 101.7 · Demo station</h3>
@@ -101,23 +93,7 @@ function OsMode(): ReactElement {
       </div>
     </>
   ) : app === "cameras" || state.os.screen === "camera-rear" ? (
-    <div className="camera-view">
-      <span className="simulated-label">SIMULATED CAMERA FEED</span>
-      <StatusBadge
-        state={state.os.camera.status === "available" ? "success" : "error"}
-        label={state.os.camera.status === "available" ? "Feed available" : "Feed unavailable"}
-      />
-      <div className="parking-grid" />
-      <strong>{state.os.camera.source === "rear" ? "Rear parking view" : "Camera overview"}</strong>
-      <small>{state.os.camera.label}</small>
-      <button
-        onClick={() =>
-          dispatch(state.os.camera.status === "failed" ? "camera.recover" : "camera.failure")
-        }
-      >
-        {state.os.camera.status === "failed" ? "Recover camera" : "Inject camera failure"}
-      </button>
-    </div>
+    <CameraScreen />
   ) : app === "vehicle" ? (
     <>
       <h3>Vehicle state</h3>

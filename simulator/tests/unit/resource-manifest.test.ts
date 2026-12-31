@@ -38,4 +38,17 @@ describe("canonical simulator manifests", () => {
       expect.objectContaining({ id: "tab-glow", frames: 6 }),
     ]));
   });
+
+  it("contains verified remote audio and honestly typed camera feeds", () => {
+    const manifest = generated("simulator-media.json") as {
+      schemaVersion: number;
+      tracks: Array<{ id: string; url: string; mimeType: string; attribution: string }>;
+      cameraFeeds: Array<{ id: string; url: string; mimeType: string; directStreamVerified: boolean; nativeMp4Verified: boolean; loop: boolean }>;
+    };
+    expect(manifest.schemaVersion).toBe(1);
+    expect(manifest.tracks).toHaveLength(6);
+    expect(manifest.tracks.every((track) => track.url.startsWith("https://") && track.mimeType === "audio/mpeg" && track.attribution.includes("SoundHelix"))).toBe(true);
+    expect(manifest.cameraFeeds).toHaveLength(2);
+    expect(manifest.cameraFeeds.every((feed) => feed.url.startsWith("https://") && feed.mimeType === "video/ogg" && feed.directStreamVerified && !feed.nativeMp4Verified && feed.loop === false)).toBe(true);
+  });
 });

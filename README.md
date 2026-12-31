@@ -1,5 +1,7 @@
 # MISSASI
 
+[Open the MISSASI GitHub Pages simulator](https://smokydastona.github.io/MISSASI/)
+
 **A safety-first automotive operating system foundation with the MISSASI service.**
 
 MISSASI is the complete custom TrailCurrent Raspberry Pi OS head unit. It vendors
