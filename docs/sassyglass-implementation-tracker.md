@@ -115,3 +115,11 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 - Replaced the text-labeled placeholder avatar with an original editable SVG piglet silhouette with ears, snout, eyes, bow and mood motion. This is simulator artwork, not owner-approved production art.
 - Focused checks: typecheck, lint, 25 unit tests and production build passed.
 - Baseline screenshot capture remains blocked because AndroidHarness could not foreground the browser preview.
+
+## Phase 6–12 corrective milestone — interactive OS surfaces
+
+- Navigation now renders a synthetic map scene with route progress, destination selection, rerouting controls and GPS loss/recovery states.
+- Radio now has an FM/AM tuner presentation, manual tuning, presets, signal state and play/pause behavior.
+- Phone now has a paired-contact presentation with incoming, accept, decline and end-call flows that remain synthetic.
+- Vehicle now has gauge surfaces, gear selection, ignition controls and a clear reverse-camera safety note.
+- Focused checks: typecheck, lint and 25 unit tests passed. Browser interaction verified navigation start and route state in the local simulator.

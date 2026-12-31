@@ -11,6 +11,10 @@ import { ProductionShell } from "./ProductionShell";
 import { MediaScreen } from "../components/os/MediaScreen";
 import { CameraScreen } from "../components/os/CameraScreen";
 import { SassyAvatar } from "../components/SassyAvatar";
+import { NavigationScreen } from "../components/os/NavigationScreen";
+import { RadioScreen } from "../components/os/RadioScreen";
+import { PhoneScreen } from "../components/os/PhoneScreen";
+import { VehicleScreen } from "../components/os/VehicleScreen";
 import "../styles/app.css";
 
 type Mode = "os" | "companion" | "design" | "animation" | "engineering";
@@ -40,65 +44,17 @@ function OsMode(): ReactElement {
   const apps = ["home", "navigation", "media", "radio", "phone", "cameras", "vehicle"];
   const title = app === "home" ? "MISSASI OS" : app[0].toUpperCase() + app.slice(1);
   const content = app === "navigation" ? (
-    <>
-      <h3>Demo overlook</h3>
-      <p>
-        {state.navigation.status === "gps-unavailable"
-          ? "GPS unavailable. Last-known route retained; this is not live navigation guidance."
-          : "Synthetic route · 12.4 km remaining · ETA unavailable by design."}
-      </p>
-      <button
-        onClick={() =>
-          dispatch(
-            state.navigation.status === "navigating" ? "navigation.cancel" : "navigation.start",
-            { destination: "Demo overlook" }
-          )
-        }
-      >
-        {state.navigation.status === "navigating" ? "Cancel route" : "Start route"}
-      </button>
-    </>
+    <NavigationScreen />
   ) : app === "media" ? (
     <MediaScreen />
   ) : app === "radio" ? (
-    <>
-      <h3>FM 101.7 · Demo station</h3>
-      <p>Signal strength: synthetic · RDS: MISSASI DEMO</p>
-      <button onClick={() => dispatch("scenario.tick")}>Scan synthetic stations</button>
-    </>
+    <RadioScreen />
   ) : app === "phone" ? (
-    <>
-      <h3>
-        {state.phone.call === "ringing"
-          ? `Incoming call from ${state.phone.contact}`
-          : state.phone.call === "active"
-          ? "Simulated call active"
-          : "Phone ready"}
-      </h3>
-      <p>No real phone, message, or telephony transport is used.</p>
-      <div className="quick-grid">
-        <button onClick={() => dispatch("phone.incoming", { contact: "Maya" })}>Incoming call</button>
-        <button onClick={() => dispatch("phone.accept")} disabled={state.phone.call !== "ringing"}>
-          Accept
-        </button>
-        <button onClick={() => dispatch("phone.end")}>End call</button>
-      </div>
-    </>
+    <PhoneScreen />
   ) : app === "cameras" || state.os.screen === "camera-rear" ? (
     <CameraScreen />
   ) : app === "vehicle" ? (
-    <>
-      <h3>Vehicle state</h3>
-      <p>Speed {state.vehicle.speedKph} km/h · gear {state.vehicle.gear} · battery {state.vehicle.batteryVoltage.toFixed(1)} V</p>
-      <button
-        onClick={() =>
-          dispatch("vehicle.gear", { gear: state.vehicle.gear === "reverse" ? "park" : "reverse" })
-        }
-        disabled={state.lifecycle !== "ready"}
-      >
-        {state.vehicle.gear === "reverse" ? "Exit reverse" : "Select reverse"}
-      </button>
-    </>
+    <VehicleScreen />
   ) : (
     <>
       <div className="home-hero">

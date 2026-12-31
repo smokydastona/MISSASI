@@ -1,34 +1,29 @@
 import type { ReactElement } from "react";
-import { useSimulationState, dispatch } from "../../core/store";
+import { dispatch, useSimulationState } from "../../core/store";
+
+const CONTACTS = ["Maya", "Alex", "Sassy Garage"];
 
 export function PhoneScreen(): ReactElement {
   const state = useSimulationState();
+  const call = state.phone.call;
+  const contact = state.phone.contact ?? CONTACTS[0];
 
   return (
-    <section className="phone-screen" aria-labelledby="phone-title">
-      <h3>
-        {state.phone.call === "ringing"
-          ? `Incoming call from ${state.phone.contact}`
-          : state.phone.call === "active"
-          ? "Simulated call active"
-          : "Phone ready"}
-      </h3>
-      <p>No real phone, message, or telephony transport is used.</p>
-      <div className="quick-grid">
-        <button
-          onClick={() => dispatch("phone.incoming", { contact: "Maya" })}
-          disabled={state.phone.call !== "idle"}
-        >
-          Incoming call
-        </button>
-        <button
-          onClick={() => dispatch("phone.accept")}
-          disabled={state.phone.call !== "ringing"}
-        >
-          Accept
-        </button>
-        <button onClick={() => dispatch("phone.end")}>End call</button>
+    <section className="phone-screen phone-experience" aria-labelledby="phone-title">
+      <div className="screen-intro">
+        <div><span className="device-kicker">SIMULATED BLUETOOTH</span><h3 id="phone-title">Phone</h3></div>
+        <span className={`status-dot ${call === "active" ? "success" : call === "ringing" ? "warning" : ""}`}>{call === "idle" ? "Connected" : call}</span>
       </div>
+      {call === "ringing" ? (
+        <div className="call-hero call-ringing"><div className="contact-orb">{contact.slice(0, 1)}</div><h4>{contact}</h4><p>Incoming simulated call</p><div className="call-actions"><button onClick={() => dispatch("phone.accept")}>Answer</button><button onClick={() => dispatch("phone.end")}>Decline</button></div></div>
+      ) : call === "active" ? (
+        <div className="call-hero call-active"><div className="contact-orb">{contact.slice(0, 1)}</div><h4>{contact}</h4><p>Simulated call in progress</p><button onClick={() => dispatch("phone.end")}>End call</button></div>
+      ) : (
+        <>
+          <div className="contact-list">{CONTACTS.map((item) => <button key={item} className={item === contact ? "selected" : ""} onClick={() => dispatch("phone.incoming", { contact: item })}><span className="contact-avatar">{item.slice(0, 1)}</span><span><b>{item}</b><small>Tap to simulate incoming call</small></span></button>)}</div>
+          <p className="screen-note">Calls, contacts and messages are synthetic. MISSASI never opens telephony or messaging transports from this preview.</p>
+        </>
+      )}
     </section>
   );
 }
