@@ -88,21 +88,35 @@ def check_manifests() -> list[str]:
 
         # Performance: frame count budget
         if isinstance(frame_count, int) and frame_count > MAX_FRAME_COUNT:
-            errors.append(f"{scene_id}: frame_count {frame_count} exceeds budget {MAX_FRAME_COUNT}")
+            errors.append(
+                f"{scene_id}: frame_count {frame_count} exceeds budget {MAX_FRAME_COUNT}"
+            )
 
         # Performance: boot duration budget
-        if scene_id.startswith("boot") and isinstance(duration_ms, (int, float)):
-            if duration_ms > MAX_BOOT_DURATION_MS:
-                errors.append(f"{scene_id}: boot duration {duration_ms}ms exceeds budget {MAX_BOOT_DURATION_MS}ms")
+        if (
+            scene_id.startswith("boot")
+            and isinstance(duration_ms, (int, float))
+            and duration_ms > MAX_BOOT_DURATION_MS
+        ):
+            errors.append(
+                f"{scene_id}: boot duration {duration_ms}ms exceeds budget {MAX_BOOT_DURATION_MS}ms"
+            )
 
         # Performance: animation duration budget
-        if isinstance(duration_ms, (int, float)) and duration_ms > MAX_ANIMATION_DURATION_MS:
-            warnings.append(f"{scene_id}: duration {duration_ms}ms exceeds {MAX_ANIMATION_DURATION_MS}ms")
+        if (
+            isinstance(duration_ms, (int, float))
+            and duration_ms > MAX_ANIMATION_DURATION_MS
+        ):
+            warnings.append(
+                f"{scene_id}: duration {duration_ms}ms exceeds {MAX_ANIMATION_DURATION_MS}ms"
+            )
 
         # Accessibility: reduced-motion alternative required for non-reduced variants
         is_reduced = "reduced" in scene_id or "blinking" in scene_id
         if not is_reduced and not manifest.get("reduced_motion_alternative"):
-            errors.append(f"{scene_id}: missing reduced_motion_alternative (accessibility requirement)")
+            errors.append(
+                f"{scene_id}: missing reduced_motion_alternative (accessibility requirement)"
+            )
 
         # Accessibility: timing must be valid
         if not isinstance(fps, (int, float)) or fps <= 0:
@@ -115,7 +129,9 @@ def check_manifests() -> list[str]:
             and not scene_id.startswith("boot-")
             and frame_count < 16
         ):
-            errors.append(f"{scene_id}: frame_count {frame_count} below 16-frame minimum for expressive animation")
+            errors.append(
+                f"{scene_id}: frame_count {frame_count} below 16-frame minimum for expressive animation"
+            )
 
     if errors:
         return errors
@@ -132,11 +148,15 @@ def check_css_accessibility() -> list[str]:
 
     # Reduced-motion media query must be present
     if "prefers-reduced-motion" not in css:
-        errors.append("app.css: missing prefers-reduced-motion media query (accessibility requirement)")
+        errors.append(
+            "app.css: missing prefers-reduced-motion media query (accessibility requirement)"
+        )
 
     # Motion scale token should exist
     if "--missasi-motion-scale" not in css:
-        errors.append("app.css: missing --missasi-motion-scale token (accessibility requirement)")
+        errors.append(
+            "app.css: missing --missasi-motion-scale token (accessibility requirement)"
+        )
 
     # Check color contrast for key token pairs
     # Extract color variable definitions
@@ -150,13 +170,17 @@ def check_css_accessibility() -> list[str]:
     if "text" in color_vars and "surface" in color_vars:
         ratio = contrast_ratio(color_vars["text"], color_vars["surface"])
         if ratio and ratio < 4.5:
-            errors.append(f"app.css: text-on-surface contrast {ratio:.2f}:1 below WCAG AA 4.5:1")
+            errors.append(
+                f"app.css: text-on-surface contrast {ratio:.2f}:1 below WCAG AA 4.5:1"
+            )
 
     # Check accent on surface contrast
     if "accent" in color_vars and "surface" in color_vars:
         ratio = contrast_ratio(color_vars["accent"], color_vars["surface"])
         if ratio and ratio < 3.0:
-            errors.append(f"app.css: accent-on-surface contrast {ratio:.2f}:1 below WCAG AA 3:1")
+            errors.append(
+                f"app.css: accent-on-surface contrast {ratio:.2f}:1 below WCAG AA 3:1"
+            )
 
     return errors
 
@@ -169,16 +193,22 @@ def check_component_accessibility() -> list[str]:
     if avatar_file.is_file():
         content = avatar_file.read_text(encoding="utf-8")
         if "aria-label" not in content:
-            errors.append("SassyAvatar.tsx: missing aria-label (accessibility requirement)")
-        if "role=\"img\"" not in content:
-            errors.append("SassyAvatar.tsx: missing role=img (accessibility requirement)")
+            errors.append(
+                "SassyAvatar.tsx: missing aria-label (accessibility requirement)"
+            )
+        if 'role="img"' not in content:
+            errors.append(
+                "SassyAvatar.tsx: missing role=img (accessibility requirement)"
+            )
 
     # Check BootScreen has aria-label
     boot_file = SIMULATOR_SRC / "components" / "os" / "BootScreen.tsx"
     if boot_file.is_file():
         content = boot_file.read_text(encoding="utf-8")
         if "aria-label" not in content:
-            errors.append("BootScreen.tsx: missing aria-label (accessibility requirement)")
+            errors.append(
+                "BootScreen.tsx: missing aria-label (accessibility requirement)"
+            )
 
     return errors
 
@@ -196,7 +226,9 @@ def main() -> int:
     all_errors.extend(check_component_accessibility())
 
     if all_errors:
-        print(f"\nPERFORMANCE/ACCESSIBILITY VALIDATION FAILED — {len(all_errors)} issue(s):")
+        print(
+            f"\nPERFORMANCE/ACCESSIBILITY VALIDATION FAILED — {len(all_errors)} issue(s):"
+        )
         for error in all_errors:
             print(f"  - {error}")
         return 1

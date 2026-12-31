@@ -38,7 +38,16 @@ def check_manifest(manifest: dict[str, Any]) -> list[str]:
     scene_id = manifest.get("scene_id", "unknown")
 
     # Required fields
-    required = ["scene_id", "character_id", "costume_id", "screen", "event", "frame_count", "timing", "loop"]
+    required = [
+        "scene_id",
+        "character_id",
+        "costume_id",
+        "screen",
+        "event",
+        "frame_count",
+        "timing",
+        "loop",
+    ]
     for field in required:
         if field not in manifest:
             errors.append(f"{scene_id}: missing required field '{field}'")
@@ -47,7 +56,9 @@ def check_manifest(manifest: dict[str, Any]) -> list[str]:
     frame_count = manifest.get("frame_count")
     is_reduced = "reduced" in scene_id or "blinking" in scene_id
     if isinstance(frame_count, int) and not is_reduced and frame_count < 16:
-        errors.append(f"{scene_id}: frame_count {frame_count} below minimum 16 for full expression/action")
+        errors.append(
+            f"{scene_id}: frame_count {frame_count} below minimum 16 for full expression/action"
+        )
 
     # Timing validation
     timing = manifest.get("timing", {})
@@ -104,7 +115,11 @@ def validate_all() -> list[str]:
         all_errors.extend(check_manifest(manifest))
         frame_count = manifest.get("frame_count")
         if isinstance(frame_count, int):
-            all_errors.extend(check_generated_frames(str(manifest.get("scene_id", path.stem)), frame_count))
+            all_errors.extend(
+                check_generated_frames(
+                    str(manifest.get("scene_id", path.stem)), frame_count
+                )
+            )
 
     return all_errors
 

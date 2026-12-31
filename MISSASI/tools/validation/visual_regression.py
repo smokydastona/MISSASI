@@ -79,9 +79,17 @@ def check_duplicate_frames(scene: dict[str, Any]) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="MISSASI visual regression tooling")
-    parser.add_argument("--check-duplicates", action="store_true", help="Check for duplicate frames")
-    parser.add_argument("--contact-sheets", action="store_true", help="Generate contact sheets")
-    parser.add_argument("--frame-diffs", action="store_true", help="Generate frame-difference visualizations")
+    parser.add_argument(
+        "--check-duplicates", action="store_true", help="Check for duplicate frames"
+    )
+    parser.add_argument(
+        "--contact-sheets", action="store_true", help="Generate contact sheets"
+    )
+    parser.add_argument(
+        "--frame-diffs",
+        action="store_true",
+        help="Generate frame-difference visualizations",
+    )
     parser.add_argument("scene_id", nargs="?", help="Specific scene to check")
     args = parser.parse_args()
 
