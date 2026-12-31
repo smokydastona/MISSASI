@@ -144,3 +144,9 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 - `generate_resources.py` now emits deterministic commit timestamp, resource-pack hash, theme-schema version and validation-register hash in `build-manifest.json`.
 - Resource manifest tests now verify the provenance fields are present and shaped as SHA-256 values.
 - Focused checks: typecheck, lint, 27 unit tests and production build passed.
+
+## CI browser failure correction
+
+- GitHub Pages validation for `b88cd1a` ran lint, typecheck and unit tests successfully but browser tests failed in the new OS application flow and mobile toolbar overlay.
+- Corrected `media.play` to honor the requested source and made the browser flow close/reopen the developer overlay around companion interaction.
+- Local focused checks after the correction: typecheck, lint, 27 unit tests and diff check passed. Desktop Playwright rerun remains CI-only on this device.

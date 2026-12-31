@@ -171,8 +171,11 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
         "Simulated camera recovered",
       );
 
-    case "media.play":
-      return withDiagnostic({ ...ticked, media: { ...ticked.media, playing: true, audioFocus: "media" } }, "media.playing", "Local demonstration media started");
+    case "media.play": {
+      const source = event.payload?.source;
+      const nextSource = source === "local" || source === "usb" || source === "radio" || source === "bluetooth" ? source : ticked.media.source;
+      return withDiagnostic({ ...ticked, media: { ...ticked.media, source: nextSource, playing: true, audioFocus: "media" } }, "media.playing", `${nextSource} demonstration media started`);
+    }
 
     case "media.pause":
       return withDiagnostic({ ...ticked, media: { ...ticked.media, playing: false, audioFocus: "none" } }, "media.paused", "Local demonstration media paused");
