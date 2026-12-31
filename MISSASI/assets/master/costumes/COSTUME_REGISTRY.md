@@ -4,7 +4,7 @@
 **Branch:** main  
 **Repository:** smokydastona/MISSASI
 
-## 1. Required Costumes (23 total)
+## 1. Required Costumes (25 total)
 
 Each costume preserves Miss Sassy's canonical physical appearance (same pink piglet, same proportions, same expressive face — only clothing and accessories change).
 

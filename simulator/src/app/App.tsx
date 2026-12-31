@@ -201,37 +201,17 @@ function DesignStudioMode(): ReactElement {
   const [overflow, setOverflow] = useState("Not measured");
   const previewRef = useRef<MeasurableElement | null>(null);
   const dimensions = viewports[viewport];
-  const [themeId, setThemeId] = useState("midnight-sassy");
-  const [mascotMood, setMascotMood] = useState<"idle" | "waking" | "happy" | "listening" | "navigating" | "warning" | "recovery">("idle");
-  const [mascotSize, setMascotSize] = useState<"mini" | "standard" | "large">("standard");
-  const themes = [
-    { id: "midnight-sassy", name: "Midnight Sassy" },
-    { id: "cotton-candy", name: "Cotton Candy" },
-    { id: "cyber-sassy", name: "Cyber Sassy" },
-    { id: "high-contrast", name: "High Contrast" },
-    { id: "moonlight", name: "Moonlight" },
-    { id: "pink-overdrive", name: "Pink Overdrive" },
-    { id: "rose-gold", name: "Rose Gold" },
-  ];
-  const moods = ["idle", "waking", "happy", "listening", "navigating", "warning", "recovery"] as const;
-  const sizes = ["mini", "standard", "large"] as const;
   useLayoutEffect(() => {
     const element = previewRef.current;
     if (!element) return;
     setOverflow(element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight ? "Overflow detected" : "No overflow");
-  }, [viewport, state, themeId]);
+  }, [viewport, state]);
   return (
     <section className="lab-panel" aria-labelledby="design-title">
-      <div className="panel-heading"><div><span className="device-kicker">CANONICAL SASSYGLASS TOKENS</span><h2 id="design-title">Design Studio</h2></div><StatusPill label="Theme" value={themeId} tone="success" /></div>
+      <div className="panel-heading"><div><span className="device-kicker">CANONICAL SASSYGLASS TOKENS</span><h2 id="design-title">Design Studio</h2></div><StatusPill label="Theme" value="Live" tone="success" /></div>
       <div className="studio-layout">
         <article className="lab-card studio-preview-card"><div className="panel-heading"><h3>Live component playground</h3><span>{overflow}</span></div><div ref={(node) => { previewRef.current = node; }} className={`studio-preview state-${state}`} style={{ width: `${Math.min(dimensions.width, 720)}px`, height: `${Math.min(dimensions.height, 440)}px` }}><span className="device-kicker">SASSYGLASS / PREVIEW</span><h3>Good things take you places.</h3><p>Real component state, real viewport dimensions and real measured overflow.</p><button disabled={state === "disabled"} aria-busy={state === "loading"}>{state === "loading" ? "Loading…" : state === "error" ? "Try again" : "Test control"}</button><StatusBadge state={state as never} /></div></article>
-        <div className="studio-controls">
-          <article className="lab-card"><span className="card-index">01</span><h3>Component state</h3><select value={state} onChange={(event) => setState(event.target.value)} aria-label="Component state">{states.map((item) => <option key={item}>{item}</option>)}</select></article>
-          <article className="lab-card"><span className="card-index">02</span><h3>Viewport lab</h3><select value={viewport} onChange={(event) => setViewport(event.target.value)} aria-label="Preview viewport">{Object.keys(viewports).map((item) => <option key={item}>{item}</option>)}</select><p>{dimensions.width} × {dimensions.height} CSS pixels</p><button onClick={() => setOverflow("Measured: " + (previewRef.current && (previewRef.current.scrollWidth > previewRef.current.clientWidth || previewRef.current.scrollHeight > previewRef.current.clientHeight) ? "overflow detected" : "no overflow"))}>Measure overflow</button></article>
-          <article className="lab-card"><span className="card-index">03</span><h3>Theme comparison</h3><select value={themeId} onChange={(event) => setThemeId(event.target.value)} aria-label="Theme">{themes.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select><p className="studio-hint">Theme tokens update the SassyGlass design system across all surfaces.</p></article>
-          <article className="lab-card"><span className="card-index">04</span><h3>Mascot preview</h3><select value={mascotMood} onChange={(event) => setMascotMood(event.target.value as (typeof moods)[number])} aria-label="Mascot mood">{moods.map((item) => <option key={item}>{item}</option>)}</select><select value={mascotSize} onChange={(event) => setMascotSize(event.target.value as (typeof sizes)[number])} aria-label="Mascot size">{sizes.map((item) => <option key={item}>{item}</option>)}</select><SassyAvatar mood={mascotMood} size={mascotSize} /><p className="studio-hint">Miss Sassy in signature headphones costume — canonical character model.</p></article>
-          <article className="lab-card"><span className="card-index">05</span><h3>Evidence boundary</h3><p>Browser preview changes never promote camera, vehicle, display or gateway evidence.</p><StatusBadge state="not-verified" label="Hardware not verified" /></article>
-        </div>
+        <div className="studio-controls"><article className="lab-card"><span className="card-index">01</span><h3>Component state</h3><select value={state} onChange={(event) => setState(event.target.value)} aria-label="Component state">{states.map((item) => <option key={item}>{item}</option>)}</select></article><article className="lab-card"><span className="card-index">02</span><h3>Viewport lab</h3><select value={viewport} onChange={(event) => setViewport(event.target.value)} aria-label="Preview viewport">{Object.keys(viewports).map((item) => <option key={item}>{item}</option>)}</select><p>{dimensions.width} × {dimensions.height} CSS pixels</p><button onClick={() => setOverflow("Measured: " + (previewRef.current && (previewRef.current.scrollWidth > previewRef.current.clientWidth || previewRef.current.scrollHeight > previewRef.current.clientHeight) ? "overflow detected" : "no overflow"))}>Measure overflow</button></article><article className="lab-card"><span className="card-index">03</span><h3>Evidence boundary</h3><p>Browser preview changes never promote camera, vehicle, display or gateway evidence.</p><StatusBadge state="not-verified" label="Hardware not verified" /></article></div>
       </div>
     </section>
   );

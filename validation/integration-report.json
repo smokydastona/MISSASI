@@ -1,5 +1,5 @@
 {
-  "commit": "ca9dac2ff821b519b5e28f96b9dbf6201ca3eb8a",
+  "commit": "a908409db48e42611c4cc85aac178af5fc6d5ca5",
   "entry_points": [
     "MISSASI.assistant_cli",
     "MISSASI.features",
@@ -10,16 +10,16 @@
     "MISSASI.tools.devices",
     "MISSASI.tools.diagnostics"
   ],
-  "generated_at": "2026-12-31T04:10:58Z",
+  "generated_at": "2026-12-31T21:52:01Z",
   "justification_problems": {
     "invalid": [],
     "stale": [],
     "unjustified": []
   },
-  "module_count": 150,
+  "module_count": 153,
   "python": "3.14.10",
   "reachable_count": 96,
-  "uncommitted_changes": false,
+  "uncommitted_changes": true,
   "unreachable_modules": [
     "MISSASI.audio",
     "MISSASI.audio.service",
@@ -56,6 +56,9 @@
     "MISSASI.tools.report",
     "MISSASI.tools.research_corpus",
     "MISSASI.tools.sbom",
+    "MISSASI.tools.validate_animations",
+    "MISSASI.tools.validate_performance_accessibility",
+    "MISSASI.tools.validation.visual_regression",
     "MISSASI.tools.video_bench",
     "MISSASI.trailcurrent",
     "MISSASI.trailcurrent.bus",

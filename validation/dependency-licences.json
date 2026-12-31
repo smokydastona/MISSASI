@@ -76,8 +76,8 @@
       "verdict": "unknown"
     }
   ],
-  "commit": "ca9dac2ff821b519b5e28f96b9dbf6201ca3eb8a",
-  "generated_at": "2026-12-31T04:10:59Z",
+  "commit": "a908409db48e42611c4cc85aac178af5fc6d5ca5",
+  "generated_at": "2026-12-31T21:52:01Z",
   "needs_review": [
     "exceptiongroup"
   ],
@@ -150,5 +150,5 @@
       "version": "4.16.0"
     }
   ],
-  "uncommitted_changes": false
+  "uncommitted_changes": true
 }

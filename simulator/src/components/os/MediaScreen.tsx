@@ -4,7 +4,6 @@ import type { ReactElement } from "react";
 import { useState, useEffect, useRef, useMemo } from "react"
 import type React from "react";
 import { StatusBadge } from "../primitives";
-import { SassyAvatar } from "../SassyAvatar";
 import { useSimulationState, dispatch } from "../../core/store";
 import { loadSimulatorMediaManifest } from "../../adapters/media-manifest";
 import { buildCatalog } from "../../media/catalog";
@@ -180,9 +179,6 @@ export function MediaScreen(): ReactElement {
           {state.media.trackId ? selectedEntry?.attribution : "No track selected"} —{" "}
           {state.media.trackId ? selectedEntry?.license : ""}
         </p>
-      </div>
-      <div className="mascot-corner" aria-hidden="true">
-        <SassyAvatar mood="happy" size="mini" />
       </div>
     </section>
   );

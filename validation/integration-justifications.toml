@@ -29,6 +29,15 @@ reason = "plugin manager is invoked by explicit configuration and tests; it is n
 [module."MISSASI.tools.a810_probe"]
 reason = "operator read-only probe run with python -m; target-camera evidence is unavailable"
 
+[module."MISSASI.tools.validate_animations"]
+reason = "operator animation asset validator run with python -m; it is a standalone validation entry point"
+
+[module."MISSASI.tools.validate_performance_accessibility"]
+reason = "operator performance and accessibility validator run with python -m; it is a standalone validation entry point"
+
+[module."MISSASI.tools.validation.visual_regression"]
+reason = "operator visual regression validator run with python -m; it is a standalone validation entry point"
+
 [module."MISSASI.camera"]
 reason = "blocked:camera_control Package for the unverified A810 Lite adapter; no transport exists"
 

@@ -47,7 +47,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -80,104 +79,6 @@ private val GlassNavy = Color(0xFF242940)
 private val SoftWhite = Color(0xFFFFF4FA)
 private val SuccessGreen = Color(0xFF42D99B)
 private val WarningGold = Color(0xFFFFBF47)
-
-// Miss Sassy mascot — canonical pink piglet with signature headphones.
-// Vector placeholder rendered in Compose; replaced with rendered MISSASI assets
-// from MISSASI/assets/master/ when the production artwork pipeline is complete.
-// Always placed non-obstructively outside critical content area.
-@Composable
-fun MissSassy(
-    mood: String = "idle",
-    size: Dp = 48.dp,
-    modifier: Modifier = Modifier
-) {
-    val scale = size / 48.dp
-    Box(modifier = modifier.size(size)) {
-        // Shadow
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .offset(x = 2.dp * scale, y = 4.dp * scale)
-                .size(34.dp * scale, 6.dp * scale)
-                .clip(RoundedCornerShape(3.dp))
-                .background(Color(0x80000000))
-        )
-        // Body
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .offset(y = 4.dp * scale)
-                .size(28.dp * scale, 18.dp * scale)
-                .clip(RoundedCornerShape(14.dp))
-                .background(Color(0xFFFFC8DD))
-        )
-        // Head
-        Box(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .size(40.dp * scale, 32.dp * scale)
-                .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFFFFC8DD))
-        )
-        // Ears
-        Box(
-            modifier = Modifier.align(Alignment.TopStart).offset(x = 2.dp * scale, y = 2.dp * scale)
-                .size(10.dp * scale, 14.dp * scale)
-                .clip(RoundedCornerShape(5.dp))
-                .background(Color(0xFFEF83B8))
-        )
-        Box(
-            modifier = Modifier.align(Alignment.TopEnd).offset(x = 2.dp * scale, y = 2.dp * scale)
-                .size(10.dp * scale, 14.dp * scale)
-                .clip(RoundedCornerShape(5.dp))
-                .background(Color(0xFFEF83B8))
-        )
-        // Eyes
-        Box(
-            modifier = Modifier.align(Alignment.Center).offset(x = -8.dp * scale, y = -6.dp * scale)
-                .size(4.dp * scale, 6.dp * scale)
-                .clip(RoundedCornerShape(2.dp))
-                .background(Color(0xFF351B39))
-        )
-        Box(
-            modifier = Modifier.align(Alignment.Center).offset(x = 8.dp * scale, y = -6.dp * scale)
-                .size(4.dp * scale, 6.dp * scale)
-                .clip(RoundedCornerShape(2.dp))
-                .background(Color(0xFF351B39))
-        )
-        // Snout
-        Box(
-            modifier = Modifier.align(Alignment.Center).offset(y = 4.dp * scale)
-                .size(16.dp * scale, 10.dp * scale)
-                .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFFFFD7E8))
-        )
-        // Signature headphones (always present)
-        Box(
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = -4.dp * scale)
-                .size(2.dp * scale, 10.dp * scale)
-                .background(Color(0xFFFFB6D9))
-        )
-        Box(
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = -8.dp * scale)
-                .size(34.dp * scale, 4.dp * scale)
-                .clip(RoundedCornerShape(2.dp))
-                .background(Color(0xFFFFB6D9))
-        )
-        Box(
-            modifier = Modifier.align(Alignment.TopStart).offset(x = -14.dp * scale, y = -2.dp * scale)
-                .size(6.dp * scale, 6.dp * scale)
-                .clip(RoundedCornerShape(3.dp))
-                .background(Color(0xFFFFB6D9))
-        )
-        Box(
-            modifier = Modifier.align(Alignment.TopEnd).offset(x = 14.dp * scale, y = -2.dp * scale)
-                .size(6.dp * scale, 6.dp * scale)
-                .clip(RoundedCornerShape(3.dp))
-                .background(Color(0xFFFFB6D9))
-        )
-    }
-}
 
 @Composable
 fun MISSASITheme(content: @Composable () -> Unit) {
@@ -274,24 +175,12 @@ private fun PairedScreen(model: AppModel) {
     var tab by rememberSaveable { mutableStateOf(Tab.Status) }
     val live by model.live.collectAsState()
     val ui by model.ui.collectAsState()
-    val mood = when (tab) {
-        Tab.Status -> "idle"
-        Tab.Health -> "listening"
-        Tab.Assistant -> "listening"
-        Tab.Diagnostics -> "warning"
-        Tab.Recovery -> "recovery"
-        Tab.More -> "idle"
-    }
     Scaffold(bottomBar = {
         NavigationBar {
             Tab.values().forEach { t -> NavigationBarItem(selected = tab == t, onClick = { tab = t }, icon = {}, label = { Text(t.label) }) }
         }
     }) { pad ->
         Column(Modifier.padding(pad).padding(16.dp).fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("MISSASI Companion", style = MaterialTheme.typography.headlineSmall)
-                MissSassy(mood = mood, size = 40.dp)
-            }
             ConnectionBanner(live)
             val state = (live as? LiveState.Live)?.snapshot?.state ?: (live as? LiveState.Disconnected)?.lastKnown?.state
             when (tab) {

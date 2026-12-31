@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import type { ReactElement } from "react";
 import { dispatch, useSimulationState } from "../../core/store";
-import { SassyAvatar } from "../SassyAvatar";
 
 const DESTINATIONS = ["Demo overlook", "Sassy market", "Moonlight marina"];
 
@@ -48,9 +47,6 @@ export function NavigationScreen(): ReactElement {
         <button onClick={() => dispatch(gpsLost ? "gps.recover" : "gps.loss")}>
           {gpsLost ? "Recover GPS" : "Simulate GPS loss"}
         </button>
-      </div>
-      <div className="mascot-corner" aria-hidden="true">
-        <SassyAvatar mood="navigating" size="mini" />
       </div>
     </section>
   );

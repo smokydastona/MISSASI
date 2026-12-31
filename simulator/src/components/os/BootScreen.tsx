@@ -1,6 +1,5 @@
 import type { ReactElement } from "react";
 import { useSimulationState } from "../../core/store";
-import { SassyAvatar } from "../SassyAvatar";
 
 export function BootScreen(): ReactElement {
   const state = useSimulationState();
@@ -11,7 +10,7 @@ export function BootScreen(): ReactElement {
     <section className="boot-screen" aria-label="MISSASI OS boot screen">
       <div className="boot-graphic" role="img" aria-hidden="true">
         <span className="boot-glow" aria-hidden="true" />
-        <SassyAvatar mood={state.lifecycle === "booting" ? "waking" : "idle"} size="large" />
+        <span className="boot-sassy" aria-hidden="true">S</span>
       </div>
       <h2 className="boot-title">
         {state.lifecycle === "ready"

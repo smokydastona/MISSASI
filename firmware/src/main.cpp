@@ -84,7 +84,10 @@ void loop() {
   // Read available UART bytes and feed them to the protocol decoder.
   while (Serial1.available() > 0) {
     std::uint8_t byte = static_cast<std::uint8_t>(Serial1.read());
-    g_decoder.Feed(byte);
+    const auto messages = g_decoder.Feed(&byte, 1);
+    for (const auto& message : messages) {
+      g_sequence_tracker.Accept(message.sequence);
+    }
   }
 
   // Process any decoded messages and update the power state machine.
@@ -92,7 +95,7 @@ void loop() {
   // sequence accepted). A more robust implementation would track heartbeat
   // freshness against a configurable timeout.
   bool link_ok = g_sequence_tracker.has_last();
-  g_power_machine.Update(ignition_raw, link_ok, millis());
+  g_power_machine.Update(ignition_raw, link_ok, false, millis());
 
   // Forward decoded shutdown requests to the host via UART.
   // (Handled internally by the power state machine's _answer path.)

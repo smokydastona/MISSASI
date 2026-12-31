@@ -4,7 +4,6 @@ import type { ReactElement } from "react";
 import { useState, useEffect, useRef, useMemo } from "react"
 import type React from "react";
 import { StatusBadge } from "../primitives";
-import { SassyAvatar } from "../SassyAvatar";
 import { useSimulationState, dispatch } from "../../core/store";
 import { loadSimulatorMediaManifest } from "../../adapters/media-manifest";
 import { buildCatalog } from "../../media/catalog";
@@ -146,9 +145,6 @@ export function CameraScreen(): ReactElement {
           >
             {state.os.camera.status === "failed" ? "Recover camera" : "Inject camera failure"}
           </button>
-        </div>
-        <div className="mascot-corner" aria-hidden="true">
-          <SassyAvatar mood="listening" size="mini" />
         </div>
       </div>
     </section>

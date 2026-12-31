@@ -98,39 +98,6 @@ Item {
         sourceComponent: KnobPanel { side: Hmi.knobPanel }
     }
 
-    // Miss Sassy mascot corner — non-obstructive presentation outside critical
-    // content area. Costume follows the active app; never obscures camera,
-    // navigation or warnings. Placeholder vector rendering; replaced with
-    // rendered MISSASI assets from MISSASI/assets/master/ when available.
-    Item {
-        id: missSassyCorner
-        anchors.bottom: parent.bottom
-        anchors.right: parent.right
-        width: 96
-        height: 96
-        visible: !Hmi.vidFull && !Hmi.noticeUp && !Hmi.bannerUp
-        opacity: Hmi.app === "cams" ? 0.6 : 1
-
-        // Body (soft pink per character bible)
-        Rectangle { x: 28; y: 36; width: 40; height: 24; radius: 12; color: "#FFC8DD" }
-        // Head
-        Rectangle { x: 16; y: 8; width: 64; height: 44; radius: 22; color: "#FFC8DD" }
-        // Ears
-        Rectangle { x: 4; y: 2; width: 16; height: 20; radius: 8; color: "#EF83B8" }
-        Rectangle { x: 76; y: 4; width: 16; height: 20; radius: 8; color: "#EF83B8" }
-        // Eyes
-        Rectangle { x: 28; y: 16; width: 6; height: 8; radius: 2; color: "#351B39" }
-        Rectangle { x: 56; y: 16; width: 6; height: 8; radius: 2; color: "#351B39" }
-        // Snout
-        Rectangle { x: 36; y: 28; width: 24; height: 14; radius: 7; color: "#FFD7E8" }
-        // Signature headphones (always present)
-        Rectangle { x: 12; y: 4; width: 4; height: 16; color: "#FFB6D9" }
-        Rectangle { x: 80; y: 4; width: 4; height: 16; color: "#FFB6D9" }
-        Rectangle { x: 16; y: 2; width: 64; height: 6; radius: 3; color: "#FFB6D9" }
-        Rectangle { x: 6; y: 8; width: 10; height: 10; radius: 5; color: "#FFB6D9" }
-        Rectangle { x: 80; y: 8; width: 10; height: 10; radius: 5; color: "#FFB6D9" }
-    }
-
     // Alert banner: a carbon monoxide or propane alarm first, then vehicle
     // interlocks, shore power, doors open and the camper's air, then transient alerts
     Rectangle {

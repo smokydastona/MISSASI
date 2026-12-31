@@ -1,6 +1,5 @@
 import type { CSSProperties, ReactElement } from "react";
 import { dispatch, useSimulationState } from "../../core/store";
-import { SassyAvatar } from "../SassyAvatar";
 
 function Gauge({ label, value, unit, percent, tone = "accent" }: { label: string; value: string; unit: string; percent: number; tone?: string }): ReactElement {
   return <div className={`vehicle-gauge ${tone}`}><div className="gauge-ring" style={{ "--gauge-progress": `${Math.max(0, Math.min(100, percent))}%` } as CSSProperties}><strong>{value}</strong><small>{unit}</small></div><span>{label}</span></div>;
@@ -17,9 +16,6 @@ export function VehicleScreen(): ReactElement {
       <div className="vehicle-gauges"><Gauge label="Battery" value={state.vehicle.batteryVoltage.toFixed(1)} unit="V" percent={(state.vehicle.batteryVoltage - 11) * 50} tone="success" /><Gauge label="Speed" value={String(speed)} unit="km/h" percent={speed * 2} /><Gauge label="Cabin" value="21" unit="°C" percent={52} tone="warning" /></div>
       <div className="vehicle-actions"><button onClick={() => dispatch(state.vehicle.ignition ? "ignition.off" : "ignition.on")}>{state.vehicle.ignition ? "Switch ignition off" : "Switch ignition on"}</button><button onClick={() => dispatch("control.rotate", { control: "volume_encoder", delta: 1 })}>Volume up</button></div>
       {reverse && <p className="screen-note warning-note">Reverse selected. Parking camera preview remains synthetic and independent from any dashcam recording.</p>}
-      <div className="mascot-corner" aria-hidden="true">
-        <SassyAvatar mood="warning" size="mini" />
-      </div>
     </section>
   );
 }
