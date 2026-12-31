@@ -28,7 +28,7 @@ const scenarioSpecs: readonly [string, string, SessionEvent[]][] = [
   ["companion-pairing", "Companion pairing", [event("pairing.begin"), event("pairing.approve")]],
   ["pairing-rejection", "Pairing rejection", [event("pairing.begin"), event("pairing.reject")]],
   ["companion-connection-loss", "Companion connection loss", [event("gateway.connect"), event("gateway.disconnect")]],
-  ["gateway-session-expiry", "Gateway session expiry", [event("gateway.connect"), event("gateway.disconnect")]],
+  ["gateway-session-expiry", "Gateway session expiry", [event("gateway.connect"), event("gateway.expire")]],
   ["vehicle-communication-failure", "Vehicle communication failure", [event("fault.inject", { component: "can-interface", fault: "timeout" })]],
   ["low-battery", "Low battery", [event("fault.inject", { component: "raspberry-pi", fault: "brownout-risk" })]],
   ["overtemperature", "Overtemperature", [event("fault.inject", { component: "raspberry-pi", fault: "temperature-high" })]],
@@ -45,10 +45,20 @@ const scenarioSpecs: readonly [string, string, SessionEvent[]][] = [
 
 export const scenarioCatalog: readonly ScenarioDefinition[] = scenarioSpecs.map(([id, title, events]) => ({ id, title, events, completion: "All ordered events applied without an unhandled transition" }));
 
-export function runScenarioStep(session: SessionState, scenario: ScenarioDefinition, index: number): { state: SessionState; nextIndex: number; complete: boolean } {
+export type ScenarioStepOutcome = "applied" | "rejected" | "completed";
+
+export interface ScenarioStepResult {
+  readonly state: SessionState;
+  readonly nextIndex: number;
+  readonly complete: boolean;
+  readonly outcome: ScenarioStepOutcome;
+}
+
+export function runScenarioStep(session: SessionState, scenario: ScenarioDefinition, index: number): ScenarioStepResult {
   if (!Number.isInteger(index) || index < 0 || index > scenario.events.length) throw new RangeError("scenario step is outside the scenario");
-  if (index === scenario.events.length) return { state: session, nextIndex: index, complete: true };
+  if (index === scenario.events.length) return { state: session, nextIndex: index, complete: true, outcome: "completed" };
   const state = reduceSession(session, scenario.events[index]);
-  const nextIndex = index + 1;
-  return { state, nextIndex, complete: nextIndex === scenario.events.length };
+  const rejected = state.diagnostics.at(-1)?.type === "transition.rejected";
+  const nextIndex = rejected ? index : index + 1;
+  return { state, nextIndex, complete: nextIndex === scenario.events.length, outcome: rejected ? "rejected" : "applied" };
 }

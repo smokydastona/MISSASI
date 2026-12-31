@@ -153,6 +153,9 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
     case "gateway.disconnect":
       return withDiagnostic({ ...ticked, gateway: { connection: "disconnected", sequence: ticked.gateway.sequence + 1 } }, "gateway.disconnected", "Simulated gateway disconnected", "warning");
 
+    case "gateway.expire":
+      return withDiagnostic({ ...ticked, gateway: { connection: "expired", sequence: ticked.gateway.sequence + 1 } }, "gateway.expired", "Simulated gateway session expired", "warning");
+
     case "camera.failure":
       return withDiagnostic(
         { ...ticked, os: { ...ticked.os, camera: { ...ticked.os.camera, status: "failed", label: "Simulated camera failure" } } },

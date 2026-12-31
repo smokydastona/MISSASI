@@ -31,6 +31,7 @@ export interface SessionEvent {
     | "vehicle.gear"
     | "gateway.connect"
     | "gateway.disconnect"
+    | "gateway.expire"
     | "camera.failure"
     | "camera.recover"
     | "camera.select"

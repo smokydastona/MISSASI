@@ -123,3 +123,11 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 - Phone now has a paired-contact presentation with incoming, accept, decline and end-call flows that remain synthetic.
 - Vehicle now has gauge surfaces, gear selection, ignition controls and a clear reverse-camera safety note.
 - Focused checks: typecheck, lint and 25 unit tests passed. Browser interaction verified navigation start and route state in the local simulator.
+
+## Phase 15–19 corrective milestone — laboratories and scenario outcomes
+
+- Design Studio now measures actual preview overflow, applies selected viewport dimensions to a real preview container and exposes component states.
+- Animation Laboratory discovers animation entries from `generated/resource-manifest.json`, provides play/pause, frame scrubbing, speed and loop controls, and labels foundation art honestly.
+- Engineering Laboratory renders the full current virtual inventory, supports selecting any known component for deterministic fault injection/recovery, and reports the last scenario transition outcome.
+- Scenario runner now returns `applied`, `rejected` or `completed`; rejected transitions keep the step index unchanged. Gateway session expiry uses a dedicated `gateway.expire` event instead of masquerading as disconnect.
+- Focused checks: typecheck, lint, 26 unit tests and production build passed.

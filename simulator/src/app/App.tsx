@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { simulationStore, useSimulationState } from "../core/store";
 import { applyTheme, loadThemeManifest, type ThemeManifestEntry } from "../adapters/manifest";
 import type { SessionEvent } from "../core/types";
 import { StatusBadge } from "../components/primitives";
 import { animationFramePath, nextFrame } from "../modes/animation/catalog";
-import { scenarioCatalog } from "../scenarios/runner";
+import { runScenarioStep, scenarioCatalog } from "../scenarios/runner";
 import { decodePreferences, encodePreferences, type SimulatorPreferences } from "../core/persistence";
 import { ProductionShell } from "./ProductionShell";
 import { MediaScreen } from "../components/os/MediaScreen";
@@ -187,53 +187,31 @@ function CompanionMode(): ReactElement {
 }
 
 function DesignStudioMode(): ReactElement {
+  type MeasurableElement = { scrollWidth: number; clientWidth: number; scrollHeight: number; clientHeight: number };
   const [state, setState] = useState("default");
   const states = ["default", "focused", "selected", "disabled", "loading", "error", "offline", "not-verified"];
+  const viewports: Record<string, { width: number; height: number }> = {
+    "800 × 480": { width: 800, height: 480 },
+    "1024 × 600": { width: 1024, height: 600 },
+    "1280 × 720": { width: 1280, height: 720 },
+    "Small Android phone": { width: 360, height: 800 },
+    Tablet: { width: 768, height: 1024 },
+  };
   const [viewport, setViewport] = useState("1024 × 600");
+  const [overflow, setOverflow] = useState("Not measured");
+  const previewRef = useRef<MeasurableElement | null>(null);
+  const dimensions = viewports[viewport];
+  useLayoutEffect(() => {
+    const element = previewRef.current;
+    if (!element) return;
+    setOverflow(element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight ? "Overflow detected" : "No overflow");
+  }, [viewport, state]);
   return (
     <section className="lab-panel" aria-labelledby="design-title">
-      <div className="panel-heading">
-        <div>
-          <span className="device-kicker">CANONICAL SASSYGLASS TOKENS</span>
-          <h2 id="design-title">Design Studio</h2>
-        </div>
-        <StatusPill label="Theme" value="Live" tone="success" />
-      </div>
-      <div className="lab-grid">
-        <article className="lab-card">
-          <span className="card-index">01</span>
-          <h3>Component state matrix</h3>
-          <select value={state} onChange={(event) => setState(event.target.value)}>
-            {states.map((item) => <option key={item}>{item}</option>)}
-          </select>
-          <div className="glass-surface">
-            <StatusBadge state={state as never} />
-            <p>Every state is inspectable without implying hardware availability.</p>
-            <button disabled={state === "disabled"} aria-busy={state === "loading"}>
-              Test control
-            </button>
-          </div>
-        </article>
-        <article className="lab-card">
-          <span className="card-index">02</span>
-          <h3>Viewport lab</h3>
-          <select value={viewport} onChange={(event) => setViewport(event.target.value)}>
-            {["800 × 480", "1024 × 600", "1280 × 720", "Small Android phone", "Tablet"].map((item) => (
-              <option key={item}>{item}</option>
-            ))}
-          </select>
-          <p>Simulated viewport: {viewport}. Density and physical display validation remain unavailable.</p>
-          <button onClick={() => dispatch("scenario.tick")}>Inspect overflow</button>
-        </article>
-        <article className="lab-card">
-          <span className="card-index">03</span>
-          <h3>Evidence boundary</h3>
-          <p>
-            Theme changes affect compatible browser previews only. They do not promote camera, vehicle,
-            display, or gateway evidence.
-          </p>
-          <StatusBadge state="not-verified" label="Hardware not verified" />
-        </article>
+      <div className="panel-heading"><div><span className="device-kicker">CANONICAL SASSYGLASS TOKENS</span><h2 id="design-title">Design Studio</h2></div><StatusPill label="Theme" value="Live" tone="success" /></div>
+      <div className="studio-layout">
+        <article className="lab-card studio-preview-card"><div className="panel-heading"><h3>Live component playground</h3><span>{overflow}</span></div><div ref={(node) => { previewRef.current = node; }} className={`studio-preview state-${state}`} style={{ width: `${Math.min(dimensions.width, 720)}px`, height: `${Math.min(dimensions.height, 440)}px` }}><span className="device-kicker">SASSYGLASS / PREVIEW</span><h3>Good things take you places.</h3><p>Real component state, real viewport dimensions and real measured overflow.</p><button disabled={state === "disabled"} aria-busy={state === "loading"}>{state === "loading" ? "Loading…" : state === "error" ? "Try again" : "Test control"}</button><StatusBadge state={state as never} /></div></article>
+        <div className="studio-controls"><article className="lab-card"><span className="card-index">01</span><h3>Component state</h3><select value={state} onChange={(event) => setState(event.target.value)} aria-label="Component state">{states.map((item) => <option key={item}>{item}</option>)}</select></article><article className="lab-card"><span className="card-index">02</span><h3>Viewport lab</h3><select value={viewport} onChange={(event) => setViewport(event.target.value)} aria-label="Preview viewport">{Object.keys(viewports).map((item) => <option key={item}>{item}</option>)}</select><p>{dimensions.width} × {dimensions.height} CSS pixels</p><button onClick={() => setOverflow("Measured: " + (previewRef.current && (previewRef.current.scrollWidth > previewRef.current.clientWidth || previewRef.current.scrollHeight > previewRef.current.clientHeight) ? "overflow detected" : "no overflow"))}>Measure overflow</button></article><article className="lab-card"><span className="card-index">03</span><h3>Evidence boundary</h3><p>Browser preview changes never promote camera, vehicle, display or gateway evidence.</p><StatusBadge state="not-verified" label="Hardware not verified" /></article></div>
       </div>
     </section>
   );
@@ -241,71 +219,31 @@ function DesignStudioMode(): ReactElement {
 
 function AnimationLabMode(): ReactElement {
   const [animation, setAnimation] = useState("status-pulse");
+  const [animations, setAnimations] = useState<Array<{ id: string; frames: number }>>([]);
   const [frame, setFrame] = useState(0);
   const [looping, setLooping] = useState(true);
-  const [frameCount, setFrameCount] = useState(6);
+  const [playing, setPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
+  const selected = animations.find((item) => item.id === animation);
+  const frameCount = selected?.frames ?? 1;
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}generated/resource-manifest.json`)
-      .then((response) => response.json())
-      .then((manifest: { animations: Array<{ id: string; frames: number }> }) => {
-        const selected = manifest.animations.find((item) => item.id === animation);
-        if (selected) setFrameCount(selected.frames);
-      })
-      .catch(() => setFrameCount(1));
+    fetch(`${import.meta.env.BASE_URL}generated/resource-manifest.json`).then((response) => response.json()).then((manifest: { animations?: Array<{ id: string; frames: number }> }) => {
+      const discovered = manifest.animations ?? [];
+      setAnimations(discovered);
+      if (discovered.length && !discovered.some((item) => item.id === animation)) setAnimation(discovered[0].id);
+    }).catch(() => setAnimations([]));
   }, [animation]);
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setFrame((current) => nextFrame(current, frameCount, looping)), 450 / speed);
+    return () => window.clearInterval(timer);
+  }, [frameCount, looping, playing, speed]);
   const advance = (): void => setFrame((current) => nextFrame(current, frameCount, looping));
   return (
     <section className="lab-panel" aria-labelledby="animation-title">
-      <div className="panel-heading">
-        <div>
-          <span className="device-kicker">FOUNDATION ART / SIMULATED PLAYER</span>
-          <h2 id="animation-title">Miss Sassy Animation Lab</h2>
-        </div>
-        <StatusPill label="Approval" value="Foundation art" tone="warning" />
-      </div>
-      <div className="animation-lab">
-        <div className="animation-stage">
-          <img
-            src={animationFramePath(animation, frame)}
-            alt={`Simulated ${animation} animation frame ${frame + 1} of ${frameCount}`}
-          />
-          <span className="simulated-label">DECODED FRAME PREVIEW</span>
-        </div>
-        <div className="animation-controls">
-          <label>
-            Animation
-            <select value={animation} onChange={(event) => { setAnimation(event.target.value); setFrame(0); }}>
-              {["loading-spinner", "stale-pulse", "status-pulse", "tab-glow"].map((item) => (
-                <option key={item}>{item}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Frame
-            <input
-              type="range"
-              min="0"
-              max={Math.max(0, frameCount - 1)}
-              value={frame}
-              onChange={(event) => setFrame(Number(event.target.value))}
-            />
-          </label>
-          <label>
-            <input
-              type="checkbox"
-              checked={looping}
-              onChange={(event) => setLooping(event.target.checked)}
-            />
-            Loop playback
-          </label>
-          <button onClick={advance}>Next frame</button>
-          <button onClick={() => setFrame(0)}>Restart</button>
-        </div>
-      </div>
-      <p className="lab-disclaimer">
-        These four sequences are repository foundation assets, not the complete approved Miss Sassy
-        production scene library. Visual approval remains external.
-      </p>
+      <div className="panel-heading"><div><span className="device-kicker">MANIFEST-DISCOVERED PLAYER</span><h2 id="animation-title">Miss Sassy Animation Lab</h2></div><StatusPill label="Approval" value="Foundation art" tone="warning" /></div>
+      <div className="animation-lab"><div className="animation-stage"><img src={animationFramePath(animation, frame)} alt={`Simulated ${animation} animation frame ${frame + 1} of ${frameCount}`} /><span className="simulated-label">DECODED FRAME {frame + 1} / {frameCount}</span></div><div className="animation-controls"><label>Animation<select value={animation} onChange={(event) => { setAnimation(event.target.value); setFrame(0); setPlaying(false); }}>{animations.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.frames} frames</option>)}</select></label><label>Timeline<input type="range" min="0" max={Math.max(0, frameCount - 1)} value={frame} onChange={(event) => setFrame(Number(event.target.value))} /></label><label>Speed<select value={speed} onChange={(event) => setSpeed(Number(event.target.value))}><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label><input type="checkbox" checked={looping} onChange={(event) => setLooping(event.target.checked)} /> Loop playback</label><div className="global-actions"><button onClick={() => setPlaying((value) => !value)}>{playing ? "Pause" : "Play"}</button><button onClick={advance}>Next frame</button><button onClick={() => { setFrame(0); setPlaying(false); }}>Restart</button></div></div></div>
+      <p className="lab-disclaimer">The catalogue is discovered from the generated manifest. These sequences are foundation assets, not owner-approved production scenes. Visual approval remains external.</p>
     </section>
   );
 }
@@ -314,12 +252,16 @@ function EngineeringLabMode(): ReactElement {
   const state = useSimulationState();
   const [scenarioId, setScenarioId] = useState("reverse-parking");
   const [step, setStep] = useState(0);
+  const [lastOutcome, setLastOutcome] = useState("pending");
+  const [faultComponent, setFaultComponent] = useState("rear-camera");
   const scenario = scenarioCatalog.find((item) => item.id === scenarioId) ?? scenarioCatalog[0];
   const runStep = (): void => {
     if (step >= scenario.events.length) return;
+    const preview = runScenarioStep(state, scenario, step);
     const next = scenario.events[step];
     dispatch(next.type, { ...next.payload });
-    setStep((value) => value + 1);
+    setStep(preview.nextIndex);
+    setLastOutcome(preview.outcome);
   };
   return (
     <section className="lab-panel" aria-labelledby="engineering-title">
@@ -336,18 +278,18 @@ function EngineeringLabMode(): ReactElement {
           <h3>Scenario runner</h3>
           <select
             value={scenarioId}
-            onChange={(event) => { setScenarioId(event.target.value); setStep(0); }}
+            onChange={(event) => { setScenarioId(event.target.value); setStep(0); setLastOutcome("pending"); }}
           >
             {scenarioCatalog.map((item) => (
               <option key={item.id} value={item.id}>{item.title}</option>
             ))}
           </select>
-          <p>Step {step} of {scenario.events.length}. Seed {state.clock.seed}; logical results are reproducible.</p>
+          <p>Step {step} of {scenario.events.length}. Seed {state.clock.seed}; logical results are reproducible.</p><StatusPill label="Last transition" value={lastOutcome} tone={lastOutcome === "rejected" ? "warning" : lastOutcome === "applied" ? "success" : "neutral"} />
           <div className="global-actions">
             <button onClick={runStep} disabled={step >= scenario.events.length}>
               Run next step
             </button>
-            <button onClick={() => setStep(0)}>Reset steps</button>
+            <button onClick={() => { setStep(0); setLastOutcome("pending"); }}>Reset steps</button>
           </div>
         </article>
         <article className="lab-card">
@@ -357,25 +299,15 @@ function EngineeringLabMode(): ReactElement {
             {Object.entries(state.hardware.components).filter(([, item]) => item.connected).length} connected
             of {Object.keys(state.hardware.components).length} virtual components.
           </p>
-          {Object.entries(state.hardware.components).slice(0, 5).map(([name, item]) => (
-            <StatusPill
-              key={name}
-              label={name}
-              value={item.fault ?? (item.connected ? "ready" : "offline")}
-              tone={item.fault ? "warning" : "neutral"}
-            />
-          ))}
+          <div className="hardware-inventory">{Object.entries(state.hardware.components).map(([name, item]) => <div className="hardware-row" key={name}><span><b>{name}</b><small>{item.evidence}</small></span><StatusPill label="" value={item.fault ?? (item.connected ? "ready" : item.available ? "offline" : "unavailable")} tone={item.fault ? "warning" : item.connected ? "success" : "neutral"} /></div>)}</div>
         </article>
         <article className="lab-card">
           <span className="card-index">03</span>
           <h3>Fault injection</h3>
           <p>Camera and gateway faults remain synthetic and cannot alter physical recording or vehicle behavior.</p>
-          <button onClick={() => dispatch("fault.inject", { component: "rear-camera", fault: "stale-frame" })}>
-            Inject stale camera
-          </button>
-          <button onClick={() => dispatch("fault.recover", { component: "rear-camera" })}>
-            Recover camera
-          </button>
+          <select value={faultComponent} onChange={(event) => setFaultComponent(event.target.value)} aria-label="Fault component">{Object.keys(state.hardware.components).map((name) => <option key={name}>{name}</option>)}</select>
+          <button onClick={() => dispatch("fault.inject", { component: faultComponent, fault: "deterministic-fault" })}>Inject fault</button>
+          <button onClick={() => dispatch("fault.recover", { component: faultComponent })}>Recover selected</button>
         </article>
       </div>
       <div className="event-log">

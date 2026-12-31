@@ -17,5 +17,14 @@ describe("engineering laboratory", () => {
     const result = runScenarioStep(createInitialSession(31), scenario!, 0);
     expect(result.state.diagnostics.length).toBeGreaterThan(0);
     expect(result.nextIndex).toBe(1);
+    expect(result.outcome).toBe("applied");
+  });
+
+  it("does not advance a scenario after a rejected transition", () => {
+    const scenario = { id: "invalid", title: "Invalid", events: [{ type: "boot.progress", payload: { progress: 100 } }] as const, completion: "" };
+    const result = runScenarioStep(createInitialSession(32), scenario, 0);
+    expect(result.outcome).toBe("rejected");
+    expect(result.nextIndex).toBe(0);
+    expect(result.complete).toBe(false);
   });
 });
