@@ -155,3 +155,9 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 
 - GitHub Pages run for `c8bc989` passed 6 of 8 browser tests; the remaining two failed because the single-letter gear locator matched `radio`, `cameras`, the developer toggle and the gear button.
 - Corrected the test to use an exact `R` role name. No product behavior changed.
+
+## CI browser failure correction 3
+
+- GitHub Pages run for `2a26564` confirmed the reverse gear test was reaching the vehicle surface while the session was still cold; the reducer correctly rejected the unsafe transition.
+- Added an explicit developer-only `Complete boot` control and updated the browser flow to reach `ready` before selecting reverse. This preserves the lifecycle safety rule rather than weakening it.
+- Local focused checks after the correction: typecheck, lint, 27 unit tests and diff check passed.

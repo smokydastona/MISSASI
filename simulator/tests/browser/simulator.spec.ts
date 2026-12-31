@@ -35,6 +35,10 @@ test("OS applications expose functional navigation, radio, phone and vehicle con
   await page.getByRole("button", { name: "phone" }).click();
   await page.getByRole("button", { name: /Maya/ }).click();
   await expect(page.getByText("Incoming simulated call")).toBeVisible();
+  await page.getByRole("button", { name: "Toggle developer toolbar" }).click();
+  await page.getByRole("button", { name: "Ignition on" }).click();
+  await page.getByRole("button", { name: "Complete boot" }).click();
+  await page.getByRole("button", { name: "Close developer toolbar" }).click();
   await page.getByRole("button", { name: "vehicle" }).click();
   await page.getByRole("button", { name: "R", exact: true }).click();
   await expect(page.getByText("Reverse selected")).toBeVisible();

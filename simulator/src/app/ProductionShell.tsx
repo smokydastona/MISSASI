@@ -75,6 +75,7 @@ function DeveloperToolbar({
               {state.vehicle.ignition ? "Ignition off" : "Ignition on"}
             </button>
             <button onClick={onReset}>Reset session</button>
+            <button onClick={() => onDispatch("boot.progress", { progress: 100 })} disabled={state.lifecycle !== "booting"}>Complete boot</button>
           </div>
         </section>
         <section className="toolbar-group">
