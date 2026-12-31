@@ -32,9 +32,7 @@ companion is published from `main` via GitHub Pages:
 
 - https://smokydastona.github.io/MISSASI/
 
-The simulator is a development, demonstration, design-validation and testing
-environment only. It does not verify hardware, and it does not promote any
-capability evidence level. Source lives under `simulator/`.
+The simulator opens directly into the consumer-facing SassyGlass MISSASI OS. A small Developer control reveals MISSASI Remote, Design Studio, Miss Sassy Animation Laboratory and Engineering Laboratory. It is a development, demonstration, design-validation and testing environment only; it does not verify hardware or promote any capability evidence level. Source lives under `simulator/`.
 
 ## Current status
 

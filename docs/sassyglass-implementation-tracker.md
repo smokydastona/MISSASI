@@ -131,3 +131,10 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 - Engineering Laboratory renders the full current virtual inventory, supports selecting any known component for deterministic fault injection/recovery, and reports the last scenario transition outcome.
 - Scenario runner now returns `applied`, `rejected` or `completed`; rejected transitions keep the step index unchanged. Gateway session expiry uses a dedicated `gateway.expire` event instead of masquerading as disconnect.
 - Focused checks: typecheck, lint, 26 unit tests and production build passed.
+
+## Phase 21–24 corrective milestone — browser contract and release validation
+
+- Browser tests now resolve the real `/MISSASI/` project-site base path and cover the consumer OS boundary, workspace switching, navigation, radio, phone, vehicle controls and theme persistence.
+- Pages validation now runs ESLint before typecheck, unit, browser and production-build gates.
+- Documentation now describes the consumer-first shell, synthetic application behavior, scenario outcomes, media hosting limits and Playwright Android limitation.
+- Browser integration execution is blocked locally by Playwright's unsupported `android` Node platform. CI remains the authoritative desktop browser runner. No screenshot baseline was fabricated while the browser preview was not visible.

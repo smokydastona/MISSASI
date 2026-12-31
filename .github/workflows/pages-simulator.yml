@@ -37,6 +37,9 @@ jobs:
       - name: Generate shared resources
         working-directory: simulator
         run: python scripts/generate_resources.py
+      - name: Lint
+        working-directory: simulator
+        run: npm run lint
       - name: Type check
         working-directory: simulator
         run: npm run typecheck
