@@ -34,7 +34,6 @@ export function useRemoteAudio({ catalog, trackId, volume, repeatMode, dispatch,
 
     audio.src = entry.url;
     audio.preload = 'metadata';
-    audio.crossOrigin = 'anonymous';
     audio.loop = entry.loop || repeatMode === 'track';
     audio.volume = Math.max(0, Math.min(1, volume));
 

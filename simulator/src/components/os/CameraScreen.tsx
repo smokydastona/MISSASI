@@ -93,7 +93,6 @@ export function CameraScreen(): ReactElement {
                 ref={videoRef}
                 src={selectedEntry.url}
                 preload="metadata"
-                crossOrigin="anonymous"
                 muted
                 playsInline
                 loop={selectedEntry.loop}

@@ -117,7 +117,6 @@ export function MediaScreen(): ReactElement {
             ref={audioRef}
             src={selectedEntry.url}
             preload="metadata"
-            crossOrigin="anonymous"
             loop={state.media.repeatMode === "track"}
           />
           <div className="media-controls">

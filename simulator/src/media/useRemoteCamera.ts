@@ -35,7 +35,6 @@ export function useRemoteCamera({ catalog, cameraId, guidelinesEnabled, fullscre
 
     video.src = entry.url;
     video.preload = 'metadata';
-    video.crossOrigin = 'anonymous';
     video.muted = true;
     video.playsInline = entry.cameraPosition === 'front';
     video.loop = entry.loop;
