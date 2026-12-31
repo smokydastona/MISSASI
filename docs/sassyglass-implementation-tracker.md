@@ -150,3 +150,8 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 - GitHub Pages validation for `b88cd1a` ran lint, typecheck and unit tests successfully but browser tests failed in the new OS application flow and mobile toolbar overlay.
 - Corrected `media.play` to honor the requested source and made the browser flow close/reopen the developer overlay around companion interaction.
 - Local focused checks after the correction: typecheck, lint, 27 unit tests and diff check passed. Desktop Playwright rerun remains CI-only on this device.
+
+## CI browser failure correction 2
+
+- GitHub Pages run for `c8bc989` passed 6 of 8 browser tests; the remaining two failed because the single-letter gear locator matched `radio`, `cameras`, the developer toggle and the gear button.
+- Corrected the test to use an exact `R` role name. No product behavior changed.
