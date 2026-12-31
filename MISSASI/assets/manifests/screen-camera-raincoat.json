@@ -1,0 +1,22 @@
+{
+  "scene_id": "screen-camera-raincoat",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-raincoat",
+  "screen": "camera",
+  "event": "rainy-parking",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/screen-camera-raincoat.rig.json",
+  "dimensions": { "w": 512, "h": 512 },
+  "frame_count": 24,
+  "timing": { "fps": 24, "duration_ms": 1000 },
+  "loop": true,
+  "anchor_points": { "x": 256, "y": 256 },
+  "subject_region": { "x": 100, "y": 80, "w": 312, "h": 350 },
+  "layer_order": ["character-body", "raincoat", "hood", "headphones"],
+  "dependencies": ["costume-raincoat", "prop-raincoat"],
+  "reduced_motion_alternative": "screen-camera-raincoat-reduced",
+  "source_provenance": "MISSASI/assets/master/scenes/screen-camera-raincoat/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}

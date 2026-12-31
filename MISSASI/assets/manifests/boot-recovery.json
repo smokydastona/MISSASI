@@ -1,0 +1,22 @@
+{
+  "scene_id": "boot-recovery",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-repair-technician",
+  "screen": "boot",
+  "event": "recovery",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/boot-recovery.rig.json",
+  "dimensions": { "w": 1920, "h": 1080 },
+  "frame_count": 36,
+  "timing": { "fps": 24, "duration_ms": 1500 },
+  "loop": false,
+  "anchor_points": { "x": 960, "y": 540 },
+  "subject_region": { "x": 700, "y": 300, "w": 520, "h": 600 },
+  "layer_order": ["bg-environment", "character", "tools", "fg-ui"],
+  "dependencies": ["costume-repair-technician", "bg-boot-environment"],
+  "reduced_motion_alternative": "boot-reduced-motion",
+  "source_provenance": "MISSASI/assets/master/scenes/boot-recovery/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}

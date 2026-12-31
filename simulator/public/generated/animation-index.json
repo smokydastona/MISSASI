@@ -1,0 +1,866 @@
+{
+  "auto_discovery": true,
+  "scenes": [
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 1080,
+        "w": 1920
+      },
+      "event": "cold-boot",
+      "frame_count": 48,
+      "licensing": "MISSASI-original",
+      "loop": false,
+      "reduced_motion_alternative": "boot-reduced-motion",
+      "resource_version": "1.0.0",
+      "scene_id": "boot-cold-full",
+      "screen": "boot",
+      "source_provenance": "MISSASI/assets/master/scenes/boot-cold-full/",
+      "timing": {
+        "duration_ms": 2000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-security-officer",
+      "dimensions": {
+        "h": 1080,
+        "w": 1920
+      },
+      "event": "failure-safe",
+      "frame_count": 16,
+      "licensing": "MISSASI-original",
+      "loop": false,
+      "reduced_motion_alternative": "boot-reduced-motion",
+      "resource_version": "1.0.0",
+      "scene_id": "boot-failure-safe",
+      "screen": "boot",
+      "source_provenance": "MISSASI/assets/master/scenes/boot-failure-safe/",
+      "timing": {
+        "duration_ms": 667,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-repair-technician",
+      "dimensions": {
+        "h": 1080,
+        "w": 1920
+      },
+      "event": "recovery",
+      "frame_count": 36,
+      "licensing": "MISSASI-original",
+      "loop": false,
+      "reduced_motion_alternative": "boot-reduced-motion",
+      "resource_version": "1.0.0",
+      "scene_id": "boot-recovery",
+      "screen": "boot",
+      "source_provenance": "MISSASI/assets/master/scenes/boot-recovery/",
+      "timing": {
+        "duration_ms": 1500,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 1080,
+        "w": 1920
+      },
+      "event": "cold-boot",
+      "frame_count": 4,
+      "licensing": "MISSASI-original",
+      "loop": false,
+      "reduced_motion_alternative": null,
+      "resource_version": "1.0.0",
+      "scene_id": "boot-reduced-motion",
+      "screen": "boot",
+      "source_provenance": "MISSASI/assets/master/scenes/boot-reduced-motion/",
+      "timing": {
+        "duration_ms": 500,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 1080,
+        "w": 1920
+      },
+      "event": "shutdown",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": false,
+      "reduced_motion_alternative": "boot-reduced-motion",
+      "resource_version": "1.0.0",
+      "scene_id": "boot-shutdown",
+      "screen": "boot",
+      "source_provenance": "MISSASI/assets/master/scenes/boot-shutdown/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 1080,
+        "w": 1920
+      },
+      "event": "standby",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "boot-reduced-motion",
+      "resource_version": "1.0.0",
+      "scene_id": "boot-standby",
+      "screen": "boot",
+      "source_provenance": "MISSASI/assets/master/scenes/boot-standby/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 1080,
+        "w": 1920
+      },
+      "event": "wake",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": false,
+      "reduced_motion_alternative": "boot-reduced-motion",
+      "resource_version": "1.0.0",
+      "scene_id": "boot-wake",
+      "screen": "boot",
+      "source_provenance": "MISSASI/assets/master/scenes/boot-wake/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 1080,
+        "w": 1920
+      },
+      "event": "warm-boot",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": false,
+      "reduced_motion_alternative": "boot-reduced-motion",
+      "resource_version": "1.0.0",
+      "scene_id": "boot-warm-short",
+      "screen": "boot",
+      "source_provenance": "MISSASI/assets/master/scenes/boot-warm-short/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "idle-blinking",
+      "frame_count": 12,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "lifecycle-blinking-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "lifecycle-blinking",
+      "screen": "home",
+      "source_provenance": "MISSASI/assets/master/scenes/lifecycle-blinking/",
+      "timing": {
+        "duration_ms": 500,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "idle-breathing",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "lifecycle-breathing-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "lifecycle-breathing",
+      "screen": "home",
+      "source_provenance": "MISSASI/assets/master/scenes/lifecycle-breathing/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "idle",
+      "frame_count": 32,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "lifecycle-idle-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "lifecycle-idle",
+      "screen": "home",
+      "source_provenance": "MISSASI/assets/master/scenes/lifecycle-idle/",
+      "timing": {
+        "duration_ms": 1333,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-pyjamas",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "sleep",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "lifecycle-sleeping-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "lifecycle-sleeping",
+      "screen": "standby",
+      "source_provenance": "MISSASI/assets/master/scenes/lifecycle-sleeping/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "trot",
+      "frame_count": 16,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "lifecycle-trotting-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "lifecycle-trotting",
+      "screen": "home",
+      "source_provenance": "MISSASI/assets/master/scenes/lifecycle-trotting/",
+      "timing": {
+        "duration_ms": 533,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-signature-headphones",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "walk",
+      "frame_count": 16,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "lifecycle-walking-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "lifecycle-walking",
+      "screen": "home",
+      "source_provenance": "MISSASI/assets/master/scenes/lifecycle-walking/",
+      "timing": {
+        "duration_ms": 667,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-animator",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "keyframe-editing",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-animation-animator-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-animation-animator",
+      "screen": "animation",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-animation-animator/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-parking-attendant",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "parking-assistance",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-camera-parking-attendant-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-camera-parking-attendant",
+      "screen": "camera",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-camera-parking-attendant/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-photographer",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "photo-taking",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-camera-photographer-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-camera-photographer",
+      "screen": "camera",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-camera-photographer/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-raincoat",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "rainy-parking",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-camera-raincoat-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-camera-raincoat",
+      "screen": "camera",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-camera-raincoat/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-artist",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "color-mixing",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-design-artist-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-design-artist",
+      "screen": "design",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-design-artist/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-detective",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "fault-investigation",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-diagnostics-detective-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-diagnostics-detective",
+      "screen": "diagnostics",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-diagnostics-detective/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-scientist",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "component-analysis",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-diagnostics-scientist-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-diagnostics-scientist",
+      "screen": "diagnostics",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-diagnostics-scientist/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-pyjamas",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "bedtime-idle",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-home-pyjamas-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-home-pyjamas",
+      "screen": "home",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-home-pyjamas/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-seasonal",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "holiday-idle",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-home-seasonal-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-home-seasonal",
+      "screen": "home",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-home-seasonal/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-winter",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "winter-idle",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-home-winter-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-home-winter",
+      "screen": "home",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-home-winter/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-dj",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "dj-mixing",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-media-dj-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-media-dj",
+      "screen": "media",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-media-dj/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-film-director",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "directing",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-media-film-director-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-media-film-director",
+      "screen": "media",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-media-film-director/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-sailor",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "nautical-idle",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-media-sailor-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-media-sailor",
+      "screen": "media",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-media-sailor/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-aviator",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "flight-navigation",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-navigation-aviator-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-navigation-aviator",
+      "screen": "navigation",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-navigation-aviator/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-explorer",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "map-reading",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-navigation-explorer-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-navigation-explorer",
+      "screen": "navigation",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-navigation-explorer/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-telephone-operator",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "call-handling",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-phone-telephone-operator-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-phone-telephone-operator",
+      "screen": "phone",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-phone-telephone-operator/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-dj",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "station-tuning",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-radio-dj-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-radio-dj",
+      "screen": "radio",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-radio-dj/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-repair-technician",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "system-repair",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-recovery-repair-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-recovery-repair",
+      "screen": "recovery",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-recovery-repair/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-security-officer",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "alert-monitoring",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-safe-mode-security-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-safe-mode-security",
+      "screen": "safe-mode",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-safe-mode-security/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-construction-worker",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "assembly",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-system-construction-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-system-construction",
+      "screen": "system",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-system-construction/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-electrician",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "circuit-inspection",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-system-electrician-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-system-electrician",
+      "screen": "system",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-system-electrician/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-power-engineer",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "power-management",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-system-power-engineer-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-system-power-engineer",
+      "screen": "system",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-system-power-engineer/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-mechanic",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "engine-diagnostics",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-vehicle-mechanic-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-vehicle-mechanic",
+      "screen": "vehicle",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-vehicle-mechanic/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-plumber",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "fluid-system-check",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-vehicle-plumber-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-vehicle-plumber",
+      "screen": "vehicle",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-vehicle-plumber/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    },
+    {
+      "approval_status": "draft",
+      "character_id": "miss-sassy",
+      "costume_id": "costume-meteorologist",
+      "dimensions": {
+        "h": 512,
+        "w": 512
+      },
+      "event": "weather-presentation",
+      "frame_count": 24,
+      "licensing": "MISSASI-original",
+      "loop": true,
+      "reduced_motion_alternative": "screen-weather-meteorologist-reduced",
+      "resource_version": "1.0.0",
+      "scene_id": "screen-weather-meteorologist",
+      "screen": "weather",
+      "source_provenance": "MISSASI/assets/master/scenes/screen-weather-meteorologist/",
+      "timing": {
+        "duration_ms": 1000,
+        "fps": 24
+      }
+    }
+  ],
+  "schema_version": 1,
+  "source": "MISSASI/assets/manifests",
+  "total_scenes": 39
+}

@@ -1,0 +1,22 @@
+{
+  "scene_id": "screen-system-power-engineer",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-power-engineer",
+  "screen": "system",
+  "event": "power-management",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/screen-system-power-engineer.rig.json",
+  "dimensions": { "w": 512, "h": 512 },
+  "frame_count": 24,
+  "timing": { "fps": 24, "duration_ms": 1000 },
+  "loop": true,
+  "anchor_points": { "x": 256, "y": 256 },
+  "subject_region": { "x": 100, "y": 80, "w": 312, "h": 350 },
+  "layer_order": ["character-body", "battery", "cables", "headphones"],
+  "dependencies": ["costume-power-engineer", "prop-battery", "prop-cables"],
+  "reduced_motion_alternative": "screen-system-power-engineer-reduced",
+  "source_provenance": "MISSASI/assets/master/scenes/screen-system-power-engineer/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}

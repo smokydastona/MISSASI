@@ -1,0 +1,22 @@
+{
+  "scene_id": "lifecycle-blinking",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-signature-headphones",
+  "screen": "home",
+  "event": "idle-blinking",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/lifecycle-blinking.rig.json",
+  "dimensions": { "w": 512, "h": 512 },
+  "frame_count": 12,
+  "timing": { "fps": 24, "duration_ms": 500 },
+  "loop": true,
+  "anchor_points": { "x": 256, "y": 256 },
+  "subject_region": { "x": 150, "y": 120, "w": 212, "h": 180 },
+  "layer_order": ["character-body", "character-face", "eyes", "eyelids", "headphones"],
+  "dependencies": ["costume-signature-headphones"],
+  "reduced_motion_alternative": "lifecycle-blinking-reduced",
+  "source_provenance": "MISSASI/assets/master/scenes/lifecycle-blinking/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}

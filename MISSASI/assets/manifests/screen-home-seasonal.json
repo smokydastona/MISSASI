@@ -1,0 +1,22 @@
+{
+  "scene_id": "screen-home-seasonal",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-seasonal",
+  "screen": "home",
+  "event": "holiday-idle",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/screen-home-seasonal.rig.json",
+  "dimensions": { "w": 512, "h": 512 },
+  "frame_count": 24,
+  "timing": { "fps": 24, "duration_ms": 1000 },
+  "loop": true,
+  "anchor_points": { "x": 256, "y": 256 },
+  "subject_region": { "x": 100, "y": 80, "w": 312, "h": 350 },
+  "layer_order": ["character-body", "seasonal-clothing", "headphones"],
+  "dependencies": ["costume-seasonal"],
+  "reduced_motion_alternative": "screen-home-seasonal-reduced",
+  "source_provenance": "MISSASI/assets/master/scenes/screen-home-seasonal/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}

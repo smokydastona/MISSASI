@@ -1,0 +1,22 @@
+{
+  "scene_id": "screen-vehicle-mechanic",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-mechanic",
+  "screen": "vehicle",
+  "event": "engine-diagnostics",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/screen-vehicle-mechanic.rig.json",
+  "dimensions": { "w": 512, "h": 512 },
+  "frame_count": 24,
+  "timing": { "fps": 24, "duration_ms": 1000 },
+  "loop": true,
+  "anchor_points": { "x": 256, "y": 256 },
+  "subject_region": { "x": 100, "y": 80, "w": 312, "h": 350 },
+  "layer_order": ["character-body", "tools", "headphones"],
+  "dependencies": ["costume-mechanic", "prop-wrench", "prop-rag"],
+  "reduced_motion_alternative": "screen-vehicle-mechanic-reduced",
+  "source_provenance": "MISSASI/assets/master/scenes/screen-vehicle-mechanic/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}

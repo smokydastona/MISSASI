@@ -4,7 +4,7 @@ import { simulationStore, useSimulationState } from "../core/store";
 import { applyTheme, loadThemeManifest, type ThemeManifestEntry } from "../adapters/manifest";
 import type { SessionEvent } from "../core/types";
 import { StatusBadge } from "../components/primitives";
-import { animationFramePath, nextFrame } from "../modes/animation/catalog";
+import { nextFrame } from "../modes/animation/catalog";
 import { runScenarioStep, scenarioCatalog } from "../scenarios/runner";
 import { decodePreferences, encodePreferences, type SimulatorPreferences } from "../core/persistence";
 import { ProductionShell } from "./ProductionShell";
@@ -218,14 +218,22 @@ function DesignStudioMode(): ReactElement {
 }
 
 function AnimationLabMode(): ReactElement {
-  const [animation, setAnimation] = useState("status-pulse");
   const [animations, setAnimations] = useState<Array<{ id: string; frames: number }>>([]);
+  const [animation, setAnimation] = useState("");
   const [frame, setFrame] = useState(0);
   const [looping, setLooping] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
+  const [onionSkin, setOnionSkin] = useState(false);
+  const [comparisonFrame, setComparisonFrame] = useState<number | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [manifest, setManifest] = useState<{ scenes: Array<Record<string, unknown>>; total_scenes: number } | null>(null);
   const selected = animations.find((item) => item.id === animation);
   const frameCount = selected?.frames ?? 1;
+  const altAnimation = reducedMotion && selected ? `${selected.id}-reduced` : "";
+  const altSelected = altAnimation ? animations.find((item) => item.id === altAnimation) : null;
+  const altFrameCount = altSelected?.frames ?? 1;
+
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}generated/resource-manifest.json`).then((response) => response.json()).then((manifest: { animations?: Array<{ id: string; frames: number }> }) => {
       const discovered = manifest.animations ?? [];
@@ -233,17 +241,154 @@ function AnimationLabMode(): ReactElement {
       if (discovered.length && !discovered.some((item) => item.id === animation)) setAnimation(discovered[0].id);
     }).catch(() => setAnimations([]));
   }, [animation]);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}generated/animation-index.json`).then((response) => response.json()).then((data: { scenes: Array<Record<string, unknown>>; total_scenes: number }) => {
+      setManifest(data);
+    }).catch(() => setManifest(null));
+  }, []);
+
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => setFrame((current) => nextFrame(current, frameCount, looping)), 450 / speed);
+    const count = reducedMotion && altSelected ? altFrameCount : frameCount;
+    const timer = window.setInterval(() => setFrame((current) => nextFrame(current, count, looping)), 450 / speed);
     return () => window.clearInterval(timer);
-  }, [frameCount, looping, playing, speed]);
-  const advance = (): void => setFrame((current) => nextFrame(current, frameCount, looping));
+  }, [frameCount, altFrameCount, looping, playing, speed, reducedMotion, altSelected]);
+
+  const advance = (): void => {
+    const count = reducedMotion && altSelected ? altFrameCount : frameCount;
+    setFrame((current) => nextFrame(current, count, looping));
+  };
+
+  const framePath = (animId: string, f: number): string => `${import.meta.env.BASE_URL}generated/assets/animations/${animId}/frame-${f.toString().padStart(2, "0")}.png`;
+  const activeFrameCount = reducedMotion && altSelected ? altFrameCount : frameCount;
+  const activeId = reducedMotion && altSelected ? altAnimation : animation;
+
+  if (!manifest) {
+    return (
+      <section className="lab-panel" aria-labelledby="animation-title">
+        <div className="panel-heading"><div><span className="device-kicker">ANIMATION LAB</span><h2 id="animation-title">Miss Sassy Animation Lab</h2></div><StatusPill label="Loading" value="Manifest…" tone="neutral" /></div>
+        <p>Loading animation manifest…</p>
+      </section>
+    );
+  }
+
+  const byScreen = (manifest.scenes as Array<Record<string, unknown>>).reduce((acc: Record<string, Array<Record<string, unknown>>>, scene) => {
+    const screen = String(scene.screen ?? "unknown");
+    (acc[screen] ??= []).push(scene);
+    return acc;
+  }, {});
+
   return (
     <section className="lab-panel" aria-labelledby="animation-title">
-      <div className="panel-heading"><div><span className="device-kicker">MANIFEST-DISCOVERED PLAYER</span><h2 id="animation-title">Miss Sassy Animation Lab</h2></div><StatusPill label="Approval" value="Foundation art" tone="warning" /></div>
-      <div className="animation-lab"><div className="animation-stage"><img src={animationFramePath(animation, frame)} alt={`Simulated ${animation} animation frame ${frame + 1} of ${frameCount}`} /><span className="simulated-label">DECODED FRAME {frame + 1} / {frameCount}</span></div><div className="animation-controls"><label>Animation<select value={animation} onChange={(event) => { setAnimation(event.target.value); setFrame(0); setPlaying(false); }}>{animations.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.frames} frames</option>)}</select></label><label>Timeline<input type="range" min="0" max={Math.max(0, frameCount - 1)} value={frame} onChange={(event) => setFrame(Number(event.target.value))} /></label><label>Speed<select value={speed} onChange={(event) => setSpeed(Number(event.target.value))}><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label><label><input type="checkbox" checked={looping} onChange={(event) => setLooping(event.target.checked)} /> Loop playback</label><div className="global-actions"><button onClick={() => setPlaying((value) => !value)}>{playing ? "Pause" : "Play"}</button><button onClick={advance}>Next frame</button><button onClick={() => { setFrame(0); setPlaying(false); }}>Restart</button></div></div></div>
-      <p className="lab-disclaimer">The catalogue is discovered from the generated manifest. These sequences are foundation assets, not owner-approved production scenes. Visual approval remains external.</p>
+      <div className="panel-heading"><div><span className="device-kicker">MANIFEST-DISCOVERED PLAYER</span><h2 id="animation-title">Miss Sassy Animation Lab</h2></div><StatusPill label="Approval" value="Draft" tone="warning" /></div>
+      <div className="animation-lab">
+        <div className="animation-browsers">
+          <div className="animation-browser">
+            <h3>Scene Browser ({manifest.total_scenes})</h3>
+            <div className="browser-list">
+              {Object.entries(byScreen).map(([screen, scenes]) => (
+                <div key={screen} className="browser-group">
+                  <strong>{screen}</strong>
+                  {scenes.map((scene) => (
+                    <button
+                      key={String(scene.scene_id)}
+                      className={activeId === String(scene.scene_id) ? "selected" : ""}
+                      onClick={() => { setAnimation(String(scene.scene_id)); setFrame(0); setPlaying(false); setReducedMotion(false); }}
+                    >
+                      {String(scene.scene_id)} · {String((scene as Record<string, unknown>).frame_count)} frames · {String((scene as Record<string, unknown>).costume_id)}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="animation-browser">
+            <h3>Costume Wardrobe</h3>
+            <div className="browser-list">
+              {[
+                "costume-signature-headphones",
+                "costume-dj",
+                "costume-explorer",
+                "costume-mechanic",
+                "costume-photographer",
+                "costume-parking-attendant",
+                "costume-detective",
+                "costume-repair-technician",
+                "costume-artist",
+                "costume-animator",
+                "costume-scientist",
+                "costume-security-officer",
+                "costume-telephone-operator",
+                "costume-aviator",
+                "costume-sailor",
+                "costume-meteorologist",
+                "costume-electrician",
+                "costume-power-engineer",
+                "costume-plumber",
+                "costume-construction-worker",
+                "costume-film-director",
+                "costume-seasonal",
+                "costume-raincoat",
+                "costume-winter",
+                "costume-pyjamas",
+              ].map((costume) => (
+                <button key={costume} className={selected && String(selected.id).includes(costume) ? "selected" : ""} onClick={() => setFrame(0)}>
+                  {costume.replace("costume-", "").replace(/-/g, " ")}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="animation-stage">
+          {activeId && (
+            <>
+              <div className="stage-frame">
+                {onionSkin && frame > 0 && <img src={framePath(activeId, frame - 1)} className="onion-skin" alt="Onion skin previous" />}
+                {comparisonFrame !== null && <img src={framePath(activeId, comparisonFrame)} className="comparison-frame" alt="Comparison frame" />}
+                <img src={framePath(activeId, frame)} alt={`Miss Sassy animation frame ${frame + 1} of ${activeFrameCount}`} />
+                {onionSkin && frame < activeFrameCount - 1 && <img src={framePath(activeId, frame + 1)} className="onion-skin" alt="Onion skin next" />}
+                <span className="frame-label">FRAME {frame + 1} / {activeFrameCount}</span>
+                <span className="frame-label">{reducedMotion ? "REDUCED MOTION" : "FULL MOTION"}</span>
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className="animation-controls">
+          <label>Animation<select value={activeId} onChange={(event) => { setAnimation(event.target.value); setFrame(0); setPlaying(false); setReducedMotion(false); }}>{animations.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.frames} frames</option>)}</select></label>
+          <label>Timeline<input type="range" min="0" max={Math.max(0, activeFrameCount - 1)} value={frame} onChange={(event) => setFrame(Number(event.target.value))} /></label>
+          <label>Comparison<input type="range" min="0" max={Math.max(0, activeFrameCount - 1)} value={comparisonFrame ?? -1} onChange={(event) => setComparisonFrame(Number(event.target.value) || null)} /></label>
+          <label>Speed<select value={speed} onChange={(event) => setSpeed(Number(event.target.value))}><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option></select></label>
+          <label><input type="checkbox" checked={looping} onChange={(event) => setLooping(event.target.checked)} /> Loop playback</label>
+          <label><input type="checkbox" checked={onionSkin} onChange={(event) => setOnionSkin(event.target.checked)} /> Onion skinning</label>
+          <label><input type="checkbox" checked={reducedMotion} onChange={(event) => { setReducedMotion(event.target.checked); setFrame(0); setPlaying(false); }} /> Reduced motion</label>
+          <div className="global-actions"><button onClick={() => setPlaying((value) => !value)}>{playing ? "Pause" : "Play"}</button><button onClick={advance}>Next frame</button><button onClick={() => { setFrame(0); setPlaying(false); }}>Restart</button></div>
+        </div>
+      </div>
+
+      <div className="animation-provenance">
+        <h3>Asset Provenance</h3>
+        {activeId && manifest && (manifest.scenes as Array<Record<string, unknown>>).find((scene) => String(scene.scene_id) === activeId) && (
+          <div className="provenance-card">
+            <p><strong>Scene:</strong> {activeId}</p>
+            <p><strong>Character:</strong> miss-sassy</p>
+            <p><strong>Costume:</strong> {String((manifest.scenes as Array<Record<string, unknown>>).find((scene) => String(scene.scene_id) === activeId)?.costume_id ?? "—")}</p>
+            <p><strong>Screen:</strong> {String((manifest.scenes as Array<Record<string, unknown>>).find((scene) => String(scene.scene_id) === activeId)?.screen ?? "—")}</p>
+            <p><strong>Event:</strong> {String((manifest.scenes as Array<Record<string, unknown>>).find((scene) => String(scene.scene_id) === activeId)?.event ?? "—")}</p>
+            <p><strong>Frame count:</strong> {activeFrameCount}</p>
+            <p><strong>Timing:</strong> {activeFrameCount} frames @ 24 fps</p>
+            <p><strong>Loop:</strong> {String((manifest.scenes as Array<Record<string, unknown>>).find((scene) => String(scene.scene_id) === activeId)?.loop ?? false)}</p>
+            <p><strong>Reduced-motion alternative:</strong> {String((manifest.scenes as Array<Record<string, unknown>>).find((scene) => String(scene.scene_id) === activeId)?.reduced_motion_alternative ?? "none")}</p>
+            <p><strong>Approval status:</strong> draft</p>
+            <p><strong>Licensing:</strong> MISSASI-original</p>
+            <p><strong>Resource version:</strong> 1.0.0</p>
+          </div>
+        )}
+      </div>
+
+      <p className="lab-disclaimer">The catalogue is discovered from the generated manifest. Editable master assets are preserved in MISSASI/assets/master/. Visual approval remains external. Foundation art sequences are pending owner-approved production artwork.</p>
     </section>
   );
 }

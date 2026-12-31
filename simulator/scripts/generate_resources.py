@@ -21,6 +21,7 @@ PACK = ROOT / "MISSASI" / "ui" / "resource-packs" / "missasi-default.zip"
 REGISTER = ROOT / "validation" / "register.toml"
 DEMO_DATA = ROOT / "missasi" / "godwit" / "hmi" / "qml" / "DemoData.js"
 QML_APPS = ROOT / "missasi" / "godwit" / "hmi" / "qml" / "apps"
+MANIFESTS = ROOT / "MISSASI" / "assets" / "manifests"
 
 
 def sha256(path: Path) -> str:
@@ -120,6 +121,42 @@ def parse_screens() -> None:
     })
 
 
+def parse_animation_manifests() -> None:
+    """Scan MISSASI/assets/manifests/ and produce an auto-discovered animation index."""
+    scenes = []
+    if MANIFESTS.is_dir():
+        for path in sorted(MANIFESTS.glob("*.json")):
+            if path.name == "ANIMATION_INDEX.json":
+                continue
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                scenes.append({
+                    "scene_id": data.get("scene_id"),
+                    "character_id": data.get("character_id"),
+                    "costume_id": data.get("costume_id"),
+                    "screen": data.get("screen"),
+                    "event": data.get("event"),
+                    "frame_count": data.get("frame_count"),
+                    "timing": data.get("timing"),
+                    "loop": data.get("loop"),
+                    "dimensions": data.get("dimensions"),
+                    "reduced_motion_alternative": data.get("reduced_motion_alternative"),
+                    "approval_status": data.get("approval_status"),
+                    "source_provenance": data.get("source_provenance"),
+                    "licensing": data.get("licensing"),
+                    "resource_version": data.get("resource_version"),
+                })
+            except (json.JSONDecodeError, OSError):
+                continue
+    write_json("animation-index.json", {
+        "schema_version": 1,
+        "source": MANIFESTS.relative_to(ROOT).as_posix(),
+        "auto_discovery": True,
+        "total_scenes": len(scenes),
+        "scenes": scenes,
+    })
+
+
 def build_manifest() -> None:
     try:
         commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -150,6 +187,7 @@ def main() -> int:
     parse_evidence()
     parse_resources()
     parse_screens()
+    parse_animation_manifests()
     build_manifest()
     return 0
 

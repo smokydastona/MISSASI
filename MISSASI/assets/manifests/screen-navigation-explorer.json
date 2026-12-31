@@ -1,0 +1,22 @@
+{
+  "scene_id": "screen-navigation-explorer",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-explorer",
+  "screen": "navigation",
+  "event": "map-reading",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/screen-navigation-explorer.rig.json",
+  "dimensions": { "w": 512, "h": 512 },
+  "frame_count": 24,
+  "timing": { "fps": 24, "duration_ms": 1000 },
+  "loop": true,
+  "anchor_points": { "x": 256, "y": 256 },
+  "subject_region": { "x": 100, "y": 80, "w": 312, "h": 350 },
+  "layer_order": ["character-body", "map", "compass", "headphones"],
+  "dependencies": ["costume-explorer", "prop-map", "prop-compass"],
+  "reduced_motion_alternative": "screen-navigation-explorer-reduced",
+  "source_provenance": "MISSASI/assets/master/scenes/screen-navigation-explorer/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}

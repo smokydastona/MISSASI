@@ -1,0 +1,74 @@
+# Animation Manifest Schema
+
+**Status:** Phase 15 — Scene and Asset Manifest Infrastructure  
+**Branch:** main  
+**Repository:** smokydastona/MISSASI
+
+## 1. Overview
+
+Each animation scene declares a complete manifest. The runtime automatically discovers available scenes — no hardcoding to four foundation animations.
+
+## 2. Manifest Fields
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| scene_id | string | Yes | Unique scene identifier |
+| character_id | string | Yes | Character reference (e.g., "miss-sassy") |
+| costume_id | string | Yes | Costume identifier |
+| screen | string | Yes | Intended screen (home, media, camera, etc.) |
+| event | string | Yes | Intended event (boot, wake, idle, warning, etc.) |
+| frame_paths | array[string] | Yes* | Paths to individual frames |
+| rig_reference | string | Yes* | Skeletal rig reference (if using rig) |
+| dimensions | {w, h} | Yes | Frame dimensions in pixels |
+| frame_count | integer | Yes | Number of frames |
+| timing | {fps, duration_ms} | Yes | Timing information |
+| loop | boolean | Yes | Loop behavior |
+| anchor_points | {x, y} | Yes | Anchor point for placement |
+| subject_region | {x, y, w, h} | Yes | Subject region for motion analysis |
+| layer_order | array[string] | Yes | Layer composition order |
+| dependencies | array[string] | No | Asset dependencies |
+| reduced_motion_alternative | string | Yes | Reference to reduced-motion variant |
+| source_provenance | string | Yes | Where the asset came from |
+| licensing | string | Yes | License identifier |
+| approval_status | string | Yes | Approval status (draft, approved, rejected) |
+| resource_version | string | Yes | Version identifier |
+
+*Either frame_paths or rig_reference is required (not both).
+
+## 3. Example Manifest
+
+```json
+{
+  "scene_id": "boot-cold-full",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-signature-headphones",
+  "screen": "boot",
+  "event": "cold-boot",
+  "frame_paths": ["generated/assets/animations/boot-cold-full/frame-00.png", ...],
+  "dimensions": { "w": 1920, "h": 1080 },
+  "frame_count": 48,
+  "timing": { "fps": 24, "duration_ms": 2000 },
+  "loop": false,
+  "anchor_points": { "x": 960, "y": 540 },
+  "subject_region": { "x": 700, "y": 300, "w": 520, "h": 600 },
+  "layer_order": ["bg-environment", "character", "headphones", "fg-ui"],
+  "reduced_motion_alternative": "boot-reduced-motion",
+  "source_provenance": "MISSASI/assets/master/scenes/boot-cold-full/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}
+```
+
+## 4. Automatic Discovery
+
+The runtime scans `MISSASI/assets/manifests/` for all `*.json` manifest files and builds an animation catalog. No hardcoded animation list.
+
+## 5. Approval Status
+
+| Element | Status |
+|---------|--------|
+| Manifest schema | Draft (this document) |
+| Manifest generator | Pending |
+| Auto-discovery implementation | Pending |
+| Visual review | Pending |

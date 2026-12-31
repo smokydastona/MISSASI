@@ -1,0 +1,22 @@
+{
+  "scene_id": "boot-reduced-motion",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-signature-headphones",
+  "screen": "boot",
+  "event": "cold-boot",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/boot-reduced-motion.rig.json",
+  "dimensions": { "w": 1920, "h": 1080 },
+  "frame_count": 4,
+  "timing": { "fps": 24, "duration_ms": 500 },
+  "loop": false,
+  "anchor_points": { "x": 960, "y": 540 },
+  "subject_region": { "x": 700, "y": 300, "w": 520, "h": 600 },
+  "layer_order": ["bg-environment", "character", "headphones", "fg-ui"],
+  "dependencies": ["costume-signature-headphones", "bg-boot-environment"],
+  "reduced_motion_alternative": null,
+  "source_provenance": "MISSASI/assets/master/scenes/boot-reduced-motion/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}

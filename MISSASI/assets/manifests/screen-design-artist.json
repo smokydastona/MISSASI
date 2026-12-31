@@ -1,0 +1,22 @@
+{
+  "scene_id": "screen-design-artist",
+  "character_id": "miss-sassy",
+  "costume_id": "costume-artist",
+  "screen": "design",
+  "event": "color-mixing",
+  "frame_paths": [],
+  "rig_reference": "MISSASI/assets/master/rigging/screen-design-artist.rig.json",
+  "dimensions": { "w": 512, "h": 512 },
+  "frame_count": 24,
+  "timing": { "fps": 24, "duration_ms": 1000 },
+  "loop": true,
+  "anchor_points": { "x": 256, "y": 256 },
+  "subject_region": { "x": 100, "y": 80, "w": 312, "h": 350 },
+  "layer_order": ["character-body", "palette", "brush", "canvas", "headphones"],
+  "dependencies": ["costume-artist", "prop-palette", "prop-brush", "prop-canvas"],
+  "reduced_motion_alternative": "screen-design-artist-reduced",
+  "source_provenance": "MISSASI/assets/master/scenes/screen-design-artist/",
+  "licensing": "MISSASI-original",
+  "approval_status": "draft",
+  "resource_version": "1.0.0"
+}
