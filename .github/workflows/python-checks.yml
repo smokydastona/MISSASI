@@ -59,6 +59,9 @@ jobs:
         run: |
           ruff --version
           ruff check --output-format=github MISSASI tests
+      - name: Regenerate audit reports
+        run: |
+          python -m MISSASI.tools.audit --output validation
       - name: Compile
         run: python -m compileall -q MISSASI tests
       - name: Import preflight for every test module
