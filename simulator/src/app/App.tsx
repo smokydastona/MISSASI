@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
 import { simulationStore, useSimulationState } from "../core/store";
 import { applyTheme, loadThemeManifest, type ThemeManifestEntry } from "../adapters/manifest";
@@ -7,21 +7,13 @@ import { StatusBadge } from "../components/primitives";
 import { animationFramePath, nextFrame } from "../modes/animation/catalog";
 import { scenarioCatalog } from "../scenarios/runner";
 import { decodePreferences, encodePreferences, type SimulatorPreferences } from "../core/persistence";
-import { BrandLockup } from "./brand";
-import { SassyAvatar } from "../components/SassyAvatar";
+import { ProductionShell } from "./ProductionShell";
 import { MediaScreen } from "../components/os/MediaScreen";
 import { CameraScreen } from "../components/os/CameraScreen";
+import { SassyAvatar } from "../components/SassyAvatar";
 import "../styles/app.css";
 
 type Mode = "os" | "companion" | "design" | "animation" | "engineering";
-
-const MODES: readonly { id: Mode; label: string; eyebrow: string }[] = [
-  { id: "os", label: "MISSASI OS", eyebrow: "Head unit" },
-  { id: "companion", label: "MISSASI Remote", eyebrow: "Secure companion" },
-  { id: "design", label: "Design Studio", eyebrow: "SassyGlass" },
-  { id: "animation", label: "Animation Lab", eyebrow: "Miss Sassy" },
-  { id: "engineering", label: "Engineering Lab", eyebrow: "Virtual hardware" },
-];
 
 function dispatch(type: SessionEvent["type"], payload: Record<string, unknown> = {}): void {
   simulationStore.dispatch({ type, payload });
@@ -109,22 +101,31 @@ function OsMode(): ReactElement {
     </>
   ) : (
     <>
-      <div className="hero-copy">
-        <span className="device-kicker">SASSYGLASS / {state.lifecycle.toUpperCase()}</span>
-        <h3>{state.lifecycle === "ready" ? "Ready for the road." : "MISSASI is waking up."}</h3>
-        <p>Interactive browser preview. No vehicle, camera, gateway, or hardware is connected.</p>
+      <div className="home-hero">
+        <div className="hero-copy">
+          <span className="device-kicker">SASSYGLASS / SIMULATED DRIVE</span>
+          <h3>{state.lifecycle === "ready" ? "Ready for a little adventure." : "Good morning, gorgeous."}</h3>
+          <p>MISSASI OS is a safe, synthetic preview of the head-unit experience. Nothing here controls a vehicle.</p>
+          <div className="home-actions">
+            <button onClick={() => setApp("navigation")}>Plan a route</button>
+            <button onClick={() => setApp("media")}>Play something nice</button>
+          </div>
+        </div>
+        <SassyAvatar mood={state.lifecycle === "ready" ? "happy" : "waking"} size="standard" />
       </div>
-      <div className="quick-grid">
-        <button
-          onClick={() =>
-            dispatch("vehicle.gear", { gear: state.vehicle.gear === "reverse" ? "park" : "reverse" })
-          }
-          disabled={state.lifecycle !== "ready"}
-        >
-          Reverse camera
+      <div className="home-tiles" aria-label="Drive overview">
+        <button className="home-tile home-tile-route" onClick={() => setApp("navigation")}>
+          <span className="tile-icon" aria-hidden="true">⌁</span>
+          <span><b>Demo route</b><small>{state.navigation.status === "navigating" ? "On the way to Demo overlook" : "No destination set"}</small></span>
         </button>
-        <button onClick={() => dispatch("gateway.connect")}>Connect gateway</button>
-        <button onClick={() => dispatch("scenario.tick")}>Advance tick</button>
+        <button className="home-tile home-tile-media" onClick={() => setApp("media")}>
+          <span className="tile-icon" aria-hidden="true">♪</span>
+          <span><b>{state.media.playing ? "Now playing" : "Media ready"}</b><small>{state.media.playing ? "SoundHelix demonstration audio" : "Choose a source"}</small></span>
+        </button>
+        <button className="home-tile home-tile-vehicle" onClick={() => setApp("vehicle")}>
+          <span className="tile-icon" aria-hidden="true">◌</span>
+          <span><b>{state.vehicle.gear.toUpperCase()}</b><small>{state.vehicle.speedKph} km/h · {state.vehicle.batteryVoltage.toFixed(1)} V</small></span>
+        </button>
       </div>
     </>
   );
@@ -151,10 +152,10 @@ function OsMode(): ReactElement {
         </nav>
         <div className="head-unit-screen">{content}</div>
         <footer className="device-footer">
-          <StatusPill label="Ignition" value={state.vehicle.ignition ? "On" : "Off"} />
           <StatusPill label="Gear" value={state.vehicle.gear} />
-          <StatusPill label="Media" value={state.media.playing ? "Playing" : "Paused"} />
-          <StatusPill label="Evidence" value="Simulated only" tone="warning" />
+          <StatusPill label="Volume" value={`${state.controls.volume}%`} />
+          <StatusPill label="Clock" value={`12:${String(state.clock.tick % 60).padStart(2, "0")}`} />
+          <span className="simulated-label compact-sim-label">SIMULATED</span>
         </footer>
       </div>
     </section>
@@ -451,11 +452,13 @@ export function App(): ReactElement {
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   const [devToolbarOpen, setDevToolbarOpen] = useState(false);
   const state = useSimulationState();
+
   useEffect(() => {
     const saved = decodePreferences(localStorage.getItem("missasi-simulator-preferences") ?? "");
-    if (saved) { setThemeId(saved.themeId); setMode(saved.mode); }
+    if (saved) setThemeId(saved.themeId);
     setPreferencesLoaded(true);
   }, []);
+
   useEffect(() => {
     if (!preferencesLoaded) return;
     const preferences: SimulatorPreferences = {
@@ -467,6 +470,7 @@ export function App(): ReactElement {
     };
     localStorage.setItem("missasi-simulator-preferences", encodePreferences(preferences));
   }, [mode, preferencesLoaded, themeId]);
+
   useEffect(() => {
     loadThemeManifest().then((manifest) => {
       setThemes(manifest.themes);
@@ -474,100 +478,32 @@ export function App(): ReactElement {
       if (selected) applyTheme(selected);
     }).catch(() => setThemes([]));
   }, [themeId]);
+
   const changeTheme = (id: string): void => {
     const selected = themes.find((theme) => theme.id === id);
     if (!selected) return;
     setThemeId(id);
     applyTheme(selected);
   };
-  const modeLabel = useMemo(() => MODES.find((item) => item.id === mode)?.label ?? mode, [mode]);
+
   return (
-    <div className="app-shell">
-      <aside className={`sidebar ${devToolbarOpen ? "dev-open" : ""}`} aria-label="Developer toolbar">
-        <div className="dev-toolbar-head">
-          <div className="dev-toolbar-brand">
-            <BrandLockup compact />
-          </div>
-          <button
-            className="dev-toolbar-toggle"
-            onClick={() => setDevToolbarOpen(!devToolbarOpen)}
-            aria-expanded={devToolbarOpen}
-            aria-label="Toggle developer toolbar"
-          >
-            <span className="dev-toggle-icon" aria-hidden="true">◀</span>
-            <span className="dev-toggle-label">Dev</span>
-          </button>
-        </div>
-        <nav className="dev-mode-nav" aria-label="Simulator modes">
-          {MODES.map((item) => (
-            <button
-              key={item.id}
-              className={mode === item.id ? "active" : ""}
-              onClick={() => setMode(item.id)}
-            >
-              <span>{item.eyebrow}</span>
-              <b>{item.label}</b>
-            </button>
-          ))}
-        </nav>
-        <div className="dev-toolbar-section">
-          <label className="theme-picker">Theme
-            <select value={themeId} onChange={(event) => changeTheme(event.target.value)} disabled={themes.length === 0}>
-              {themes.map((theme) => <option key={theme.id} value={theme.id}>{theme.name}</option>)}
-            </select>
-          </label>
-        </div>
-        <div className="dev-toolbar-section">
-          <button onClick={() => dispatch(state.vehicle.ignition ? "ignition.off" : "ignition.on")}>
-            {state.vehicle.ignition ? "Ignition off" : "Ignition on"}
-          </button>
-          <button onClick={() => simulationStore.reset()}>Reset session</button>
-        </div>
-        <div className="dev-toolbar-section">
-          <button onClick={() => dispatch("fault.inject", { component: "rear-camera", fault: "stale-frame" })}>
-            Inject camera fault
-          </button>
-          <button onClick={() => dispatch("fault.recover", { component: "rear-camera" })}>
-            Recover camera
-          </button>
-        </div>
-        <div className="dev-toolbar-boundary">
-          <strong>Simulation boundary</strong>
-          <p>Every reading, device, route, camera, and companion session is synthetic.</p>
-        </div>
-      </aside>
-      <main>
-        <header className="global-header">
-          <div>
-            <span className="device-kicker">MISSASI / BROWSER LAB</span>
-            <h1>{modeLabel}</h1>
-          </div>
-          <div className="global-actions">
-            <SassyAvatar mood={state.lifecycle === "ready" ? "idle" : "waking"} size="mini" />
-          </div>
-        </header>
-        <div className="status-strip">
-          <StatusPill label="Lifecycle" value={state.lifecycle} tone={state.lifecycle === "ready" ? "success" : "warning"} />
-          <StatusPill label="Gateway" value={state.gateway.connection} />
-          <StatusPill label="Vehicle" value={`${state.vehicle.gear} · ${state.vehicle.speedKph} km/h`} />
-          <StatusPill label="Volume" value={`${state.controls.volume}%`} />
-          <StatusPill label="Clock" value={`tick ${state.clock.tick}`} />
-        </div>
+    <ProductionShell
+      developerOpen={devToolbarOpen}
+      onToggleDeveloper={() => setDevToolbarOpen((open) => !open)}
+      toolbar={{
+        themes,
+        themeId,
+        onThemeChange: changeTheme,
+        mode,
+        onModeChange: setMode,
+        state,
+        onDispatch: (type, payload) => dispatch(type as SessionEvent["type"], payload),
+        onReset: () => simulationStore.reset(),
+      }}
+    >
+      <div className={`workspace workspace-${mode}`}>
         {mode === "os" ? <OsMode /> : mode === "companion" ? <CompanionMode /> : <LaboratoryMode mode={mode} />}
-        <section className="event-log" aria-labelledby="event-log-title">
-          <div className="panel-heading">
-            <h2 id="event-log-title">Session events</h2>
-            <span>{state.evidence.classification.toUpperCase()} · no hardware evidence promotion</span>
-          </div>
-          {state.diagnostics.slice(-4).reverse().map((entry) => (
-            <div className="event-row" key={entry.id}>
-              <span>{entry.sequence.toString().padStart(2, "0")}</span>
-              <b>{entry.type}</b>
-              <small>{entry.detail}</small>
-            </div>
-          ))}
-        </section>
-      </main>
-    </div>
+      </div>
+    </ProductionShell>
   );
 }

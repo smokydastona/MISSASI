@@ -2,9 +2,9 @@
 
 ## Execution record
 
-- Starting SHA: `755981934412dc7681166fe621eb865a5640c3b0`
+- Starting SHA: `e63e531105566a8d9041dff3de849f31f7118bee`
 - Starting branch: `main`
-- Remote baseline: `origin/main` matched the starting SHA after `git fetch origin main`
+- Remote baseline: `origin/main` matched the starting SHA after `git pull --ff-only origin main`
 - Branch inventory at start: `main`, `origin/main`, `origin/HEAD -> origin/main`
 - Execution branch: `main` only; no task branch or worktree is permitted
 - Product classification: **NOT PRODUCTION READY**
@@ -106,3 +106,12 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 - No approved mascot source/rig/art package exists; production-quality multi-view artwork requires editable source assets and human visual review.
 - The pi-gen chroot dependency assertion and the Yocto/release bundle ownership paths require reconciliation before image packaging can be claimed complete.
 - Remote CI status for the current SHA is not asserted until the push and workflow results are observed.
+
+## Phase 2/5 corrective milestone — consumer shell and mascot
+
+- Replaced the default dashboard/sidebar shell with `ProductionShell`; the consumer OS opens by default and developer workspaces remain opt-in.
+- Removed persisted developer workspace selection from startup so GitHub Pages always opens the OS experience.
+- Reworked the home surface around route, media and vehicle actions without exposing raw event logs or engineering controls.
+- Replaced the text-labeled placeholder avatar with an original editable SVG piglet silhouette with ears, snout, eyes, bow and mood motion. This is simulator artwork, not owner-approved production art.
+- Focused checks: typecheck, lint, 25 unit tests and production build passed.
+- Baseline screenshot capture remains blocked because AndroidHarness could not foreground the browser preview.
