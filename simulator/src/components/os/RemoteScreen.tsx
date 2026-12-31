@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { useSimulationState, dispatch } from "../../core/store";
+import { SassyAvatar } from "../SassyAvatar";
 
 export function RemoteScreen(): ReactElement {
   const state = useSimulationState();
@@ -59,6 +60,9 @@ export function RemoteScreen(): ReactElement {
                 : "Connect simulated gateway"}
             </button>
           </div>
+        </div>
+        <div className="mascot-corner" aria-hidden="true">
+          <SassyAvatar mood="listening" size="mini" />
         </div>
     </section>
   );

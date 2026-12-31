@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { ReactElement } from "react";
 import { dispatch, useSimulationState } from "../../core/store";
+import { SassyAvatar } from "../SassyAvatar";
 
 const PRESETS = [88.7, 94.3, 101.7, 106.5];
 
@@ -37,6 +38,9 @@ export function RadioScreen(): ReactElement {
         {PRESETS.map((preset) => <button key={preset} className={frequency === preset ? "selected" : ""} onClick={() => tune(preset)}>{preset.toFixed(1)}</button>)}
       </div>
       <p className="screen-note">RDS and signal strength are synthetic. No tuner hardware or broadcast service is connected.</p>
+      <div className="mascot-corner" aria-hidden="true">
+        <SassyAvatar mood="happy" size="mini" />
+      </div>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { dispatch, useSimulationState } from "../../core/store";
+import { SassyAvatar } from "../SassyAvatar";
 
 const CONTACTS = ["Maya", "Alex", "Sassy Garage"];
 
@@ -24,6 +25,9 @@ export function PhoneScreen(): ReactElement {
           <p className="screen-note">Calls, contacts and messages are synthetic. MISSASI never opens telephony or messaging transports from this preview.</p>
         </>
       )}
+      <div className="mascot-corner" aria-hidden="true">
+        <SassyAvatar mood="listening" size="mini" />
+      </div>
     </section>
   );
 }
