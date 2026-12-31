@@ -161,3 +161,8 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 - GitHub Pages run for `2a26564` confirmed the reverse gear test was reaching the vehicle surface while the session was still cold; the reducer correctly rejected the unsafe transition.
 - Added an explicit developer-only `Complete boot` control and updated the browser flow to reach `ready` before selecting reverse. This preserves the lifecycle safety rule rather than weakening it.
 - Local focused checks after the correction: typecheck, lint, 27 unit tests and diff check passed.
+
+## CI browser failure correction 4
+
+- Local browser verification showed reverse gear intentionally changes the active application to the rear parking view, so the browser assertion was incorrect rather than the reducer behavior.
+- Updated the assertion to require `Rear parking view` and `Feed available`, preserving the reverse-camera transition contract.
