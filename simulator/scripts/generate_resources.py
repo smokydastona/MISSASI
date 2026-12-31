@@ -126,12 +126,21 @@ def build_manifest() -> None:
         branch = subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip()
     except (OSError, subprocess.CalledProcessError):
         commit, branch = "unavailable", "unavailable"
+    simulator_version = json.loads((ROOT / "simulator" / "package.json").read_text(encoding="utf-8"))["version"]
+    try:
+        build_timestamp = subprocess.check_output(["git", "show", "-s", "--format=%cI", "HEAD"], cwd=ROOT, text=True).strip()
+    except (OSError, subprocess.CalledProcessError):
+        build_timestamp = "unavailable"
     write_json("build-manifest.json", {
         "schemaVersion": 1,
         "repository": "smokydastona/MISSASI",
         "commit": commit,
         "branch": branch,
-        "simulatorVersion": json.loads((ROOT / "simulator" / "package.json").read_text(encoding="utf-8"))["version"],
+        "simulatorVersion": simulator_version,
+        "buildTimestamp": build_timestamp,
+        "resourcePackHash": sha256(PACK),
+        "themeSchemaVersion": 1,
+        "evidenceRegisterHash": sha256(REGISTER),
         "sources": ["MISSASI/ui/themes/builtin", "MISSASI/ui/resource-packs/missasi-default.zip", "validation/register.toml", "missasi/godwit/hmi/qml/DemoData.js"],
     })
 

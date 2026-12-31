@@ -138,3 +138,9 @@ Plan: `docs/superpowers/plans/2026-12-29-missasi-interactive-simulator.md`
 - Pages validation now runs ESLint before typecheck, unit, browser and production-build gates.
 - Documentation now describes the consumer-first shell, synthetic application behavior, scenario outcomes, media hosting limits and Playwright Android limitation.
 - Browser integration execution is blocked locally by Playwright's unsupported `android` Node platform. CI remains the authoritative desktop browser runner. No screenshot baseline was fabricated while the browser preview was not visible.
+
+## Provenance hardening
+
+- `generate_resources.py` now emits deterministic commit timestamp, resource-pack hash, theme-schema version and validation-register hash in `build-manifest.json`.
+- Resource manifest tests now verify the provenance fields are present and shaped as SHA-256 values.
+- Focused checks: typecheck, lint, 27 unit tests and production build passed.

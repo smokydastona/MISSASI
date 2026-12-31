@@ -1,7 +1,10 @@
 {
   "branch": "main",
-  "commit": "4eed121c33f23ade606a8e0abb9bb512e7452c07",
+  "buildTimestamp": "2026-12-31T12:42:41-07:00",
+  "commit": "50ab3a0446d29e58f8917ea36cc50935c872cbbe",
+  "evidenceRegisterHash": "7b7d249b3139bcc5b08f554494f044c1ce052662b65a7dd7b52af523b53cd73f",
   "repository": "smokydastona/MISSASI",
+  "resourcePackHash": "97a4a542eaae64183a2673e54fb003bb832a654be18107797ccc5f1c20c35aa6",
   "schemaVersion": 1,
   "simulatorVersion": "0.1.0",
   "sources": [
@@ -9,5 +12,6 @@
     "MISSASI/ui/resource-packs/missasi-default.zip",
     "validation/register.toml",
     "missasi/godwit/hmi/qml/DemoData.js"
-  ]
+  ],
+  "themeSchemaVersion": 1
 }

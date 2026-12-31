@@ -39,6 +39,16 @@ describe("canonical simulator manifests", () => {
     ]));
   });
 
+  it("records build provenance hashes without claiming hardware evidence", () => {
+    const manifest = generated("build-manifest.json") as { schemaVersion: number; commit: string; buildTimestamp: string; resourcePackHash: string; evidenceRegisterHash: string; themeSchemaVersion: number };
+    expect(manifest.schemaVersion).toBe(1);
+    expect(manifest.commit).toMatch(/^[0-9a-f]{40}$/);
+    expect(manifest.buildTimestamp).not.toBe("");
+    expect(manifest.resourcePackHash).toMatch(/^[0-9a-f]{64}$/);
+    expect(manifest.evidenceRegisterHash).toMatch(/^[0-9a-f]{64}$/);
+    expect(manifest.themeSchemaVersion).toBe(1);
+  });
+
   it("contains verified remote audio and honestly typed camera feeds", () => {
     const manifest = generated("simulator-media.json") as {
       schemaVersion: number;
