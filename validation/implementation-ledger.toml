@@ -319,6 +319,31 @@ hardware_evidence = []
 known_limitations = ["Protocol v2 constants and documentation are added; board firmware feature payload wiring is Phase 5"]
 
 [[phase]]
+id = "rotary-phase-1"
+name = "Single rotary circular simulator surface"
+status = "SIMULATION_VALIDATED"
+requirements = ["Single rotary default", "Context switching", "Rotation", "Press", "Hold", "Turn while pressed", "Circular faces", "Shared application state"]
+completed_tasks = [
+  "Added circular rotary display with pointer, wheel, keyboard, press, hold, and back interaction",
+  "Added context-sensitive face catalog for home, media, radio, navigation, climate, phone, cameras, vehicle, standby, and recovery",
+  "Connected the standard single rotary to the shared simulator state and existing application controls",
+  "Added theme-compatible radial gauges, LED ring, compact labels, and non-obstructive mascot placement"
+]
+remaining_tasks = ["Add optional dual display configuration and assignment redistribution UI"]
+changed_files = [
+  "simulator/src/components/rotary/RotaryDisplay.tsx",
+  "simulator/src/components/rotary/rotaryFaces.ts",
+  "simulator/src/app/App.tsx",
+  "simulator/src/styles/app.css",
+  "simulator/tests/unit/rotary-faces.test.ts"
+]
+tests_added = ["simulator/tests/unit/rotary-faces.test.ts"]
+tests_executed = ["cd simulator && npm run typecheck", "cd simulator && npm run lint", "cd simulator && npm run build", "cd simulator && npm test -- --run"]
+test_results = ["TypeScript typecheck passed", "ESLint passed", "Vite production build passed", "12 test files passed; 32 tests passed", "Browser DOM inspection showed the circular rotary and context switching on the local simulator"]
+hardware_evidence = []
+known_limitations = ["The local browser screenshot tool could not open its visual preview in this session; rendered DOM and production build were verified instead", "Board-specific physical firmware and dual hardware wiring remain later phases"]
+
+[[phase]]
 id = "phase-22"
 name = "Final audit and release acceptance"
 status = "NOT_STARTED"

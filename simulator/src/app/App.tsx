@@ -15,6 +15,8 @@ import { NavigationScreen } from "../components/os/NavigationScreen";
 import { RadioScreen } from "../components/os/RadioScreen";
 import { PhoneScreen } from "../components/os/PhoneScreen";
 import { VehicleScreen } from "../components/os/VehicleScreen";
+import { RotaryDisplay } from "../components/rotary/RotaryDisplay";
+import type { RotaryContext } from "../components/rotary/rotaryFaces";
 import "../styles/app.css";
 
 type Mode = "os" | "companion" | "design" | "animation" | "engineering";
@@ -99,6 +101,7 @@ function OsMode(): ReactElement {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
   const apps = ["home", "navigation", "media", "radio", "phone", "cameras", "vehicle"];
+  const rotaryContext = (apps.includes(app) ? app : "home") as RotaryContext;
   const title = app === "home" ? "MISSASI OS" : app[0].toUpperCase() + app.slice(1);
   const content = app === "navigation" ? (
     <NavigationScreen />
@@ -170,6 +173,22 @@ function OsMode(): ReactElement {
           <LiveClock />
           <span className="simulated-label compact-sim-label">SIMULATED</span>
         </footer>
+      </div>
+      <div className="rotary-stage">
+        <RotaryDisplay
+          state={state}
+          context={rotaryContext}
+          onContextChange={(context) => {
+            if (apps.includes(context)) setApp(context);
+          }}
+          onRotate={(delta) => dispatch("control.rotate", { control: "volume_encoder", delta })}
+          onAction={(action) => {
+            if (action === "back") setApp("home");
+            else if (action === "press" && app === "media") dispatch(state.media.playing ? "media.pause" : "media.play", { source: state.media.source });
+            else if (action === "press" && app === "navigation") dispatch(state.navigation.status === "idle" ? "navigation.start" : "navigation.cancel");
+            else if (action === "press" && app === "cameras") dispatch(state.os.camera.source === "rear" ? "camera.select" : "camera.select", { source: state.os.camera.source === "rear" ? "front" : "rear" });
+          }}
+        />
       </div>
     </section>
   );

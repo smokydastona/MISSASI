@@ -409,3 +409,37 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
 .provenance-card p { margin: 0; }
 .provenance-card strong { color: var(--missasi-text); }
 @media (max-width: 900px) { .animation-lab { grid-template-columns: 1fr; } .animation-browsers { flex-direction: column; } }
+
+/* Circular rotary display surfaces. The face is authored for the native round
+   display and scales without putting a rectangular touchscreen inside it. */
+.rotary-stage { display: flex; justify-content: center; padding: 1.25rem 0 .25rem; border-top: 1px solid color-mix(in srgb, var(--missasi-border) 55%, transparent); }
+.rotary-hardware { display: grid; justify-items: center; gap: .45rem; min-width: 220px; }
+.rotary-display { position: relative; width: min(31vw, 300px); aspect-ratio: 1; min-width: 210px; border-radius: 50%; overflow: hidden; isolation: isolate; cursor: grab; touch-action: none; background: radial-gradient(circle at 48% 35%, color-mix(in srgb, var(--missasi-accent) 12%, var(--missasi-surface-raised)), var(--missasi-surface)); border: 10px solid color-mix(in srgb, var(--missasi-surface) 84%, #000); box-shadow: inset 0 0 0 2px var(--missasi-border), 0 15px 40px rgba(0,0,0,.35); }
+.rotary-display:focus-visible { outline: 3px solid var(--missasi-focus); outline-offset: 5px; }
+.rotary-display.is-pressed { cursor: grabbing; transform: scale(.985); }
+.rotary-face-radio { background: radial-gradient(circle, color-mix(in srgb, var(--missasi-success) 11%, var(--missasi-surface-raised)), var(--missasi-surface)); }
+.rotary-face-navigation { background: radial-gradient(circle at 60% 65%, color-mix(in srgb, var(--missasi-success) 11%, var(--missasi-surface-raised)), var(--missasi-surface)); }
+.rotary-face-recovery { background: radial-gradient(circle, color-mix(in srgb, var(--missasi-warning) 10%, var(--missasi-surface-raised)), var(--missasi-surface)); }
+.rotary-led-ring { position: absolute; inset: 3%; border-radius: 50%; pointer-events: none; }
+.rotary-led-ring i { position: absolute; left: calc(50% - 1px); top: 3%; width: 2px; height: 9%; border-radius: 99px; background: var(--missasi-border); transform-origin: 1px 522%; }
+.rotary-led-ring i:nth-child(-n+4) { background: var(--missasi-accent); box-shadow: 0 0 9px var(--missasi-accent); }
+.rotary-face-content { position: absolute; inset: 17% 12% 15%; display: grid; align-content: center; justify-items: center; gap: .18rem; text-align: center; z-index: 2; }
+.rotary-label { color: var(--missasi-text-muted); font-size: clamp(.54rem, 1.5vw, .7rem); letter-spacing: .15em; font-weight: 800; }
+.rotary-icon { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin: .1rem 0; border-radius: 50%; color: var(--missasi-accent); background: color-mix(in srgb, var(--missasi-accent) 13%, transparent); font-size: 1.2rem; }
+.rotary-value { display: block; max-width: 100%; color: var(--missasi-text); font-size: clamp(1.45rem, 5vw, 2.8rem); line-height: .95; letter-spacing: -.06em; overflow-wrap: anywhere; }
+.rotary-value small { margin-left: .15rem; color: var(--missasi-accent); font-size: .38em; letter-spacing: 0; }
+.rotary-sub { max-width: 100%; overflow: hidden; color: var(--missasi-text-muted); font-size: clamp(.58rem, 1.6vw, .76rem); text-overflow: ellipsis; white-space: nowrap; }
+.rotary-gauge { display: flex; align-items: end; justify-content: center; gap: 2px; width: 68%; height: 1rem; margin-top: .4rem; }
+.rotary-gauge i { flex: 1; max-width: 5px; height: 28%; border-radius: 99px; background: var(--missasi-border); }
+.rotary-gauge i:nth-child(3n) { height: 62%; }
+.rotary-gauge i.active { height: 100%; background: var(--missasi-accent); box-shadow: 0 0 7px color-mix(in srgb, var(--missasi-accent) 75%, transparent); }
+.rotary-gauge-select i, .rotary-gauge-dots i { height: .32rem; max-width: 1rem; border-radius: 99px; }
+.rotary-gauge-select i.active, .rotary-gauge-dots i.active { background: var(--missasi-success); }
+.rotary-gauge-split i.active { background: var(--missasi-success); }
+.rotary-mascot { position: absolute; right: 7%; bottom: 8%; z-index: 3; opacity: .78; pointer-events: none; transform: scale(.72); transform-origin: bottom right; }
+.rotary-caption { display: grid; justify-items: center; gap: .1rem; color: var(--missasi-text-muted); font-size: .72rem; text-transform: capitalize; }
+.rotary-caption strong { color: var(--missasi-text); font-size: .8rem; text-transform: uppercase; }
+.rotary-actions { display: flex; gap: .35rem; }
+.rotary-actions button { min-width: 44px; min-height: 36px; padding: .3rem .7rem; border-radius: 999px; font-size: .75rem; }
+.rotary-actions button:first-child, .rotary-actions button:last-child { color: var(--missasi-accent); font-size: 1.2rem; }
+@media (max-width: 720px) { .rotary-display { width: min(78vw, 300px); } .rotary-hardware { min-width: 0; } }
