@@ -1,6 +1,6 @@
 # Animation Manifest Schema
 
-**Status:** Phase 15 — Scene and Asset Manifest Infrastructure  
+**Status:** Draft schema; runtime artwork and rig completion is tracked separately
 **Branch:** main  
 **Repository:** smokydastona/MISSASI
 
@@ -17,8 +17,8 @@ Each animation scene declares a complete manifest. The runtime automatically dis
 | costume_id | string | Yes | Costume identifier |
 | screen | string | Yes | Intended screen (home, media, camera, etc.) |
 | event | string | Yes | Intended event (boot, wake, idle, warning, etc.) |
-| frame_paths | array[string] | Yes* | Paths to individual frames |
-| rig_reference | string | Yes* | Skeletal rig reference (if using rig) |
+| frame_paths | array[string] | One source required | Ordered paths to actual rendered PNG frames; length must equal `frame_count` |
+| rig_reference | string | One source required | Path to an existing, parseable rig with bones and animation tracks |
 | dimensions | {w, h} | Yes | Frame dimensions in pixels |
 | frame_count | integer | Yes | Number of frames |
 | timing | {fps, duration_ms} | Yes | Timing information |
@@ -33,7 +33,7 @@ Each animation scene declares a complete manifest. The runtime automatically dis
 | approval_status | string | Yes | Approval status (draft, approved, rejected) |
 | resource_version | string | Yes | Version identifier |
 
-*Either frame_paths or rig_reference is required (not both).
+Exactly one source must be present: a non-empty `frame_paths` list or a `rig_reference`. A declaration alone does not make a scene available. Frame files and rig files must exist, decode or parse, and match the declared timing and dimensions.
 
 ## 3. Example Manifest
 
@@ -60,15 +60,15 @@ Each animation scene declares a complete manifest. The runtime automatically dis
 }
 ```
 
-## 4. Automatic Discovery
+## 4. Automatic Discovery and Validation
 
-The runtime scans `MISSASI/assets/manifests/` for all `*.json` manifest files and builds an animation catalog. No hardcoded animation list.
+The generator scans `MISSASI/assets/manifests/` for all `*.json` scene manifests and builds an animation catalog. `ANIMATION_INDEX.json` must contain exactly the discovered scene IDs and count. `python MISSASI/tools/validate_animations.py` fails when a source or referenced asset is absent, invalid, or inconsistent. Missing draft artwork is an error, not a successful skipped check.
 
 ## 5. Approval Status
 
 | Element | Status |
 |---------|--------|
 | Manifest schema | Draft (this document) |
-| Manifest generator | Pending |
-| Auto-discovery implementation | Pending |
+| Manifest generator | Implemented for the simulator index |
+| Asset integrity validation | Implemented; current artwork and rig references remain blocked |
 | Visual review | Pending |
