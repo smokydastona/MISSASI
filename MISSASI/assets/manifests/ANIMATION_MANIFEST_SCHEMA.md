@@ -32,8 +32,12 @@ Each animation scene declares a complete manifest. The runtime automatically dis
 | licensing | string | Yes | License identifier |
 | approval_status | string | Yes | Approval status (draft, approved, rejected) |
 | resource_version | string | Yes | Version identifier |
+| canonical_reference | object | Yes | Character ID, reference version and approved-master SHA-256 from `CHARACTER_CONTRACT.json` |
+| anatomical_landmarks | array[string] | Yes | Complete quadrupedal landmark contract |
+| attachment_anchors | array[string] | Yes | Hoof, facial, costume and prop attachment anchors |
+| coverage | object | Yes | Non-empty pose, movement and reduced-motion coverage arrays |
 
-Exactly one source must be present: a non-empty `frame_paths` list or a `rig_reference`. A declaration alone does not make a scene available. Frame files and rig files must exist, decode or parse, and match the declared timing and dimensions.
+At least one source must be present: a non-empty `frame_paths` list or a `rig_reference`. A production manifest also requires a valid rig reference. A declaration alone does not make a scene available. Frame files and rig files must exist, decode or parse, and match the declared timing and dimensions. The validator fails closed when the canonical contract, registered costume artwork, runtime derivatives, anatomical landmarks, attachment anchors, coverage, or runtime provenance are absent or inconsistent.
 
 ## 3. Example Manifest
 

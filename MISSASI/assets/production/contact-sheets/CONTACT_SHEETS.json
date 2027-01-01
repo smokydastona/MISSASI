@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "generated_from": [
+    "MISSASI/assets/master/costumes/costume-signature-headphones/miss-sassy-headphones-2048-master.png",
+    "MISSASI/assets/production/costume-candidates/dj.png",
+    "MISSASI/assets/production/costume-candidates/explorer.png",
+    "MISSASI/assets/production/costume-candidates/mechanic.png",
+    "MISSASI/assets/production/costume-candidates/photographer.png",
+    "MISSASI/assets/production/costume-candidates/parking-attendant.png",
+    "MISSASI/assets/production/costume-candidates/detective.png",
+    "MISSASI/assets/production/costume-candidates/repair-technician.png",
+    "MISSASI/assets/production/costume-candidates/artist.png"
+  ],
+  "sheets": {
+    "master-costume-comparison": {
+      "path": "MISSASI/assets/production/contact-sheets/master-costume-comparison.png",
+      "status": "partial",
+      "asset_count": 9,
+      "note": "Owner-approved costume stills; only these nine files exist."
+    },
+    "eight-angle-turnaround": {
+      "path": "MISSASI/assets/production/contact-sheets/eight-angle-turnaround.png",
+      "status": "blocked",
+      "asset_count": 9,
+      "note": "No canonical turnaround angles exist; showing available approved stills only."
+    },
+    "silhouette-comparison": {
+      "path": "MISSASI/assets/production/contact-sheets/silhouette-comparison.png",
+      "status": "blocked",
+      "asset_count": 9,
+      "note": "No silhouette derivatives exist; showing available source artwork only."
+    },
+    "facial-comparison": {
+      "path": "MISSASI/assets/production/contact-sheets/facial-comparison.png",
+      "status": "blocked",
+      "asset_count": 9,
+      "note": "No facial-expression set exists; showing available source artwork only."
+    },
+    "movement-comparison": {
+      "path": "MISSASI/assets/production/contact-sheets/movement-comparison.png",
+      "status": "blocked",
+      "asset_count": 9,
+      "note": "No movement renders exist; showing available source artwork only."
+    },
+    "runtime-comparison": {
+      "path": "MISSASI/assets/production/contact-sheets/runtime-comparison.png",
+      "status": "blocked",
+      "asset_count": 9,
+      "note": "Only signature runtime derivatives exist; candidate runtime derivatives are unavailable."
+    }
+  }
+}

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import sys
@@ -12,6 +13,104 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 MANIFESTS = ROOT / "MISSASI" / "assets" / "manifests"
 GENERATED = ROOT / "simulator" / "public" / "generated" / "assets" / "animations"
+CONTRACT_RELATIVE = "MISSASI/assets/master/character/CHARACTER_CONTRACT.json"
+PROVENANCE_RELATIVE = "MISSASI/assets/manifests/RUNTIME_PROVENANCE.json"
+HUMANOID_TERMS = {"arm", "arms", "hand", "hands", "finger", "fingers", "human_arm", "human_hand"}
+
+
+def _contains_humanoid_metadata(value: Any) -> bool:
+    if isinstance(value, dict):
+        return any(_contains_humanoid_metadata(key) or _contains_humanoid_metadata(item) for key, item in value.items())
+    if isinstance(value, list):
+        return any(_contains_humanoid_metadata(item) for item in value)
+    if not isinstance(value, str):
+        return False
+    normalized = value.lower().replace("-", "_").replace(" ", "_")
+    return any(token in HUMANOID_TERMS for token in normalized.split("_"))
+
+
+def load_contract(root: Path = ROOT) -> dict[str, Any]:
+    path = root / CONTRACT_RELATIVE
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"canonical character contract is unavailable: {exc}") from exc
+    if not isinstance(value, dict):
+        raise ValueError("canonical character contract must be a JSON object")
+    return value
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _contract_errors(root: Path, contract: dict[str, Any] | None = None) -> list[str]:
+    errors: list[str] = []
+    try:
+        contract = contract or load_contract(root)
+    except ValueError as exc:
+        return [str(exc)]
+    required = (
+        "character_id", "reference_version", "approved_master_path", "approved_master_sha256",
+        "anatomical_landmarks", "required_rig_hierarchy", "approved_palette",
+        "permitted_movements", "prohibited_anatomy", "required_validation_views",
+    )
+    for field in required:
+        if field not in contract:
+            errors.append(f"canonical character contract: missing '{field}'")
+    master_path = contract.get("approved_master_path")
+    expected_hash = contract.get("approved_master_sha256")
+    master = _resolve_asset(master_path, root) if isinstance(master_path, str) else None
+    if master is None:
+        errors.append("canonical character contract: approved master artwork is missing")
+    elif not isinstance(expected_hash, str) or _sha256(master) != expected_hash:
+        errors.append("canonical character contract: approved master SHA-256 is wrong")
+    for field in ("anatomical_landmarks", "required_rig_hierarchy", "permitted_movements", "prohibited_anatomy", "required_validation_views"):
+        if not isinstance(contract.get(field), list) or not contract[field]:
+            errors.append(f"canonical character contract: '{field}' must be a non-empty array")
+    if not isinstance(contract.get("approved_palette"), dict) or not contract["approved_palette"]:
+        errors.append("canonical character contract: approved_palette must be a non-empty object")
+    if not isinstance(contract.get("registered_costumes"), list) or not contract["registered_costumes"]:
+        errors.append("canonical character contract: registered_costumes must be a non-empty array")
+    return errors
+
+
+def validate_runtime_provenance(root: Path = ROOT) -> list[str]:
+    errors: list[str] = []
+    try:
+        contract = load_contract(root)
+    except ValueError as exc:
+        return [f"runtime provenance: {exc}"]
+    path = root / PROVENANCE_RELATIVE
+    try:
+        provenance = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"runtime provenance: manifest is unavailable: {exc}"]
+    package = provenance.get("package") if isinstance(provenance, dict) else None
+    surfaces = provenance.get("surfaces") if isinstance(provenance, dict) else None
+    if not isinstance(package, dict) or not isinstance(surfaces, dict):
+        return ["runtime provenance: package and surfaces are required objects"]
+    expected = (contract.get("character_id"), contract.get("reference_version"), contract.get("approved_master_sha256"))
+    if (package.get("character_id"), package.get("reference_version"), package.get("sha256")) != expected:
+        errors.append("runtime provenance: package does not match canonical character contract")
+    required_surfaces = ("simulator", "android-companion", "design-studio", "animation-lab", "engineering-lab", "rotary-displays")
+    for surface in required_surfaces:
+        entry = surfaces.get(surface)
+        if not isinstance(entry, dict):
+            errors.append(f"runtime provenance: missing surface '{surface}'")
+            continue
+        if (entry.get("character_id"), entry.get("reference_version"), entry.get("sha256")) != expected:
+            errors.append(f"runtime provenance: surface '{surface}' does not match canonical package")
+        if entry.get("status") != "verified":
+            errors.append(f"runtime provenance: surface '{surface}' is not verified")
+        integration_path = entry.get("integration_path")
+        if not isinstance(integration_path, str) or _resolve_asset(integration_path, root) is None:
+            errors.append(f"runtime provenance: surface '{surface}' integration path is missing")
+    return errors
 
 
 def _resolve_asset(path: str, root: Path) -> Path | None:
@@ -94,16 +193,51 @@ def _manifest_errors(
     manifest: dict[str, Any],
     root: Path,
     known_scene_ids: set[str] | None = None,
+    contract: dict[str, Any] | None = None,
 ) -> list[str]:
     errors: list[str] = []
     scene_id = manifest.get("scene_id", "unknown")
     if not isinstance(scene_id, str) or not scene_id:
         return ["manifest: scene_id must be a non-empty string"]
 
+    try:
+        contract = contract or load_contract(root)
+    except ValueError as exc:
+        errors.append(f"{scene_id}: {exc}")
+        contract = {}
     required = ("character_id", "costume_id", "screen", "event", "frame_count", "timing", "loop")
     for field in required:
         if field not in manifest:
             errors.append(f"{scene_id}: missing required field '{field}'")
+
+    if manifest.get("character_id") != contract.get("character_id"):
+        errors.append(f"{scene_id}: character identifier does not match canonical contract")
+    canonical_reference = manifest.get("canonical_reference")
+    if not isinstance(canonical_reference, dict):
+        errors.append(f"{scene_id}: canonical reference metadata is absent")
+    else:
+        if canonical_reference.get("character_id") != contract.get("character_id"):
+            errors.append(f"{scene_id}: canonical reference character identifier is invalid")
+        if canonical_reference.get("reference_version") != contract.get("reference_version"):
+            errors.append(f"{scene_id}: canonical reference version is invalid")
+        if canonical_reference.get("reference_sha256") != contract.get("approved_master_sha256"):
+            errors.append(f"{scene_id}: canonical reference hash is wrong")
+    costume_id = manifest.get("costume_id")
+    registered = contract.get("registered_costumes", [])
+    if not isinstance(costume_id, str) or costume_id not in registered:
+        errors.append(f"{scene_id}: costume is not registered: {costume_id!r}")
+    anatomy_fields = ("anatomy", "landmarks", "attachment_anchors", "layer_order", "dependencies", "metadata", "notes")
+    if any(_contains_humanoid_metadata(manifest.get(field)) for field in anatomy_fields):
+        errors.append(f"{scene_id}: prohibited humanoid anatomy metadata is present")
+    for field, label in (("anatomical_landmarks", "anatomical landmarks"), ("attachment_anchors", "attachment anchors")):
+        values = manifest.get(field)
+        if not isinstance(values, list) or not values or not set(contract.get("anatomical_landmarks" if field == "anatomical_landmarks" else "required_attachment_anchors", [])).issubset(values):
+            errors.append(f"{scene_id}: required {label} are absent or incomplete")
+    coverage = manifest.get("coverage")
+    for key in ("pose", "movement", "reduced_motion"):
+        values = coverage.get(key) if isinstance(coverage, dict) else None
+        if not isinstance(values, list) or not values:
+            errors.append(f"{scene_id}: {key.replace('_', '-')} coverage is absent")
 
     frame_count = manifest.get("frame_count")
     if not isinstance(frame_count, int) or isinstance(frame_count, bool) or frame_count <= 0:
@@ -136,8 +270,10 @@ def _manifest_errors(
         errors.append(f"{scene_id}: frame_paths must be an array")
     has_frames = isinstance(frames, list) and bool(frames)
     has_rig = isinstance(rig_reference, str) and bool(rig_reference)
-    if has_frames == has_rig:
-        errors.append(f"{scene_id}: provide exactly one non-empty frame_paths list or rig_reference")
+    if not has_frames and not has_rig:
+        errors.append(f"{scene_id}: provide a non-empty frame_paths list or rig_reference")
+    if not has_rig:
+        errors.append(f"{scene_id}: rig reference is missing")
     if has_frames:
         if len(frames) != frame_count:
             errors.append(f"{scene_id}: frame_paths has {len(frames)} entries, expected {frame_count}")
@@ -177,21 +313,26 @@ def _manifest_errors(
                     errors.append(f"{scene_id}: rig must define a non-empty bones list")
                 elif not isinstance(rig.get("animations"), dict) or not rig["animations"]:
                     errors.append(f"{scene_id}: rig must define non-empty animations")
+                else:
+                    bones = set(rig.get("bones", [])) if all(isinstance(item, str) for item in rig.get("bones", [])) else set()
+                    missing_bones = set(contract.get("required_rig_hierarchy", [])) - bones
+                    if missing_bones:
+                        errors.append(f"{scene_id}: rig hierarchy is incomplete: {sorted(missing_bones)}")
+                    anchors = rig.get("attachment_anchors")
+                    required_anchors = set(contract.get("required_attachment_anchors", []))
+                    if not isinstance(anchors, list) or not required_anchors.issubset(anchors):
+                        errors.append(f"{scene_id}: rig attachment anchors are missing or incomplete")
             except (OSError, json.JSONDecodeError) as exc:
                 errors.append(f"{scene_id}: invalid rig JSON: {exc}")
 
-    costume_id = manifest.get("costume_id")
     if isinstance(costume_id, str) and costume_id:
-        costume_directory = root / "MISSASI" / "assets" / "master" / "costumes" / costume_id
-        artwork = (
-            candidate
-            for candidate in costume_directory.rglob("*")
-            if candidate.is_file()
-            and candidate.suffix.lower() in {".png", ".webp", ".svg", ".kra", ".ora", ".ase", ".psd"}
-            and candidate.stat().st_size > 0
-        ) if costume_directory.is_dir() else iter(())
-        if next(artwork, None) is None:
+        artwork_spec = contract.get("costume_artwork", {}).get(costume_id, {})
+        source_paths = artwork_spec.get("source_artwork", []) if isinstance(artwork_spec, dict) else []
+        runtime_paths = artwork_spec.get("runtime_derivatives", []) if isinstance(artwork_spec, dict) else []
+        if not source_paths or not any(_resolve_asset(path, root) for path in source_paths if isinstance(path, str)):
             errors.append(f"{scene_id}: no master artwork exists for costume '{costume_id}'")
+        if not runtime_paths or not all(_resolve_asset(path, root) for path in runtime_paths if isinstance(path, str)):
+            errors.append(f"{scene_id}: costume '{costume_id}' lacks runtime derivatives")
 
     if manifest.get("approval_status") not in {"draft", "approved", "rejected"}:
         errors.append(f"{scene_id}: approval_status must be draft, approved, or rejected")
@@ -236,11 +377,17 @@ def validate_all(
     root: Path = ROOT,
 ) -> list[str]:
     errors: list[str] = []
+    errors.extend(_contract_errors(root))
+    errors.extend(validate_runtime_provenance(root))
+    try:
+        contract = load_contract(root)
+    except ValueError:
+        contract = {}
     if not manifests_dir.is_dir():
-        return [f"Manifests directory not found: {manifests_dir}"]
+        return errors + [f"Manifests directory not found: {manifests_dir}"]
 
     manifest_paths = sorted(
-        path for path in manifests_dir.glob("*.json") if path.name != "ANIMATION_INDEX.json"
+        path for path in manifests_dir.glob("*.json") if path.name not in {"ANIMATION_INDEX.json", "RUNTIME_PROVENANCE.json"}
     )
     if not manifest_paths:
         return [f"No animation manifests found in {manifests_dir}"]
@@ -264,7 +411,7 @@ def validate_all(
         parsed.append((path, manifest))
 
     for _, manifest in parsed:
-        errors.extend(_manifest_errors(manifest, root, seen))
+        errors.extend(_manifest_errors(manifest, root, seen, contract))
 
     index_path = manifests_dir / "ANIMATION_INDEX.json"
     try:

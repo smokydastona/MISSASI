@@ -4,19 +4,84 @@
   "costume_id": "costume-signature-headphones",
   "screen": "boot",
   "event": "cold-boot",
-  "frame_paths": ["simulator/public/generated/assets/animations/boot-reduced-motion/frame-00.png"],
+  "frame_paths": [
+    "simulator/public/generated/assets/animations/boot-reduced-motion/frame-00.png"
+  ],
   "rig_reference": null,
-  "dimensions": { "w": 512, "h": 768 },
+  "dimensions": {
+    "w": 512,
+    "h": 768
+  },
   "frame_count": 1,
-  "timing": { "fps": 2, "duration_ms": 500 },
+  "timing": {
+    "fps": 2,
+    "duration_ms": 500
+  },
   "loop": false,
-  "anchor_points": { "x": 960, "y": 540 },
-  "subject_region": { "x": 700, "y": 300, "w": 520, "h": 600 },
-  "layer_order": ["bg-environment", "character", "headphones", "fg-ui"],
-  "dependencies": ["costume-signature-headphones", "bg-boot-environment"],
+  "anchor_points": {
+    "x": 960,
+    "y": 540
+  },
+  "subject_region": {
+    "x": 700,
+    "y": 300,
+    "w": 520,
+    "h": 600
+  },
+  "layer_order": [
+    "bg-environment",
+    "character",
+    "headphones",
+    "fg-ui"
+  ],
+  "dependencies": [
+    "costume-signature-headphones",
+    "bg-boot-environment"
+  ],
   "reduced_motion_alternative": null,
   "source_provenance": "MISSASI/assets/master/scenes/boot-reduced-motion/",
   "licensing": "MISSASI-original",
   "approval_status": "draft",
-  "resource_version": "1.0.0"
+  "resource_version": "1.0.0",
+  "canonical_reference": {
+    "character_id": "miss-sassy",
+    "reference_version": "approved-1",
+    "reference_sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77"
+  },
+  "anatomical_landmarks": [
+    "snout_tip",
+    "left_eye",
+    "right_eye",
+    "left_ear_base",
+    "right_ear_base",
+    "neck",
+    "chest",
+    "pelvis",
+    "front_left_shoulder",
+    "front_left_hoof",
+    "front_right_shoulder",
+    "front_right_hoof",
+    "rear_left_hip",
+    "rear_left_hoof",
+    "rear_right_hip",
+    "rear_right_hoof",
+    "tail_root",
+    "tail_tip"
+  ],
+  "attachment_anchors": [
+    "front_left_hoof",
+    "front_right_hoof",
+    "rear_left_hoof",
+    "rear_right_hoof",
+    "headphones",
+    "prop_primary",
+    "prop_secondary",
+    "costume_body",
+    "costume_head"
+  ],
+  "coverage": {
+    "pose": [],
+    "movement": [],
+    "reduced_motion": []
+  }
 }

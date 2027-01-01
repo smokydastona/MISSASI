@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "character_id": "miss-sassy",
+  "reference_version": "approved-1",
+  "approved_master_path": "MISSASI/assets/master/character/approved/MISS_SASSY_SIGNATURE_HEADPHONES_APPROVED.png",
+  "approved_master_sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+  "registered_costumes": [
+    "costume-signature-headphones",
+    "costume-dj",
+    "costume-explorer",
+    "costume-mechanic",
+    "costume-photographer",
+    "costume-parking-attendant",
+    "costume-detective",
+    "costume-repair-technician",
+    "costume-artist",
+    "costume-animator",
+    "costume-scientist",
+    "costume-security-officer",
+    "costume-telephone-operator",
+    "costume-aviator",
+    "costume-sailor",
+    "costume-meteorologist",
+    "costume-electrician",
+    "costume-power-engineer",
+    "costume-plumber",
+    "costume-construction-worker",
+    "costume-film-director",
+    "costume-seasonal",
+    "costume-raincoat",
+    "costume-winter",
+    "costume-pyjamas"
+  ],
+  "costume_artwork": {
+    "costume-signature-headphones": {
+      "source_artwork": [
+        "MISSASI/assets/master/costumes/costume-signature-headphones/miss-sassy-headphones-2048-master.png"
+      ],
+      "runtime_derivatives": [
+        "simulator/public/generated/assets/character/miss-sassy/miss-sassy-headphones-master.png",
+        "simulator/public/generated/assets/character/miss-sassy/miss-sassy-headphones-512.png"
+      ]
+    },
+    "costume-dj": {
+      "source_artwork": ["MISSASI/assets/production/costume-candidates/dj.png"],
+      "runtime_derivatives": []
+    },
+    "costume-explorer": {
+      "source_artwork": ["MISSASI/assets/production/costume-candidates/explorer.png"],
+      "runtime_derivatives": []
+    },
+    "costume-mechanic": {
+      "source_artwork": ["MISSASI/assets/production/costume-candidates/mechanic.png"],
+      "runtime_derivatives": []
+    },
+    "costume-photographer": {
+      "source_artwork": ["MISSASI/assets/production/costume-candidates/photographer.png"],
+      "runtime_derivatives": []
+    },
+    "costume-parking-attendant": {
+      "source_artwork": ["MISSASI/assets/production/costume-candidates/parking-attendant.png"],
+      "runtime_derivatives": []
+    },
+    "costume-detective": {
+      "source_artwork": ["MISSASI/assets/production/costume-candidates/detective.png"],
+      "runtime_derivatives": []
+    },
+    "costume-repair-technician": {
+      "source_artwork": ["MISSASI/assets/production/costume-candidates/repair-technician.png"],
+      "runtime_derivatives": []
+    },
+    "costume-artist": {
+      "source_artwork": ["MISSASI/assets/production/costume-candidates/artist.png"],
+      "runtime_derivatives": []
+    }
+  },
+  "anatomical_landmarks": [
+    "snout_tip",
+    "left_eye",
+    "right_eye",
+    "left_ear_base",
+    "right_ear_base",
+    "neck",
+    "chest",
+    "pelvis",
+    "front_left_shoulder",
+    "front_left_hoof",
+    "front_right_shoulder",
+    "front_right_hoof",
+    "rear_left_hip",
+    "rear_left_hoof",
+    "rear_right_hip",
+    "rear_right_hoof",
+    "tail_root",
+    "tail_tip"
+  ],
+  "required_rig_hierarchy": [
+    "root",
+    "pelvis",
+    "chest",
+    "neck",
+    "head",
+    "front_leg_left.upper",
+    "front_leg_left.lower",
+    "front_leg_left.hoof",
+    "front_leg_right.upper",
+    "front_leg_right.lower",
+    "front_leg_right.hoof",
+    "rear_leg_left.upper",
+    "rear_leg_left.lower",
+    "rear_leg_left.hoof",
+    "rear_leg_right.upper",
+    "rear_leg_right.lower",
+    "rear_leg_right.hoof",
+    "tail.01",
+    "tail.02",
+    "tail.03",
+    "face.left_eye",
+    "face.right_eye",
+    "face.left_eyelid",
+    "face.right_eyelid",
+    "face.left_eyebrow",
+    "face.right_eyebrow",
+    "face.mouth",
+    "face.snout",
+    "accessory.headphones",
+    "accessory.prop"
+  ],
+  "required_attachment_anchors": [
+    "front_left_hoof",
+    "front_right_hoof",
+    "rear_left_hoof",
+    "rear_right_hoof",
+    "headphones",
+    "prop_primary",
+    "prop_secondary",
+    "costume_body",
+    "costume_head"
+  ],
+  "approved_palette": {
+    "piglet-light": "#FFD7E8",
+    "piglet-base": "#FFC8DD",
+    "piglet-deep": "#EF83B8",
+    "piglet-dark": "#B84F87",
+    "snout-light": "#FFE8F0",
+    "snout-base": "#FFD7E8",
+    "snout-deep": "#EFB8C8",
+    "ink": "#351B39",
+    "highlight-white": "#FFFFFF",
+    "headphone-accent": "#FF94D3",
+    "headphone-base": "#FFB6D9",
+    "headphone-deep": "#EF83B8",
+    "sassy-surface": "#0B0D15"
+  },
+  "permitted_movements": [
+    "idle",
+    "breathing",
+    "blink",
+    "ear_twitch",
+    "tail_wag",
+    "walk",
+    "trot",
+    "jump",
+    "dance",
+    "sit",
+    "sleep",
+    "stretch",
+    "expression_transition",
+    "prop_interaction"
+  ],
+  "prohibited_anatomy": [
+    "human_hands",
+    "human_arms",
+    "human_fingers",
+    "extra_limbs",
+    "bipedal_leg_layout",
+    "human_feet"
+  ],
+  "required_validation_views": [
+    "master-costume-comparison",
+    "eight-angle-turnaround",
+    "silhouette-comparison",
+    "facial-comparison",
+    "movement-comparison",
+    "runtime-comparison"
+  ]
+}

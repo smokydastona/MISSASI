@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "package": {
+    "character_id": "miss-sassy",
+    "reference_version": "approved-1",
+    "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+    "contract_path": "MISSASI/assets/master/character/CHARACTER_CONTRACT.json"
+  },
+  "surfaces": {
+    "simulator": {
+      "status": "unverified",
+      "character_id": "miss-sassy",
+      "reference_version": "approved-1",
+      "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+      "integration_path": "simulator/src/components/SassyAvatar.tsx"
+    },
+    "android-companion": {
+      "status": "blocked",
+      "character_id": "miss-sassy",
+      "reference_version": "approved-1",
+      "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+      "integration_path": "android/app/src/main/kotlin/com/MISSASI/companion/MainActivity.kt"
+    },
+    "design-studio": {
+      "status": "unverified",
+      "character_id": "miss-sassy",
+      "reference_version": "approved-1",
+      "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+      "integration_path": "simulator/src/app/App.tsx"
+    },
+    "animation-lab": {
+      "status": "unverified",
+      "character_id": "miss-sassy",
+      "reference_version": "approved-1",
+      "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+      "integration_path": "simulator/src/app/App.tsx"
+    },
+    "engineering-lab": {
+      "status": "unverified",
+      "character_id": "miss-sassy",
+      "reference_version": "approved-1",
+      "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+      "integration_path": "simulator/src/app/App.tsx"
+    },
+    "rotary-displays": {
+      "status": "unverified",
+      "character_id": "miss-sassy",
+      "reference_version": "approved-1",
+      "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+      "integration_path": "simulator/src/components/rotary/RotaryDisplay.tsx"
+    }
+  }
+}

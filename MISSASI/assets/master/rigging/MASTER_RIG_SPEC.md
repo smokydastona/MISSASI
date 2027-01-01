@@ -1,92 +1,94 @@
 # Master Skeletal and Facial Rig — Miss Sassy
 
-**Status:** Phase 8 — Master Rigging  
-**Branch:** main  
+**Status:** Specification approved; implementation blocked pending layered artwork and rig production
+**Branch:** main
 **Repository:** smokydastona/MISSASI
+**Canonical contract:** `MISSASI/assets/master/character/CHARACTER_CONTRACT.json`
 
-## 1. Overview
+## 1. Scope and truth status
 
-Reusable master character rig with controls for all major body parts, facial expressions, and costume accessories. Supports reusable animation clips and scene-specific animation tracks.
+This document defines the required quadrupedal rig. It is not evidence that a rig exists. No production rig, reusable animation clip set, or visual approval is currently present. The validator must fail closed until each referenced artifact exists and is reviewed.
 
-## 2. Rig Controls
+The character remains a pink piglet with four legs. Front legs are not arms, and hooves are not hands or feet. No costume may change the anatomy or introduce human limbs.
 
-| Control ID | Part | Type | Description |
-|------------|------|------|-------------|
-| rig-head | Head | Rotation + Position | Head turns, tilts, nods |
-| rig-torso | Torso | Rotation + Position | Body squash/stretch, breathing |
-| rig-arm-left | Front leg (left) | Rotation | Arm movement, gesturing |
-| rig-arm-right | Front leg (right) | Rotation | Arm movement, gesturing |
-| rig-leg-left | Rear leg (left) | Rotation | Walking, trotting, sitting |
-| rig-leg-right | Rear leg (right) | Rotation | Walking, trotting, sitting |
-| rig-ear-left | Left ear | Rotation + Position | Ear twitching, perking, drooping |
-| rig-ear-right | Right ear | Rotation + Position | Ear twitching, perking, drooping |
-| rig-tail | Tail | Rotation + Bend | Tail curling, wagging, movement |
-| rig-eye-left | Left eye | Rotation + Position | Eye direction, looking around |
-| rig-eye-right | Right eye | Rotation + Position | Eye direction, looking around |
-| rig-eyelid-left | Left eyelid | Scale + Position | Blinking, winking, sleepy |
-| rig-eyelid-right | Right eyelid | Scale + Position | Blinking, winking, sleepy |
-| rig-eyebrow-left | Left eyebrow | Rotation + Position | Expression emphasis |
-| rig-eyebrow-right | Right eyebrow | Rotation + Position | Expression emphasis |
-| rig-mouth | Mouth | Shape + Position | Smiling, frowning, speaking shapes |
-| rig-snout | Snout | Rotation + Position | Snout movement with head |
-| rig-headphones | Headphones | Rotation + Position | Headphone movement with head |
-| rig-costume-accessory | Costume accessory | Rotation + Position | Costume-specific props |
+## 2. Required hierarchy
 
-## 3. Required Animation Clips
+```text
+root
+└── pelvis
+    ├── chest
+    │   ├── neck
+    │   │   └── head
+    │   │       └── face controls
+    │   ├── front_leg_left
+    │   │   └── upper → lower → hoof
+    │   └── front_leg_right
+    │       └── upper → lower → hoof
+    ├── rear_leg_left
+    │   └── upper → lower → hoof
+    ├── rear_leg_right
+    │   └── upper → lower → hoof
+    └── tail.01 → tail.02 → tail.03
+```
 
-| Clip ID | Name | Description | Frames (min) |
-|---------|------|-------------|--------------|
-| anim-blink | Blinking | Natural blink cycle | 8 |
-| anim-breathing | Breathing | Gentle chest expansion | 12 |
-| anim-look-around | Looking around | Eyes and head scan environment | 16 |
-| anim-head-turn | Head turn | Left to right head rotation | 12 |
-| anim-ear-twitch | Ear movement | Independent ear twitches | 8 |
-| anim-tail-wag | Tail movement | Tail wagging | 10 |
-| anim-walk | Walking | Four-legged walk cycle | 16 |
-| anim-trot | Trotting | Faster trot with bounce | 16 |
-| anim-jump | Jumping | Anticipation, jump, landing | 16 |
-| anim-dance | Dancing | Body swaying, ear bouncing | 24 |
-| anim-sit | Sitting | Lower to haunches, settle | 12 |
-| anim-sleep | Sleeping | Eyes close, body relaxes | 16 |
-| anim-stretch | Stretching | Full body stretch, yawn | 16 |
-| anim-gesture | Gestures | Arm/leg gesturing | 12 |
-| anim-expression-transition | Facial expression transitions | Morph between expressions | 12 |
+All hierarchy names are canonical and are listed in the character contract. A rig may add implementation-specific deform bones, but it may not omit or rename the required controls.
 
-## 4. Replacement Poses
+## 3. Controls
 
-Hand-drawn replacement poses used where skeletal deformation alone cannot produce convincing expressions or movement:
-- Extreme expressions (surprise, laughter)
-- Complex costume interactions
-- Prop handling (camera, tools, instruments)
-- Full-body extreme poses (jumping, dancing)
+| Control ID | Part | Type | Contract |
+|---|---|---|---|
+| `rig-root` | Root | Transform | Global placement; no anatomy changes |
+| `rig-pelvis` | Pelvis | Rotation + position | Weight shift and sit/stretch base |
+| `rig-chest` | Chest | Rotation + position | Breathing and body follow-through |
+| `rig-neck` | Neck | Rotation | Head lead and settle |
+| `rig-head` | Head | Rotation + position | Turns, tilts, nods |
+| `rig-front-leg-left` | Left front leg | Rotation | Quadrupedal gait and prop interaction |
+| `rig-front-leg-right` | Right front leg | Rotation | Quadrupedal gait and prop interaction |
+| `rig-rear-leg-left` | Left rear leg | Rotation | Walk, trot, sit, jump landing |
+| `rig-rear-leg-right` | Right rear leg | Rotation | Walk, trot, sit, jump landing |
+| `rig-hoof-front-left` | Left front hoof | Rotation | Ground contact and clearance |
+| `rig-hoof-front-right` | Right front hoof | Rotation | Ground contact and clearance |
+| `rig-hoof-rear-left` | Left rear hoof | Rotation | Ground contact and clearance |
+| `rig-hoof-rear-right` | Right rear hoof | Rotation | Ground contact and clearance |
+| `rig-tail-01` / `02` / `03` | Tail chain | Rotation + bend | Wag, curl and follow-through |
+| `rig-ear-left` / `right` | Ears | Rotation + position | Twitch, perk, droop |
+| `rig-eye-left` / `right` | Eyes | Rotation + position | Look direction |
+| `rig-eyelid-left` / `right` | Eyelids | Scale + position | Blink, wink, sleep |
+| `rig-eyebrow-left` / `right` | Brows | Rotation + position | Expression emphasis |
+| `rig-mouth` | Mouth | Shape + position | Smile, frown, speaking shapes |
+| `rig-snout` | Snout | Rotation + position | Snout and nostril movement |
+| `rig-headphones` | Headphones | Rotation + position | Accessory follow and adjustment |
+| `rig-prop-primary` / `secondary` | Prop anchors | Transform | Costume-specific prop interaction |
 
-## 5. Facial Expression Rigging
+## 4. Anatomical landmarks and attachment anchors
 
-Eyelids, eyebrows, mouth, and snout controlled independently for expression blending. Each expression from the character bible has a corresponding rig pose.
+Every scene and rig manifest must declare the contract landmarks: snout tip, both eyes, both ear bases, neck, chest, pelvis, both front shoulders and hooves, both rear hips and hooves, tail root and tail tip. Required anchors are the four hooves, headphones, two prop anchors, costume body, and costume head.
 
-## 6. Costume Accessory Rigging
+## 5. Garment clearance and prop interaction
 
-Each costume can have accessory-specific controls:
-- DJ: Headphone adjustment, record scratching hand
-- Explorer: Map holding, compass
-- Mechanic: Tool holding, rag
-- Photographer: Camera holding, shutter press
-- Etc.
+- Garments must remain outside the deformation envelope of the neck, chest, pelvis, all four limb chains, and tail root.
+- Front-leg garments must preserve a visible hoof and a full front-leg range of motion. No sleeve, glove, hand, or finger silhouette is permitted.
+- Rear-leg garments must preserve four-point ground contact and must not merge the rear legs into a bipedal stance.
+- Headwear and headphones must clear both ears, eyes, eyelids, snout, and facial controls through the full expression range.
+- Props attach only to declared anchors. A prop may be held or worn by a front hoof, but the image and metadata must never call it a hand-held object or add a human hand.
+- Props must not intersect the face, hooves, ground plane, garment clearance envelope, or another prop at any approved pose.
+- Prop interaction must include a neutral pose and a reduced-motion fallback; missing either keeps the costume blocked.
 
-## 7. Data Format
+## 6. Permitted movement coverage
 
-Skeletal animation data exported as JSON with:
-- Bone hierarchy
-- Control parameters per frame
-- Timeline and timing metadata
-- Loop behavior
-- Anchor points
+The contract permits idle, breathing, blink, ear twitch, tail wag, walk, trot, jump, dance, sit, sleep, stretch, expression transition, and prop interaction. Each production scene must declare pose coverage, movement coverage, and reduced-motion coverage. Empty arrays are not coverage.
 
-## 8. Approval Status
+## 7. Data and validation requirements
+
+Rig JSON must contain the canonical character identifier, reference version and SHA-256, the required bone hierarchy, attachment anchors, anatomical landmarks, garment-clearance constraints, prop constraints, and non-empty animation tracks. The manifest must retain source artwork and runtime derivative provenance.
+
+## 8. Approval status
 
 | Element | Status |
-|---------|--------|
-| Rig specification | Draft (this document) |
-| Rig implementation | Pending |
-| Animation clips | Pending |
-| Visual review | Pending |
+|---|---|
+| Rig specification | **Specified; implementation blocked** |
+| Layered character artwork | **Unavailable** |
+| Rig implementation | **Pending** |
+| Animation clips | **Pending** |
+| Visual review | **Pending** |
+| Contact sheets | **Pending; no canonical sheets present** |

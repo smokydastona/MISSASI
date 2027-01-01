@@ -4,19 +4,98 @@
   "costume_id": "costume-signature-headphones",
   "screen": "media",
   "event": "dj-mixing",
-  "frame_paths": ["simulator/public/generated/assets/animations/screen-media-dj/frame-00.png","simulator/public/generated/assets/animations/screen-media-dj/frame-01.png","simulator/public/generated/assets/animations/screen-media-dj/frame-02.png","simulator/public/generated/assets/animations/screen-media-dj/frame-03.png","simulator/public/generated/assets/animations/screen-media-dj/frame-04.png","simulator/public/generated/assets/animations/screen-media-dj/frame-05.png","simulator/public/generated/assets/animations/screen-media-dj/frame-06.png","simulator/public/generated/assets/animations/screen-media-dj/frame-07.png","simulator/public/generated/assets/animations/screen-media-dj/frame-08.png","simulator/public/generated/assets/animations/screen-media-dj/frame-09.png","simulator/public/generated/assets/animations/screen-media-dj/frame-10.png","simulator/public/generated/assets/animations/screen-media-dj/frame-11.png","simulator/public/generated/assets/animations/screen-media-dj/frame-12.png","simulator/public/generated/assets/animations/screen-media-dj/frame-13.png","simulator/public/generated/assets/animations/screen-media-dj/frame-14.png","simulator/public/generated/assets/animations/screen-media-dj/frame-15.png"],
+  "frame_paths": [
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-00.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-01.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-02.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-03.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-04.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-05.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-06.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-07.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-08.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-09.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-10.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-11.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-12.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-13.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-14.png",
+    "simulator/public/generated/assets/animations/screen-media-dj/frame-15.png"
+  ],
   "rig_reference": null,
-  "dimensions": { "w": 512, "h": 768 },
+  "dimensions": {
+    "w": 512,
+    "h": 768
+  },
   "frame_count": 16,
-  "timing": { "fps": 24, "duration_ms": 667 },
+  "timing": {
+    "fps": 24,
+    "duration_ms": 667
+  },
   "loop": true,
-  "anchor_points": { "x": 256, "y": 256 },
-  "subject_region": { "x": 100, "y": 80, "w": 312, "h": 350 },
-  "layer_order": ["character-body", "headphones", "turntable", "hands"],
-  "dependencies": ["costume-signature-headphones"],
+  "anchor_points": {
+    "x": 256,
+    "y": 256
+  },
+  "subject_region": {
+    "x": 100,
+    "y": 80,
+    "w": 312,
+    "h": 350
+  },
+  "layer_order": [
+    "character-body",
+    "headphones",
+    "turntable",
+    "front-hooves"
+  ],
+  "dependencies": [
+    "costume-signature-headphones"
+  ],
   "reduced_motion_alternative": null,
   "source_provenance": "MISSASI/assets/master/scenes/screen-media-dj/",
   "licensing": "MISSASI-original",
   "approval_status": "draft",
-  "resource_version": "1.0.0"
+  "resource_version": "1.0.0",
+  "canonical_reference": {
+    "character_id": "miss-sassy",
+    "reference_version": "approved-1",
+    "reference_sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77"
+  },
+  "anatomical_landmarks": [
+    "snout_tip",
+    "left_eye",
+    "right_eye",
+    "left_ear_base",
+    "right_ear_base",
+    "neck",
+    "chest",
+    "pelvis",
+    "front_left_shoulder",
+    "front_left_hoof",
+    "front_right_shoulder",
+    "front_right_hoof",
+    "rear_left_hip",
+    "rear_left_hoof",
+    "rear_right_hip",
+    "rear_right_hoof",
+    "tail_root",
+    "tail_tip"
+  ],
+  "attachment_anchors": [
+    "front_left_hoof",
+    "front_right_hoof",
+    "rear_left_hoof",
+    "rear_right_hoof",
+    "headphones",
+    "prop_primary",
+    "prop_secondary",
+    "costume_body",
+    "costume_head"
+  ],
+  "coverage": {
+    "pose": [],
+    "movement": [],
+    "reduced_motion": []
+  }
 }
