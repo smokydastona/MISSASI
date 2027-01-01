@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { simulationStore, useSimulationState } from "../core/store";
 import { applyTheme, loadThemeManifest, type ThemeManifestEntry } from "../adapters/manifest";
-import type { SessionEvent } from "../core/types";
+import type { SessionEvent, VehicleGear } from "../core/types";
 import { StatusBadge } from "../components/primitives";
 import { nextFrame } from "../modes/animation/catalog";
 import { runScenarioStep, scenarioCatalog } from "../scenarios/runner";
@@ -25,6 +25,62 @@ function dispatch(type: SessionEvent["type"], payload: Record<string, unknown> =
 
 function StatusPill({ label, value, tone = "neutral" }: { label: string; value: string; tone?: string }): ReactElement {
   return <span className={`status-pill ${tone}`}><b>{label}</b>{value}</span>;
+}
+
+function LiveClock(): ReactElement {
+  const [time, setTime] = useState(() => new Date());
+  useEffect(() => {
+    const timer = window.setInterval(() => setTime(new Date()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const hours = String(time.getHours()).padStart(2, "0");
+  const minutes = String(time.getMinutes()).padStart(2, "0");
+  const seconds = String(time.getSeconds()).padStart(2, "0");
+  return (
+    <span
+      className="status-pill"
+      aria-live="polite"
+      aria-label={`System clock ${hours}:${minutes}:${seconds}`}
+    >
+      <b>Clock</b>{hours}:{minutes}:{seconds}
+    </span>
+  );
+}
+
+const GEARS: VehicleGear[] = ["park", "reverse", "neutral", "drive"];
+
+function FooterGearSelector({ currentGear }: { currentGear: VehicleGear }): ReactElement {
+  return (
+    <div className="footer-gear" role="group" aria-label="Gear selector">
+      {GEARS.map((gear) => (
+        <button
+          key={gear}
+          className={`gear-chip ${currentGear === gear ? "selected" : ""}`}
+          onClick={() => dispatch("vehicle.gear", { gear })}
+          aria-pressed={currentGear === gear}
+        >
+          {gear.slice(0, 1).toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function FooterVolumeControl({ volume }: { volume: number }): ReactElement {
+  return (
+    <div className="footer-volume" role="group" aria-label="Volume control">
+      <button
+        onClick={() => dispatch("control.rotate", { control: "volume_encoder", delta: -5 })}
+        aria-label="Decrease volume by 5"
+      >−</button>
+      <span className="volume-value" aria-live="polite">{volume}%</span>
+      <button
+        onClick={() => dispatch("control.rotate", { control: "volume_encoder", delta: 5 })}
+        aria-label="Increase volume by 5"
+      >+
+      </button>
+    </div>
+  );
 }
 
 function OsMode(): ReactElement {
@@ -108,9 +164,9 @@ function OsMode(): ReactElement {
         </nav>
         <div className="head-unit-screen">{content}</div>
         <footer className="device-footer">
-          <StatusPill label="Gear" value={state.vehicle.gear} />
-          <StatusPill label="Volume" value={`${state.controls.volume}%`} />
-          <StatusPill label="Clock" value={`12:${String(state.clock.tick % 60).padStart(2, "0")}`} />
+          <FooterGearSelector currentGear={state.vehicle.gear} />
+          <FooterVolumeControl volume={state.controls.volume} />
+          <LiveClock />
           <span className="simulated-label compact-sim-label">SIMULATED</span>
         </footer>
       </div>

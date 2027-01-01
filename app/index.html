@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Live System Interface</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+    .clock {
+      font-size: 48px;
+      margin: 10px;
+    }
+    .volume, .gear {
+      font-size: 24px;
+      margin: 5px;
+    }
+    .status {
+      font-size: 20px;
+      margin: 10px;
+    }
+    .footer {
+      margin-top: 30px;
+    }
+    .control {
+      margin: 5px;
+    }
+  </style>
+  <script src="clock.js"></script>
+  <script src="volume.js"></script>
+  <script src="gear.js"></script>
+  <script src="state_machine.js"></script>
+</head>
+<body>
+  <h1>Live System Interface</h1>
+  
+  <div class="clock" id="clock-display">12:00</div>
+  
+  <div class="footer">
+    <div class="control">
+      <div class="volume">
+        Volume: 
+        <span id="volume-display">50%</span>
+        <button onclick="volume.increase(5)">+5</button>
+        <button onclick="volume.decrease(5)">-5</button>
+      </div>
+      <div class="gear">
+        Gear: 
+        <span id="gear-display">P</span>
+        <button onclick="gear.setGear('D')">D</button>
+        <button onclick="gear.setGear('R')">R</button>
+        <button onclick="gear.setGear('N')">N</button>
+        <button onclick="gear.setGear('P')">P</button>
+      </div>
+    </div>
+    
+    <div class="status" id="status-indicator">Cold</div>
+  </div>
+</body>
+</html>
