@@ -110,7 +110,7 @@ function FooterVolumeControl({ volume }: { volume: number }): ReactElement {
 
 function OsMode(): ReactElement {
   const state = useSimulationState();
-  const [app, setApp] = useState("home");
+  const app = state.os.screen || "home";
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
       const key = event.key.toLowerCase();
@@ -147,22 +147,22 @@ function OsMode(): ReactElement {
           <h3>{state.lifecycle === "ready" ? "Ready for a little adventure." : "Good morning, gorgeous."}</h3>
           <p>MISSASI OS is a safe, synthetic preview of the head-unit experience. Nothing here controls a vehicle.</p>
           <div className="home-actions">
-            <button onClick={() => setApp("navigation")}>Plan a route</button>
-            <button onClick={() => setApp("media")}>Play something nice</button>
+            <button onClick={() => dispatch("route.set", { route: "navigation" })}>Plan a route</button>
+            <button onClick={() => dispatch("route.set", { route: "media" })}>Play something nice</button>
           </div>
         </div>
         <SassyAvatar mood={state.lifecycle === "ready" ? "happy" : "waking"} size="standard" />
       </div>
       <div className="home-tiles" aria-label="Drive overview">
-        <button className="home-tile home-tile-route" onClick={() => setApp("navigation")}>
+        <button className="home-tile home-tile-route" onClick={() => dispatch("route.set", { route: "navigation" })}>
           <span className="tile-icon" aria-hidden="true">⌁</span>
           <span><b>Demo route</b><small>{state.navigation.status === "navigating" ? "On the way to Demo overlook" : "No destination set"}</small></span>
         </button>
-        <button className="home-tile home-tile-media" onClick={() => setApp("media")}>
+        <button className="home-tile home-tile-media" onClick={() => dispatch("route.set", { route: "media" })}>
           <span className="tile-icon" aria-hidden="true">♪</span>
           <span><b>{state.media.playing ? "Now playing" : "Media ready"}</b><small>{state.media.playing ? "SoundHelix demonstration audio" : "Choose a source"}</small></span>
         </button>
-        <button className="home-tile home-tile-vehicle" onClick={() => setApp("vehicle")}>
+        <button className="home-tile home-tile-vehicle" onClick={() => dispatch("route.set", { route: "vehicle" })}>
           <span className="tile-icon" aria-hidden="true">◌</span>
           <span><b>{state.vehicle.gear.toUpperCase()}</b><small>{state.vehicle.speedKph} km/h · {state.vehicle.batteryVoltage.toFixed(1)} V</small></span>
         </button>
@@ -185,7 +185,7 @@ function OsMode(): ReactElement {
         </header>
         <nav className="tab-row" aria-label="Head unit applications">
           {apps.map((item) => (
-            <button key={item} className={app === item ? "selected" : ""} onClick={() => setApp(item)}>
+            <button key={item} className={app === item ? "selected" : ""} onClick={() => dispatch("route.set", { route: item })}>
               {item}
             </button>
           ))}
@@ -209,13 +209,13 @@ function OsMode(): ReactElement {
             context={slotContext}
             onContextChange={(context) => {
               if (apps.includes(context)) {
-                setApp(context);
+                dispatch("route.set", { route: context });
                 dispatch("rotary.assign", { role: roleForRotaryContext(context), slotId: slot.id });
               }
             }}
             onRotate={(delta) => dispatch("control.rotate", { control: slotContext === "media" ? "volume_encoder" : "menu_encoder", delta })}
             onAction={(action) => {
-              if (action === "back") setApp("home");
+              if (action === "back") dispatch("route.set", { route: "home" });
               else if (action === "press" && slotContext === "media") dispatch(state.media.playing ? "media.pause" : "media.play", { source: state.media.source });
               else if (action === "press" && slotContext === "navigation") dispatch(state.navigation.status === "idle" ? "navigation.start" : "navigation.cancel");
               else if (action === "press" && slotContext === "cameras") dispatch("camera.select", { source: state.os.camera.source === "rear" ? "front" : "rear" });

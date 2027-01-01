@@ -360,6 +360,16 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
       return withDiagnostic({ ...ticked, rotary: { configuration, activeSlotId } }, connected ? "rotary.connected" : "rotary.disconnected", `${slotId} ${connected ? "connected" : "disconnected"}`);
     }
 
+    case "route.set": {
+      const route = typeof event.payload?.route === "string" ? event.payload.route : "";
+      const valid = route === "" || route === "home" || route === "navigation" || route === "media" || route === "radio" || route === "phone" || route === "cameras" || route === "vehicle" || route === "trails" || route === "aircraft" || route === "ships" || route === "weather" || route === "climate" || route === "energy" || route === "water" || route === "level" || route === "track" || route === "lights" || route === "ambient" || route === "pictures" || route === "videos" || route === "settings";
+      if (!valid) return reject(ticked, `unknown route: ${route}`);
+      if (ticked.vehicle.gear === "reverse" && route !== "cameras" && route !== "home") {
+        return withDiagnostic(ticked, "route.reversed-restriction", `Route ${route} blocked while reversing`);
+      }
+      return withDiagnostic({ ...ticked, os: { ...ticked.os, screen: route === "" ? "home" : route } }, "route.changed", `Route set to ${route || "home"}`);
+    }
+
     case "scenario.tick":
       return withDiagnostic(ticked, "scenario.tick", "Deterministic simulation tick advanced");
 

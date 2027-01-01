@@ -73,6 +73,7 @@ export interface SessionEvent {
     | "rotary.configure"
     | "rotary.assign"
     | "rotary.connection"
+    | "route.set"
     | "scenario.tick";
   readonly payload?: Readonly<Record<string, unknown>>;
 }
