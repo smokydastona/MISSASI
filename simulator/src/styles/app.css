@@ -181,11 +181,9 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
 .status-pill.success b { color: var(--missasi-success); }
 .status-pill.warning b { color: var(--missasi-warning); }
 
-.device-stage { width: min(100%, 1180px); margin: 0 auto; overflow: hidden; }
+.device-stage { width: min(100%, 1180px); margin: 0 auto; }
 .device-frame {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: calc(100vh - 170px);
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   border: 1px solid var(--missasi-border);
@@ -193,7 +191,6 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
   background: color-mix(in srgb, var(--missasi-surface-raised) 90%, transparent);
   backdrop-filter: blur(var(--missasi-blur));
   box-shadow: var(--missasi-glass-shadow);
-  overflow: hidden;
 }
 .device-topbar {
   padding: 1rem 1.25rem;
@@ -348,6 +345,14 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
   .shell-main { padding: .75rem; }
   .workspace-os { min-height: calc(100vh - 90px); }
   .developer-toolbar { top: 66px; right: .5rem; width: calc(100vw - 1rem); }
+  .device-stage { width: 100%; }
+  .device-frame { border-radius: .8rem; }
+  .app-launcher { grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); }
+  .rotary-stage { gap: .5rem; }
+  .rotary-display { min-width: 160px; width: 42vw; }
+}
+@media (min-width: 900px) {
+  .workspace-os { align-items: start; }
 }
 
 .home-hero { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 230px; padding: clamp(1.2rem, 4vw, 2.5rem); border-radius: 1.4rem; background: linear-gradient(120deg, color-mix(in srgb, var(--missasi-accent) 17%, var(--missasi-surface-raised)), color-mix(in srgb, var(--missasi-surface-raised) 82%, transparent)); overflow: hidden; }
@@ -421,7 +426,7 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
 
 /* Circular rotary display surfaces. The face is authored for the native round
    display and scales without putting a rectangular touchscreen inside it. */
-.rotary-stage { display: flex; justify-content: center; gap: clamp(1rem, 7vw, 5rem); padding: 1.25rem 0 .25rem; border-top: 1px solid color-mix(in srgb, var(--missasi-border) 55%, transparent); }
+.rotary-stage { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(1rem, 7vw, 5rem); padding: 1.25rem 0 .25rem; border-top: 1px solid color-mix(in srgb, var(--missasi-border) 55%, transparent); }
 .rotary-stage-dual { justify-content: space-evenly; gap: 1rem; }
 .rotary-config-panel { display: grid; gap: .8rem; margin-top: 1rem; padding: 1rem; border: 1px solid var(--missasi-border); border-radius: 1rem; background: color-mix(in srgb, var(--missasi-surface-raised) 78%, transparent); }
 .rotary-config-panel > div:first-child { display: grid; gap: .15rem; }
