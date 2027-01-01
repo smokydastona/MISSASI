@@ -12,6 +12,7 @@ interface RotaryDisplayProps {
   readonly state: SessionState;
   readonly context: RotaryContext;
   readonly side?: "left" | "right";
+  readonly connected?: boolean;
   readonly onContextChange: (context: RotaryContext) => void;
   readonly onRotate: (delta: number) => void;
   readonly onAction: (action: "press" | "hold" | "back") => void;
@@ -22,7 +23,7 @@ function nextContext(context: RotaryContext, delta: number): RotaryContext {
   return CONTEXTS[(index + delta + CONTEXTS.length) % CONTEXTS.length];
 }
 
-export function RotaryDisplay({ state, context, side = "left", onContextChange, onRotate, onAction }: RotaryDisplayProps): ReactElement {
+export function RotaryDisplay({ state, context, side = "left", connected = true, onContextChange, onRotate, onAction }: RotaryDisplayProps): ReactElement {
   const face = getRotaryFace(context, state);
   const [pressed, setPressed] = useState(false);
   const pressStartedAt = useRef(0);
@@ -53,6 +54,10 @@ export function RotaryDisplay({ state, context, side = "left", onContextChange, 
     lastAngle.current = null;
     onAction(held ? "hold" : "press");
   };
+
+  if (!connected) {
+    return <section className={`rotary-hardware rotary-${side}`} aria-label={`${side} rotary display`}><div className="rotary-display rotary-disconnected"><div className="rotary-face-content"><span className="rotary-label">ROTARY OFFLINE</span><strong className="rotary-value">—</strong><span className="rotary-sub">Reconnect in Engineering Lab</span></div></div><div className="rotary-caption"><strong>{side}</strong><span>disconnected</span></div></section>;
+  }
 
   return (
     <section className={`rotary-hardware rotary-${side}`} aria-label={`${side} rotary display`}>

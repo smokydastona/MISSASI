@@ -329,7 +329,7 @@ completed_tasks = [
   "Connected the standard single rotary to the shared simulator state and existing application controls",
   "Added theme-compatible radial gauges, LED ring, compact labels, and non-obstructive mascot placement"
 ]
-remaining_tasks = ["Add optional dual display configuration and assignment redistribution UI"]
+remaining_tasks = []
 changed_files = [
   "simulator/src/components/rotary/RotaryDisplay.tsx",
   "simulator/src/components/rotary/rotaryFaces.ts",
@@ -342,6 +342,35 @@ tests_executed = ["cd simulator && npm run typecheck", "cd simulator && npm run 
 test_results = ["TypeScript typecheck passed", "ESLint passed", "Vite production build passed", "12 test files passed; 32 tests passed", "Browser DOM inspection showed the circular rotary and context switching on the local simulator"]
 hardware_evidence = []
 known_limitations = ["The local browser screenshot tool could not open its visual preview in this session; rendered DOM and production build were verified instead", "Board-specific physical firmware and dual hardware wiring remain later phases"]
+
+[[phase]]
+id = "rotary-phase-2"
+name = "Dual rotary configuration and protocol feature wiring"
+status = "IN_PROGRESS"
+requirements = ["Optional dual display", "Assignment redistribution", "Active-slot failover", "Board capability reporting", "Legacy protocol parsing"]
+completed_tasks = [
+  "Added simulator configuration panel for single or dual rotary profiles",
+  "Added synthetic disconnect and reconnect controls with assignment redistribution and active-slot failover",
+  "Added v2 firmware feature-info serialization for board id, native resolution, and capabilities",
+  "Added HMI parsing for v1 legacy and v2 feature-info payloads",
+  "Recorded board component dependency on the shared protocol header"
+]
+remaining_tasks = ["Integrate production QML routing and assignment state", "Add firmware compile evidence for both board families", "Add browser and HMI integration tests"]
+changed_files = [
+  "simulator/src/core/reducer.ts",
+  "simulator/src/core/types.ts",
+  "simulator/src/components/rotary/RotaryConfigurationPanel.tsx",
+  "simulator/tests/unit/rotary-configuration.test.ts",
+  "missasi/godwit/dial-common/components/godwit_dial/src/dial.c",
+  "missasi/godwit/dial-common/boards/crowpanel-1.28/dial_board/include/dial_board.h",
+  "missasi/godwit/dial-common/boards/waveshare-knob-1.8/dial_board/include/dial_board.h",
+  "missasi/godwit/hmi/src/dials.cpp"
+]
+tests_added = ["simulator/tests/unit/rotary-configuration.test.ts"]
+tests_executed = ["cd simulator && npm run typecheck && npm run lint && npm run build && npm test -- --run"]
+test_results = ["TypeScript typecheck passed", "ESLint passed", "Vite production build passed", "13 test files passed; 35 tests passed"]
+hardware_evidence = []
+known_limitations = ["Firmware and HMI C++/ESP-IDF builds were not available in this environment", "All board connectivity remains synthetic until physical acceptance testing"]
 
 [[phase]]
 id = "phase-22"

@@ -19,6 +19,16 @@ constexpr uint8_t InEvent = 0x01;   // [kind, arg]
 constexpr uint8_t InIconReq = 0x02; // [size px, name...]
 constexpr uint8_t FeatureInfo = 0x03; // v1 legacy or v2 board/resolution/capabilities + identity
 
+constexpr uint8_t BoardCrowPanel = 1;
+constexpr uint8_t BoardWaveshare = 2;
+constexpr uint8_t BoardGeneric = 3;
+enum Capability : uint8_t {
+    CapPush = 1u << 0,
+    CapTouch = 1u << 1,
+    CapLed = 1u << 2,
+    CapHaptic = 1u << 3,
+};
+
 enum Event : uint8_t { EvDown = 1, EvUp = 2, EvTurn = 3 };
 
 // Head unit -> dial

@@ -1,4 +1,5 @@
 import type { DiagnosticEntry, SessionEvent, SessionState, VehicleGear, RepeatMode, CameraPosition } from "./types";
+import { createDefaultRotaryConfiguration, getRotaryProfile, redistributeAssignments, type RotaryBoard, type RotaryRole } from "./rotary";
 
 export type { SessionEvent } from "./types";
 
@@ -40,6 +41,7 @@ export function createInitialSession(seed = 1): SessionState {
     phone: { call: "idle", contact: null },
     navigation: { status: "idle", destination: null, distanceRemainingKm: null },
     controls: { volume: 35, lastInput: null },
+    rotary: { configuration: createDefaultRotaryConfiguration(), activeSlotId: "primary" },
     hardware: { components: {
       "raspberry-pi": { available: true, connected: true, fault: null, evidence: "simulated; not hardware verified" },
       "rear-camera": { available: true, connected: true, fault: null, evidence: "camera_control blocked at E0" },
@@ -324,6 +326,38 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
       if (!current) return reject(ticked, `unknown hardware component: ${component}`);
       const components = { ...ticked.hardware.components, [component]: { ...current, connected: true, fault: null } };
       return withDiagnostic({ ...ticked, hardware: { components }, os: component === "rear-camera" ? { ...ticked.os, camera: { ...ticked.os.camera, status: "available", label: "Simulated camera feed recovered" } } : ticked.os }, "fault.recovered", `${component} recovered`);
+    }
+
+    case "rotary.configure": {
+      const mode = event.payload?.mode === "dual" ? "dual" : "single";
+      const primaryBoard = event.payload?.primaryBoard === "waveshare-1.8" || event.payload?.primaryBoard === "generic-esp32" ? event.payload.primaryBoard : "crowpanel-1.28";
+      const secondaryBoard = event.payload?.secondaryBoard === "crowpanel-1.28" || event.payload?.secondaryBoard === "generic-esp32" ? event.payload.secondaryBoard : "waveshare-1.8";
+      const primaryProfile = getRotaryProfile(primaryBoard as RotaryBoard);
+      const base = createDefaultRotaryConfiguration();
+      const slots = [{ ...base.slots[0], board: primaryProfile.board, resolution: primaryProfile.resolution }];
+      if (mode === "dual") {
+        const secondaryProfile = getRotaryProfile(secondaryBoard as RotaryBoard);
+        slots.push({ id: "secondary", board: secondaryProfile.board, placement: "right", connected: true, resolution: secondaryProfile.resolution });
+      }
+      const configuration = redistributeAssignments({ ...base, mode, slots, assignments: { ...base.assignments, ...(mode === "dual" ? { media: "secondary", automatic: "secondary" } : {}) } });
+      return withDiagnostic({ ...ticked, rotary: { configuration, activeSlotId: "primary" } }, "rotary.configured", `${mode} rotary configuration selected`);
+    }
+
+    case "rotary.assign": {
+      const role = event.payload?.role;
+      const slotId = event.payload?.slotId;
+      if (typeof role !== "string" || typeof slotId !== "string") return reject(ticked, "invalid rotary assignment");
+      const configuration = redistributeAssignments({ ...ticked.rotary.configuration, assignments: { ...ticked.rotary.configuration.assignments, [role as RotaryRole]: slotId } });
+      return withDiagnostic({ ...ticked, rotary: { ...ticked.rotary, configuration, activeSlotId: ticked.rotary.activeSlotId ?? slotId } }, "rotary.assigned", `${role} assigned to ${slotId}`);
+    }
+
+    case "rotary.connection": {
+      const slotId = typeof event.payload?.slotId === "string" ? event.payload.slotId : "";
+      const connected = event.payload?.connected !== false;
+      const slots = ticked.rotary.configuration.slots.map((slot) => slot.id === slotId ? { ...slot, connected } : slot);
+      const configuration = redistributeAssignments({ ...ticked.rotary.configuration, slots });
+      const activeSlotId = slots.find((slot) => slot.id === ticked.rotary.activeSlotId && slot.connected)?.id ?? slots.find((slot) => slot.connected)?.id ?? null;
+      return withDiagnostic({ ...ticked, rotary: { configuration, activeSlotId } }, connected ? "rotary.connected" : "rotary.disconnected", `${slotId} ${connected ? "connected" : "disconnected"}`);
     }
 
     case "scenario.tick":

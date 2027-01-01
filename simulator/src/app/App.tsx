@@ -16,6 +16,7 @@ import { RadioScreen } from "../components/os/RadioScreen";
 import { PhoneScreen } from "../components/os/PhoneScreen";
 import { VehicleScreen } from "../components/os/VehicleScreen";
 import { RotaryDisplay } from "../components/rotary/RotaryDisplay";
+import { RotaryConfigurationPanel } from "../components/rotary/RotaryConfigurationPanel";
 import type { RotaryContext } from "../components/rotary/rotaryFaces";
 import "../styles/app.css";
 
@@ -174,10 +175,13 @@ function OsMode(): ReactElement {
           <span className="simulated-label compact-sim-label">SIMULATED</span>
         </footer>
       </div>
-      <div className="rotary-stage">
-        <RotaryDisplay
+      <div className={`rotary-stage rotary-stage-${state.rotary.configuration.mode}`}>
+        {state.rotary.configuration.slots.map((slot, index) => <RotaryDisplay
+          key={slot.id}
           state={state}
-          context={rotaryContext}
+          side={index === 0 ? "left" : "right"}
+          connected={slot.connected}
+          context={(slot.id === state.rotary.configuration.assignments.media ? "media" : rotaryContext) as RotaryContext}
           onContextChange={(context) => {
             if (apps.includes(context)) setApp(context);
           }}
@@ -186,10 +190,15 @@ function OsMode(): ReactElement {
             if (action === "back") setApp("home");
             else if (action === "press" && app === "media") dispatch(state.media.playing ? "media.pause" : "media.play", { source: state.media.source });
             else if (action === "press" && app === "navigation") dispatch(state.navigation.status === "idle" ? "navigation.start" : "navigation.cancel");
-            else if (action === "press" && app === "cameras") dispatch(state.os.camera.source === "rear" ? "camera.select" : "camera.select", { source: state.os.camera.source === "rear" ? "front" : "rear" });
+            else if (action === "press" && app === "cameras") dispatch("camera.select", { source: state.os.camera.source === "rear" ? "front" : "rear" });
           }}
-        />
+        />)}
       </div>
+      <RotaryConfigurationPanel
+        state={state}
+        onConfigure={(mode, primaryBoard, secondaryBoard) => dispatch("rotary.configure", { mode, primaryBoard, secondaryBoard })}
+        onDisconnect={(slotId, connected) => dispatch("rotary.connection", { slotId, connected })}
+      />
     </section>
   );
 }

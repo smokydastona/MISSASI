@@ -17,4 +17,5 @@ idf_component_register(
         esp_driver_gptimer
         esp_driver_rmt
         esp_driver_spi
+        dial_usb
 )

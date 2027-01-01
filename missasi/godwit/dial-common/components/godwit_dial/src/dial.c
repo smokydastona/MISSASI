@@ -329,11 +329,21 @@ void godwit_dial_start(void)
 
     dial_board_set_input_callbacks(on_turn, on_button, NULL);
 
-    /* [version, side, firmware version, NUL, board name]. A head unit that
-     * reads only the firmware version stops at its NUL. */
-    uint8_t info[DIAL_REPORT_LEN] = { DIAL_PROTO_VERSION, DIAL_SIDE };
-    strlcpy((char *)info + 2, esp_app_get_description()->version, sizeof(info) - 2);
-    const size_t at = 2 + strnlen((const char *)info + 2, sizeof(info) - 3) + 1;
+    /* v2: [version, board, side, width LE, height LE, capabilities,
+     * firmware version, NUL, board name]. Keeping the strings at the end
+     * leaves the fixed identity fields available to the head unit. */
+    uint8_t info[DIAL_REPORT_LEN] = {
+        DIAL_PROTO_VERSION,
+        DIAL_BOARD_ID,
+        DIAL_SIDE,
+        uint8_t(DIAL_BOARD_LCD_H_RES & 0xff),
+        uint8_t(DIAL_BOARD_LCD_H_RES >> 8),
+        uint8_t(DIAL_BOARD_LCD_V_RES & 0xff),
+        uint8_t(DIAL_BOARD_LCD_V_RES >> 8),
+        DIAL_BOARD_CAPABILITIES,
+    };
+    strlcpy((char *)info + 8, esp_app_get_description()->version, sizeof(info) - 8);
+    const size_t at = 8 + strnlen((const char *)info + 8, sizeof(info) - 9) + 1;
     strlcpy((char *)info + at, DIAL_BOARD_NAME, sizeof(info) - at);
     const dial_usb_config_t usb = {
         .product   = "Godwit Dial " DIAL_SIDE_NAME,

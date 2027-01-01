@@ -412,7 +412,22 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
 
 /* Circular rotary display surfaces. The face is authored for the native round
    display and scales without putting a rectangular touchscreen inside it. */
-.rotary-stage { display: flex; justify-content: center; padding: 1.25rem 0 .25rem; border-top: 1px solid color-mix(in srgb, var(--missasi-border) 55%, transparent); }
+.rotary-stage { display: flex; justify-content: center; gap: clamp(1rem, 7vw, 5rem); padding: 1.25rem 0 .25rem; border-top: 1px solid color-mix(in srgb, var(--missasi-border) 55%, transparent); }
+.rotary-stage-dual { justify-content: space-evenly; gap: 1rem; }
+.rotary-config-panel { display: grid; gap: .8rem; margin-top: 1rem; padding: 1rem; border: 1px solid var(--missasi-border); border-radius: 1rem; background: color-mix(in srgb, var(--missasi-surface-raised) 78%, transparent); }
+.rotary-config-panel > div:first-child { display: grid; gap: .15rem; }
+.rotary-config-panel strong { color: var(--missasi-text); }
+.rotary-config-panel small { color: var(--missasi-text-muted); }
+.rotary-config-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; }
+.rotary-config-controls label { display: grid; gap: .25rem; color: var(--missasi-text-muted); font-size: .75rem; }
+.rotary-config-controls select { min-height: 40px; border: 1px solid var(--missasi-border); border-radius: .6rem; padding: .4rem .5rem; background: var(--missasi-surface); color: var(--missasi-text); font: inherit; }
+.rotary-device-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .5rem; }
+.rotary-device-list button { display: grid; gap: .15rem; min-height: 60px; text-align: left; padding: .6rem .7rem; }
+.rotary-device-list button span, .rotary-device-list button small { overflow: hidden; color: var(--missasi-text-muted); font-size: .7rem; text-overflow: ellipsis; white-space: nowrap; }
+.rotary-device-list button.connected { border-color: color-mix(in srgb, var(--missasi-success) 55%, var(--missasi-border)); }
+.rotary-device-list button.disconnected { border-color: var(--missasi-warning); opacity: .78; }
+.rotary-disconnected { border-color: var(--missasi-warning); background: radial-gradient(circle, color-mix(in srgb, var(--missasi-warning) 12%, var(--missasi-surface-raised)), var(--missasi-surface)); }
+@media (max-width: 720px) { .rotary-stage-dual { gap: .4rem; } .rotary-stage-dual .rotary-display { min-width: 150px; width: 43vw; border-width: 6px; } }
 .rotary-hardware { display: grid; justify-items: center; gap: .45rem; min-width: 220px; }
 .rotary-display { position: relative; width: min(31vw, 300px); aspect-ratio: 1; min-width: 210px; border-radius: 50%; overflow: hidden; isolation: isolate; cursor: grab; touch-action: none; background: radial-gradient(circle at 48% 35%, color-mix(in srgb, var(--missasi-accent) 12%, var(--missasi-surface-raised)), var(--missasi-surface)); border: 10px solid color-mix(in srgb, var(--missasi-surface) 84%, #000); box-shadow: inset 0 0 0 2px var(--missasi-border), 0 15px 40px rgba(0,0,0,.35); }
 .rotary-display:focus-visible { outline: 3px solid var(--missasi-focus); outline-offset: 5px; }

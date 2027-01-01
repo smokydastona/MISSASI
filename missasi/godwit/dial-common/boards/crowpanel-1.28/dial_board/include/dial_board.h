@@ -29,6 +29,7 @@
 #include <stdint.h>
 
 #include "esp_err.h"
+#include "dial_protocol.h"
 #include "lvgl.h"
 
 #ifdef __cplusplus
@@ -37,6 +38,8 @@ extern "C" {
 
 /** Reported to the head unit after the firmware version (DIAL_FEATURE_INFO). */
 #define DIAL_BOARD_NAME     "crowpanel-1.28"
+#define DIAL_BOARD_ID       DIAL_INFO_BOARD_CROWPANEL
+#define DIAL_BOARD_CAPABILITIES (DIAL_CAP_PUSH | DIAL_CAP_LED)
 
 #define DIAL_BOARD_LCD_H_RES 240
 #define DIAL_BOARD_LCD_V_RES 240

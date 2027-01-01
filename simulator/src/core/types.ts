@@ -1,3 +1,5 @@
+import type { RotaryConfiguration } from "./rotary";
+
 export type Lifecycle =
   | "cold"
   | "booting"
@@ -68,6 +70,9 @@ export interface SessionEvent {
     | "control.press"
     | "fault.inject"
     | "fault.recover"
+    | "rotary.configure"
+    | "rotary.assign"
+    | "rotary.connection"
     | "scenario.tick";
   readonly payload?: Readonly<Record<string, unknown>>;
 }
@@ -129,6 +134,10 @@ export interface SessionState {
   readonly controls: {
     readonly volume: number;
     readonly lastInput: string | null;
+  };
+  readonly rotary: {
+    readonly configuration: RotaryConfiguration;
+    readonly activeSlotId: string | null;
   };
   readonly hardware: {
     readonly components: Readonly<Record<string, { readonly available: boolean; readonly connected: boolean; readonly fault: string | null; readonly evidence: string }>>;
