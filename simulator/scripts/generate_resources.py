@@ -6,7 +6,6 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
 import tomllib
@@ -99,8 +98,6 @@ def parse_evidence() -> None:
 def parse_resources() -> None:
     if not PACK.is_file():
         raise FileNotFoundError(PACK)
-    if ASSET_OUT.exists():
-        shutil.rmtree(ASSET_OUT)
     ASSET_OUT.mkdir(parents=True, exist_ok=True)
     animations: dict[str, list[str]] = defaultdict(list)
     entries = []
@@ -270,6 +267,13 @@ def build_manifest() -> None:
 
 
 def main() -> int:
+    character_pipeline = ROOT / "MISSASI" / "tools" / "character_asset_pipeline.py"
+    if character_pipeline.is_file():
+        subprocess.run(
+            [sys.executable, str(character_pipeline)],
+            cwd=ROOT,
+            check=True,
+        )
     parse_themes()
     parse_evidence()
     parse_resources()

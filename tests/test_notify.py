@@ -2,6 +2,7 @@ import json
 import threading
 import time
 import unittest
+from unittest import mock
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from MISSASI.core.errors import ConfigurationError
@@ -76,9 +77,21 @@ class NotifierTests(unittest.TestCase):
         for bad in ("ftp://x/y", "http://", "http://u:p@host/t", "nonsense"):
             with self.assertRaises(ValueError):
                 validate_url(bad)
-        self.assertEqual(
-            validate_url("https://ntfy.sh/MISSASI"), "https://ntfy.sh/MISSASI"
-        )
+        resolved = [
+            (2, 1, 6, "", ("203.0.113.10", 443)),
+        ]
+        with mock.patch("MISSASI.security.urls.socket.getaddrinfo", return_value=resolved):
+            resolved = [
+                (2, 1, 6, "", ("203.0.113.10", 443)),
+            ]
+            with mock.patch(
+                "MISSASI.security.urls.ipaddress.ip_address",
+                return_value=mock.Mock(is_global=True),
+            ):
+                self.assertEqual(
+                    validate_url("https://ntfy.sh/MISSASI"),
+                    "https://ntfy.sh/MISSASI",
+                )
 
     def test_private_destinations_are_rejected(self):
         for bad in (

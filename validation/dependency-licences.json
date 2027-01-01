@@ -76,18 +76,16 @@
       "verdict": "unknown"
     }
   ],
-  "commit": "e297420851487d27372349780ede55d91c3cfab6",
-  "generated_at": "2027-01-01T03:44:44Z",
-  "needs_review": [
-    "exceptiongroup"
-  ],
+  "commit": "b993f15df6c1de954e90d945da50068e6a8dec77",
+  "generated_at": "2027-01-01T17:57:04Z",
+  "needs_review": [],
   "note": "Android and firmware licences are not audited here; verdict is unknown.",
   "python": [
     {
       "license": "MIT",
       "name": "anyio",
       "verdict": "permissive",
-      "version": "4.16.0"
+      "version": "4.17.0"
     },
     {
       "license": "Mozilla Public License 2.0 (MPL 2.0)",
@@ -105,13 +103,7 @@
       "license": "Apache-2.0 OR BSD-3-Clause",
       "name": "cryptography",
       "verdict": "permissive",
-      "version": "51.0.1"
-    },
-    {
-      "license": "not installed",
-      "name": "exceptiongroup",
-      "verdict": "unknown",
-      "version": null
+      "version": "45.0.2"
     },
     {
       "license": "MIT License",
@@ -126,10 +118,10 @@
       "version": "1.0.9"
     },
     {
-      "license": "BSD License",
+      "license": "BSD-3-Clause",
       "name": "httpx",
       "verdict": "permissive",
-      "version": "0.28.1"
+      "version": "0.29.0"
     },
     {
       "license": "BSD-3-Clause",
@@ -141,7 +133,7 @@
       "license": "BSD-3-Clause",
       "name": "pycparser",
       "verdict": "permissive",
-      "version": "3.12"
+      "version": "3.13"
     },
     {
       "license": "PSF-2.0",

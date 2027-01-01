@@ -9,6 +9,7 @@ import { loadSimulatorMediaManifest } from "../../adapters/media-manifest";
 import { buildCatalog } from "../../media/catalog";
 import type { RemoteMediaConfig } from "../../media/catalog";
 import { useRemoteAudio } from "../../media/useRemoteAudio";
+import { SassyAvatar } from "../SassyAvatar";
 
 export function MediaScreen(): ReactElement {
   const state = useSimulationState();
@@ -102,6 +103,10 @@ export function MediaScreen(): ReactElement {
 
   return (
     <section className="media-screen" aria-labelledby="media-title">
+      <div className="media-character-presentation">
+        <SassyAvatar mood={state.media.playing ? "happy" : "listening"} size="large" />
+        <span>Signature headphone costume</span>
+      </div>
       <h3 id="media-title">
         {state.media.playing
           ? selectedEntry

@@ -173,3 +173,6 @@ reason = "blocked:power_supervision Power policy awaits ESP32 firmware, protecte
 [module."MISSASI.tools.sbom"]
 reason = "SBOM generator runs explicitly via `python -m MISSASI.tools.sbom` to produce the CycloneDX artifact reviewed in release tooling, so it has no default entry point"
 
+[module."MISSASI.tools.character_asset_pipeline"]
+reason = "standalone reproducible image derivative pipeline run by the simulator generator and validated by focused art asset tests"
+

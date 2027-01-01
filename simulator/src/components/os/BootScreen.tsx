@@ -10,7 +10,13 @@ export function BootScreen(): ReactElement {
     <section className="boot-screen" aria-label="MISSASI OS boot screen">
       <div className="boot-graphic" role="img" aria-hidden="true">
         <span className="boot-glow" aria-hidden="true" />
-        <span className="boot-sassy" aria-hidden="true">S</span>
+        <img
+          className="boot-sassy"
+          src={`${import.meta.env.BASE_URL}generated/assets/character/miss-sassy/miss-sassy-headphones-512.png`}
+          alt=""
+          aria-hidden="true"
+          draggable={false}
+        />
       </div>
       <h2 className="boot-title">
         {state.lifecycle === "ready"

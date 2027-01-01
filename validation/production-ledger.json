@@ -1,0 +1,1870 @@
+{
+  "schema_version": 1,
+  "base_commit": "b993f15df6c1de954e90d945da50068e6a8dec77",
+  "approval_boundary": "No human owner approval is represented by this ledger.",
+  "summary": {
+    "scene_total": 39,
+    "playable_agent_candidates": 6,
+    "blocked": 33,
+    "costume_total": 25,
+    "master_candidate_count": 1,
+    "rig_count": 0
+  },
+  "scenes": [
+    {
+      "id": "boot-cold-full",
+      "description": "Manifested cold-boot presentation for boot.",
+      "source_path": "MISSASI/assets/manifests/boot-cold-full.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-signature-headphones",
+        "bg-boot-environment"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/boot-cold-full.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing frame assets"
+      ]
+    },
+    {
+      "id": "boot-failure-safe",
+      "description": "Manifested failure-safe presentation for boot.",
+      "source_path": "MISSASI/assets/manifests/boot-failure-safe.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-security-officer"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-security-officer",
+        "bg-boot-environment"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/boot-failure-safe.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-security-officer"
+      ]
+    },
+    {
+      "id": "boot-recovery",
+      "description": "Manifested recovery presentation for boot.",
+      "source_path": "MISSASI/assets/manifests/boot-recovery.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-repair-technician"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-repair-technician",
+        "bg-boot-environment"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/boot-recovery.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-repair-technician"
+      ]
+    },
+    {
+      "id": "boot-reduced-motion",
+      "description": "Manifested cold-boot presentation for boot.",
+      "source_path": "MISSASI/assets/manifests/boot-reduced-motion.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "playable-agent-candidate",
+      "required_artwork": [
+        "costume-signature-headphones",
+        "bg-boot-environment"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "simulator/public/generated/assets/animations/boot-reduced-motion/frame-00.png"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": []
+    },
+    {
+      "id": "boot-shutdown",
+      "description": "Manifested shutdown presentation for boot.",
+      "source_path": "MISSASI/assets/manifests/boot-shutdown.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-signature-headphones",
+        "bg-boot-environment"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/boot-shutdown.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing frame assets"
+      ]
+    },
+    {
+      "id": "boot-standby",
+      "description": "Manifested standby presentation for boot.",
+      "source_path": "MISSASI/assets/manifests/boot-standby.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-signature-headphones",
+        "bg-boot-environment"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/boot-standby.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing frame assets"
+      ]
+    },
+    {
+      "id": "boot-wake",
+      "description": "Manifested wake presentation for boot.",
+      "source_path": "MISSASI/assets/manifests/boot-wake.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-signature-headphones",
+        "bg-boot-environment"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/boot-wake.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing frame assets"
+      ]
+    },
+    {
+      "id": "boot-warm-short",
+      "description": "Manifested warm-boot presentation for boot.",
+      "source_path": "MISSASI/assets/manifests/boot-warm-short.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "playable-agent-candidate",
+      "required_artwork": [
+        "costume-signature-headphones",
+        "bg-boot-environment"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-00.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-01.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-02.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-03.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-04.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-05.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-06.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-07.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-08.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-09.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-10.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-11.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-12.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-13.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-14.png",
+        "simulator/public/generated/assets/animations/boot-warm-short/frame-15.png"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": []
+    },
+    {
+      "id": "lifecycle-blinking",
+      "description": "Manifested idle-blinking presentation for home.",
+      "source_path": "MISSASI/assets/manifests/lifecycle-blinking.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "playable-agent-candidate",
+      "required_artwork": [
+        "costume-signature-headphones"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-00.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-01.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-02.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-03.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-04.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-05.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-06.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-07.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-08.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-09.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-10.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-11.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-12.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-13.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-14.png",
+        "simulator/public/generated/assets/animations/lifecycle-blinking/frame-15.png"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": []
+    },
+    {
+      "id": "lifecycle-breathing",
+      "description": "Manifested idle-breathing presentation for home.",
+      "source_path": "MISSASI/assets/manifests/lifecycle-breathing.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "playable-agent-candidate",
+      "required_artwork": [
+        "costume-signature-headphones"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-00.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-01.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-02.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-03.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-04.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-05.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-06.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-07.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-08.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-09.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-10.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-11.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-12.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-13.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-14.png",
+        "simulator/public/generated/assets/animations/lifecycle-breathing/frame-15.png"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": []
+    },
+    {
+      "id": "lifecycle-idle",
+      "description": "Manifested idle presentation for home.",
+      "source_path": "MISSASI/assets/manifests/lifecycle-idle.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "playable-agent-candidate",
+      "required_artwork": [
+        "costume-signature-headphones"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-00.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-01.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-02.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-03.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-04.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-05.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-06.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-07.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-08.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-09.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-10.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-11.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-12.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-13.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-14.png",
+        "simulator/public/generated/assets/animations/lifecycle-idle/frame-15.png"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": []
+    },
+    {
+      "id": "lifecycle-sleeping",
+      "description": "Manifested sleep presentation for standby.",
+      "source_path": "MISSASI/assets/manifests/lifecycle-sleeping.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-pyjamas"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-pyjamas"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/lifecycle-sleeping.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-pyjamas"
+      ]
+    },
+    {
+      "id": "lifecycle-trotting",
+      "description": "Manifested trot presentation for home.",
+      "source_path": "MISSASI/assets/manifests/lifecycle-trotting.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-signature-headphones"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/lifecycle-trotting.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing frame assets"
+      ]
+    },
+    {
+      "id": "lifecycle-walking",
+      "description": "Manifested walk presentation for home.",
+      "source_path": "MISSASI/assets/manifests/lifecycle-walking.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-signature-headphones"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/lifecycle-walking.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing frame assets"
+      ]
+    },
+    {
+      "id": "screen-animation-animator",
+      "description": "Manifested keyframe-editing presentation for animation.",
+      "source_path": "MISSASI/assets/manifests/screen-animation-animator.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-animator"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-animator",
+        "prop-tablet",
+        "prop-stylus"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-animation-animator.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-animator"
+      ]
+    },
+    {
+      "id": "screen-camera-parking-attendant",
+      "description": "Manifested parking-assistance presentation for camera.",
+      "source_path": "MISSASI/assets/manifests/screen-camera-parking-attendant.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-parking-attendant"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-parking-attendant",
+        "prop-reflective-vest"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-camera-parking-attendant.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-parking-attendant"
+      ]
+    },
+    {
+      "id": "screen-camera-photographer",
+      "description": "Manifested photo-taking presentation for camera.",
+      "source_path": "MISSASI/assets/manifests/screen-camera-photographer.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-photographer"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-photographer",
+        "prop-camera"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-camera-photographer.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-photographer"
+      ]
+    },
+    {
+      "id": "screen-camera-raincoat",
+      "description": "Manifested rainy-parking presentation for camera.",
+      "source_path": "MISSASI/assets/manifests/screen-camera-raincoat.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-raincoat"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-raincoat",
+        "prop-raincoat"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-camera-raincoat.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-raincoat"
+      ]
+    },
+    {
+      "id": "screen-design-artist",
+      "description": "Manifested color-mixing presentation for design.",
+      "source_path": "MISSASI/assets/manifests/screen-design-artist.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-artist"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-artist",
+        "prop-palette",
+        "prop-brush",
+        "prop-canvas"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-design-artist.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-artist"
+      ]
+    },
+    {
+      "id": "screen-diagnostics-detective",
+      "description": "Manifested fault-investigation presentation for diagnostics.",
+      "source_path": "MISSASI/assets/manifests/screen-diagnostics-detective.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-detective"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-detective",
+        "prop-magnifying-glass",
+        "prop-notepad"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-diagnostics-detective.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-detective"
+      ]
+    },
+    {
+      "id": "screen-diagnostics-scientist",
+      "description": "Manifested component-analysis presentation for diagnostics.",
+      "source_path": "MISSASI/assets/manifests/screen-diagnostics-scientist.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-scientist"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-scientist",
+        "prop-microscope",
+        "prop-tablet"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-diagnostics-scientist.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-scientist"
+      ]
+    },
+    {
+      "id": "screen-home-pyjamas",
+      "description": "Manifested bedtime-idle presentation for home.",
+      "source_path": "MISSASI/assets/manifests/screen-home-pyjamas.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-pyjamas"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-pyjamas",
+        "prop-pyjamas",
+        "prop-pillow"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-home-pyjamas.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-pyjamas"
+      ]
+    },
+    {
+      "id": "screen-home-seasonal",
+      "description": "Manifested holiday-idle presentation for home.",
+      "source_path": "MISSASI/assets/manifests/screen-home-seasonal.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-seasonal"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-seasonal"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-home-seasonal.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-seasonal"
+      ]
+    },
+    {
+      "id": "screen-home-winter",
+      "description": "Manifested winter-idle presentation for home.",
+      "source_path": "MISSASI/assets/manifests/screen-home-winter.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-winter"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-winter",
+        "prop-winter-clothing",
+        "prop-scarf"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-home-winter.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-winter"
+      ]
+    },
+    {
+      "id": "screen-media-dj",
+      "description": "Manifested dj-mixing presentation for media.",
+      "source_path": "MISSASI/assets/manifests/screen-media-dj.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-signature-headphones"
+      ],
+      "current_status": "playable-agent-candidate",
+      "required_artwork": [
+        "costume-signature-headphones"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-00.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-01.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-02.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-03.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-04.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-05.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-06.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-07.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-08.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-09.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-10.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-11.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-12.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-13.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-14.png",
+        "simulator/public/generated/assets/animations/screen-media-dj/frame-15.png"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": []
+    },
+    {
+      "id": "screen-media-film-director",
+      "description": "Manifested directing presentation for media.",
+      "source_path": "MISSASI/assets/manifests/screen-media-film-director.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-film-director"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-film-director",
+        "prop-clapperboard",
+        "prop-viewfinder"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-media-film-director.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-film-director"
+      ]
+    },
+    {
+      "id": "screen-media-sailor",
+      "description": "Manifested nautical-idle presentation for media.",
+      "source_path": "MISSASI/assets/manifests/screen-media-sailor.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-sailor"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-sailor",
+        "prop-sailor-outfit",
+        "prop-cap"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-media-sailor.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-sailor"
+      ]
+    },
+    {
+      "id": "screen-navigation-aviator",
+      "description": "Manifested flight-navigation presentation for navigation.",
+      "source_path": "MISSASI/assets/manifests/screen-navigation-aviator.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-aviator"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-aviator",
+        "prop-goggles",
+        "prop-aviator-jacket"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-navigation-aviator.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-aviator"
+      ]
+    },
+    {
+      "id": "screen-navigation-explorer",
+      "description": "Manifested map-reading presentation for navigation.",
+      "source_path": "MISSASI/assets/manifests/screen-navigation-explorer.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-explorer"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-explorer",
+        "prop-map",
+        "prop-compass"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-navigation-explorer.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-explorer"
+      ]
+    },
+    {
+      "id": "screen-phone-telephone-operator",
+      "description": "Manifested call-handling presentation for phone.",
+      "source_path": "MISSASI/assets/manifests/screen-phone-telephone-operator.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-telephone-operator"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-telephone-operator",
+        "prop-headset",
+        "prop-notepad"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-phone-telephone-operator.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-telephone-operator"
+      ]
+    },
+    {
+      "id": "screen-radio-dj",
+      "description": "Manifested station-tuning presentation for radio.",
+      "source_path": "MISSASI/assets/manifests/screen-radio-dj.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-dj"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-dj",
+        "prop-radio-dial"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-radio-dj.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-dj"
+      ]
+    },
+    {
+      "id": "screen-recovery-repair",
+      "description": "Manifested system-repair presentation for recovery.",
+      "source_path": "MISSASI/assets/manifests/screen-recovery-repair.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-repair-technician"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-repair-technician",
+        "prop-toolkit",
+        "prop-spare-parts"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-recovery-repair.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-repair-technician"
+      ]
+    },
+    {
+      "id": "screen-safe-mode-security",
+      "description": "Manifested alert-monitoring presentation for safe-mode.",
+      "source_path": "MISSASI/assets/manifests/screen-safe-mode-security.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-security-officer"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-security-officer",
+        "prop-badge",
+        "prop-radio"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-safe-mode-security.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-security-officer"
+      ]
+    },
+    {
+      "id": "screen-system-construction",
+      "description": "Manifested assembly presentation for system.",
+      "source_path": "MISSASI/assets/manifests/screen-system-construction.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-construction-worker"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-construction-worker",
+        "prop-hard-hat",
+        "prop-blueprint",
+        "prop-hammer"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-system-construction.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-construction-worker"
+      ]
+    },
+    {
+      "id": "screen-system-electrician",
+      "description": "Manifested circuit-inspection presentation for system.",
+      "source_path": "MISSASI/assets/manifests/screen-system-electrician.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-electrician"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-electrician",
+        "prop-multimeter",
+        "prop-wires"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-system-electrician.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-electrician"
+      ]
+    },
+    {
+      "id": "screen-system-power-engineer",
+      "description": "Manifested power-management presentation for system.",
+      "source_path": "MISSASI/assets/manifests/screen-system-power-engineer.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-power-engineer"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-power-engineer",
+        "prop-battery",
+        "prop-cables"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-system-power-engineer.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-power-engineer"
+      ]
+    },
+    {
+      "id": "screen-vehicle-mechanic",
+      "description": "Manifested engine-diagnostics presentation for vehicle.",
+      "source_path": "MISSASI/assets/manifests/screen-vehicle-mechanic.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-mechanic"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-mechanic",
+        "prop-wrench",
+        "prop-rag"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-vehicle-mechanic.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-mechanic"
+      ]
+    },
+    {
+      "id": "screen-vehicle-plumber",
+      "description": "Manifested fluid-system-check presentation for vehicle.",
+      "source_path": "MISSASI/assets/manifests/screen-vehicle-plumber.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-plumber"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-plumber",
+        "prop-wrench",
+        "prop-pipes"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-vehicle-plumber.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-plumber"
+      ]
+    },
+    {
+      "id": "screen-weather-meteorologist",
+      "description": "Manifested weather-presentation presentation for weather.",
+      "source_path": "MISSASI/assets/manifests/screen-weather-meteorologist.json",
+      "target_platforms": [
+        "simulator",
+        "MISSASI OS",
+        "Android companion",
+        "rotary display"
+      ],
+      "dependencies": [
+        "costume-meteorologist"
+      ],
+      "current_status": "blocked",
+      "required_artwork": [
+        "costume-meteorologist",
+        "prop-weather-map",
+        "prop-pointer"
+      ],
+      "required_animation": true,
+      "required_runtime_integration": "pending evidence review",
+      "required_tests": [
+        "manifest integrity",
+        "frame decoding",
+        "visual regression",
+        "screen coverage"
+      ],
+      "evidence_paths": [
+        "MISSASI/assets/master/rigging/screen-weather-meteorologist.rig.json"
+      ],
+      "completion_criteria": [
+        "asset exists",
+        "frames decode",
+        "meaningful character motion",
+        "runtime renders",
+        "visual inspection",
+        "validation passes"
+      ],
+      "blocking_issues": [
+        "missing costume artwork: costume-meteorologist"
+      ]
+    }
+  ],
+  "costumes": [
+    {
+      "id": "costume-signature-headphones",
+      "status": "agent-candidate",
+      "blocking_issues": []
+    },
+    {
+      "id": "costume-dj",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-explorer",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-mechanic",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-photographer",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-parking-attendant",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-detective",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-repair-technician",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-artist",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-animator",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-scientist",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-security-officer",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-telephone-operator",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-aviator",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-sailor",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-meteorologist",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-electrician",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-power-engineer",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-plumber",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-construction-worker",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-film-director",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-seasonal",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-raincoat",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-winter",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    },
+    {
+      "id": "costume-pyjamas",
+      "status": "blocked",
+      "blocking_issues": [
+        "finished costume artwork missing"
+      ]
+    }
+  ],
+  "remaining_external_blockers": [
+    "repository Actions runs reported action_required with no jobs",
+    "physical rotary hardware verification not available",
+    "human artwork approval not available"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "commit": "e297420851487d27372349780ede55d91c3cfab6",
+  "commit": "b993f15df6c1de954e90d945da50068e6a8dec77",
   "entry_points": [
     "MISSASI.assistant_cli",
     "MISSASI.features",
@@ -10,14 +10,14 @@
     "MISSASI.tools.devices",
     "MISSASI.tools.diagnostics"
   ],
-  "generated_at": "2027-01-01T03:44:43Z",
+  "generated_at": "2027-01-01T17:57:04Z",
   "justification_problems": {
     "invalid": [],
     "stale": [],
     "unjustified": []
   },
-  "module_count": 153,
-  "python": "3.14.10",
+  "module_count": 154,
+  "python": "3.12.3",
   "reachable_count": 96,
   "uncommitted_changes": true,
   "unreachable_modules": [
@@ -49,6 +49,7 @@
     "MISSASI.tools.a810_probe",
     "MISSASI.tools.audit",
     "MISSASI.tools.capture_summary",
+    "MISSASI.tools.character_asset_pipeline",
     "MISSASI.tools.gps_log",
     "MISSASI.tools.profiler",
     "MISSASI.tools.redact",

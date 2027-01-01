@@ -1,4 +1,5 @@
 import json
+import hashlib
 import struct
 import tempfile
 import unittest
@@ -49,6 +50,37 @@ def valid_manifest() -> dict:
 
 
 class AnimationValidationTests(unittest.TestCase):
+    def test_vertical_slice_candidate_frames_are_decoded_and_unique(self) -> None:
+        root = Path(".")
+        scene_ids = (
+            "lifecycle-idle",
+            "lifecycle-breathing",
+            "lifecycle-blinking",
+            "screen-media-dj",
+            "boot-warm-short",
+            "boot-reduced-motion",
+        )
+        seen: set[str] = set()
+        for scene_id in scene_ids:
+            manifest = json.loads(
+                (root / "MISSASI/assets/manifests" / f"{scene_id}.json").read_text()
+            )
+            frame_paths = manifest.get("frame_paths") or []
+            self.assertEqual(len(frame_paths), manifest["frame_count"])
+            for frame_path in frame_paths:
+                path = root / frame_path
+                self.assertTrue(path.is_file())
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                if scene_id != "boot-reduced-motion":
+                    self.assertNotIn(digest, seen)
+                seen.add(digest)
+        master = root / "simulator/public/generated/assets/character/miss-sassy/miss-sassy-headphones-master.png"
+        runtime = root / "simulator/public/generated/assets/character/miss-sassy/miss-sassy-headphones-512.png"
+        self.assertTrue(master.is_file())
+        self.assertTrue(runtime.is_file())
+        self.assertGreater(master.stat().st_size, 0)
+        self.assertGreater(runtime.stat().st_size, 0)
+
     def test_empty_frames_and_missing_rig_fail_closed(self) -> None:
         manifest = valid_manifest()
         manifest["frame_paths"] = []

@@ -72,11 +72,11 @@
       "character_id": "miss-sassy",
       "costume_id": "costume-signature-headphones",
       "dimensions": {
-        "h": 1080,
-        "w": 1920
+        "h": 768,
+        "w": 512
       },
       "event": "cold-boot",
-      "frame_count": 4,
+      "frame_count": 1,
       "licensing": "MISSASI-original",
       "loop": false,
       "reduced_motion_alternative": null,
@@ -86,7 +86,7 @@
       "source_provenance": "MISSASI/assets/master/scenes/boot-reduced-motion/",
       "timing": {
         "duration_ms": 500,
-        "fps": 24
+        "fps": 2
       }
     },
     {
@@ -160,11 +160,11 @@
       "character_id": "miss-sassy",
       "costume_id": "costume-signature-headphones",
       "dimensions": {
-        "h": 1080,
-        "w": 1920
+        "h": 768,
+        "w": 512
       },
       "event": "warm-boot",
-      "frame_count": 24,
+      "frame_count": 16,
       "licensing": "MISSASI-original",
       "loop": false,
       "reduced_motion_alternative": "boot-reduced-motion",
@@ -173,7 +173,7 @@
       "screen": "boot",
       "source_provenance": "MISSASI/assets/master/scenes/boot-warm-short/",
       "timing": {
-        "duration_ms": 1000,
+        "duration_ms": 667,
         "fps": 24
       }
     },
@@ -182,20 +182,20 @@
       "character_id": "miss-sassy",
       "costume_id": "costume-signature-headphones",
       "dimensions": {
-        "h": 512,
+        "h": 768,
         "w": 512
       },
       "event": "idle-blinking",
-      "frame_count": 12,
+      "frame_count": 16,
       "licensing": "MISSASI-original",
       "loop": true,
-      "reduced_motion_alternative": "lifecycle-blinking-reduced",
+      "reduced_motion_alternative": null,
       "resource_version": "1.0.0",
       "scene_id": "lifecycle-blinking",
       "screen": "home",
       "source_provenance": "MISSASI/assets/master/scenes/lifecycle-blinking/",
       "timing": {
-        "duration_ms": 500,
+        "duration_ms": 667,
         "fps": 24
       }
     },
@@ -204,20 +204,20 @@
       "character_id": "miss-sassy",
       "costume_id": "costume-signature-headphones",
       "dimensions": {
-        "h": 512,
+        "h": 768,
         "w": 512
       },
       "event": "idle-breathing",
-      "frame_count": 24,
+      "frame_count": 16,
       "licensing": "MISSASI-original",
       "loop": true,
-      "reduced_motion_alternative": "lifecycle-breathing-reduced",
+      "reduced_motion_alternative": null,
       "resource_version": "1.0.0",
       "scene_id": "lifecycle-breathing",
       "screen": "home",
       "source_provenance": "MISSASI/assets/master/scenes/lifecycle-breathing/",
       "timing": {
-        "duration_ms": 1000,
+        "duration_ms": 667,
         "fps": 24
       }
     },
@@ -226,20 +226,20 @@
       "character_id": "miss-sassy",
       "costume_id": "costume-signature-headphones",
       "dimensions": {
-        "h": 512,
+        "h": 768,
         "w": 512
       },
       "event": "idle",
-      "frame_count": 32,
+      "frame_count": 16,
       "licensing": "MISSASI-original",
       "loop": true,
-      "reduced_motion_alternative": "lifecycle-idle-reduced",
+      "reduced_motion_alternative": null,
       "resource_version": "1.0.0",
       "scene_id": "lifecycle-idle",
       "screen": "home",
       "source_provenance": "MISSASI/assets/master/scenes/lifecycle-idle/",
       "timing": {
-        "duration_ms": 1333,
+        "duration_ms": 667,
         "fps": 24
       }
     },
@@ -532,22 +532,22 @@
     {
       "approval_status": "draft",
       "character_id": "miss-sassy",
-      "costume_id": "costume-dj",
+      "costume_id": "costume-signature-headphones",
       "dimensions": {
-        "h": 512,
+        "h": 768,
         "w": 512
       },
       "event": "dj-mixing",
-      "frame_count": 24,
+      "frame_count": 16,
       "licensing": "MISSASI-original",
       "loop": true,
-      "reduced_motion_alternative": "screen-media-dj-reduced",
+      "reduced_motion_alternative": null,
       "resource_version": "1.0.0",
       "scene_id": "screen-media-dj",
       "screen": "media",
       "source_provenance": "MISSASI/assets/master/scenes/screen-media-dj/",
       "timing": {
-        "duration_ms": 1000,
+        "duration_ms": 667,
         "fps": 24
       }
     },

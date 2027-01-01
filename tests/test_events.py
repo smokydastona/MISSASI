@@ -32,16 +32,22 @@ class EventBusTests(unittest.TestCase):
         bus = EventBus()
         seen = []
         failed = threading.Event()
+        seen_done = threading.Event()
 
         def failing_callback(event):
             failed.set()
             raise ZeroDivisionError
 
         bus.subscribe(failing_callback)
-        bus.subscribe(seen.append)
+        def successful_callback(event):
+            seen.append(event)
+            seen_done.set()
+
+        bus.subscribe(successful_callback)
         with self.assertLogs("MISSASI.core.events", "ERROR"):
             bus.publish(EventType.SERVICE_STARTED, "x")
             self.assertTrue(failed.wait(1))
+            self.assertTrue(seen_done.wait(1))
         self.assertEqual(len(seen), 1)
         self.assertEqual(bus.callback_failures, 1)
 
