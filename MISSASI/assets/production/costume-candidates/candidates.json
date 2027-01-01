@@ -1,0 +1,74 @@
+{
+  "status": "owner-approved-designs",
+  "reference_version": "approved-1",
+  "reference_path": "MISSASI/assets/master/character/approved/MISS_SASSY_SIGNATURE_HEADPHONES_APPROVED.png",
+  "reference_sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77",
+  "generation_tool": "image_generation reference-image editing",
+  "model_version": "not exposed by tool",
+  "approval_basis": "The project owner explicitly approved the first four designs and then the second four designs in the conversation.",
+  "common_limitations": [
+    "Flattened RGB image with opaque background; no editable costume layers",
+    "1024 by 1536 pixels; not a 2048-pixel master",
+    "No rig, expressions, contextual poses, compact export or animation",
+    "Owner approval of an image does not certify production readiness"
+  ],
+  "common_instructions": "Edit the approved source image, retaining its face, headphones, body, tail, pose and all four existing piglet legs; no extra limbs or human hands. Preserve the hand-painted style and background. Add only the specified costume accessories.",
+  "candidates": [
+    {
+      "costume_id": "costume-explorer",
+      "approval_status": "owner-approved-design",
+      "path": "MISSASI/assets/production/costume-candidates/explorer.png",
+      "sha256": "adaafe7123050b716ef4770f60b344792b8380f55dcd6f742f5bacb5a13168b0",
+      "accessories": "Tan explorer hat, muted green scarf and small side satchel"
+    },
+    {
+      "costume_id": "costume-dj",
+      "approval_status": "owner-approved-design",
+      "path": "MISSASI/assets/production/costume-candidates/dj.png",
+      "sha256": "5c29eaccb06122dcf201b30961c2cdc026f6314f354070e781b498f120a4e996",
+      "accessories": "Plum DJ jacket and violet collar"
+    },
+    {
+      "costume_id": "costume-mechanic",
+      "approval_status": "owner-approved-design",
+      "path": "MISSASI/assets/production/costume-candidates/mechanic.png",
+      "sha256": "c1ce2d69968d0febfc18d73886eccd4adbf37aba1211c7c76c80a23780edf723",
+      "accessories": "Blue cap and work apron"
+    },
+    {
+      "costume_id": "costume-photographer",
+      "approval_status": "owner-approved-design",
+      "path": "MISSASI/assets/production/costume-candidates/photographer.png",
+      "sha256": "a3fd00ba846cfebe61be5bce8954b30bf8e6a311cb245fd48ba8d430c7cabe67",
+      "accessories": "Teal vest and camera on a strap"
+    },
+    {
+      "costume_id": "costume-parking-attendant",
+      "approval_status": "owner-approved-design",
+      "path": "MISSASI/assets/production/costume-candidates/parking-attendant.png",
+      "sha256": "6173068f2213328ed2cdb5a8c17b7e68d6467e99cdf5f8e42fa6f7c277d6e50e",
+      "accessories": "Reflective amber safety vest and cap"
+    },
+    {
+      "costume_id": "costume-detective",
+      "approval_status": "owner-approved-design",
+      "path": "MISSASI/assets/production/costume-candidates/detective.png",
+      "sha256": "40078bd0f4c45095671e501988d289f428848b2af9a01a50f286a2bcff5ca6b0",
+      "accessories": "Brown detective cap and tan cape"
+    },
+    {
+      "costume_id": "costume-repair-technician",
+      "approval_status": "owner-approved-design",
+      "path": "MISSASI/assets/production/costume-candidates/repair-technician.png",
+      "sha256": "abbfbdf728070322ec1101813d3fcd40e2adba7073dd663ee56f2a2d5a7d3c07",
+      "accessories": "Plum work apron and closed tool pouch"
+    },
+    {
+      "costume_id": "costume-artist",
+      "approval_status": "owner-approved-design",
+      "path": "MISSASI/assets/production/costume-candidates/artist.png",
+      "sha256": "cfb478bfc91da32841c32c1bdf011c48a67efcb2816068f145d9d925adb38e3c",
+      "accessories": "Mauve beret and paint-marked cream smock"
+    }
+  ]
+}

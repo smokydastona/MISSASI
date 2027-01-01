@@ -18,18 +18,23 @@
     "costume-repair-technician",
     "costume-artist"
   ],
+  "rejected_costume_candidates_note": "Refers to the prior rejected images, not the replacement designs in MISSASI/assets/production/costume-candidates/candidates.json.",
   "validation_status": {
-    "strict_animation_issue_count": 89,
+    "strict_animation_issue_count": 88,
     "visual_regression_missing_scene_count": 33,
-    "vertical_slice_playable_candidate_count": 6,
+    "vertical_slice_playable_candidate_count": 0,
+    "static_accessibility_candidate_count": 1,
+    "owner_approved_costume_design_count": 8,
+    "draft_costume_design_count": 0,
     "human_approved_master_count": 1,
-    "human_approved_costume_count": 0,
+    "production_ready_costume_count": 0,
     "rig_count": 0
   },
   "summary": {
     "scene_total": 39,
-    "playable_agent_candidates": 6,
-    "blocked": 33,
+    "playable_agent_candidates": 0,
+    "static_accessibility_candidates": 1,
+    "blocked": 38,
     "costume_total": 25,
     "master_candidate_count": 1,
     "rig_count": 0
@@ -171,12 +176,12 @@
       "dependencies": [
         "costume-signature-headphones"
       ],
-      "current_status": "playable-agent-candidate",
+      "current_status": "static-accessibility-candidate",
       "required_artwork": [
         "costume-signature-headphones",
         "bg-boot-environment"
       ],
-      "required_animation": true,
+      "required_animation": false,
       "required_runtime_integration": "pending evidence review",
       "required_tests": [
         "manifest integrity",
@@ -190,12 +195,14 @@
       "completion_criteria": [
         "asset exists",
         "frames decode",
-        "meaningful character motion",
+        "appropriate static accessibility presentation",
         "runtime renders",
         "visual inspection",
         "validation passes"
       ],
-      "blocking_issues": []
+      "blocking_issues": [
+        "accessibility presentation and runtime integration require review"
+      ]
     },
     {
       "id": "boot-shutdown",
@@ -333,7 +340,7 @@
       "dependencies": [
         "costume-signature-headphones"
       ],
-      "current_status": "playable-agent-candidate",
+      "current_status": "blocked",
       "required_artwork": [
         "costume-signature-headphones",
         "bg-boot-environment"
@@ -372,7 +379,9 @@
         "visual inspection",
         "validation passes"
       ],
-      "blocking_issues": []
+      "blocking_issues": [
+        "existing frames transform a static illustration rather than animate the character"
+      ]
     },
     {
       "id": "lifecycle-blinking",
@@ -387,7 +396,7 @@
       "dependencies": [
         "costume-signature-headphones"
       ],
-      "current_status": "playable-agent-candidate",
+      "current_status": "blocked",
       "required_artwork": [
         "costume-signature-headphones"
       ],
@@ -425,7 +434,9 @@
         "visual inspection",
         "validation passes"
       ],
-      "blocking_issues": []
+      "blocking_issues": [
+        "existing frames use drawn lines instead of an authored blink"
+      ]
     },
     {
       "id": "lifecycle-breathing",
@@ -440,7 +451,7 @@
       "dependencies": [
         "costume-signature-headphones"
       ],
-      "current_status": "playable-agent-candidate",
+      "current_status": "blocked",
       "required_artwork": [
         "costume-signature-headphones"
       ],
@@ -478,7 +489,9 @@
         "visual inspection",
         "validation passes"
       ],
-      "blocking_issues": []
+      "blocking_issues": [
+        "existing frames transform a static illustration rather than animate breathing"
+      ]
     },
     {
       "id": "lifecycle-idle",
@@ -493,7 +506,7 @@
       "dependencies": [
         "costume-signature-headphones"
       ],
-      "current_status": "playable-agent-candidate",
+      "current_status": "blocked",
       "required_artwork": [
         "costume-signature-headphones"
       ],
@@ -531,7 +544,9 @@
         "visual inspection",
         "validation passes"
       ],
-      "blocking_issues": []
+      "blocking_issues": [
+        "existing frames transform a static illustration rather than animate the character"
+      ]
     },
     {
       "id": "lifecycle-sleeping",
@@ -1082,7 +1097,7 @@
       "dependencies": [
         "costume-signature-headphones"
       ],
-      "current_status": "playable-agent-candidate",
+      "current_status": "blocked",
       "required_artwork": [
         "costume-signature-headphones"
       ],
@@ -1120,7 +1135,10 @@
         "visual inspection",
         "validation passes"
       ],
-      "blocking_issues": []
+      "blocking_issues": [
+        "existing frames transform a static illustration rather than depict DJ performance",
+        "DJ costume and contextual props are not production-ready"
+      ]
     },
     {
       "id": "screen-media-film-director",
