@@ -40,6 +40,8 @@ function roleForRotaryContext(context: RotaryContext): RotaryRole {
 }
 
 function rotaryContextForSlot(state: SessionState, slotId: string, fallback: RotaryContext): RotaryContext {
+  const preferredRole = roleForRotaryContext(fallback);
+  if (state.rotary.configuration.assignments[preferredRole] === slotId) return fallback;
   const role = (Object.entries(state.rotary.configuration.assignments).find(([, assignedSlot]) => assignedSlot === slotId)?.[0] ?? "automatic") as RotaryRole;
   return role === "launcher" ? "home" : role === "automatic" ? fallback : role as RotaryContext;
 }

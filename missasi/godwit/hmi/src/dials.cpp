@@ -229,7 +229,13 @@ void Dials::open(const QString &node)
     uint16_t height = 0;
     uint8_t capabilities = 0;
     int next = 0;
-    if (info[1] == DialProto::Version && n >= 9) {
+    if (info[1] == DialProto::Version) {
+        if (n < 9) {
+            qWarning("dials: %s has a truncated v2 feature report", qPrintable(node));
+            ::close(fd);
+            m_refused.insert(node);
+            return;
+        }
         side = info[3];
         width = uint16_t(info[4]) | uint16_t(info[5]) << 8;
         height = uint16_t(info[6]) | uint16_t(info[7]) << 8;
