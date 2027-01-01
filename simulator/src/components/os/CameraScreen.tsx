@@ -104,16 +104,16 @@ export function CameraScreen(): ReactElement {
               </span>
             </>
           ) : (
-            <>
-              <span className="simulated-label">SIMULATED CAMERA FEED</span>
-              <div className="parking-grid" />
-            </>
+            <div className="camera-unavailable" role="status">
+              <strong>Camera image unavailable</strong>
+              <span>No authorized demonstration footage is loaded.</span>
+            </div>
           )}
         </div>
         <StatusBadge
-          state={state.os.camera.status === "available" ? "success" : "error"}
+          state={state.os.camera.status === "available" && selectedEntry ? "success" : "error"}
           label={
-            state.os.camera.status === "available"
+            state.os.camera.status === "available" && selectedEntry
               ? "Feed available"
               : "Feed unavailable"
           }

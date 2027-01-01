@@ -30,7 +30,7 @@ export function NavigationScreen(): ReactElement {
         <span className="map-car" style={{ left: `${progress}%` }}>◆</span>
         <span className="map-destination">◎</span>
         <div className="map-label map-label-top">SASSYGLASS DISTRICT</div>
-        <div className="map-label map-label-bottom">DEMO OVERLOOK</div>
+        <div className="map-label map-label-bottom">{(state.navigation.destination ?? destination).toUpperCase()}</div>
       </div>
       <div className="nav-summary">
         <div><b>{navigating ? `${distance.toFixed(1)} km` : "—"}</b><small>remaining</small></div>
