@@ -15,6 +15,7 @@ import { NavigationScreen } from "../components/os/NavigationScreen";
 import { RadioScreen } from "../components/os/RadioScreen";
 import { PhoneScreen } from "../components/os/PhoneScreen";
 import { VehicleScreen } from "../components/os/VehicleScreen";
+import { GenericAppScreen } from "../components/os/GenericAppScreen";
 import { RotaryDisplay } from "../components/rotary/RotaryDisplay";
 import { RotaryConfigurationPanel } from "../components/rotary/RotaryConfigurationPanel";
 import type { RotaryContext } from "../components/rotary/rotaryFaces";
@@ -121,7 +122,7 @@ function OsMode(): ReactElement {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-  const apps = ["home", "navigation", "media", "radio", "phone", "cameras", "vehicle"];
+  const apps = ["home", "navigation", "media", "radio", "phone", "cameras", "vehicle", "trails", "aircraft", "ships", "weather", "climate", "energy", "water", "level", "track", "lights", "ambient", "pictures", "videos", "settings"];
   const rotaryContext = (apps.includes(app) ? app : "home") as RotaryContext;
   const title = app === "home" ? "MISSASI OS" : app[0].toUpperCase() + app.slice(1);
   const content = app === "navigation" ? (
@@ -134,6 +135,8 @@ function OsMode(): ReactElement {
     <PhoneScreen />
   ) : app === "cameras" || state.os.screen === "camera-rear" ? (
     <CameraScreen />
+  ) : ["trails","aircraft","ships","weather","climate","energy","water","level","track","lights","ambient","pictures","videos","settings"].includes(app) ? (
+    <GenericAppScreen app={app} />
   ) : app === "vehicle" ? (
     <VehicleScreen />
   ) : (
