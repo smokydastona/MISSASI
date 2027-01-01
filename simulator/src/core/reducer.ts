@@ -36,7 +36,7 @@ export function createInitialSession(seed = 1): SessionState {
     gateway: { connection: "disconnected", sequence: 0 },
     vehicle: { ignition: false, gear: "park", speedKph: 0, batteryVoltage: 12.6 },
     os: { screen: "home", camera: initialCamera },
-    companion: { screen: "status", pairing: "unpaired" },
+    companion: { screen: "status", pairing: "unpaired", assistantDraft: "" },
     media: { playing: false, source: "local", track: 0, trackId: null, audioFocus: "none", shuffleEnabled: false, repeatMode: "off", volume: 35, bufferingStatus: "idle" },
     phone: { call: "idle", contact: null },
     navigation: { status: "idle", destination: null, distanceRemainingKm: null },
@@ -368,6 +368,13 @@ export function reduceSession(session: SessionState, event: SessionEvent): Sessi
         return withDiagnostic(ticked, "route.reversed-restriction", `Route ${route} blocked while reversing`);
       }
       return withDiagnostic({ ...ticked, os: { ...ticked.os, screen: route === "" ? "home" : route } }, "route.changed", `Route set to ${route || "home"}`);
+    }
+
+    case "companion.screen": {
+      const screen = event.payload?.screen;
+      const valid = screen === "status" || screen === "health" || screen === "assistant" || screen === "diagnostics" || screen === "recovery" || screen === "more";
+      if (!valid) return reject(ticked, "unknown companion screen");
+      return withDiagnostic({ ...ticked, companion: { ...ticked.companion, screen } }, "companion.screen", `Remote screen: ${screen}`);
     }
 
     case "scenario.tick":

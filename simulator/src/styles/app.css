@@ -183,6 +183,11 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
 
 .device-stage { width: min(100%, 1180px); margin: 0 auto; overflow: hidden; }
 .device-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 170px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   border: 1px solid var(--missasi-border);
   border-radius: 1.5rem;
   background: color-mix(in srgb, var(--missasi-surface-raised) 90%, transparent);
@@ -197,9 +202,11 @@ main { flex: 1; margin-left: 280px; padding: 2rem clamp(1rem, 4vw, 4rem) 5rem; d
 }
 .device-topbar h2 { margin: 0; font-size: 1.1rem; }
 .tab-row { display: flex; gap: 0.25rem; padding: 0.5rem; border-bottom: 1px solid var(--missasi-border); overflow-x: auto; }
+.app-launcher { display: grid; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); overflow: visible; }
+.app-launcher button { min-height: 58px; display: grid; place-items: center; gap: .15rem; text-transform: capitalize; }
 .tab-row button { min-height: 36px; padding: 0.4rem 0.75rem; border: 1px solid transparent; background: transparent; border-radius: 0.5rem; color: var(--missasi-text-muted); font-size: 0.85rem; }
 .tab-row button.selected { border-color: var(--missasi-accent); background: color-mix(in srgb, var(--missasi-accent) 12%, transparent); color: var(--missasi-accent); }
-.head-unit-screen { padding: 1.5rem; min-height: 320px; }
+.head-unit-screen { padding: 1.5rem; min-height: 0; overflow: auto; }
 .device-footer { padding: 1rem 1.25rem; border-top: 1px solid var(--missasi-border); background: color-mix(in srgb, var(--missasi-surface) 60%, transparent); }
 
 .hero-copy { text-align: center; padding: 2rem; }

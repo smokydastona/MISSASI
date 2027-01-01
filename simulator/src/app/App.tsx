@@ -210,7 +210,7 @@ function OsMode(): ReactElement {
             tone={state.lifecycle === "ready" ? "success" : "warning"}
           />
         </header>
-        <nav className="tab-row" aria-label="Head unit applications">
+        <nav className="tab-row app-launcher" aria-label="Head unit applications">
           {apps.map((item) => (
             <button key={item} className={app === item ? "selected" : ""} onClick={() => dispatch("route.set", { route: item })}>
               {item}
@@ -261,8 +261,8 @@ function OsMode(): ReactElement {
 
 function CompanionMode(): ReactElement {
   const state = useSimulationState();
-  const [tab, setTab] = useState("status");
-  const tabs = ["status", "health", "assistant", "diagnostics", "recovery", "more"];
+  const tab = state.companion.screen;
+  const tabs = ["status", "health", "assistant", "diagnostics", "recovery", "more"] as const;
   return (
     <section className="companion-panel" aria-labelledby="remote-title">
       <div className="phone-frame">
@@ -272,7 +272,7 @@ function CompanionMode(): ReactElement {
         </header>
         <nav className="tab-row" aria-label="Remote tabs">
           {tabs.map((item) => (
-            <button key={item} className={tab === item ? "selected" : ""} onClick={() => setTab(item)}>
+            <button key={item} className={tab === item ? "selected" : ""} onClick={() => dispatch("companion.screen", { screen: item })}>
               {item}
             </button>
           ))}
@@ -283,15 +283,12 @@ function CompanionMode(): ReactElement {
             <small>Last-known snapshot · sequence {state.gateway.sequence}</small>
           </div>
           <h3>{tab[0].toUpperCase() + tab.slice(1)}</h3>
-          <p>
-            {tab === "diagnostics"
-              ? "Synthetic event stream from the shared simulation session."
-              : "This preview never requests production pairing secrets or opens a TLS session."}
-          </p>
-          <div className="state-card">
-            <strong>Pairing</strong>
-            <small>{state.companion.pairing.replaceAll("-", " ")}</small>
-          </div>
+          {tab === "status" && <><p>Secure gateway status and pairing controls.</p><div className="state-card"><strong>Pairing</strong><small>{state.companion.pairing.replaceAll("-", " ")}</small></div></>}
+          {tab === "health" && <div className="state-card"><strong>System health</strong><small>Gateway {state.gateway.connection} · battery {state.vehicle.batteryVoltage.toFixed(2)} V · {state.diagnostics.length} events recorded</small></div>}
+          {tab === "assistant" && <div className="state-card"><strong>Assistant</strong><small>Offline synthetic assistant. Ask about vehicle status, pairing, or recovery.</small><input aria-label="Assistant question" placeholder="Ask MISSASI…" /></div>}
+          {tab === "diagnostics" && <div className="state-card"><strong>Diagnostics history</strong><small>{state.diagnostics.slice(-4).map((entry) => `${entry.type}: ${entry.detail}`).join(" · ") || "No diagnostic events"}</small></div>}
+          {tab === "recovery" && <div className="state-card"><strong>Recovery center</strong><small>Reconnect gateway or return the simulator to a known clean session.</small></div>}
+          {tab === "more" && <div className="state-card"><strong>Device management</strong><small>Connection expiry, local unpairing and security boundaries are represented in this simulator.</small></div>}
           <div className="global-actions">
             <button
               onClick={() => dispatch("pairing.begin")}

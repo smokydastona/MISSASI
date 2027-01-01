@@ -74,6 +74,7 @@ export interface SessionEvent {
     | "rotary.assign"
     | "rotary.connection"
     | "route.set"
+    | "companion.screen"
     | "scenario.tick";
   readonly payload?: Readonly<Record<string, unknown>>;
 }
@@ -111,6 +112,7 @@ export interface SessionState {
   readonly companion: {
     readonly screen: "status" | "health" | "assistant" | "diagnostics" | "recovery" | "more";
     readonly pairing: "unpaired" | "waiting-approval" | "paired" | "rejected";
+    readonly assistantDraft: string;
   };
   readonly media: {
     readonly playing: boolean;
