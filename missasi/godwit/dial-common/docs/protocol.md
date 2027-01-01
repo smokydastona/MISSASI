@@ -35,7 +35,7 @@ character boundary.
 |---|---|---|
 | `0x01` | event | `kind, arg`. Kind 1 = switch down, 2 = switch up, 3 = turn, with `arg` = signed detents (clockwise positive). |
 | `0x02` | icon request | `size px, name…`. The dial needs this Ionicon at this size. |
-| `0x03` | info (feature) | `protocol version, side (0 left, 1 right), firmware version…, NUL, board name…`. The board name (`crowpanel-1.28`, `waveshare-knob-1.8`) follows the version's NUL; a head unit that reads only the version never sees it. |
+| `0x03` | info (feature) | Version 1: `protocol version, side (0 left, 1 right), firmware version…, NUL, board name…`. Version 2: `protocol version, side, board id, native width lo/hi, native height lo/hi, capabilities, firmware version…, NUL, board name…`. Capabilities are push, touch, LED, and haptic. The head unit uses this metadata for a logical assignment and never assumes both slots are connected. |
 
 ### Head unit → dial
 

@@ -16,7 +16,7 @@
 
 #include <stdint.h>
 
-#define DIAL_PROTO_VERSION   1
+#define DIAL_PROTO_VERSION   2
 #define DIAL_REPORT_LEN      63
 
 /* ---- Dial -> head unit: input reports ---------------------------------- */
@@ -37,9 +37,21 @@ enum {
 
 /* ---- Feature report ----------------------------------------------------- */
 
-/* Read by the head unit when it opens the dial:
- * [DIAL_PROTO_VERSION, side (0 left, 1 right), firmware version...]. */
+/* Read by the head unit when it opens the dial. Version 1 sends the legacy
+ * [version, side, firmware version...] payload. Version 2 prefixes the same
+ * fields with [board, native width lo, native width hi, native height lo,
+ * native height hi, capabilities] so a head unit can choose a logical
+ * assignment without assuming two permanently connected devices. */
 #define DIAL_FEATURE_INFO    0x03
+#define DIAL_INFO_BOARD_CROWPANEL  1
+#define DIAL_INFO_BOARD_WAVESHARE  2
+#define DIAL_INFO_BOARD_GENERIC    3
+enum {
+    DIAL_CAP_PUSH   = 1u << 0,
+    DIAL_CAP_TOUCH  = 1u << 1,
+    DIAL_CAP_LED    = 1u << 2,
+    DIAL_CAP_HAPTIC = 1u << 3,
+};
 
 /* ---- Head unit -> dial: output reports --------------------------------- */
 

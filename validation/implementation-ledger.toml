@@ -293,6 +293,32 @@ remaining_tasks = [
 ]
 
 [[phase]]
+id = "rotary-phase-0"
+name = "Modular rotary contract and protocol inventory"
+status = "SOFTWARE_VALIDATED"
+requirements = ["Unified rotary configuration", "Single-device default", "Mixed-board metadata", "Protocol inventory"]
+completed_tasks = [
+  "Added typed simulator rotary profiles, slots, assignments, and disconnect redistribution",
+  "Added CrowPanel, Waveshare, and generic ESP32 profile capabilities",
+  "Documented protocol v2 board, resolution, and capability metadata with legacy v1 compatibility notes",
+  "Added focused contract tests"
+]
+remaining_tasks = ["Implement simulator faces and single-rotary workflows"]
+changed_files = [
+  "simulator/src/core/rotary.ts",
+  "simulator/tests/unit/rotary.test.ts",
+  "missasi/godwit/dial-common/components/dial_usb/include/dial_protocol.h",
+  "missasi/godwit/hmi/src/dialprotocol.h",
+  "missasi/godwit/dial-common/docs/protocol.md",
+  "docs/superpowers/plans/2027-01-01-modular-rotary-display.md"
+]
+tests_added = ["simulator/tests/unit/rotary.test.ts"]
+tests_executed = ["cd simulator && npm test -- --run tests/unit/rotary.test.ts", "cd simulator && npm run typecheck"]
+test_results = ["3 rotary contract tests passed", "TypeScript typecheck passed"]
+hardware_evidence = []
+known_limitations = ["Protocol v2 constants and documentation are added; board firmware feature payload wiring is Phase 5"]
+
+[[phase]]
 id = "phase-22"
 name = "Final audit and release acceptance"
 status = "NOT_STARTED"

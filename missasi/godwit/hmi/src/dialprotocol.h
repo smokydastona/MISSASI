@@ -10,13 +10,14 @@
 
 namespace DialProto {
 
-constexpr int Version = 1;
+constexpr int Version = 2;
+constexpr int LegacyVersion = 1;
 constexpr int ReportLen = 63; // payload bytes after the report ID
 
 // Dial -> head unit
 constexpr uint8_t InEvent = 0x01;   // [kind, arg]
 constexpr uint8_t InIconReq = 0x02; // [size px, name...]
-constexpr uint8_t FeatureInfo = 0x03; // [version, side, firmware version...]
+constexpr uint8_t FeatureInfo = 0x03; // v1 legacy or v2 board/resolution/capabilities + identity
 
 enum Event : uint8_t { EvDown = 1, EvUp = 2, EvTurn = 3 };
 
