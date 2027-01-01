@@ -336,10 +336,10 @@ void godwit_dial_start(void)
         DIAL_PROTO_VERSION,
         DIAL_BOARD_ID,
         DIAL_SIDE,
-        uint8_t(DIAL_BOARD_LCD_H_RES & 0xff),
-        uint8_t(DIAL_BOARD_LCD_H_RES >> 8),
-        uint8_t(DIAL_BOARD_LCD_V_RES & 0xff),
-        uint8_t(DIAL_BOARD_LCD_V_RES >> 8),
+        (uint8_t)(DIAL_BOARD_LCD_H_RES & 0xff),
+        (uint8_t)(DIAL_BOARD_LCD_H_RES >> 8),
+        (uint8_t)(DIAL_BOARD_LCD_V_RES & 0xff),
+        (uint8_t)(DIAL_BOARD_LCD_V_RES >> 8),
         DIAL_BOARD_CAPABILITIES,
     };
     strlcpy((char *)info + 8, esp_app_get_description()->version, sizeof(info) - 8);

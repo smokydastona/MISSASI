@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { simulationStore, useSimulationState } from "../core/store";
 import { applyTheme, loadThemeManifest, type ThemeManifestEntry } from "../adapters/manifest";
-import type { SessionEvent, VehicleGear } from "../core/types";
+import type { SessionEvent, SessionState, VehicleGear } from "../core/types";
 import { StatusBadge } from "../components/primitives";
 import { nextFrame } from "../modes/animation/catalog";
 import { runScenarioStep, scenarioCatalog } from "../scenarios/runner";
@@ -18,12 +18,30 @@ import { VehicleScreen } from "../components/os/VehicleScreen";
 import { RotaryDisplay } from "../components/rotary/RotaryDisplay";
 import { RotaryConfigurationPanel } from "../components/rotary/RotaryConfigurationPanel";
 import type { RotaryContext } from "../components/rotary/rotaryFaces";
+import type { RotaryRole } from "../core/rotary";
 import "../styles/app.css";
 
 type Mode = "os" | "companion" | "design" | "animation" | "engineering";
 
 function dispatch(type: SessionEvent["type"], payload: Record<string, unknown> = {}): void {
   simulationStore.dispatch({ type, payload });
+}
+
+function roleForRotaryContext(context: RotaryContext): RotaryRole {
+  if (context === "home") return "launcher";
+  if (context === "media") return "media";
+  if (context === "radio") return "radio";
+  if (context === "navigation") return "navigation";
+  if (context === "climate") return "climate";
+  if (context === "phone") return "phone";
+  if (context === "cameras") return "cameras";
+  if (context === "vehicle") return "vehicle";
+  return "automatic";
+}
+
+function rotaryContextForSlot(state: SessionState, slotId: string, fallback: RotaryContext): RotaryContext {
+  const role = (Object.entries(state.rotary.configuration.assignments).find(([, assignedSlot]) => assignedSlot === slotId)?.[0] ?? "automatic") as RotaryRole;
+  return role === "launcher" ? "home" : role === "automatic" ? fallback : role as RotaryContext;
 }
 
 function StatusPill({ label, value, tone = "neutral" }: { label: string; value: string; tone?: string }): ReactElement {
@@ -176,23 +194,29 @@ function OsMode(): ReactElement {
         </footer>
       </div>
       <div className={`rotary-stage rotary-stage-${state.rotary.configuration.mode}`}>
-        {state.rotary.configuration.slots.map((slot, index) => <RotaryDisplay
-          key={slot.id}
-          state={state}
-          side={index === 0 ? "left" : "right"}
-          connected={slot.connected}
-          context={(slot.id === state.rotary.configuration.assignments.media ? "media" : rotaryContext) as RotaryContext}
-          onContextChange={(context) => {
-            if (apps.includes(context)) setApp(context);
-          }}
-          onRotate={(delta) => dispatch("control.rotate", { control: "volume_encoder", delta })}
-          onAction={(action) => {
-            if (action === "back") setApp("home");
-            else if (action === "press" && app === "media") dispatch(state.media.playing ? "media.pause" : "media.play", { source: state.media.source });
-            else if (action === "press" && app === "navigation") dispatch(state.navigation.status === "idle" ? "navigation.start" : "navigation.cancel");
-            else if (action === "press" && app === "cameras") dispatch("camera.select", { source: state.os.camera.source === "rear" ? "front" : "rear" });
-          }}
-        />)}
+        {state.rotary.configuration.slots.map((slot, index) => {
+          const slotContext = rotaryContextForSlot(state, slot.id, rotaryContext);
+          return <RotaryDisplay
+            key={slot.id}
+            state={state}
+            side={index === 0 ? "left" : "right"}
+            connected={slot.connected}
+            context={slotContext}
+            onContextChange={(context) => {
+              if (apps.includes(context)) {
+                setApp(context);
+                dispatch("rotary.assign", { role: roleForRotaryContext(context), slotId: slot.id });
+              }
+            }}
+            onRotate={(delta) => dispatch("control.rotate", { control: slotContext === "media" ? "volume_encoder" : "menu_encoder", delta })}
+            onAction={(action) => {
+              if (action === "back") setApp("home");
+              else if (action === "press" && slotContext === "media") dispatch(state.media.playing ? "media.pause" : "media.play", { source: state.media.source });
+              else if (action === "press" && slotContext === "navigation") dispatch(state.navigation.status === "idle" ? "navigation.start" : "navigation.cancel");
+              else if (action === "press" && slotContext === "cameras") dispatch("camera.select", { source: state.os.camera.source === "rear" ? "front" : "rear" });
+            }}
+          />;
+        })}
       </div>
       <RotaryConfigurationPanel
         state={state}

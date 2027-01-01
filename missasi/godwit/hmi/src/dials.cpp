@@ -211,25 +211,43 @@ void Dials::open(const QString &node)
         m_refused.insert(node);
         return;
     }
+    const int payloadEnd = std::min(n, int(sizeof(info)));
+    auto textAt = [&](int start, int &next) {
+        next = start;
+        while (next < payloadEnd && info[next] != 0)
+            ++next;
+        if (next == payloadEnd)
+            return QString();
+        const QString text = QString::fromUtf8(reinterpret_cast<const char *>(info + start), next - start);
+        ++next;
+        return text;
+    };
     int side = 0;
     QString firmware;
     QString board;
     uint16_t width = 0;
     uint16_t height = 0;
     uint8_t capabilities = 0;
+    int next = 0;
     if (info[1] == DialProto::Version && n >= 9) {
         side = info[3];
         width = uint16_t(info[4]) | uint16_t(info[5]) << 8;
         height = uint16_t(info[6]) | uint16_t(info[7]) << 8;
         capabilities = info[8];
-        firmware = QString::fromUtf8(reinterpret_cast<const char *>(info + 9));
-        const int firmwareBytes = firmware.toUtf8().size();
-        board = QString::fromUtf8(reinterpret_cast<const char *>(info + 9 + firmwareBytes + 1));
+        firmware = textAt(9, next);
+        if (next < payloadEnd)
+            board = textAt(next, next);
     } else {
         side = info[2];
-        firmware = QString::fromUtf8(reinterpret_cast<const char *>(info + 3));
-        const int firmwareBytes = firmware.toUtf8().size();
-        board = QString::fromUtf8(reinterpret_cast<const char *>(info + 3 + firmwareBytes + 1));
+        firmware = textAt(3, next);
+        if (next < payloadEnd)
+            board = textAt(next, next);
+    }
+    if (firmware.isNull() || board.isNull()) {
+        qWarning("dials: %s has a truncated feature report", qPrintable(node));
+        ::close(fd);
+        m_refused.insert(node);
+        return;
     }
     if (side > 1) {
         qWarning("dials: %s reports invalid side %d", qPrintable(node), side);
