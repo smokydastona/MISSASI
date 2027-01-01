@@ -16,6 +16,7 @@ import { RadioScreen } from "../components/os/RadioScreen";
 import { PhoneScreen } from "../components/os/PhoneScreen";
 import { VehicleScreen } from "../components/os/VehicleScreen";
 import { GenericAppScreen } from "../components/os/GenericAppScreen";
+import { TrailsScreen, AircraftScreen, ShipsScreen, WeatherScreen, ClimateScreen, EnergyScreen, WaterScreen, LevelScreen, TrackScreen, LightsScreen, AmbientScreen, PicturesScreen, VideosScreen, SettingsScreen } from "../components/os/DedicatedApps";
 import { RotaryDisplay } from "../components/rotary/RotaryDisplay";
 import { RotaryConfigurationPanel } from "../components/rotary/RotaryConfigurationPanel";
 import type { RotaryContext } from "../components/rotary/rotaryFaces";
@@ -135,8 +136,34 @@ function OsMode(): ReactElement {
     <PhoneScreen />
   ) : app === "cameras" || state.os.screen === "camera-rear" ? (
     <CameraScreen />
-  ) : ["trails","aircraft","ships","weather","climate","energy","water","level","track","lights","ambient","pictures","videos","settings"].includes(app) ? (
-    <GenericAppScreen app={app} />
+  ) : app === "trails" ? (
+    <TrailsScreen />
+  ) : app === "aircraft" ? (
+    <AircraftScreen />
+  ) : app === "ships" ? (
+    <ShipsScreen />
+  ) : app === "weather" ? (
+    <WeatherScreen />
+  ) : app === "climate" ? (
+    <ClimateScreen />
+  ) : app === "energy" ? (
+    <EnergyScreen />
+  ) : app === "water" ? (
+    <WaterScreen />
+  ) : app === "level" ? (
+    <LevelScreen />
+  ) : app === "track" ? (
+    <TrackScreen />
+  ) : app === "lights" ? (
+    <LightsScreen />
+  ) : app === "ambient" ? (
+    <AmbientScreen />
+  ) : app === "pictures" ? (
+    <PicturesScreen />
+  ) : app === "videos" ? (
+    <VideosScreen />
+  ) : app === "settings" ? (
+    <SettingsScreen />
   ) : app === "vehicle" ? (
     <VehicleScreen />
   ) : (
