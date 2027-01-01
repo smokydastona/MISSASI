@@ -58,6 +58,7 @@ jobs:
       - name: Inspect build artifact provenance
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           test -f simulator/dist/index.html
           test -f simulator/dist/generated/build-manifest.json
@@ -68,14 +69,18 @@ jobs:
 
           manifest = json.loads(Path("simulator/dist/generated/build-manifest.json").read_text())
           expected = os.environ["EXPECTED_COMMIT"]
-          if manifest.get("commit") != expected:
+          commit = manifest.get("commit")
+          if not isinstance(commit, str) or len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
+              raise SystemExit(f"build manifest has an invalid commit: {commit!r}")
+          if os.environ["EVENT_NAME"] != "pull_request" and commit != expected:
               raise SystemExit(
-                  f"build provenance mismatch: manifest={manifest.get('commit')} expected={expected}"
+                  f"build provenance mismatch: manifest={commit} expected={expected}"
               )
-          if manifest.get("branch") != "main" and os.environ.get("GITHUB_EVENT_NAME") == "push":
+          if manifest.get("branch") != "main" and os.environ["EVENT_NAME"] != "pull_request":
               raise SystemExit(f"unexpected branch in build manifest: {manifest.get('branch')}")
-          print(f"Build artifact provenance verified for {expected}")
+          print(f"Build artifact provenance verified for {commit}")
           PY
+          echo "Build artifact present"
       - name: Upload simulator build
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3

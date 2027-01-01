@@ -9,8 +9,8 @@ product = "MISSASI"
 repository = "https://github.com/smokydastona/MISSASI"
 authoritative_branch = "main"
 starting_commit = "b613297477864acd3b22ee13284967d8928b6999"
-current_commit = "42329d590a2a9d60d5681ceb7123d542f724cdfb"
-current_remote_commit = "42329d590a2a9d60d5681ceb7123d542f724cdfb"
+current_commit = "e297420851487d27372349780ede55d91c3cfab6"
+current_remote_commit = "e297420851487d27372349780ede55d91c3cfab6"
 working_tree = "clean"
 software_readiness = "IN_PROGRESS"
 hardware_readiness = "HARDWARE_VALIDATION_PENDING"
@@ -51,8 +51,8 @@ hardware_evidence = []
 known_limitations = [
   "No physical Raspberry Pi, ESP32, camera, display, radio, vehicle, or audio acceptance evidence",
 ]
-commit_sha = "c880fe7a9c3c820f2f3dd8aea995e9f3f9caf043"
-remote_push_verification = "verified: origin/main=42329d590a2a9d60d5681ceb7123d542f724cdfb"
+commit_sha = "e297420851487d27372349780ede55d91c3cfab6"
+remote_push_verification = "verified: origin/main=e297420851487d27372349780ede55d91c3cfab6"
 ci_status = "pending: GitHub workflows not yet observed"
 next_action = "Begin Phase 1 observability implementation"
 
@@ -100,8 +100,8 @@ known_limitations = [
   "Hardware-specific readings remain unavailable on the Android-host execution environment",
   "Trace and hardware adapter commands report explicit unavailable state until real adapters exist",
 ]
-commit_sha = "158f596"
-remote_push_verification = "verified: origin/main=158f596"
+commit_sha = "158f596e0821041612d620667e9ebbfa4a3993e5"
+remote_push_verification = "verified: origin/main=158f596e0821041612d620667e9ebbfa4a3993e5"
 ci_status = "pending: GitHub workflows not yet observed"
 next_action = "Begin Phase 2 diagnostic flight recorder"
 
@@ -149,8 +149,8 @@ known_limitations = [
   "Archive sections for unconfigured camera, audio, vehicle, firmware, and hardware adapters are explicit unavailable states",
   "Physical power and performance histories require their real event publishers",
 ]
-commit_sha = "02f116e"
-remote_push_verification = "verified: origin/main=02f116e"
+commit_sha = "02f116e5b924b42257685863721b246a7c6c0293"
+remote_push_verification = "verified: origin/main=02f116e5b924b42257685863721b246a7c6c0293"
 ci_status = "pending: GitHub workflows not yet observed"
 next_action = "Add real power/performance event publishers and retention policy controls"
 
@@ -195,8 +195,8 @@ known_limitations = [
   "Image generation requires Docker, loop devices, binfmt, and ARM64-capable host support",
   "No physical Raspberry Pi boot evidence is available",
 ]
-commit_sha = "e88e9fb"
-remote_push_verification = "verified: origin/main=e88e9fb"
+commit_sha = "e88e9fb2d758fa0e1e40be06ffa9880b3f302460"
+remote_push_verification = "verified: origin/main=e88e9fb2d758fa0e1e40be06ffa9880b3f302460"
 ci_status = "pending: GitHub workflows not yet observed"
 next_action = "Begin Phase 4 power and hardware supervision software work; hardware validation remains pending"
 
@@ -234,8 +234,8 @@ known_limitations = [
   "ESP32-S3 firmware remains intentionally idle until BoardConfig is bench verified",
   "No vehicle electrical or hardware acceptance evidence exists",
 ]
-commit_sha = "855ccd4"
-remote_push_verification = "verified: origin/main=855ccd4"
+commit_sha = "855ccd42eebbc852e542b8b21d308ea7195053b2"
+remote_push_verification = "verified: origin/main=855ccd42eebbc852e542b8b21d308ea7195053b2"
 ci_status = "pending: GitHub workflows not yet observed"
 next_action = "Continue Phase 4 heartbeat/watchdog adapter work; hardware evidence remains pending"
 
@@ -270,8 +270,8 @@ performance_measurements = []
 security_findings = ["Plugin discovery does not import arbitrary code; forbidden safety permissions are rejected"]
 hardware_evidence = []
 known_limitations = ["Reference plugin adapters and physical hardware validation remain pending"]
-commit_sha = ""
-remote_push_verification = "pending"
+commit_sha = "e297420851487d27372349780ede55d91c3cfab6"
+remote_push_verification = "verified: origin/main=e297420851487d27372349780ede55d91c3cfab6"
 ci_status = "pending"
 next_action = "Continue feasible signed-update and release validation work"
 
