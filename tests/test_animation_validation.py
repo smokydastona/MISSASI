@@ -80,6 +80,14 @@ class AnimationValidationTests(unittest.TestCase):
         self.assertTrue(runtime.is_file())
         self.assertGreater(master.stat().st_size, 0)
         self.assertGreater(runtime.stat().st_size, 0)
+        package = json.loads(
+            (
+                root
+                / "simulator/public/generated/assets/character/miss-sassy/reference-package.json"
+            ).read_text()
+        )
+        self.assertEqual(package["approval_status"], "owner-approved")
+        self.assertTrue(package["human_approved"])
 
     def test_empty_frames_and_missing_rig_fail_closed(self) -> None:
         manifest = valid_manifest()

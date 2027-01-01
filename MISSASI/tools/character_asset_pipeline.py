@@ -16,7 +16,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-CANDIDATE = ROOT / "MISSASI" / "assets" / "master" / "character" / "candidates" / "miss-sassy-headphones-candidate-1.png"
+CANDIDATE = ROOT / "MISSASI" / "assets" / "master" / "character" / "approved" / "MISS_SASSY_SIGNATURE_HEADPHONES_APPROVED.png"
 CHARACTER_OUT = ROOT / "simulator" / "public" / "generated" / "assets" / "character" / "miss-sassy"
 ANIMATION_OUT = ROOT / "simulator" / "public" / "generated" / "assets" / "animations"
 
@@ -275,12 +275,12 @@ def main() -> int:
 
     package = {
         "character_id": "miss-sassy",
-        "reference_version": "candidate-1",
-        "approval_status": "agent-candidate",
-        "human_approved": False,
+        "reference_version": "approved-1",
+        "approval_status": "owner-approved",
+        "human_approved": True,
         "source_provenance": str(CANDIDATE.relative_to(ROOT)).replace("\\", "/"),
         "source_sha256": sha256(CANDIDATE),
-        "licensing": "MISSASI-original-agent-candidate",
+        "licensing": "MISSASI-original-owner-approved",
         "palette": {
             "piglet-light": "#FFD7E8",
             "piglet-base": "#FFC8DD",
@@ -307,7 +307,7 @@ def main() -> int:
             "height": 768,
             "sha256": sha256(runtime_path),
         },
-        "limitation": "Candidate generation is available; local layered-art, rig, and headless-frame tools are unavailable.",
+        "limitation": "Human-approved master is established. Local layered-art, functional rig, and remaining costume production tools remain unavailable.",
     }
     (CHARACTER_OUT / "reference-package.json").write_text(
         json.dumps(package, indent=2, sort_keys=True) + "\n",

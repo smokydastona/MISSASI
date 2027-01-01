@@ -17,4 +17,4 @@ Audit date: 2027-01-01
 
 ## Selection
 
-The first reproducible pipeline uses the available image-generation candidate plus a standard-library PNG derivative pipeline. It is not a human-approved master, not a functional skeletal rig, and not a claim that the candidate has premium-family-feature finished quality. No paid service or runtime MCP dependency was introduced.
+The project owner approved the signature piglet master on 2027-01-01. The reproducible pipeline uses that approved PNG plus a standard-library PNG derivative pipeline. It remains a rendered master candidate without editable paint layers or a functional skeletal rig. No paid service or runtime MCP dependency was introduced.

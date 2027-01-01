@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "base_commit": "b993f15df6c1de954e90d945da50068e6a8dec77",
-  "approval_boundary": "No human owner approval is represented by this ledger.",
+  "base_commit": "e2bb1a5a508590d0ceaf09baddd1dd91a684a941",
+  "approval_boundary": "Miss Sassy signature master approved by the project owner on 2027-01-01.",
+  "canonical_reference": {
+    "reference_version": "approved-1",
+    "approval_status": "owner-approved",
+    "source_path": "MISSASI/assets/master/character/approved/MISS_SASSY_SIGNATURE_HEADPHONES_APPROVED.png",
+    "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77"
+  },
   "summary": {
     "scene_total": 39,
     "playable_agent_candidates": 6,

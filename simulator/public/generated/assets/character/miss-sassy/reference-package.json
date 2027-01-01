@@ -1,9 +1,9 @@
 {
-  "approval_status": "agent-candidate",
+  "approval_status": "owner-approved",
   "character_id": "miss-sassy",
-  "human_approved": false,
-  "licensing": "MISSASI-original-agent-candidate",
-  "limitation": "Candidate generation is available; local layered-art, rig, and headless-frame tools are unavailable.",
+  "human_approved": true,
+  "licensing": "MISSASI-original-owner-approved",
+  "limitation": "Human-approved master is established. Local layered-art, functional rig, and remaining costume production tools remain unavailable.",
   "master": {
     "height": 3072,
     "path": "simulator/public/generated/assets/character/miss-sassy/miss-sassy-headphones-master.png",
@@ -24,13 +24,13 @@
     "snout-deep": "#EFB8C8",
     "snout-light": "#FFE8F0"
   },
-  "reference_version": "candidate-1",
+  "reference_version": "approved-1",
   "runtime": {
     "height": 768,
     "path": "simulator/public/generated/assets/character/miss-sassy/miss-sassy-headphones-512.png",
     "sha256": "4971e1552402ce0049b6649094042cf4303176f60ca3b2048302b60df214863e",
     "width": 512
   },
-  "source_provenance": "MISSASI/assets/master/character/candidates/miss-sassy-headphones-candidate-1.png",
+  "source_provenance": "MISSASI/assets/master/character/approved/MISS_SASSY_SIGNATURE_HEADPHONES_APPROVED.png",
   "source_sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77"
 }
