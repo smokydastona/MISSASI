@@ -1,9 +1,5 @@
 import type { ReactElement } from "react";
 import { useSimulationState, dispatch } from "../../core/store";
-import type { SessionState } from "../../core/types";
-
-const COMPANION_TABS = ["status", "health", "assistant", "diagnostics", "recovery", "more"] as const;
-
 export function RemoteScreen(): ReactElement {
   const state = useSimulationState();
 

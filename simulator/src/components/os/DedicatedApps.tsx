@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { useSimulationState, dispatch } from "../../core/store";
 
-function Screen({ title, children }: { title: string; children: React.ReactNode }): ReactElement {
+function Screen({ title, children }: { title: string; children: ReactNode }): ReactElement {
   return (
     <section className="app-screen" aria-labelledby={`${title.toLowerCase()}-title`}>
       <header className="app-header">

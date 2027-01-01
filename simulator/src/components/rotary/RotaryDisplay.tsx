@@ -6,7 +6,7 @@ import type { SessionState } from "../../core/types";
 import { SassyAvatar } from "../SassyAvatar";
 import { getRotaryFace, type RotaryContext } from "./rotaryFaces";
 
-const CONTEXTS: readonly RotaryContext[] = ["home", "media", "radio", "navigation", "climate", "phone", "cameras", "vehicle", "recovery"];
+const CONTEXTS: readonly RotaryContext[] = ["home", "media", "radio", "navigation", "climate", "phone", "cameras", "vehicle", "lighting", "ambient", "settings", "notifications", "diagnostics", "lifecycle", "recovery"];
 
 interface RotaryDisplayProps {
   readonly state: SessionState;

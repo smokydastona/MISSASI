@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "product": "MISSASI Interactive Simulator",
+  "classification": "simulated",
+  "os": ["home", "navigation", "media", "radio", "phone", "cameras", "vehicle", "trails", "aircraft", "ships", "weather", "climate", "energy", "water", "level", "track", "lights", "ambient", "pictures", "videos", "settings"],
+  "companion": ["status", "health", "assistant", "diagnostics", "recovery", "more"],
+  "animation": { "manifestSource": "simulator/public/generated/animation-index.json", "visualApproval": "external" },
+  "traceability": {
+    "simulator": "simulator/src",
+    "nativeAndroid": "android",
+    "sharedContracts": "validation/parity-contract.json",
+    "hardwareEvidence": "not-verified"
+  }
+}

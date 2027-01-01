@@ -15,7 +15,6 @@ import { NavigationScreen } from "../components/os/NavigationScreen";
 import { RadioScreen } from "../components/os/RadioScreen";
 import { PhoneScreen } from "../components/os/PhoneScreen";
 import { VehicleScreen } from "../components/os/VehicleScreen";
-import { GenericAppScreen } from "../components/os/GenericAppScreen";
 import { TrailsScreen, AircraftScreen, ShipsScreen, WeatherScreen, ClimateScreen, EnergyScreen, WaterScreen, LevelScreen, TrackScreen, LightsScreen, AmbientScreen, PicturesScreen, VideosScreen, SettingsScreen } from "../components/os/DedicatedApps";
 import { RotaryDisplay } from "../components/rotary/RotaryDisplay";
 import { RotaryConfigurationPanel } from "../components/rotary/RotaryConfigurationPanel";
@@ -373,8 +372,12 @@ function AnimationLabMode(): ReactElement {
   const altFrameCount = altSelected?.frames ?? 1;
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}generated/resource-manifest.json`).then((response) => response.json()).then((manifest: { animations?: Array<{ id: string; frames: number }> }) => {
-      const discovered = manifest.animations ?? [];
+    fetch(`${import.meta.env.BASE_URL}generated/animation-index.json`).then((response) => response.json()).then((data: { scenes?: Array<Record<string, unknown>> }) => {
+      const discovered = (data.scenes ?? []).flatMap((scene) => {
+        const id = typeof scene.scene_id === "string" ? scene.scene_id : "";
+        const frames = typeof scene.frame_count === "number" ? scene.frame_count : 0;
+        return id && frames > 0 ? [{ id, frames }] : [];
+      });
       setAnimations(discovered);
       if (discovered.length && !discovered.some((item) => item.id === animation)) setAnimation(discovered[0].id);
     }).catch(() => setAnimations([]));
@@ -572,7 +575,7 @@ function EngineeringLabMode(): ReactElement {
             <button onClick={runStep} disabled={step >= scenario.events.length}>
               Run next step
             </button>
-            <button onClick={() => { setStep(0); setLastOutcome("pending"); }}>Reset steps</button>
+            <button onClick={() => { simulationStore.reset(); setStep(0); setLastOutcome("pending"); }}>Reset session and steps</button>
           </div>
         </article>
         <article className="lab-card">

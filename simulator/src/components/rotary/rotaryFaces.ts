@@ -9,6 +9,12 @@ export type RotaryContext =
   | "phone"
   | "cameras"
   | "vehicle"
+  | "lighting"
+  | "ambient"
+  | "settings"
+  | "notifications"
+  | "diagnostics"
+  | "lifecycle"
   | "standby"
   | "recovery";
 
@@ -38,6 +44,12 @@ export const rotaryFaceCatalog: readonly RotaryFace[] = [
   { id: "phone", label: "PHONE", value: "READY", unit: "", sub: "Bluetooth idle", icon: "phone", costume: "costume-telephone-operator", mascotPlacement: "lower-right", gauge: { kind: "dots", position: 0, steps: 3, color: "accent" } },
   { id: "cameras", label: "CAMERAS", value: "FRONT", unit: "", sub: "Parking view", icon: "camera", costume: "costume-photographer", mascotPlacement: "lower-left", gauge: { kind: "select", position: 0, steps: 3, color: "cool" } },
   { id: "vehicle", label: "VEHICLE", value: "P", unit: "", sub: "0 km/h · 12.6 V", icon: "car", costume: "costume-mechanic", mascotPlacement: "lower-right", gauge: { kind: "dots", position: 0, steps: 4, color: "accent" } },
+  { id: "lighting", label: "LIGHTING", value: "AUTO", unit: "", sub: "Brightness · 80%", icon: "sparkles", costume: "costume-artist", mascotPlacement: "lower-right", gauge: { kind: "ramp", position: 8, steps: 10, color: "accent" } },
+  { id: "ambient", label: "AMBIENT", value: "SUNSET", unit: "", sub: "Breathing scene", icon: "sparkles", costume: "costume-artist", mascotPlacement: "lower-right", gauge: { kind: "select", position: 1, steps: 4, color: "accent" } },
+  { id: "settings", label: "SETTINGS", value: "READY", unit: "", sub: "Rotary preferences", icon: "settings", costume: "costume-repair-technician", mascotPlacement: "lower-right", gauge: { kind: "none", position: 0, steps: 0, color: "accent" } },
+  { id: "notifications", label: "ALERTS", value: "0", unit: "", sub: "No unread alerts", icon: "settings", costume: "costume-security-officer", mascotPlacement: "lower-right", gauge: { kind: "dots", position: 0, steps: 3, color: "accent" } },
+  { id: "diagnostics", label: "DIAGNOSTICS", value: "OK", unit: "", sub: "Virtual hardware", icon: "settings", costume: "costume-repair-technician", mascotPlacement: "lower-right", gauge: { kind: "none", position: 0, steps: 0, color: "accent" } },
+  { id: "lifecycle", label: "LIFECYCLE", value: "READY", unit: "", sub: "Boot and standby", icon: "moon", costume: "costume-pyjamas", mascotPlacement: "edge", gauge: { kind: "none", position: 0, steps: 0, color: "accent" } },
   { id: "standby", label: "STANDBY", value: "SLEEP", unit: "", sub: "Press to wake", icon: "moon", costume: "costume-pyjamas", mascotPlacement: "edge", gauge: { kind: "none", position: 0, steps: 0, color: "accent" } },
   { id: "recovery", label: "RECOVERY", value: "READY", unit: "", sub: "synthetic diagnostics", icon: "settings", costume: "costume-repair-technician", mascotPlacement: "lower-right", gauge: { kind: "none", position: 0, steps: 0, color: "warning" } },
 ];
