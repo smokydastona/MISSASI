@@ -329,7 +329,10 @@ completed_tasks = [
   "Connected the standard single rotary to the shared simulator state and existing application controls",
   "Added theme-compatible radial gauges, LED ring, compact labels, and non-obstructive mascot placement"
 ]
-remaining_tasks = []
+remaining_tasks = [
+  "Add gesture edge-case and accessibility tests for the single rotary surface",
+  "Add reduced-motion and touch-target compliance checks for rotary interactions"
+]
 changed_files = [
   "simulator/src/components/rotary/RotaryDisplay.tsx",
   "simulator/src/components/rotary/rotaryFaces.ts",
