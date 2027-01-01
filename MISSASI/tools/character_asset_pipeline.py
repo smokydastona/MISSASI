@@ -313,6 +313,7 @@ def main() -> int:
         json.dumps(package, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
+
     print(
         f"Created provisional master {master_path} "
         f"and {sum(1 for _ in ANIMATION_OUT.rglob('frame-*.png'))} frame assets"

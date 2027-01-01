@@ -8,6 +8,16 @@
     "source_path": "MISSASI/assets/master/character/approved/MISS_SASSY_SIGNATURE_HEADPHONES_APPROVED.png",
     "sha256": "9a78379b96f11c20b630d811db1b22e0bec888309b63a607dc1ebc77434f7a77"
   },
+  "rejected_costume_candidates": [
+    "costume-dj",
+    "costume-explorer",
+    "costume-mechanic",
+    "costume-photographer",
+    "costume-parking-attendant",
+    "costume-detective",
+    "costume-repair-technician",
+    "costume-artist"
+  ],
   "summary": {
     "scene_total": 39,
     "playable_agent_candidates": 6,
