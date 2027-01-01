@@ -58,6 +58,7 @@ function FooterGearSelector({ currentGear }: { currentGear: VehicleGear }): Reac
           className={`gear-chip ${currentGear === gear ? "selected" : ""}`}
           onClick={() => dispatch("vehicle.gear", { gear })}
           aria-pressed={currentGear === gear}
+          aria-label={`Select ${gear} gear`}
         >
           {gear.slice(0, 1).toUpperCase()}
         </button>
