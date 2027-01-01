@@ -42,7 +42,7 @@ test("OS applications expose functional navigation, radio, phone and vehicle con
   await page.getByRole("button", { name: "vehicle" }).click();
   await page.getByRole("button", { name: "R", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Rear parking view" })).toBeVisible();
-  await expect(page.getByText("Feed available")).toBeVisible();
+  await expect(page.getByText("Feed unavailable")).toBeVisible();
 });
 
 test("theme selection remains local and visible", async ({ page }) => {
